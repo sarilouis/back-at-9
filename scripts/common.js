@@ -45,7 +45,7 @@ async function findTabAnywhere(url, tabDBId) {
 		if (found) return;
 		var tabs = await new Promise(r => chrome.tabs.query({windowId: wid}, r));
 		if (url && tabs && tabs.some(t => t.url === url)) return found = tabs.find(t => t.url === url);
-		if (!url && tabdDBId && tabs && tabs.some(t => t.url.indexOf(tabDBId) > -1)) return found = tabs.find(t => t.url.indexOf(tabDBId) > -1);
+		if (!url && tabDBId && tabs && tabs.some(t => t.url.indexOf(tabDBId) > -1)) return found = tabs.find(t => t.url.indexOf(tabDBId) > -1);
 	}
 	return found;
 }
