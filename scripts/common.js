@@ -154,7 +154,7 @@ async function openTab(tab, windowId, automatic = false) {
 		tab.url = decodeURIComponent(tab.url.substr(tab.url.lastIndexOf("url=") + 4));
 	var windows = await getAllWindows();
 	if (tab.incognito) {
-		var w = windows.find(i => i.incognito) || await createWindow(undefined, t.incognito);
+		var w = windows.find(i => i.incognito) || await createWindow(undefined, tab.incognito);
 		await new Promise(r => chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId: w.id}, r));
 	} else if (!windows || !windows.filter(w => !w.incognito).length) {
 		await new Promise(r => chrome.windows.create({url: tab.url}, r));
