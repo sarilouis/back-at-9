@@ -4,7 +4,7 @@ chrome.runtime.onMessage.addListener(async msg => {
 	if (msg.close) setTimeout(_ => {
 		if (msg.tabId) chrome.tabs.remove(msg.tabId);
 		if (msg.windowId) chrome.windows.remove(msg.windowId);
-		chrome.runtime.sendMessage({closePopup: true});
+		sendMessage({closePopup: true});
 	}, msg.delay || 2000);
 });
 chrome.storage.onChanged.addListener(async changes => {
@@ -108,9 +108,10 @@ async function setUpContextMenus(cachedMenus) {
 			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${o}.svg`}} : {}
 		});
 	}
-	chrome.contextMenus.onClicked.addListener(snoozeInBackground);
-	if (getBrowser() === 'firefox') chrome.contextMenus.onShown.addListener(contextMenuUpdater);
 }
+// Listeners are registered once, at the top level, so they still fire after the service worker restarts
+chrome.contextMenus.onClicked.addListener(snoozeInBackground);
+if (getBrowser() === 'firefox') chrome.contextMenus.onShown.addListener(contextMenuUpdater);
 if (chrome.commands) chrome.commands.onCommand.addListener(async (command, tab) => {
 	if (command === 'nap-room') return openExtensionTab('/html/nap-room.html');
 	tab = tab || await getTabsInWindow(true);
@@ -142,7 +143,7 @@ async function snoozeInBackground(item, tab) {
 	createNotification(snoozed.tabDBId, 'A new tab is now napping :)', 'icons/ext-icon-128.png', msg);
 
 	if (!isHref) await chrome.tabs.remove(tab.id);
-	await chrome.runtime.sendMessage({updateDash: true});
+	await sendMessage({updateDash: true});
 }
 
 async function contextMenuUpdater(menu) {
@@ -198,13 +199,15 @@ chrome.runtime.onInstalled.addListener(async details => {
 	}
 });
 chrome.runtime.onStartup.addListener(init);
-chrome.alarms.onAlarm.addListener(async a => { if (a.name === 'wakeUpTabs') await wakeUpTask()});
-if (chrome.idle) chrome.idle.onStateChanged.addListener(async s => {
-	if (s === 'active' || getBrowser() === 'firefox') {
-		if (navigator && navigator.onLine === false) {
-			window.addEventListener('online', async _ => {await wakeUpTask()}, {once: true});
-		} else {
-			await wakeUpTask();	
-		}
-	}
+chrome.alarms.onAlarm.addListener(async a => {
+	if (a.name === 'wakeUpTabs') await wakeUpTask();
+	if (a.name === 'wakeUpWhenOnline') await wakeUpWhenOnline();
 });
+if (chrome.idle) chrome.idle.onStateChanged.addListener(async s => {
+	if (s === 'active' || getBrowser() === 'firefox') await wakeUpWhenOnline();
+});
+// Tabs woken while offline would fail to load, so wait for a connection. A service worker gets no 'online' event, so check again every minute.
+async function wakeUpWhenOnline() {
+	if (navigator.onLine === false) return chrome.alarms.create('wakeUpWhenOnline', {delayInMinutes: 1});
+	await wakeUpTask();
+}

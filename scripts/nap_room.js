@@ -42,7 +42,7 @@ async function init() {
 	await initializeExpandos();
 	observer.observe();
 
-	if (getBrowser() === 'safari') chrome.runtime.sendMessage({wakeUp: true});
+	if (getBrowser() === 'safari') sendMessage({wakeUp: true});
 	checkForUpdates();
 }
 
@@ -523,7 +523,7 @@ async function initializeExpandos() {
 async function wakeUpTabsAbruptly(ids) {
 	if (!ids) return;
 	CACHED_TABS.filter(t => ids.includes(t.id) && !t.repeat).forEach(t => t.opened = dayjs().valueOf())
-	chrome.runtime.sendMessage({logOptions: ['manually', ids]});
+	sendMessage({logOptions: ['manually', ids]});
 	await saveTabs(CACHED_TABS);
 	for (var t of CACHED_TABS.filter(n => ids.includes(n.id))) {
 		t.tabs && t.tabs.length ? (t.selection ? await openSelection(t) : await openWindow(t)) : await openTab(t);
@@ -539,7 +539,7 @@ async function sendTabsToHistory(ids) {
 		t.opened = dayjs().valueOf();
 		t.deleted = true;
 	});
-	chrome.runtime.sendMessage({logOptions: ['history', ids]});
+	sendMessage({logOptions: ['history', ids]});
 	await saveTabs(CACHED_TABS);
 	updateTimeGroups();
 }
@@ -548,7 +548,7 @@ async function removeTabsFromHistory(ids) {
 	if (!ids || (ids.length > 1 && !confirm('Are you sure you want to remove multiple tabs? \nYou can\'t undo this.'))) return;
 	var tabs = CACHED_TABS;
 	tabs = tabs.filter(t => !ids.includes(t.id));
-	chrome.runtime.sendMessage({logOptions: ['delete', ids]});
+	sendMessage({logOptions: ['delete', ids]});
 	await saveTabs(tabs);
 	updateTimeGroups();
 }

@@ -23,7 +23,7 @@ async function init() {
 		chrome.tabs.onActivated.addListener(_ => setTimeout(_ => window.close(), 50))
 		chrome.runtime.onMessage.addListener(msg => {if (msg.closePopup) window.close()});
 	}
-	if (getBrowser() === 'safari') chrome.runtime.sendMessage({wakeUp: true});
+	if (getBrowser() === 'safari') sendMessage({wakeUp: true});
 
 	closeDelay = await getOptions('closeDelay');
 	var tabs = await getSnoozedTabs();
@@ -519,7 +519,7 @@ async function snooze(time, choice) {
 		response = await snoozeWindow(time, true);
 	}
 	if (!response || (!response.tabId && !response.windowId)) return;
-	await chrome.runtime.sendMessage(Object.assign(response, {close: true, delay: closeDelay}));
+	await sendMessage(Object.assign(response, {close: true, delay: closeDelay}));
 	await displayPreviewAnimation(choice, time.format ? time.format('.HHmm') : '', `Snoozing ${target.id}`)
 }
 

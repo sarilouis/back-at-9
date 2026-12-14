@@ -1,6 +1,6 @@
-var colours = window.gradientSteps ? gradientSteps('#F3B845', '#DF4E76', 100) : [];
+var colours = globalThis.gradientSteps ? gradientSteps('#F3B845', '#DF4E76', 100) : [];
 function getBrowser() {
-	if (!!navigator.userAgent.match(/safari/i) && !navigator.userAgent.match(/chrome/i) && typeof document.body.style.webkitFilter !== 'undefined') return 'safari';
+	if (!!navigator.userAgent.match(/safari/i) && !navigator.userAgent.match(/chrome/i) && typeof document !== 'undefined' && typeof document.body.style.webkitFilter !== 'undefined') return 'safari';
 	//if (!!window.sidebar) return 'firefox';
 	if (!!navigator.userAgent.match(/firefox/i)) return 'firefox';
 	return 'chrome';
@@ -88,6 +88,10 @@ async function saveTabs(tabs) {
 	if (!tabs) return;
 	return new Promise(r => chrome.storage.local.set({'snoozed': tabs}, r));
 }
+// Manifest V3 rejects a message nobody is listening for (for example, when no Pillowtab page is open). That's expected, so ignore it.
+async function sendMessage(msg) {
+	try { return await chrome.runtime.sendMessage(msg) } catch (e) {}
+}
 /*	CREATE 	*/
 async function createAlarm(when, willWakeUpATab) {
 	bgLog(['Next Alarm at', dayjs(when).format('HH:mm:ss DD/MM/YY')], ['', willWakeUpATab ? 'yellow':'white'])
@@ -95,9 +99,20 @@ async function createAlarm(when, willWakeUpATab) {
 }
 async function createNotification(id, title, imgUrl, message, force) {
 	var n = await getOptions('notifications');
-	if (n === 'sound') try { new Audio(chrome.runtime.getURL('sounds/appointed.mp3')).play()} catch (e){}
+	if (n === 'sound') await playSound('sounds/appointed.mp3');
 	if (!chrome.notifications || (n && n === 'off' && !force)) return;
-	await chrome.notifications.create(id, {type: 'basic', iconUrl: chrome.runtime.getURL(imgUrl), title, message});
+	var options = {type: 'basic', iconUrl: chrome.runtime.getURL(imgUrl), title, message};
+	await (id ? chrome.notifications.create(String(id), options) : chrome.notifications.create(options));
+}
+// A Manifest V3 service worker (Chrome, Edge) can't play audio, so it plays the sound in an offscreen document instead
+async function playSound(path) {
+	try {
+		if (typeof Audio !== 'undefined') return await new Audio(chrome.runtime.getURL(path)).play();
+		if (!chrome.offscreen) return;
+		var existing = await chrome.runtime.getContexts({contextTypes: ['OFFSCREEN_DOCUMENT']});
+		if (!existing.length) await chrome.offscreen.createDocument({url: 'html/offscreen.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Play the notification sound when a tab wakes up'});
+		await sendMessage({playSound: path});
+	} catch (e) {}
 }
 async function createWindow(tabId, incognito) {
 	if (tabId) return new Promise(r => chrome.windows.create({url: `/html/rise-and-shine.html#${tabId}`}, r));
@@ -111,7 +126,7 @@ async function setTheme() {
 	if (t === 'system') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 	document.body.classList.toggle('dark', t === 'dark');
 }
-setTheme();
+if (typeof document !== 'undefined') setTheme();
 
 var HOUR_FORMAT = 12;
 async function fetchHourFormat() {
@@ -125,8 +140,9 @@ async function updateBadge(cachedTabs, cachedBadge) {
 	var tabs = cachedTabs || await getSnoozedTabs();
 	tabs = sleeping(tabs);
 	if (tabs.length > 0 && badge && ['all','today'].includes(badge)) num = badge === 'today' ? today(tabs).length : tabs.length;
-	chrome.browserAction.setBadgeText({text: num > 0 ? num.toString() : ''});
-	chrome.browserAction.setBadgeBackgroundColor({color: '#0072BC'});
+	var action = chrome.action || chrome.browserAction;
+	action.setBadgeText({text: num > 0 ? num.toString() : ''});
+	action.setBadgeBackgroundColor({color: '#0072BC'});
 }
 
 /*	OPEN 	*/
@@ -192,7 +208,7 @@ async function openWindow(t, automatic = false) {
 	var loadingCount = 0;
 	chrome.tabs.onUpdated.addListener(async function cleanTabsAfterLoad(id, state, title) {
 		if (loadingCount > t.tabs.length) {
-			chrome.runtime.sendMessage({startMapping: true});
+			sendMessage({startMapping: true});
 			chrome.tabs.onUpdated.removeListener(cleanTabsAfterLoad)
 		}
 		if (state.status === 'loading' && state.url) loadingCount ++;
@@ -257,7 +273,7 @@ async function snoozeTab(snoozeTime, overrideTab) {
 	}
 	if (snoozeTime === 'startup') sleepyTab.startUp = true;
 	await saveTab(sleepyTab);
-	chrome.runtime.sendMessage({logOptions: ['tab', sleepyTab, snoozeTime]});
+	sendMessage({logOptions: ['tab', sleepyTab, snoozeTime]});
 	var tabId = activeTab.id || await getTabId(activeTab.url);
 	return {tabId, tabDBId: sleepyTab.id}
 }
@@ -292,7 +308,7 @@ async function snoozeWindow(snoozeTime, isASelection) {
 		}))
 	});
 	await saveTab(sleepyGroup);
-	chrome.runtime.sendMessage({logOptions: [isASelection ? 'selection' : 'window', sleepyGroup, snoozeTime]});	
+	sendMessage({logOptions: [isASelection ? 'selection' : 'window', sleepyGroup, snoozeTime]});	
 	return isASelection ? {tabId: tabsInWindow.filter(t => t.highlighted).map(t => t.id)} : {windowId: tabsInWindow.find(w => w.active).windowId};
 }
 
@@ -338,7 +354,7 @@ async function snoozeRecurring(target, data) {
 	}
 	console.log(sleepyObj);
 	await saveTab(sleepyObj);
-	chrome.runtime.sendMessage({logOptions: [target, sleepyObj, sleepyObj.wakeUpTime]});
+	sendMessage({logOptions: [target, sleepyObj, sleepyObj.wakeUpTime]});
 	if (target === 'tab') return {tabId: activeTab.id};
 	if (target === 'window') return {windowId: validTabs.find(w => w.active).windowId};
 	if (target === 'selection') return {tabId: validTabs.map(t => t.id)};
@@ -518,13 +534,11 @@ var getFaviconUrl = url => {
 var getColorForUrl = (url = 'pillowtab') => colours[url.split('').map(c => c.charCodeAt(0)).reduce((a, b) => a + b) % 100];
 
 var getHostname = url => {
-	var h = Object.assign(document.createElement('a'), {href: url}).hostname;
-	return (h && h.length) ? h : undefined;
+	try { return new URL(url).hostname || undefined } catch (e) { return undefined }
 }
 
 var getBetterUrl = url => {
-	var a = Object.assign(document.createElement('a'), {href: url});
-	return a.hostname + a.pathname;
+	try { var u = new URL(url); return u.hostname + u.pathname } catch (e) { return url }
 }
 
 var getTabCountLabel = tabs => `${tabs.length} tab${tabs.length === 1 ? '' : 's'}`

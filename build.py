@@ -77,8 +77,10 @@ minifyFilesInDirectory('scripts', '.js', 'https://www.toptal.com/developers/java
 minifyFilesInDirectory('styles', '.css', 'https://cssminifier.com/raw')
 
 #
-# Update manifest file
+# Update manifest file. Chrome and Edge use the service worker; Firefox and Safari use background scripts.
 #
+background = data['background']
+data['background'] = {'service_worker': background['service_worker']}
 with open(FOLDER + '/manifest.json', 'w+') as m:
 	m.write(json.dumps(data, indent=4))
 
@@ -93,7 +95,12 @@ print('\n\nCreated Chrome Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
 # Add Open popup shortcut to start of manifest.commands
 #
 del data['offline_enabled']
-mod_commands = {'_execute_browser_action' : {'description': 'Open the Pillowtab popup'}}
+data['background'] = {'scripts': background['scripts']}
+data['permissions'].remove('offscreen')
+os.remove(FOLDER + '/scripts/service-worker.js')
+os.remove(FOLDER + '/scripts/offscreen.js')
+os.remove(FOLDER + '/html/offscreen.html')
+mod_commands = {'_execute_action' : {'description': 'Open the Pillowtab popup'}}
 for key, value in data['commands'].items(): mod_commands[key] = value
 
 data['commands'] = mod_commands

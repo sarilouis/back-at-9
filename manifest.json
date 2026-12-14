@@ -10,9 +10,9 @@
 		"32": "icons/ext-icon-32.png",
 		"16": "icons/ext-icon-16.png"
 	},
-	"manifest_version": 2,
+	"manifest_version": 3,
 
-	"browser_action": {
+	"action": {
 		"default_popup": "html/popup.html"
 	},
 	"author": "Sari Louis (based on Snoozz by Rohan Bhansali)",
@@ -22,16 +22,20 @@
 	},
 	
 	"background": {
+		"service_worker": "scripts/service-worker.js",
 		"scripts": ["scripts/dayjs.min.js", "scripts/common.js", "scripts/background.js"]
 	},
 	"offline_enabled": true,
 
-	"permissions": ["alarms", "contextMenus", "idle", "notifications", "storage", "tabs"],
+	"permissions": ["alarms", "contextMenus", "idle", "notifications", "offscreen", "storage", "tabs"],
 
-	"web_accessible_resources": ["html/settings.html"],
+	"web_accessible_resources": [{
+		"resources": ["html/settings.html"],
+		"matches": ["<all_urls>"]
+	}],
 
 	"commands": {
-		"_execute_browser_action": {
+		"_execute_action": {
             "description": "Open the Pillowtab popup"
         },
 		"nap-room": {

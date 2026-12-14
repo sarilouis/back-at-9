@@ -4,6 +4,7 @@
 
 ### Unreleased
 - Renamed to Pillowtab
+- Moved to Manifest V3, which Chrome and Edge now require. Firefox and Safari keep a background page; Chrome and Edge use a service worker, with the notification sound played from an offscreen document
 - Removed usage data collection and the snoozz.me install and uninstall pages
 - New icons and logo, replacing the third-party icons Snoozz used; removed icon themes
 - Notifications use a PNG icon, which every browser can show

@@ -44,7 +44,7 @@ async function mapTabs() {
 		var found = tabsInWindow.find(tiw => tiw.title === top.querySelector('.tab-title').innerText || tiw.url === top.getAttribute('data-url'));
 		if (!found) return;
 		chrome.tabs.update(found.id, {active: true});
-		if (tabsInWindow.find(t => t.active)) chrome.runtime.sendMessage({close: true, tabId: tabsInWindow.find(t => t.active).id});
+		if (tabsInWindow.find(t => t.active)) sendMessage({close: true, tabId: tabsInWindow.find(t => t.active).id});
 	}, {once: true}));
 }
 
