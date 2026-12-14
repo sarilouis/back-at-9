@@ -2,7 +2,7 @@
 
 Pillowtab is released for Chrome, Microsoft Edge and Firefox. Chrome and Edge are both built on Chromium, so they behave the same apart from their names. Safari isn't released: the code still has Safari-specific branches from Snoozz, but the Safari build hasn't been tested since the move to Manifest V3. The Safari column shows what the code intends, not tested behaviour.
 
-Minimum versions: Firefox 140 (set in the manifest). Chrome and Edge have no minimum set in the manifest; the notification chime needs Chrome/Edge 116 or later.
+Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 
 | Feature | Chrome | Edge | Firefox | Safari (unreleased) |
 |-|:-:|:-:|:-:|:-:|
@@ -12,6 +12,7 @@ Minimum versions: Firefox 140 (set in the manifest). Chrome and Edge have no min
 | Snooze selected tabs | ✓ | ✓ | ✓ |  |
 | Repeating snoozes | ✓ | ✓ | ✓ | ✓ |
 | Snooze local files (`file://`) | ✓ | ✓ |  |  |
+| Snooze the browser's own pages (settings, history…) | ✓ | ✓ |  |  |
 | Snooze reader view pages |  | ✓ (`read://`, see note) | ✓ (`about:reader`) |  |
 | Snooze in private windows | ✓ | ✓ | ✓ |  |
 | **Right-click menu** |  |  |  |  |

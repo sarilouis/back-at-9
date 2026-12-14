@@ -79,14 +79,14 @@ All times are in the computer's local time zone. "Today", "tomorrow" and weekday
 | 4 | **This Evening** | Today at the evening time. Disabled once that time has passed. The label depends on the evening time: "This Afternoon" if it's 4 PM or earlier, "Tonight" if it's 8 PM or later, otherwise "This Evening". |
 | 5 | **Tomorrow Morning** | Tomorrow at the morning time. |
 | 6 | **Tomorrow Evening** | Tomorrow at the evening time ("Tomorrow Afternoon" / "Tomorrow Night" with the same rule as above). |
-| 7 | **Saturday** | Saturday of the current Sunday-to-Saturday week, plus the time modifier. **On a Saturday this is today**, so with Morning after the morning time (or with Current Time) the time is already in the past: from the popup the tab is snoozed and wakes again within seconds; from the right-click menu or a shortcut you get "Can't snooze that". |
+| 7 | **Saturday** | The coming Saturday, plus the time modifier. On a Saturday, it means **next** Saturday (a week away), not today. |
 | 8 | **Next Monday** | Tomorrow if today is Sunday; otherwise the Monday of next week (so on a Monday, 7 days later). Plus the time modifier. |
 | 9 | **Next Week** | Seven days from today, plus the time modifier. |
 | 0 | **Next Month** | The same day next month, plus the time modifier. If next month is shorter, it's clamped to its last day (31 January becomes 28 or 29 February). |
 
 **Time modifier** (Saturday, Next Monday, Next Week, Next Month): **Morning** = the morning time, **Evening** = the evening time, **Current Time** = the hour and minute it is now. The default is Morning for all four. It's stored once (`popup` setting) and shared by the popup, the right-click menu, keyboard shortcuts and Settings.
 
-Morning and evening are read when the option is chosen, and set as a clock time on that day, so they stay correct on days when daylight saving time starts or ends. A one-off snooze stores a fixed time, so changing the morning or evening setting later doesn't move tabs that are already sleeping (the code has a prompt meant to offer this, but it never appears; see Gaps).
+Morning and evening are read when the option is chosen, and set as a clock time on that day, so they stay correct on days when daylight saving time starts or ends. A one-off snooze stores a fixed time, so changing the morning or evening setting later doesn't move tabs that are already sleeping.
 
 ## Choose your own time
 
@@ -140,9 +140,9 @@ A tab can be snoozed when its address starts with one of these (`isValid` in `co
 - `http:`, `https:`, `ftp:`
 - extension pages: `chrome-extension:`, `moz-extension:`, `web-extension:`, `extension:`
 - `read:` (Edge's reader view) and `about:reader` (Firefox's reader view; Pillowtab reopens the original page, not the reader view)
-- `file:` (local files), in **Chrome and Edge only**: Firefox doesn't let extensions open local files
+- in **Chrome and Edge only**: `file:` (local files), the browser's own pages (`chrome:`, `edge:`, and `brave:`, `vivaldi:`, `opera:` in those browsers: settings, history, downloads, extensions and so on) and `view-source:` pages. Firefox doesn't let extensions open local files or its `about:` pages.
 
-Everything else is refused, including browser pages (`chrome://`, `edge://`, `about:`), `view-source:`, `data:`, `blob:` and `javascript:` addresses.
+Everything else is refused, including empty new tab pages (`chrome://newtab`, `edge://newtab`, there's nothing to save), Firefox's `about:` pages, `data:`, `blob:` and `javascript:` addresses.
 
 Separately, the popup and window snoozing skip tabs whose **title** is "New Tab" or "Start Page", or is one of Pillowtab's own pages (nap room, settings, rise and shine). This is a title check, so an ordinary website titled exactly "New Tab" is skipped too.
 
@@ -154,9 +154,9 @@ What's saved for each tab: title (or `host/path` if the tab has no title), addre
 
 **This Tab**: snoozes the active tab, then closes it. Enabled only if the active tab can be snoozed.
 
-**Window**: snoozes every snoozable tab in the current window (skipping the ones above), keeping their order, then **closes the whole window, including tabs that couldn't be snoozed** (those are lost). Enabled when the window has at least two snoozable tabs, or one snoozable tab that isn't the active tab. If only one tab qualifies, it's saved as a single-tab entry but the window is still closed. The entry is titled "N tabs from M different websites"; it's marked private if any of its tabs was private.
+**Window**: snoozes every snoozable tab in the current window (skipping the ones above), keeping their order, then closes the tabs it snoozed. Tabs it couldn't snooze stay open, and the window closes only if every tab in it was snoozed. Enabled when the window has at least two snoozable tabs, or one snoozable tab that isn't the active tab. If only one tab qualifies, it's saved as a single-tab entry. The entry is titled "N tabs from M different websites"; it's marked private if any of its tabs was private.
 
-**Selected**: snoozes the selected (highlighted, using Ctrl/Shift-click on tabs) snoozable tabs as one entry titled "N selected tabs from …", then closes all selected tabs. Enabled only when the active tab is part of a selection of at least two snoozable tabs.
+**Selected**: snoozes the selected (highlighted, using Ctrl/Shift-click on tabs) snoozable tabs as one entry titled "N selected tabs from …", then closes them. Selected tabs that couldn't be snoozed stay open. Enabled only when the active tab is part of a selection of at least two snoozable tabs.
 
 How they come back:
 
@@ -237,7 +237,7 @@ Dates are compared as whole dates, so the groups and the wake-up labels ("Today 
 - **Snooze again** (Pillowtab icon): the Edit Snooze Time dialog; the entry goes back to sleep with the new time.
 - **×**: erases the entry permanently (no confirmation for one; **clear history** asks first when removing several).
 
-History entries are erased automatically after the **Remove tabs in Pillowtab history after** setting (1 month by default). The page says "Tabs in your Pillowtab history are removed N days after they wake up" with a link to that setting.
+History entries are erased automatically after the **Remove tabs in Pillowtab history after** setting (1 month by default). The page says "Tabs in your Pillowtab history are removed N days after they wake up" with a link to that setting, or "kept until you remove them" when it's set to Never.
 
 **Edit details** (title, address, pinned, private, open in new window): the dialog is still in the page and the 3.0.0 changelog lists it, but its menu item is commented out (`nap_room.js:264-265`, disabled upstream in Snoozz 2.5.1), so **users can't reach it**.
 
@@ -252,7 +252,7 @@ History entries are erased automatically after the **Remove tabs in Pillowtab hi
 
 **Other details**: with no entries at all, the page shows first-run instructions (find and pin the toolbar icon). With entries but nothing matching, an animated alarm clock and "No tabs found :(". After an update, the nap room shows "Pillowtab has been updated to vX 🎉" with a changelog link, once. The page updates live when entries change, including a repeating entry's next wake-up time after it wakes.
 
-The nap room also shows the line "Like most people, tabs may take 10 minutes to get out of bed". That's no longer accurate: see [Waking up](#waking-up).
+When there are tabs, the nap room also says "Tabs wake up at their time, or as soon as your browser is open again."
 
 ## Waking up
 
@@ -328,7 +328,7 @@ Open Settings from the popup's gear icon, the nap room's gear icon, or the brows
 | Extension Theme | Light, Dark, System | Light | See [Themes](#themes-and-display) |
 | Notifications | Yes, with sound; Yes; No | Yes | See [Notifications](#notifications-and-the-chime) |
 | Show badge on Pillowtab icon | None; Waking Up Today; All Snoozed Tabs | Waking Up Today | See [Badge](#toolbar-badge) |
-| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 preset options, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. The page says "You may select up to five choices", but that isn't enforced. In Firefox the description says "link / tab". |
+| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 preset options, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description says "link / tab". |
 | Custom Keyboard Shortcuts | – | – | Per-browser instructions and the list of shortcuts currently set |
 | Remove tabs in Pillowtab history after | 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | 1 month (30 days) | History retention. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
 | Privacy | – | – | Explains where site icons come from |
@@ -386,7 +386,7 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 | | Chrome / Edge | Firefox |
 |---|---|---|
 | Background | Manifest V3 service worker (`scripts/service-worker.js`) | Event page scripts (`background.scripts`) |
-| Minimum version | Not declared in the manifest. The code uses `runtime.getContexts` (Chrome 116+) for the chime and the `favicon` permission (Chrome 104+). | 140 (`strict_min_version`) |
+| Minimum version | Chrome and Edge 116 (`minimum_chrome_version`; the chime uses `runtime.getContexts`) | 140 (`strict_min_version`) |
 | Right-click menu | Links only; past times shown but refused with a notification; no icons | Links and tabs; past times greyed out; icons |
 | Local files (`file:`) | Can be snoozed | Can't |
 | Reader view | Edge `read:` addresses accepted (see note above) | `about:reader` reopens the original page |
@@ -407,20 +407,15 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 
 ### Likely bugs
 
-1. **"Saturday" on a Saturday** is today, so it can be in the past (`common.js:451`; the `disabled` line is commented out). From the popup this snoozes a tab that wakes again within seconds.
-2. **The "update tabs to the new morning/evening time" prompt never appears.** `settings.js:106` checks for `e.target.id` `morning`/`evening`, but the selects are `morning_h`, `morning_m`, `evening_h`, `evening_m`. The prompt would also only handle whole hours.
-3. **Private windows and selections reopen in normal windows.** The private flag is saved, but `openWindow` and `openSelection` (`common.js:190-229`) don't use it.
-4. **Window snoozing closes unsnoozable tabs** (browser pages, new tabs) along with the window without saving them, and a window with one snoozable tab is still closed entirely (`common.js:286`).
-5. **Wake up all / clear history include entries hidden by search** (`nap_room.js:123-131`).
-6. **Monthly repeats are inconsistent for short months** (`common.js:517-525`): dates a month doesn't have are dropped, and only when none are left does it fall back to the month's last day. "31st" alone wakes on 30 April; "15th and 31st" wakes only on 15 April.
-7. **Importing the same file twice in a row does nothing**: the hidden file input (`settings.js:80`) isn't cleared after an import, so picking the same file again doesn't fire `change`.
-8. **A new private window gets an extra blank tab**: when a private tab wakes and no private window is open, `createWindow` (`common.js:122`) opens a window with its default new tab, then the snoozed tab is added beside it.
-9. **`openExtensionTab` from the background may use a private window** (`common.js:156`): from the service worker, "current window" can be a private window, so the nap room (from the shortcut or a notification click) may open there.
+1. **Private windows and selections reopen in normal windows.** The private flag is saved, but `openWindow` and `openSelection` (`common.js:190-229`) don't use it.
+2. **Wake up all / clear history include entries hidden by search** (`nap_room.js:123-131`).
+3. **Monthly repeats are inconsistent for short months** (`common.js:517-525`): dates a month doesn't have are dropped, and only when none are left does it fall back to the month's last day. "31st" alone wakes on 30 April; "15th and 31st" wakes only on 15 April.
+4. **Importing the same file twice in a row does nothing**: the hidden file input (`settings.js:80`) isn't cleared after an import, so picking the same file again doesn't fire `change`.
+5. **A new private window gets an extra blank tab**: when a private tab wakes and no private window is open, `createWindow` (`common.js:122`) opens a window with its default new tab, then the snoozed tab is added beside it.
+6. **`openExtensionTab` from the background may use a private window** (`common.js:156`): from the service worker, "current window" can be a private window, so the nap room (from the shortcut or a notification click) may open there.
 
 ### Rough edges
 
-- Out-of-date text: the nap room's "tabs may take 10 minutes to get out of bed" (`nap-room.html:118`); "You may select up to five choices" isn't enforced (`settings.html:168`); the history line reads "99999 days" when set to Never.
-- No `minimum_chrome_version` in the manifest, although the chime needs Chrome/Edge 116+ (`runtime.getContexts`).
 - **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:264-265`). Decide whether to finish and enable it, or remove it (and the changelog line that lists it).
 - "Week Starts on" doesn't affect "Saturday", "This Week" / "Next Week" grouping or the weekly repeat calculation (Day.js keeps Sunday).
 - Changing the morning/evening time doesn't move existing one-off snoozes.

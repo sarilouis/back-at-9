@@ -14,7 +14,10 @@
 - Merged the last Snoozz changes: private-window support, editing snoozed tab details in the nap room
 - Fixed waking a private tab when no private window is open
 - Fixed clicking a wake-up notification for a window or a selection
-- Only allows snoozing pages the browser can reopen (Firefox can't reopen local files)
+- Only allows snoozing pages the browser can reopen (Firefox can't reopen local files). Chrome and Edge can now snooze their own pages, like settings or history
+- Snoozing a window keeps tabs that can't be snoozed open instead of closing them with the window
+- On a Saturday, "Saturday" means next Saturday
+- Many bug fixes: daylight-saving times, New Year in the nap room, right-click menu settings not saving, importing old Snoozz exports, startup snoozes waking when the extension updates, and more
 
 ### Changes made in the MY Snoozz fork (2.5.2 to 2.5.8)
 - Export and import now include settings
