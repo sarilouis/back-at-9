@@ -437,7 +437,7 @@ async function getChoices(which) {
 		},
 		'tom-evening': {
 			label: '6. ' + getEveningLabel(config.evening[0], 'tomorrow'),
-			repeatLabel: '6. ' + getEveningLabel(config.evening[0], 'everyday'),
+			repeatLabel: '6. ' + getEveningLabel(config.evening[0], 'every'),
 			time: NOW.startOf('d').add(1,'d').hour(config.evening[0]).minute(config.evening[1]),
 			timeString: NOW.add(1,'d').format('ddd, D MMM'),
 			repeatTime: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).format(getHourFormat(true)),
