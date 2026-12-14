@@ -133,7 +133,8 @@ async function snoozeInBackground(item, tab) {
 	var c = await getChoices(item.menuItemId);
 	
 	var isHref = item.linkUrl && item.linkUrl.length;
-	var url = isHref ? item.linkUrl : item.pageUrl;
+	// for a tab (Firefox's tab menu, or a keyboard shortcut) use the tab's own address; pageUrl isn't always that tab's
+	var url = isHref ? item.linkUrl : (tab && tab.url) || item.pageUrl;
 	if(!isValid({url})) return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', 'The link you are trying to snooze is invalid.', true);
 
 	var snoozeTime = c && c.time;
