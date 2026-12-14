@@ -406,12 +406,14 @@ async function getTimeWithModifier(choice) {
 
 async function getChoices(which) {
 	var NOW = dayjs();
-	var config = await getOptions(['morning', 'evening']);
+	var config = await getOptions(['morning', 'evening', 'snoozeOptions']);
 	if (typeof config.morning === 'number' || typeof config.evening === 'number') config = upgradeSettings(config);
+	if (!config.morning) config.morning = DEFAULT_OPTIONS.morning;
+	if (!config.evening) config.evening = DEFAULT_OPTIONS.evening;
 	var all = {
 		'startup': {
-			label: '1. On Next Startup',
-			repeatLabel: '1. Every Browser Startup',
+			label: 'On Next Startup',
+			repeatLabel: 'Every Browser Startup',
 			startUp: true,
 			time: NOW.add(20, 'y'),
 			timeString: '',
@@ -421,8 +423,8 @@ async function getChoices(which) {
 			menuLabel: 'till next startup'
 		},
 		'in-an-hour': {
-			label: '2. In One Hour',
-			repeatLabel: '2. Every hour',
+			label: 'In One Hour',
+			repeatLabel: 'Every hour',
 			time: NOW.add(1, 'h'),
 			timeString: NOW.add(1, 'h').dayOfYear() == NOW.dayOfYear() ? 'Today' : 'Tomorrow',
 			repeatTime: NOW.add(1, 'h').format(getHourFormat(true)),
@@ -431,7 +433,7 @@ async function getChoices(which) {
 			menuLabel: 'for an hour'
 		},
 		'today-morning': {
-			label: '3. This Morning',
+			label: 'This Morning',
 			repeatLabel: '',
 			time: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]),
 			timeString: 'Today',
@@ -442,8 +444,8 @@ async function getChoices(which) {
 			repeatDisabled: true,
 		},
 		'today-evening': {
-			label: '4. ' + getEveningLabel(config.evening[0]),
-			repeatLabel: '4. Everyday, Now',
+			label: getEveningLabel(config.evening[0]),
+			repeatLabel: 'Everyday, Now',
 			time: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]),
 			timeString: 'Today',
 			repeatTime: NOW.format(getHourFormat(true)),
@@ -453,8 +455,8 @@ async function getChoices(which) {
 			disabled: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).valueOf() < dayjs(),
 		},
 		'tom-morning': {
-			label: '5. Tomorrow Morning',
-			repeatLabel: '5. Every Morning',
+			label: 'Tomorrow Morning',
+			repeatLabel: 'Every Morning',
 			time: NOW.startOf('d').add(1,'d').hour(config.morning[0]).minute(config.morning[1]),
 			timeString: NOW.add(1,'d').format('ddd, D MMM'),
 			repeatTime: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]).format(getHourFormat(true)),
@@ -463,8 +465,8 @@ async function getChoices(which) {
 			menuLabel: 'till tomorrow morning'
 		},
 		'tom-evening': {
-			label: '6. ' + getEveningLabel(config.evening[0], 'tomorrow'),
-			repeatLabel: '6. ' + getEveningLabel(config.evening[0], 'every'),
+			label: getEveningLabel(config.evening[0], 'tomorrow'),
+			repeatLabel: getEveningLabel(config.evening[0], 'every'),
 			time: NOW.startOf('d').add(1,'d').hour(config.evening[0]).minute(config.evening[1]),
 			timeString: NOW.add(1,'d').format('ddd, D MMM'),
 			repeatTime: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).format(getHourFormat(true)),
@@ -473,8 +475,8 @@ async function getChoices(which) {
 			menuLabel: 'till tomorrow evening'
 		},
 		'weekend': {
-			label: '7. Saturday',
-			repeatLabel: '7. Every Saturday',
+			label: 'Saturday',
+			repeatLabel: 'Every Saturday',
 			// on a Saturday, this means next Saturday rather than today
 			time: NOW.startOf('d').weekday(NOW.day() === 6 ? 13 : 6),
 			timeString: NOW.weekday(NOW.day() === 6 ? 13 : 6).format('ddd, D MMM'),
@@ -484,8 +486,8 @@ async function getChoices(which) {
 			menuLabel: 'till the weekend',
 		},
 		'monday': {
-			label: '8. Next Monday',
-			repeatLabel: '8. Every Monday',
+			label: 'Next Monday',
+			repeatLabel: 'Every Monday',
 			time: NOW.startOf('d').weekday(NOW.startOf('d') < dayjs().startOf('d').weekday(1) ? 1 : 8),
 			timeString: NOW.weekday(NOW.startOf('d') < dayjs().startOf('d').weekday(1) ? 1 : 8).format('ddd, D MMM'),
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
@@ -494,8 +496,8 @@ async function getChoices(which) {
 			menuLabel: 'till next Monday'
 		},
 		'week': {
-			label: '9. Next Week',
-			repeatLabel: '9. Every ' + NOW.format('dddd'),
+			label: 'Next Week',
+			repeatLabel: 'Every ' + NOW.format('dddd'),
 			time: NOW.startOf('d').add(1, 'week'),
 			timeString: NOW.startOf('d').add(1, 'week').format('ddd, D MMM'),
 			repeatTime: NOW.format(getHourFormat(true)),
@@ -506,8 +508,8 @@ async function getChoices(which) {
 			// repeatDisabled: NOW.day() === 1 || NOW.day() === 6,
 		},
 		'month': {
-			label: '0. Next Month',
-			repeatLabel: '0. Every Month',
+			label: 'Next Month',
+			repeatLabel: 'Every Month',
 			time: NOW.startOf('d').add(1, 'M'),
 			timeString: NOW.startOf('d').add(1, 'M').format('ddd, D MMM'),
 			repeatTime: NOW.format(getHourFormat(true)),
@@ -516,7 +518,76 @@ async function getChoices(which) {
 			menuLabel: 'for a month'
 		},
 	}
-	return which && all[which] ? all[which] : all;
+	// the user's order, with hidden options and their own options (Settings > Snooze options)
+	var ordered = {}, shown = 0;
+	getSnoozeOptionList(config.snoozeOptions).forEach(o => {
+		var c = o.custom ? buildCustomOptionChoice(o, NOW, config) : all[o.id];
+		if (!c) return;
+		c.hidden = !!o.hidden || shown >= MAX_SHOWN_CHOICES;
+		c.custom = o.custom;
+		c.name = c.label;
+		if (!c.hidden) {
+			// the number key that picks it in the popup: 1 to 9, then 0
+			c.key = ++shown % 10;
+			c.label = `${c.key}. ${c.label}`;
+			if (c.repeatLabel) c.repeatLabel = `${c.key}. ${c.repeatLabel}`;
+		}
+		ordered[o.id] = c;
+	});
+	return which ? ordered[which] : ordered;
+}
+
+/*	SNOOZE OPTIONS 	*/
+// The ten built-in options, in their original order. Settings can reorder and hide them, and add custom options:
+// snoozeOptions = [{id, hidden}] for built-ins and [{id: 'custom-…', label, hidden, custom: {kind, …}}] for custom ones
+const BUILT_IN_CHOICES = ['startup', 'in-an-hour', 'today-morning', 'today-evening', 'tom-morning', 'tom-evening', 'weekend', 'monday', 'week', 'month'];
+const MAX_SHOWN_CHOICES = 10;
+const DELAY_UNITS = ['minute', 'hour', 'day', 'week', 'month'];
+function getSnoozeOptionList(saved) {
+	var list = (Array.isArray(saved) ? saved : []).filter(o => o && o.id && (BUILT_IN_CHOICES.includes(o.id) || isValidCustomOption(o)));
+	// built-in options missing from the list (or no list yet) go at the end, in their own order
+	BUILT_IN_CHOICES.forEach(id => { if (!list.some(o => o.id === id)) list.push({id}) });
+	return list;
+}
+function isValidCustomOption(o) {
+	var c = o.custom;
+	if (!c || !String(o.id).startsWith('custom-')) return false;
+	if (c.kind === 'delay') return Number.isInteger(c.amount) && c.amount > 0 && c.amount < 1000 && DELAY_UNITS.includes(c.unit);
+	if (c.kind === 'day') return Number.isInteger(c.weekday) && c.weekday >= 0 && c.weekday < 7 && (['morning', 'evening'].includes(c.time) || (Array.isArray(c.time) && c.time.length === 2));
+	return false;
+}
+var getDateLabel = (time, now) => time.isSame(now, 'd') ? 'Today' : time.isSame(now.add(1, 'd'), 'd') ? 'Tomorrow' : time.format('ddd, D MMM');
+var getPartOfDay = hour => hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : hour < 21 ? 'evening' : 'night';
+var getDelayText = c => `${c.amount} ${c.unit}${c.amount === 1 ? '' : 's'}`;
+function getDayTime(c, config) {
+	return c.time === 'morning' ? config.morning : c.time === 'evening' ? config.evening : c.time;
+}
+// the label a custom option gets when it has none of its own: "In 3 hours", "Friday afternoon"
+function getCustomOptionLabel(c, config) {
+	if (c.kind === 'delay') return `In ${getDelayText(c)}`;
+	return `${dayjs().day(c.weekday).format('dddd')} ${getPartOfDay(getDayTime(c, config)[0])}`;
+}
+// (popup.js has its own buildCustomChoice, for "Choose your own time")
+function buildCustomOptionChoice(o, NOW, config) {
+	var c = o.custom, label = o.label || getCustomOptionLabel(c, config);
+	if (c.kind === 'delay') {
+		var time = NOW.add(c.amount, c.unit);
+		return {
+			label, repeatLabel: label, time, timeString: getDateLabel(time, NOW),
+			repeatTime: '', repeatTimeString: '', repeatDisabled: true,
+			menuLabel: `for ${getDelayText(c)}`, icon: 'in-an-hour'
+		};
+	}
+	// a day and time: the next time it comes round (today, if it's that day and the time is still ahead)
+	var [hour, minute] = getDayTime(c, config);
+	var time = NOW.startOf('d').day(c.weekday).hour(hour).minute(minute);
+	while (time <= NOW) time = time.add(1, 'week');
+	return {
+		label, repeatLabel: `Every ${label}`, time, timeString: getDateLabel(time, NOW),
+		repeatTime: time.format(getHourFormat(true)), repeatTimeString: `${time.format('dddd')}s at`,
+		repeat_id: 'weekly', weekday: c.weekday,
+		menuLabel: `till ${label}`, icon: 'weekend'
+	};
 }
 
 async function calculateNextSnoozeTime(data) {

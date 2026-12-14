@@ -313,6 +313,117 @@ big {
 		content: ' or a tab';
 	}
 }
+/* snooze options */
+#snooze-options {
+	flex-wrap: wrap;
+}
+#snooze-options .btn div:before {
+	content: 'configure';
+}
+#snooze-options.show .btn div:before {
+	content: 'close';
+}
+#snooze-options:not(.show) .option-editor {
+	display: none;
+}
+.option-editor {
+	width: 100%;
+	padding-top: 1em;
+	font-size: 1rem;
+}
+.option-row {
+	display: flex;
+	align-items: center;
+	gap: .75em;
+	padding: .4em .5em;
+	border-bottom: 1px solid rgba(128, 128, 128, .25);
+}
+.option-row .option-key {
+	width: 1.5em;
+	text-align: center;
+	font-size: .85em;
+	border: 1px solid rgba(128, 128, 128, .5);
+	border-radius: .25em;
+}
+.option-row .option-name {
+	flex: 1;
+	min-width: 0;
+}
+.option-row .option-name small {
+	display: block;
+	font-size: .8em;
+	opacity: .7;
+}
+.option-row.is-hidden .option-name {
+	opacity: .45;
+	text-decoration: line-through;
+}
+.option-row .tag {
+	font-size: .7em;
+	margin-left: .5em;
+	padding: .05em .4em;
+	border-radius: .25em;
+	background: linear-gradient(90deg, #F3B845 0%, #DF4E76 100%);
+	color: #FFF;
+}
+.option-editor button, .option-form button {
+	font: inherit;
+	font-size: .85em;
+	color: inherit;
+	background: transparent;
+	border: 1px solid rgba(128, 128, 128, .5);
+	border-radius: .25em;
+	padding: .1em .5em;
+	cursor: pointer;
+}
+.option-editor button:hover, .option-editor button:focus-visible {
+	border-color: #DF4E76;
+	outline: none;
+}
+.option-editor button:disabled {
+	opacity: .3;
+	cursor: default;
+}
+.option-form {
+	margin-top: 1em;
+	padding: .75em;
+	border: 1px dashed rgba(128, 128, 128, .5);
+	border-radius: .33em;
+}
+.option-form > div {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5em;
+	margin-bottom: .5em;
+}
+.option-form input, .option-form select {
+	font: inherit;
+	font-size: .9em;
+	color: inherit;
+	background-color: rgba(128, 128, 128, .12);
+	border: none;
+	border-radius: .25em;
+	padding: .2em .4em;
+}
+.option-form input[type="number"] {
+	width: 4em;
+}
+.option-form input.option-label {
+	flex: 1;
+	min-width: 10em;
+}
+.option-form .option-error {
+	color: #c71543;
+	font-size: .85em;
+}
+.option-footer {
+	margin-top: .75em;
+	font-size: .85em;
+}
+.option-footer a {
+	color: #DF4E76;
+
 /*	Manage data: dialogs, drop hint, links	*/
 .more-link {
 	margin-top: .75em !important;

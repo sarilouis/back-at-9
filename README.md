@@ -17,6 +17,7 @@ Pillowtab is based on [Snoozz](https://github.com/rohanb10/snoozz-tab-snoozing) 
 
 - **Snooze in two clicks**: a tab, the tabs you've selected, or a whole window
 - **Ready-made times**: next browser startup, in one hour, this morning, this evening, tomorrow morning or evening, Saturday, next Monday, next week, next month
+- **Your own options**: reorder or hide the ready-made times and add your own, like "In 3 hours" or "Friday afternoon"
 - **Your own time**: pick any date and time, with quick +5 minutes / +1 hour / +1 day buttons
 - **Repeating snoozes**: every startup, hourly, daily, every morning or evening, weekly, monthly, or on the weekdays or dates of the month you choose; pause and resume them any time
 - **Your morning and evening**: set what "morning" and "evening" mean to you

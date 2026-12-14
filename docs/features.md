@@ -48,7 +48,7 @@ Clicking the toolbar icon opens the popup (`html/popup.html`). It has three part
 
 If none apply, every option is greyed out and the preview says "Can't snooze this tab". Beside the targets, a preview shows what will be snoozed: the tab's title and icon, or "N tabs from M different websites" (or "N selected tabs from …").
 
-**When?** Ten preset options numbered 1 to 9 and 0, then **Choose your own time** and the **Repeat ?** checkbox. Each preset shows the date and time it will wake. Options whose time has already passed today ("This Morning" after the morning time, "This Evening" after the evening time) are greyed out. Saturday, Next Monday, Next Week and Next Month each have a small Morning / Evening / Current Time drop-down; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
+**When?** Up to ten options numbered 1 to 9 and 0 (the ten built-in ones below unless you've changed them in [Settings › Snooze options](#your-own-snooze-options)), then **Choose your own time** and the **Repeat ?** checkbox. Each preset shows the date and time it will wake. Options whose time has already passed today ("This Morning" after the morning time, "This Evening" after the evening time) are greyed out. Saturday, Next Monday, Next Week and Next Month each have a small Morning / Evening / Current Time drop-down; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
 
 **Footer.** The Pillowtab logo, a **See Sleeping Tabs** link to the nap room with "Tabs waking up today - N" underneath (only when N > 0), a keyboard icon (hover or focus it to show the popup's key bindings), and a settings icon.
 
@@ -59,7 +59,7 @@ If none apply, every option is greyed out and the preview says "Can't snooze thi
 | Key | Action |
 |---|---|
 | 1 to 9 | Focus option 1 to 9 |
-| 0 | Focus option 0 (Next Month) |
+| 0 | Focus the tenth option (Next Month unless you've changed them), if there are ten |
 | Enter or Space | Snooze with the focused option, or with the option under the mouse pointer |
 | Up / Down | On Saturday, Next Monday, Next Week or Next Month: change Morning / Evening / Current Time |
 | C | Open "Choose your own time"; press again to close it |
@@ -88,6 +88,26 @@ All times are in the computer's local time zone. "Today", "tomorrow" and weekday
 **Time modifier** (Saturday, Next Monday, Next Week, Next Month): **Morning** = the morning time, **Evening** = the evening time, **Current Time** = the hour and minute it is now. The default is Morning for all four. It's stored once (`popup` setting) and shared by the popup, the right-click menu, keyboard shortcuts and Settings.
 
 Morning and evening are read when the option is chosen, and set as a clock time on that day, so they stay correct on days when daylight saving time starts or ends. A one-off snooze stores a fixed time, so changing the morning or evening setting later doesn't move tabs that are already sleeping.
+
+### Your own snooze options
+
+**Settings › Snooze options** changes the list above. It lists every option in popup order, with its number key:
+
+- **Move** any option up or down with the arrows. The numbers follow the order of the options that are shown: 1 to 9, then 0 for the tenth.
+- **Hide** any option, built-in or custom, and **show** it again. The popup has room for ten, so showing an eleventh asks you to hide one first. A hidden option leaves the popup only: it can still be ticked for the right-click menu, and its keyboard shortcut still works.
+- **Add** a custom option, and **edit** or **delete** it later. Built-in options can't be renamed or deleted.
+- **Reset to the original ten** puts back the ten built-in options in their order and deletes the custom ones, after asking.
+
+A custom option is one of two kinds:
+
+| Kind | Settings | Wakes at | Automatic label | With Repeat |
+|---|---|---|---|---|
+| **Delay** | 1 to 999 minutes, hours, days, weeks or months | That long after the moment you choose it. Months are calendar months (31 January + 1 month = 28 or 29 February). | "In 3 hours" | Greyed out: a delay can't repeat |
+| **Day and time** | A weekday, and the morning time, the evening time or a set time | The next time that weekday and time come round: today if it's that day and the time is still ahead, otherwise up to a week away | "Friday afternoon" (morning before 12, afternoon before 5 PM, evening before 9 PM, then night) | "Every Friday afternoon": a weekly repeat on that day at that time |
+
+The label box can be left empty to use the automatic label, or filled in (up to 40 characters) to call it anything, for example "Payday". A custom option uses the "In One Hour" icon (delay) or the "Saturday" icon (day and time) in the popup, and has no Morning / Evening drop-down. Morning and evening times are read when the option is chosen, as for the built-in ones.
+
+Options are stored as `snoozeOptions` in the settings: `{id}` or `{id, hidden: true}` for built-in options, and `{id: "custom-…", label, hidden, custom: {kind: "delay", amount, unit} | {kind: "day", weekday: 0–6, time: "morning" | "evening" | [hour, minute]}}` for custom ones. A built-in option missing from the list is added at the end; entries that don't make sense are ignored. Export and import carry them with the other settings.
 
 ## Choose your own time
 
@@ -174,7 +194,8 @@ Anything snoozed from a private window reopens in a private window, and anything
 Right-clicking a **link** shows Pillowtab's options for that link. Right-clicking anywhere else on a **page** (not on a link, selected text or an image) shows them for the page itself. In **Firefox**, right-clicking a **tab** on the tab strip shows them too.
 
 - With **one** option chosen in Settings, the menu shows a single item, for example "Snooze in one hour".
-- With **several**, it shows a **Snooze** submenu: "till next startup", "for an hour", "till this morning", "till this evening", "till tomorrow morning", "till tomorrow evening", "till the weekend", "till next Monday", "for a week", "for a month".
+- With **several**, it shows a **Snooze** submenu: "till next startup", "for an hour", "till this morning", "till this evening", "till tomorrow morning", "till tomorrow evening", "till the weekend", "till next Monday", "for a week", "for a month". Custom options can be ticked too, and show as "for 3 hours" (delay) or "till Friday afternoon" (day and time, with its label).
+- Deleting a custom option takes it off the menu.
 - Default options: next startup, in an hour, this evening, tomorrow morning, the weekend.
 - Firefox shows each option's icon and greys out options whose time has passed. Chrome and Edge always show all options; choosing one that has passed shows a "Can't snooze that :( / The time you have selected is invalid." notification.
 
@@ -200,6 +221,9 @@ The manifest defines these commands. **None has a key assigned by default**; set
 | `monday` | Snooze till next Monday |
 | `week` | Snooze till one week from now |
 | `month` | Snooze till one month from now |
+| `custom-1` to `custom-5` | Snooze with custom option 1 to 5 |
+
+`custom-1` is the first custom option in the order Settings › Snooze options lists them (hidden ones included), `custom-2` the second, and so on; moving custom options changes which shortcut snoozes with which. Settings › Custom Keyboard Shortcuts shows the option each one uses. With no such custom option, the shortcut shows "There's no custom option N" instead.
 
 Snooze commands work like the right-click menu on the **active tab**: same times (with the time modifier), same notifications, same "Can't snooze that" checks, private windows remembered, and the tab closes. They always snooze a single tab, never a window or selection, and never repeat. `nap-room` opens or reuses the nap room tab.
 
@@ -351,13 +375,14 @@ Open Settings from the popup's gear icon, the nap room's gear icon, or the brows
 | Extension Theme | Light, Dark, System | Light | See [Themes](#themes-and-display) |
 | Notifications | Yes, with sound; Yes; No | Yes | See [Notifications](#notifications-and-the-chime) |
 | Show badge on Pillowtab icon | None; Waking Up Today; All Snoozed Tabs | Waking Up Today | See [Badge](#toolbar-badge) |
-| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 preset options, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description also mentions tabs. |
+| Snooze options | Move, hide, add, edit and delete popup options | The ten built-in options in their original order | See [Your own snooze options](#your-own-snooze-options) |
+| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 built-in options and any custom ones, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description also mentions tabs. |
 | Custom Keyboard Shortcuts | – | – | Per-browser instructions and the list of shortcuts currently set |
 | Remove tabs in Pillowtab history after | 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | 1 month (30 days) | History retention. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
 | Privacy | – | – | Explains where site icons come from |
 | Manage Pillowtab Data | Import, Export, Snooze a list of addresses | – | See [Import and export](#import-and-export) |
 | Automatic backups | Off, Every day, Every week | Off | See [Automatic backups](#automatic-backups) |
-| reset settings to default | – | – | Asks for confirmation, then restores all settings (including collapsed nap room groups). Snoozed entries aren't touched. |
+| reset settings to default | – | – | Asks for confirmation, then restores all settings (including collapsed nap room groups, and the snooze options, which deletes custom ones). Snoozed entries aren't touched. |
 
 The **About** section shows the version and links to GitHub, the changelog, bug reports, the privacy policy and the licence, and credits Snoozz.
 
@@ -399,7 +424,7 @@ Nothing is deleted. A message then says what happened, for example "*file*: Adde
 **Snooze a list of addresses** (under Manage Pillowtab Data), or importing a file that isn't a backup, opens a dialog with a text box:
 
 - Addresses are found in plain text (`http`, `https`, `ftp` and `file` addresses, anywhere in the text) or, for a page of links such as a browser's bookmarks export or Pillowtab's readable list, in its links, using each link's text as the title. Other entries get the address as their title. Repeats and addresses this browser can't open are left out.
-- **Wake up**: In One Hour, This Evening, Tomorrow Morning, Tomorrow Evening, Saturday, Next Monday, Next Week, Next Month or On Next Startup (times that have passed today aren't offered); Tomorrow Morning is chosen first. Saturday, Next Monday, Next Week and Next Month use the right-click menu's Morning / Evening / Current Time choice. The dialog shows the resulting time.
+- **Wake up**: the popup's options, in the order set in [Settings › Snooze options](#your-own-snooze-options), including custom ones and leaving out hidden ones and times that have passed today; Tomorrow Morning is chosen first (or the first option, if it's hidden). Saturday, Next Monday, Next Week and Next Month use the right-click menu's Morning / Evening / Current Time choice. The dialog shows the resulting time.
 - **Keep them together and wake them as one window** (for two or more addresses): one window entry instead of one entry per address.
 
 ### Automatic backups
@@ -483,7 +508,7 @@ None known.
 ### Missing features common in other tab snoozers
 
 - **Sync** between devices (`storage.sync` or an export to a cloud drive). The hidden Storage setting shows it was once planned.
-- **Customisable presets**: add, remove, rename or reorder popup options (for example "in 3 hours", "later today", "someday" at a random time), and set the right-click options' order.
+- **More snooze options**: custom options (delays, and a weekday at a time) came in 3.0.0. Still missing: renaming built-in options, "someday" at a random time, "later today", the order of right-click options, and custom options that repeat other than weekly (such as monthly on a date).
 - **Edit a snoozed window's tabs**: remove tabs from a window or selection in the nap room, add the current tab to an existing entry from the popup ("Add to…"), and edit titles and addresses. Today you wake the window, change it, snooze it again and delete the old entry. (Snoozz's unfinished Edit details dialog was removed in 3.0.0; it could only rename entries.)
 - **Undo** right after snoozing: bring back what was closed and delete the entry. Considered and deferred (December 2026): a mistaken snooze is recovered in a few clicks from the nap room. If it's ever needed, the cheapest useful version is a "Snoozed X · Undo" line in the popup for a few minutes after a snooze.
 - **Notification buttons**: "snooze again for 1 hour" on a wake-up notification. Considered and deferred (December 2026); Chrome and Edge only, as Firefox notifications have no buttons.

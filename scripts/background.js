@@ -99,6 +99,9 @@ async function buildContextMenus(cachedMenus) {
 	if (Array.isArray(cm) && cm.length === 0) return chrome.contextMenus.removeAll();
 	if (!cm || !cm.length || cm.length === 0) return;
 	var choices = await getChoices();
+	// leave out custom options that have since been deleted
+	cm = cm.filter(id => choices[id]);
+	if (cm.length === 0) return chrome.contextMenus.removeAll();
 	// 'page' covers a right-click anywhere on the page that isn't a link (or selected text, an image...)
 	var contexts = getBrowser() === 'firefox' ? ['link', 'page', 'tab'] : ['link', 'page'];
 	if (cm.length === 1) {
@@ -106,9 +109,9 @@ async function buildContextMenus(cachedMenus) {
 		await chrome.contextMenus.create({
 			id: cm[0], 
 			contexts: contexts, 
-			title: `Snooze ${choices[cm[0]].label.replace(/^\d\. /, '').toLowerCase()}`, 
+			title: `Snooze ${choices[cm[0]].custom ? choices[cm[0]].menuLabel : choices[cm[0]].name.toLowerCase()}`, 
 			documentUrlPatterns: ['<all_urls>'],
-			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${cm[0]}.svg`}} : {}
+			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${choices[cm[0]].icon || cm[0]}.svg`}} : {}
 		});
 	} else {
 		await chrome.contextMenus.removeAll();
@@ -118,7 +121,7 @@ async function buildContextMenus(cachedMenus) {
 			id: o, 
 			contexts: contexts,
 			title: choices[o].menuLabel,
-			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${o}.svg`}} : {}
+			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${choices[o].icon || o}.svg`}} : {}
 		});
 	}
 }
@@ -127,6 +130,13 @@ chrome.contextMenus.onClicked.addListener(snoozeInBackground);
 if (getBrowser() === 'firefox') chrome.contextMenus.onShown.addListener(contextMenuUpdater);
 if (chrome.commands) chrome.commands.onCommand.addListener(async (command, tab) => {
 	if (command === 'nap-room') return openExtensionTab('/html/nap-room.html');
+	// "custom-1" to "custom-5": the first to fifth custom options, in the order Settings lists them
+	if (command.startsWith('custom-')) {
+		var customIds = Object.entries(await getChoices()).filter(([id, c]) => c.custom).map(([id]) => id);
+		var n = parseInt(command.replace('custom-', ''));
+		if (!customIds[n - 1]) return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', `There's no custom option ${n}. Add one in Pillowtab's settings.`, true);
+		command = customIds[n - 1];
+	}
 	tab = tab || await getTabsInWindow(true);
 	await snoozeInBackground({menuItemId: command, pageUrl: tab.url}, tab)
 })
