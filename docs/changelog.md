@@ -11,7 +11,7 @@
 - Removed usage data collection and the snoozz.me install and uninstall pages
 - New icons and logo, replacing the third-party icons Snoozz used; removed icon themes
 - Notifications use a PNG icon, which every browser can show
-- Merged the last Snoozz changes: private-window support, editing snoozed tab details in the nap room
+- Merged the last Snoozz changes, including private-window support
 - Fixed waking a private tab when no private window is open
 - Fixed clicking a wake-up notification for a window or a selection
 - Only allows snoozing pages the browser can reopen (Firefox can't reopen local files). Chrome and Edge can now snooze their own pages, like settings or history

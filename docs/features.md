@@ -416,7 +416,7 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 
 ### Rough edges
 
-- **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:264-265`). Decide whether to finish and enable it, or remove it (and the changelog line that lists it).
+- **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:264-265`). Decision: keep it hidden for now, and use it as the editor for [scheduled sites](#scheduled-sites) when that's built.
 - "Week Starts on" doesn't affect "Saturday", "This Week" / "Next Week" grouping or the weekly repeat calculation (Day.js keeps Sunday).
 - Changing the morning/evening time doesn't move existing one-off snoozes.
 - `ftp:` is accepted but current browsers can't open FTP addresses.
