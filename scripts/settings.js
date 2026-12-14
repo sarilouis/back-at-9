@@ -21,7 +21,7 @@ async function initialize() {
 	// chrome.storage.onChanged.addListener(calculateStorage);
 
 
-	if (getBrowser() === 'safari') chrome.runtime.sendMessage({ wakeUp: true });
+	if (getBrowser() === 'safari') sendMessage({ wakeUp: true });
 }
 function highlightSetting(name, condition) {
 	var el = document.getElementById(name).closest('.input-container');
@@ -248,8 +248,6 @@ async function importData(e) {
 }
 
 function fillAbout() {
-	var emojis = ['🥭', '🌶️', '🍛', '🐅', '🐘', '🦚', '🍄', '☔', '🏏', '🚃', '🛺', '🪁', '🪔'];
-	document.querySelector('.emoji').innerText = emojis[[Math.floor(Math.random() * emojis.length)]];
 	document.getElementById('version').innerText = `Pillowtab v${chrome.runtime.getManifest().version}`;
 }
 
