@@ -287,8 +287,8 @@ async function buildRepeatCustomChoice() {
 		} 
 		document.querySelectorAll('.repeat-time-wrapper .action').forEach(a => {
 			var action = a.getAttribute('data-value'), actionValue = dayjs();
-			if (action == 'morning') actionValue = dayjs().startOf('d').add(config.morning[0], 'h').add(config.morning[1], 'm');
-			if (action == 'evening') actionValue = dayjs().startOf('d').add(config.evening[0], 'h').add(config.evening[1], 'm');
+			if (action == 'morning') actionValue = dayjs().startOf('d').hour(config.morning[0]).minute(config.morning[1]);
+			if (action == 'evening') actionValue = dayjs().startOf('d').hour(config.evening[0]).minute(config.evening[1]);
 			a.classList.toggle('disabled', dayjs(time.selectedDates).format('HHmm') === actionValue.format('HHmm'));
 		});
 		if (isValid) {
@@ -316,8 +316,8 @@ async function buildRepeatCustomChoice() {
 	document.querySelectorAll('.repeat-time-wrapper .action').forEach(a => a.addEventListener('click', _ => {
 		if (a.classList.contains('disabled')) return;
 		var action = a.getAttribute('data-value'), actionValue = dayjs();
-		if (action == 'morning') actionValue = dayjs().startOf('d').add(config.morning[0], 'h').add(config.morning[1], 'm');
-		if (action == 'evening') actionValue = dayjs().startOf('d').add(config.evening[0], 'h').add(config.evening[1], 'm');
+		if (action == 'morning') actionValue = dayjs().startOf('d').hour(config.morning[0]).minute(config.morning[1]);
+		if (action == 'evening') actionValue = dayjs().startOf('d').hour(config.evening[0]).minute(config.evening[1]);
 		time.setDate(actionValue.toDate());
 		validate();
 	}));

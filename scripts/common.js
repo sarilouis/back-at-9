@@ -372,7 +372,7 @@ async function getTimeWithModifier(choice) {
 	var modifier = options.popup ? options.popup[choice] : '';
 	options = upgradeSettings(options);
 	var m = options[modifier] || [dayjs().hour(), dayjs().minute()];
-	return dayjs(c.time).add(m[0], 'h').add(m[1], 'm');
+	return dayjs(c.time).hour(m[0]).minute(m[1]);
 }
 
 async function getChoices(which) {
@@ -404,42 +404,42 @@ async function getChoices(which) {
 		'today-morning': {
 			label: '3. This Morning',
 			repeatLabel: '',
-			time: NOW.startOf('d').add(config.morning[0], 'h').add(config.morning[1], 'm'),
+			time: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]),
 			timeString: 'Today',
 			repeatTime: '',
 			repeatTimeString: '',
 			menuLabel: 'till this morning',
-			disabled: NOW.startOf('d').add(config.morning[0], 'h').add(config.morning[1], 'm').valueOf() < dayjs(),
+			disabled: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]).valueOf() < dayjs(),
 			repeatDisabled: true,
 		},
 		'today-evening': {
 			label: '4. ' + getEveningLabel(config.evening[0]),
 			repeatLabel: '4. Everyday, Now',
-			time: NOW.startOf('d').add(config.evening[0], 'h').add(config.evening[1], 'm'),
+			time: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]),
 			timeString: 'Today',
 			repeatTime: NOW.format(getHourFormat(true)),
 			repeatTimeString: 'Starts Tom at',
 			repeat_id: 'daily',
 			menuLabel: 'till this evening',
-			disabled: NOW.startOf('d').add(config.evening[0], 'h').add(config.evening[1], 'm').valueOf() < dayjs(),
+			disabled: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).valueOf() < dayjs(),
 		},
 		'tom-morning': {
 			label: '5. Tomorrow Morning',
 			repeatLabel: '5. Every Morning',
-			time: NOW.startOf('d').add(1,'d').add(config.morning[0], 'h').add(config.morning[1], 'm'),
+			time: NOW.startOf('d').add(1,'d').hour(config.morning[0]).minute(config.morning[1]),
 			timeString: NOW.add(1,'d').format('ddd, D MMM'),
-			repeatTime: NOW.startOf('d').add(config.morning[0], 'h').add(config.morning[1], 'm').format(getHourFormat(true)),
-			repeatTimeString: `Starts ${NOW < NOW.startOf('d').add(config.morning[0], 'h').add(config.morning[1], 'm') ? 'Today' : 'Tom'} at`,
+			repeatTime: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]).format(getHourFormat(true)),
+			repeatTimeString: `Starts ${NOW < NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]) ? 'Today' : 'Tom'} at`,
 			repeat_id: 'daily_morning',
 			menuLabel: 'till tomorrow morning'
 		},
 		'tom-evening': {
 			label: '6. ' + getEveningLabel(config.evening[0], 'tomorrow'),
 			repeatLabel: '6. ' + getEveningLabel(config.evening[0], 'everyday'),
-			time: NOW.startOf('d').add(1,'d').add(config.evening[0], 'h').add(config.evening[1], 'm'),
+			time: NOW.startOf('d').add(1,'d').hour(config.evening[0]).minute(config.evening[1]),
 			timeString: NOW.add(1,'d').format('ddd, D MMM'),
-			repeatTime: NOW.startOf('d').add(config.evening[0], 'h').add(config.evening[1], 'm').format(getHourFormat(true)),
-			repeatTimeString: `Starts ${NOW < NOW.startOf('d').add(config.evening[0], 'h').add(config.evening[1], 'm') ? 'Today' : 'Tom'} at`,
+			repeatTime: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).format(getHourFormat(true)),
+			repeatTimeString: `Starts ${NOW < NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]) ? 'Today' : 'Tom'} at`,
 			repeat_id: 'daily_evening',
 			menuLabel: 'till tomorrow evening'
 		},
