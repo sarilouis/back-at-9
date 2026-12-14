@@ -39,6 +39,7 @@ def firefox_manifest():
 	m['background'] = {'scripts': m['background']['scripts']}
 	m['permissions'] = [p for p in m['permissions'] if p not in ('favicon', 'offscreen')]
 	m.pop('offline_enabled', None)
+	m.pop('minimum_chrome_version', None)
 	return m, CHROME_ONLY
 
 
