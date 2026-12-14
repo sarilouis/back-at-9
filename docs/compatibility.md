@@ -55,7 +55,7 @@ Notes:
 
 - **Reader view in Edge**: Edge's `read://` addresses are accepted for snoozing, but Pillowtab doesn't convert them back to the original page when they wake, so it's untested whether they reopen correctly. Firefox's `about:reader` pages reopen as the original page.
 - **Waking after sleep**: Chrome and Edge check again when the idle state becomes "active"; Firefox checks on every idle state change. In all three, alarms that were due during sleep also fire when the computer wakes.
-- **Private windows**: single tabs reopen in a private window. Snoozed windows and selections from private windows reopen in normal windows, and repeating snoozes don't remember that they were private. See [features.md](features.md#this-tab-window-and-selected-tabs).
+- **Private windows**: single tabs (including repeating, right-click and shortcut snoozes) reopen in a private window. Snoozed windows and selections from private windows reopen in normal windows. See [features.md](features.md#this-tab-window-and-selected-tabs).
 - **Storage usage display**: the Settings page used to show used and available storage. That section is now hidden in all browsers.
 
 For the full list of differences, see [features.md](features.md#browser-differences).

@@ -59,7 +59,7 @@ If none apply, every option is greyed out and the preview says "Can't snooze thi
 |---|---|
 | 1 to 9 | Focus option 1 to 9 |
 | 0 | Focus option 0 (Next Month) |
-| Enter or Space | Snooze with the focused option |
+| Enter or Space | Snooze with the focused option, or with the option under the mouse pointer |
 | Up / Down | On Saturday, Next Monday, Next Week or Next Month: change Morning / Evening / Current Time |
 | C | Open "Choose your own time"; press again to close it |
 | T / W / S | Switch to This Tab / Window / Selected |
@@ -86,7 +86,7 @@ All times are in the computer's local time zone. "Today", "tomorrow" and weekday
 
 **Time modifier** (Saturday, Next Monday, Next Week, Next Month): **Morning** = the morning time, **Evening** = the evening time, **Current Time** = the hour and minute it is now. The default is Morning for all four. It's stored once (`popup` setting) and shared by the popup, the right-click menu, keyboard shortcuts and Settings.
 
-Morning and evening are read when the option is chosen. A one-off snooze stores a fixed time, so changing the morning or evening setting later doesn't move tabs that are already sleeping (the code has a prompt meant to offer this, but it never appears; see Gaps).
+Morning and evening are read when the option is chosen, and set as a clock time on that day, so they stay correct on days when daylight saving time starts or ends. A one-off snooze stores a fixed time, so changing the morning or evening setting later doesn't move tabs that are already sleeping (the code has a prompt meant to offer this, but it never appears; see Gaps).
 
 ## Choose your own time
 
@@ -109,7 +109,7 @@ Tick **Repeat ?** in the popup (or press R) and the options change to repeating 
 | 3. This Morning | – | Not available with Repeat |
 | 4. Everyday, Now | `daily` | Every day at the current time, starting tomorrow |
 | 5. Every Morning | `daily_morning` | Every day at the morning time, starting today if it hasn't passed yet |
-| 6. (Every evening) | `daily_evening` | Every day at the evening time, starting today if it hasn't passed yet. The label is wrong: it reads "This Evening" (or "This Afternoon" / "This Night") instead of an "every" label. |
+| 6. Every Evening | `daily_evening` | Every day at the evening time, starting today if it hasn't passed yet. Labelled "Every Afternoon" or "Every Night" with the same rule as option 4. |
 | 7. Every Saturday | `weekends` | Saturdays at the time given by the time modifier |
 | 8. Every Monday | `mondays` | Mondays at the modifier time |
 | 9. Every *today's weekday* | `weekly` | Every week on today's weekday at the modifier time; the first wake is today if that time is still ahead, otherwise next week |
@@ -125,13 +125,13 @@ Unlike one-off snoozes, **Every Morning** and **Every Evening** read the morning
 - **Time** with quick actions **Morning**, **Now**, **Evening** and **Reset**.
 - A **Next Wakeup** preview; the snooze button is enabled once at least one day or date is chosen.
 
-Monthly dates a month doesn't have (for example the 31st in April) are skipped that month. If a month has **none** of the chosen dates, the entry wakes on that month's last day instead.
+Monthly dates a month doesn't have (for example the 31st in April) are skipped that month. If a month has **none** of the chosen dates, the entry wakes on that month's last day instead. So "the 31st" alone wakes on 30 April, but "the 15th and the 31st" wakes only on 15 April (see Gaps).
 
 How the next wake is found (`calculateNextSnoozeTime` in `common.js`): for weekly and monthly types it lists the chosen days in this and the next week or month at the chosen time and takes the earliest one still in the future. After a repeating entry wakes, its next time is calculated from the moment it woke.
 
 **Pausing**: in the nap room a repeating entry's menu has **Pause Wakeups** / **Resume Wakeups**. A paused entry shows "Paused" and is skipped when scheduling. Resuming calculates the next wake from now, so missed wakes aren't made up.
 
-**Limits**: repeating snoozes made in a private window don't remember that they were private, so they reopen in a normal window.
+**Private windows**: a repeating tab snoozed in a private window reopens in a private window each time. Repeating windows and selections reopen in normal windows, like one-off ones.
 
 ## What can and can't be snoozed
 
@@ -148,7 +148,7 @@ Separately, the popup and window snoozing skip tabs whose **title** is "New Tab"
 
 It isn't clear from the code whether a woken `read:` (Edge reader view) address reopens correctly; Pillowtab doesn't convert it back to the original page as it does for Firefox's reader view.
 
-What's saved for each tab: title (or `host/path` if the tab has no title), address, and whether it was pinned. Single tabs also remember whether they were in a private window. Scroll position, form contents, history (back/forward), tab groups, tab position and container tabs aren't saved.
+What's saved for each tab: title (or `host/path` if the tab has no title), address, and whether it was pinned. Each entry also records whether it was snoozed from a private window, but only single-tab entries use this when they wake. Scroll position, form contents, history (back/forward), tab groups, tab position and container tabs aren't saved.
 
 ## This tab, window and selected tabs
 
@@ -166,7 +166,7 @@ How they come back:
 | Selection | As background tabs in the current window (a new window only if no window is open). |
 | Window | In a new window that starts with the [rise and shine page](#rise-and-shine-page), followed by the tabs, and the window is focused. If the current window contains nothing but new-tab / Pillowtab pages, the tabs open there instead. |
 
-Private windows and selections: only single tabs remember privacy reliably. A window or selection snoozed from a private window is reopened in a normal window, unless no window at all is open when a selection wakes. Snoozing in a private window requires allowing Pillowtab in private windows (Chrome/Edge: "Allow in Incognito/InPrivate"; Firefox: "Run in Private Windows").
+Private windows and selections: only single tabs (one-off, repeating, right-click and shortcut snoozes) reopen in a private window. A window or selection snoozed from a private window is reopened in a normal window, unless no window at all is open when a selection wakes. Snoozing in a private window requires allowing Pillowtab in private windows (Chrome/Edge: "Allow in Incognito/InPrivate"; Firefox: "Run in Private Windows").
 
 ## Right-click menu
 
@@ -177,7 +177,7 @@ Right-clicking a **link** shows Pillowtab's options; in **Firefox**, right-click
 - Default options: next startup, in an hour, this evening, tomorrow morning, the weekend.
 - Firefox shows each option's icon and greys out options whose time has passed. Chrome and Edge always show all options; choosing one that has passed shows a "Can't snooze that :( / The time you have selected is invalid." notification.
 
-Snoozing a **link** saves the link's address with the link text as its title (or the selected text if there's no link text) and leaves the current page open; it doesn't need the link to be open. Snoozing a **tab** (Firefox) closes that tab. A "A new tab is now napping :)" notification confirms when it will wake. A link that can't be snoozed gives "Can't snooze that :( / The link you are trying to snooze is invalid."
+Snoozing a **link** saves the link's address with the link text as its title (or the selected text if there's no link text) and leaves the current page open; it doesn't need the link to be open. Snoozing a **tab** (Firefox) saves the clicked tab's own address and title, then closes that tab. A link or tab snoozed from a private window reopens in a private window. A "A new tab is now napping :)" notification confirms when it will wake. A link that can't be snoozed gives "Can't snooze that :( / The link you are trying to snooze is invalid."
 
 Right-click snoozes are always one-off, never repeating.
 
@@ -200,7 +200,7 @@ The manifest defines these commands. **None has a key assigned by default**; set
 | `week` | Snooze till one week from now |
 | `month` | Snooze till one month from now |
 
-Snooze commands work like the right-click menu on the **active tab**: same times (with the time modifier), same notifications, same "Can't snooze that" checks, and the tab closes. They always snooze a single tab, never a window or selection, and never repeat. `nap-room` opens or reuses the nap room tab.
+Snooze commands work like the right-click menu on the **active tab**: same times (with the time modifier), same notifications, same "Can't snooze that" checks, private windows remembered, and the tab closes. They always snooze a single tab, never a window or selection, and never repeat. `nap-room` opens or reuses the nap room tab.
 
 ## The nap room
 
@@ -212,7 +212,7 @@ The nap room (`html/nap-room.html`) lists every entry. Open it from the popup ("
 |---|---|
 | Recurring | Repeating entries (including paused ones) |
 | Next Startup | One-off startup snoozes |
-| Today | Waking today |
+| Today | Waking today, plus any overdue entry that hasn't woken yet (for example while offline) |
 | Tomorrow | Waking tomorrow |
 | This Week | Waking later this week (Sunday-to-Saturday) |
 | Next Week | Waking next week |
@@ -221,7 +221,7 @@ The nap room (`html/nap-room.html`) lists every entry. Open it from the popup ("
 
 Sleeping entries are sorted by wake time. Each group header can be collapsed; collapsed groups are remembered (`napCollapsed` setting). Groups with two or more entries have **wake up all** (or **clear history** for History).
 
-Grouping edge cases: an overdue entry that hasn't woken yet (for example while offline) or an entry waking in the first days of next year within a week from now matches no group and isn't shown. Year boundaries break the Today / Tomorrow / This Week / Next Week checks, which compare day-of-year and week numbers within the same year.
+Dates are compared as whole dates, so the groups and the wake-up labels ("Today @ …", "Tomorrow @ …", "Friday @ …") also work across New Year.
 
 **Each sleeping entry** shows its icon, title (a link: clicking it opens the page in a new tab without waking the entry), "Started napping at …" (or "Last modified at …"), and when it wakes ("Waking up …" or "Next Wake Up …" for repeating entries; hover for the exact time). Window and selection entries expand to list their tabs, each a link. Buttons:
 
@@ -239,7 +239,7 @@ Grouping edge cases: an overdue entry that hasn't woken yet (for example while o
 
 History entries are erased automatically after the **Remove tabs in Pillowtab history after** setting (1 month by default). The page says "Tabs in your Pillowtab history are removed N days after they wake up" with a link to that setting.
 
-**Edit details** (title, address, pinned, private, open in new window): the dialog is still in the page and the 3.0.0 changelog lists it, but its menu item is commented out (`nap_room.js:262-263`, disabled upstream in Snoozz 2.5.1), so **users can't reach it**.
+**Edit details** (title, address, pinned, private, open in new window): the dialog is still in the page and the 3.0.0 changelog lists it, but its menu item is commented out (`nap_room.js:264-265`, disabled upstream in Snoozz 2.5.1), so **users can't reach it**.
 
 **Search** (shown when there are at least two entries) starts at 3 characters and shows "Showing X out of Y items". All words must match. It looks in:
 
@@ -250,7 +250,7 @@ History entries are erased automatically after the **Remove tabs in Pillowtab hi
 
 "wake up all" and "clear history" act on the whole group, **including entries hidden by the current search**.
 
-**Other details**: with no entries at all, the page shows first-run instructions (find and pin the toolbar icon). With entries but nothing matching, an animated alarm clock and "No tabs found :(". After an update, the nap room shows "Pillowtab has been updated to vX 🎉" with a changelog link, once. The page updates live when entries change.
+**Other details**: with no entries at all, the page shows first-run instructions (find and pin the toolbar icon). With entries but nothing matching, an animated alarm clock and "No tabs found :(". After an update, the nap room shows "Pillowtab has been updated to vX 🎉" with a changelog link, once. The page updates live when entries change, including a repeating entry's next wake-up time after it wakes.
 
 The nap room also shows the line "Like most people, tabs may take 10 minutes to get out of bed". That's no longer accurate: see [Waking up](#waking-up).
 
@@ -262,13 +262,13 @@ Pillowtab keeps one browser alarm (`wakeUpTabs`). Whenever the list of entries c
 
 - if it's due within the hour, the alarm is set for its exact time;
 - otherwise the alarm is set for one hour from now, to check again;
-- if it's already due, it wakes **3 seconds** later (debounced, so several changes in a row wake things once).
+- if it's already due, it wakes **3 seconds** later (debounced, so several changes in a row wake things once). The list is read again at that moment, so changes made in those 3 seconds aren't lost.
 
 When it wakes, every due entry opens at once: one-off entries move to History, repeating entries get their next time. If nothing is sleeping, the alarm is cleared. While the browser is open, tabs normally wake within a few seconds of their time.
 
 ### Startup snoozes
 
-A startup snooze is stored with a wake time 20 years ahead and a startup flag. When the browser starts (and also **when Pillowtab is installed, updated or reloaded**), every sleeping startup entry is set to wake now. Repeating startup entries then go back to sleep until the next start.
+A startup snooze is stored with a wake time 20 years ahead and a startup flag (repeating ones too). When the browser starts, every sleeping startup entry is set to wake now. Installing, updating or reloading Pillowtab doesn't count as a start. Repeating startup entries then go back to sleep until the next start.
 
 ### Missed wakes (browser closed, computer asleep)
 
@@ -289,7 +289,7 @@ When a **window** wakes (automatically or with "wake now"), its first tab is Pil
 - the list of the window's tabs with icons. Clicking one switches to that tab and closes the rise and shine page;
 - a nap room button.
 
-If the page is opened for an entry that no longer exists, it closes itself after a second. Selections and single tabs don't get this page.
+If the page is opened for an entry that no longer exists, or without one, it closes itself after a second. Selections and single tabs don't get this page.
 
 ## Notifications and the chime
 
@@ -300,7 +300,7 @@ The **Notifications** setting has three values: **Yes, with sound** (shows notif
 | A tab wakes automatically | A tab woke up! | *title* -- snoozed *2 days ago* | No |
 | A window wakes automatically | A window woke up! | This window was put to sleep *…ago* | No |
 | A selection wakes automatically | *N* tabs woke up! | These tabs were put to sleep *…ago* | No |
-| Snoozed with the right-click menu or a shortcut | A new tab is now napping :) | *title or site* will wake up *Tomorrow @ 9 AM*. | No |
+| Snoozed with the right-click menu or a shortcut | A new tab is now napping :) | *title or site* will wake up *Tomorrow @ 9 AM* (in the 12- or 24-hour format from Settings). | No |
 | Invalid link or time (right-click, shortcut) | Can't snooze that :( | The link you are trying to snooze is invalid. / The time you have selected is invalid. | **Yes** |
 | Pillowtab was updated | Pillowtab has been updated | Click here to see what's new. | **Yes** |
 
@@ -312,7 +312,7 @@ Waking tabs from the nap room, and snoozing from the popup, don't notify.
 
 ## Toolbar badge
 
-The **Show badge on Pillowtab icon** setting: **Waking Up Today** (default) shows the number of sleeping entries due today; **All Snoozed Tabs** shows all sleeping entries (paused and startup entries included); **None** hides it. The badge is blue (`#0072BC`) and hidden when the number is 0. It counts entries, so a snoozed window counts as one. It updates whenever entries or settings change, but not at midnight on its own, so "today" can be stale until something changes.
+The **Show badge on Pillowtab icon** setting: **Waking Up Today** (default) shows the number of sleeping entries due today; **All Snoozed Tabs** shows all sleeping entries (paused and startup entries included); **None** hides it. The badge is blue (`#0072BC`) and hidden when the number is 0. It counts entries, so a snoozed window counts as one. It updates whenever entries or settings change, at browser start, and on every wake-up check (at least once an hour while something is sleeping), so it's also right after a restart and soon after midnight.
 
 ## Settings
 
@@ -328,7 +328,7 @@ Open Settings from the popup's gear icon, the nap room's gear icon, or the brows
 | Extension Theme | Light, Dark, System | Light | See [Themes](#themes-and-display) |
 | Notifications | Yes, with sound; Yes; No | Yes | See [Notifications](#notifications-and-the-chime) |
 | Show badge on Pillowtab icon | None; Waking Up Today; All Snoozed Tabs | Waking Up Today | See [Badge](#toolbar-badge) |
-| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 preset options, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). The page says "You may select up to five choices", but that isn't enforced. **Bug:** ticking or unticking a checkbox isn't saved on its own (see Gaps). |
+| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 preset options, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. The page says "You may select up to five choices", but that isn't enforced. In Firefox the description says "link / tab". |
 | Custom Keyboard Shortcuts | – | – | Per-browser instructions and the list of shortcuts currently set |
 | Remove tabs in Pillowtab history after | 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | 1 month (30 days) | History retention. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
 | Privacy | – | – | Explains where site icons come from |
@@ -343,13 +343,14 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 
 **Export** downloads `Pillowtab_export_YYYY_MM_DD.txt`, a JSON file with all entries (sleeping and history) and all settings.
 
-**Import** reads such a file. A file must contain both entries and settings, so exports from the original Snoozz, which didn't include settings, are refused.
+**Import** reads such a file, or an export from older Snoozz versions, which is just a list of entries without settings.
 
 - Entries missing an id, title, address(es), wake time or creation time are ignored.
 - New entries (unknown id) are added.
 - An entry that already exists is replaced only if the existing one is still sleeping and the imported one is newer: it has woken, or it has a later "last modified" time (or one where the existing has none). Otherwise the existing one is kept.
-- **Settings are replaced** by the file's settings.
-- Nothing is deleted. A message says how many entries were imported, or that the file couldn't be read. Importing twice without reloading Settings shows the failure message even when it worked (see Gaps).
+- If the file has settings, they **replace** the current settings; any setting the file doesn't have gets its default, and old formats are converted. A file without settings leaves them unchanged.
+- Nothing is deleted. A message says "Settings and N tabs were imported from *file*" (without "Settings and" for a file without settings), or that the file couldn't be read.
+- Choosing the same file again straight away does nothing, because the file picker doesn't report an unchanged choice (see Gaps).
 
 ## Themes and display
 
@@ -406,28 +407,22 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 
 ### Likely bugs
 
-1. **Right-click menu checkboxes aren't saved.** `settings.js:66` registers `e => save` (returns the function instead of calling it), so ticking or unticking an option is only saved if another setting is changed afterwards.
-2. **Unticking every right-click option leaves the old menu in place.** `setUpContextMenus` returns early when the list is empty (`background.js:88`) without removing the existing items.
-3. **The "update tabs to the new morning/evening time" prompt never appears.** `settings.js:106` checks for `e.target.id` `morning`/`evening`, but the selects are `morning_h`, `morning_m`, `evening_h`, `evening_m`. The prompt would also only handle whole hours.
-4. **Repeating "Every evening" label** reads "This Evening": `common.js:438` passes `'everyday'` but `getEveningLabel` checks for `'every'` (`common.js:651`).
-5. **"Saturday" on a Saturday** is today, so it can be in the past (`common.js:449`; the `disabled` line is commented out). From the popup this snoozes a tab that wakes again within seconds.
-6. **Nap room hides some entries around New Year**, and overdue entries: `getTimeGroup` (`nap_room.js:342-358`) compares day-of-year and week numbers only within the same year, and has no group for past times.
-7. **Startup repeat stores a Day.js object**: `calculateNextSnoozeTime` returns `NOW.add(20, 'y')` without `.valueOf()` for `startup` (`common.js:496`), and `snoozeRecurring`, `editRecurringSnoozed` and `togglePause` store the result directly. Every other type returns a number. Also `snoozeRecurring` checks `data.repeat === 'startup'` (`common.js:336`) where `data.type` is meant, so the `startUp` flag is never set (the code mostly checks `repeat.type` instead, so this is mostly harmless).
-8. **Popup Enter key**: the document-level handler calls `snooze(o.time, c)` with undefined variables (`popup.js:52`). It throws only when a choice has the hover-focus class; the choice's own handler still snoozes.
-9. **Import messages**: `settings.js:243` and `:246` call `.remove('toast')` on the element, which removes the element itself, so a second import in the same Settings page shows the failure message even if it worked.
-10. **Popup shortcut missing from the Settings list**: `settings.js:179` looks for `_execute_browser_action`; Manifest V3 uses `_execute_action`.
-11. **Firefox " / tab" hint**: `settings.css:310-313` targets `.right-click span`, but the element has `id="right-click"`, so the Firefox-only "link / tab" wording never shows.
-12. **Window snoozing closes unsnoozable tabs** (browser pages, new tabs) along with the window without saving them, and a window with one snoozable tab is still closed entirely.
-13. **Private windows and selections reopen in normal windows**; repeating snoozes forget privacy altogether (`openWindow` and `openSelection` don't use the private flag; `snoozeRecurring` doesn't save it).
-14. **Wake up all / clear history include entries hidden by search** (`nap_room.js:123`).
-15. **Badge "today" count doesn't refresh at midnight.**
+1. **"Saturday" on a Saturday** is today, so it can be in the past (`common.js:451`; the `disabled` line is commented out). From the popup this snoozes a tab that wakes again within seconds.
+2. **The "update tabs to the new morning/evening time" prompt never appears.** `settings.js:106` checks for `e.target.id` `morning`/`evening`, but the selects are `morning_h`, `morning_m`, `evening_h`, `evening_m`. The prompt would also only handle whole hours.
+3. **Private windows and selections reopen in normal windows.** The private flag is saved, but `openWindow` and `openSelection` (`common.js:190-229`) don't use it.
+4. **Window snoozing closes unsnoozable tabs** (browser pages, new tabs) along with the window without saving them, and a window with one snoozable tab is still closed entirely (`common.js:286`).
+5. **Wake up all / clear history include entries hidden by search** (`nap_room.js:123-131`).
+6. **Monthly repeats are inconsistent for short months** (`common.js:517-525`): dates a month doesn't have are dropped, and only when none are left does it fall back to the month's last day. "31st" alone wakes on 30 April; "15th and 31st" wakes only on 15 April.
+7. **Importing the same file twice in a row does nothing**: the hidden file input (`settings.js:80`) isn't cleared after an import, so picking the same file again doesn't fire `change`.
+8. **A new private window gets an extra blank tab**: when a private tab wakes and no private window is open, `createWindow` (`common.js:122`) opens a window with its default new tab, then the snoozed tab is added beside it.
+9. **`openExtensionTab` from the background may use a private window** (`common.js:156`): from the service worker, "current window" can be a private window, so the nap room (from the shortcut or a notification click) may open there.
 
 ### Rough edges
 
-- Out-of-date text: the nap room's "tabs may take 10 minutes to get out of bed" (`nap-room.html:118`); "You may select up to five choices" isn't enforced (`settings.html:168`); the history line reads "99999 days" when set to Never; typos "notifcations", "peform", "Succesfully".
-- **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:262-263`). Decide whether to finish and enable it, or remove it (and the changelog line that lists it).
+- Out-of-date text: the nap room's "tabs may take 10 minutes to get out of bed" (`nap-room.html:118`); "You may select up to five choices" isn't enforced (`settings.html:168`); the history line reads "99999 days" when set to Never.
+- No `minimum_chrome_version` in the manifest, although the chime needs Chrome/Edge 116+ (`runtime.getContexts`).
+- **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:264-265`). Decide whether to finish and enable it, or remove it (and the changelog line that lists it).
 - "Week Starts on" doesn't affect "Saturday", "This Week" / "Next Week" grouping or the weekly repeat calculation (Day.js keeps Sunday).
-- Startup snoozes also wake when the extension is updated or reloaded, not only at browser start.
 - Changing the morning/evening time doesn't move existing one-off snoozes.
 - `ftp:` is accepted but current browsers can't open FTP addresses.
 - Shortcuts and the right-click menu only snooze single tabs, never windows or selections, and never repeat.

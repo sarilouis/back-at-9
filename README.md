@@ -26,7 +26,7 @@ Pillowtab is based on [Snoozz](https://github.com/rohanb10/snoozz-tab-snoozing) 
 - **Nothing missed**: tabs that came due while your browser was closed open when it starts again, and after your computer wakes from sleep Pillowtab waits for a network connection before opening them
 - **Private windows**, Firefox reader view, and local files (Chrome and Edge)
 - **Light, dark or system theme**, 12- or 24-hour clock
-- **Export and import** your tabs and settings
+- **Export and import** your tabs and settings; Pillowtab can also import tabs exported from Snoozz
 - **No tracking**: no accounts, no servers, no analytics
 
 For an exact description of every feature, see [docs/features.md](docs/features.md).
