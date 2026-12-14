@@ -1,54 +1,28 @@
-# snoozz
+# Pillowtab
 
-<p align="center">
-  <img src="https://i.imgur.com/h6piEH8.png" alt="Snoozz logo"/>
-</p>
+A browser extension to snooze tabs and windows now and have them reopen automatically later.
 
-<div align="center">
-	<a target="_blank" href="https://addons.mozilla.org/en-US/firefox/addon/snoozz/">
-		<img src="https://img.shields.io/amo/v/snoozz?color=orange&logo=firefox-browser&label=firefox%20add-on" alt="Mozilla Add-on">
-		</a>
-	<a target="_blank" href="https://chrome.google.com/webstore/detail/snoozz-snooze-tabs-window/lklendgldejcnkkaldoggoapclkepgfb">
-		<img src="https://img.shields.io/chrome-web-store/v/lklendgldejcnkkaldoggoapclkepgfb?logo=google-chrome&color=yellow&logoColor=white" alt="Chrome Web Store">
-	</a>
-	<a href="https://github.com/rohanb10/snoozz-tab-snoozing/releases/latest/">
-		<img alt="GitHub Latest Release" src="https://img.shields.io/github/v/release/rohanb10/snoozz-tab-snoozing?label=latest%20release">
-	</a>
-</div>
-<div align="center">
-	<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/rohanb10/snoozz-tab-snoozing?color=red">
-	<img alt="GitHub commits since latest release" src="https://img.shields.io/github/commits-since/rohanb10/snoozz-tab-snoozing/latest?color=9cf">
-	<a href="https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/LICENSE">
-		<img src="https://img.shields.io/github/license/rohanb10/snoozz-tab-snoozing?color=lightgrey" alt="License">
-	</a>
-	<a href="https://paypal.me/rohanrohanrohanrohan/2USD">
-		<img alt="Paypal Donate Link" src="https://img.shields.io/badge/Donate-PayPal-success">
-	</a>
-</div>
+Pillowtab is based on [Snoozz](https://github.com/rohanb10/snoozz-tab-snoozing) by Rohan Bhansali, which is no longer maintained.
 
+## Features
 
--------------
+- Snooze individual tabs, selected tabs or whole windows in two clicks
+- Snooze until a preset time (next startup, in an hour, this evening, tomorrow morning, the weekend, next week and more) or a time you choose
+- Repeating snoozes: daily, on chosen weekdays, or on chosen days of the month
+- Keyboard shortcuts and right-click menu options to snooze even faster
+- The nap room: see sleeping and woken tabs, search them, change when they wake up, or edit their title and address
+- Wake-up notifications, with optional sound
+- Export and import your tabs and settings
+- Private-window support, and Firefox reader view support
+- No tracking: your tabs and settings stay in your browser. See [Privacy](docs/PRIVACY.md).
 
+## Browsers
 
-A Web Extension to *snoozz* tabs and windows now and have them reopen automatically later.
+Firefox, Chrome and Edge. Store links will be added on the first release.
 
-Check out the [Snoozz.me](https://snoozz.me) website for more features, screenshots, demo gifs, and the privacy policy (spoiler: nothing is tracked)
+## Building
 
-Features:
-- Snooze individual tabs, selected tabs, or full windows in just two clicks
-- Configure keyboard shortcuts and context menu options to snooze tabs even quicker
-- View your currently sleeping and already awoken tabs in the nap room
-- Edit Sleeping Tabs to wake up at a different time, Snooze woken up tabs again
-- Works completely offline - None of your data is transmitted anywhere, and the extension is entirely self contained
-
-I initially built this for myself. Had too many tabs open at the end of the day, and didnt want to look at them until work started the next day.
-
-Available on [Chrome](https://chrome.google.com/webstore/detail/snoozz-snooze-tabs-window/lklendgldejcnkkaldoggoapclkepgfb), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/snoozz/), [Edge](https://microsoftedge.microsoft.com/addons/detail/ifofnjpbldmdcbkaalbdgaopphhlopok) and as a custom build for [Safari](https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/docs/safari.md).
-
-[Latest Release](https://github.com/rohanb10/snoozz-tab-snoozing/releases/latest/) | [Changelog](https://snoozz.me/changelog) | [Browser Compatibility](https://snoozz.me/compatibility) | [Privacy](https://snoozz.me/privacy)
-
-Related repos: [Snoozz Website](https://github.com/rohanb10/snoozz-web) | [Snoozz Stats](https://github.com/rohanb10/snoozz-stats)
-
+`build.py` creates packages for each browser. See the [changelog](docs/changelog.md) for what's changed.
 
 ## Colours
 
@@ -56,8 +30,8 @@ Orange: `#F3B845` | Pink: `#DF4E76`
 
 ## License
 
-Snoozz is licensed under the [GNU GPLv3](https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/LICENSE) license.
+Pillowtab is licensed under the [GNU GPLv3](LICENSE).
 
-Built by [rohan](https://rohan.xyz) in 2020/21
+It is a modified version of Snoozz, copyright Rohan Bhansali, also licensed under the GNU GPLv3. The commit history records every change made since the fork.
 
-[🍺 Buy me a beer](https://www.buymeacoffee.com/rohanb10)
+Most icons currently come from Snoozz and were made by third-party designers, who are credited on the [Snoozz attribution page](https://github.com/rohanb10/snoozz-web/blob/HEAD/attribution.html). They will be replaced before the first release.

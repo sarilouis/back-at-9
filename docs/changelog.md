@@ -1,13 +1,28 @@
-## Roadmap
-*In no particular order*
-- Recurring snoozes
-- Cloud sync
-- Make contextMenu + allTabs permissions optional
-- Make accessibile
+# Changelog
 
-PRs and other ideas are welcome.
+## Pillowtab
 
-## Changes ##
+### Unreleased
+- Renamed to Pillowtab
+- Removed usage data collection and the snoozz.me install and uninstall pages
+- Removed icon themes; one set of icons
+- Merged the last Snoozz changes: private-window support, editing snoozed tab details in the nap room
+- Fixed waking a private tab when no private window is open
+- Fixed clicking a wake-up notification for a window or a selection
+- Only allows snoozing pages the browser can reopen (Firefox can't reopen local files)
+
+### Changes made in the MY Snoozz fork (2.5.2 to 2.5.8)
+- Export and import now include settings
+- Snooze Firefox tabs shown in reader view, and Edge reader-mode tabs
+- Keyboard shortcut numbers in the popup labels
+- Fixed repeating monthly snoozes on days some months don't have
+- Better Firefox detection
+- Site icons from Google's favicon service
+- The "tab is now napping" notification follows your notification setting
+
+## Snoozz (by Rohan Bhansali)
+
+### Changes
 **May 2022**
 #### 2.5.1
 - New Theme - Hats

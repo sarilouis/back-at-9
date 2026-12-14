@@ -1,18 +1,22 @@
 # Privacy
 
-#### Permissions
+Pillowtab doesn't collect or send any data about you or your tabs. There are no analytics, accounts or servers.
 
-Visit the Snoozz website for a more detailed explanation the permissions required:
+Your snoozed tabs and settings are saved in your browser's local extension storage. They leave your device only if you export them to a file yourself.
 
-[https://snoozz.me/privacy.html](https://snoozz.me/privacy.html)
+## Site icons
 
-#### Data Collection
-Snoozz collects a minimal amount of anonymous tracking data and sends it to an [open source server](https://github.com/rohanb10/snoozz-stats). All data collected can be visualised in full on the [Snoozz Stats](https://snoozz.me/privacy.html) page.
+To show a website's icon next to each snoozed tab, Pillowtab loads it from Google's favicon service (`www.google.com/s2/favicons`). This sends Google the domain name of the site (for example `example.com`), not the full address of the page.
 
-The few lines of code used to send this data can be found in the [`./scripts/poll.js`](https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/scripts/poll.js). The data is initially sent from the `displayPreviewAnimation(...)` function in [`./scripts/popup.js`](https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/scripts/popup.js) to [`./scripts/background.js`](https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/scripts/background.js) using the WebExtension Runtime API `runtime.sendMessage(...)`. It is processed in the background so that the speed of the extension is not compromised in any way
+## Permissions
 
-No other data is collected. Your snoozed urls, geolocations, ip addresses and even languages have never, and will never be used in any way.
+- **tabs**: to read the address and title of the tabs you snooze, close them, and reopen them later
+- **alarms**: to wake tabs up at the right time
+- **storage**: to save your snoozed tabs and settings
+- **notifications**: to tell you when a tab wakes up
+- **contextMenus**: for the right-click snooze options
+- **idle**: to check for tabs that should have woken while your computer was asleep
 
-You can open your Network tab in your Browser inspector and see exactly what is being sent to the server. If you snooze a tab for monday at 4:15pm, the string `monday.1615` will be sent over to the server. That's it.
+## Differences from Snoozz
 
-You may turn this off on the settings page of your extension.
+Snoozz sent the snooze option you chose (for example `monday.1615`) to a statistics server, and opened pages on its website when the extension was installed or removed. Pillowtab removes both.
