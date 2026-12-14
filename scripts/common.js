@@ -361,7 +361,7 @@ async function snoozeRecurring(target, data) {
 	await saveTab(sleepyObj);
 	sendMessage({logOptions: [target, sleepyObj, sleepyObj.wakeUpTime]});
 	if (target === 'tab') return {tabId: activeTab.id};
-	if (target === 'window') return {windowId: validTabs.find(w => w.active).windowId};
+	if (target === 'window') return {windowId: tabsInWindow.find(w => w.active).windowId};
 	if (target === 'selection') return {tabId: validTabs.map(t => t.id)};
 
 }
