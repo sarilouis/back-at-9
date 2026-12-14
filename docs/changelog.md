@@ -1,9 +1,9 @@
 # Changelog
 
-## Pillowtab
+## Back at 9
 
 ### 3.0.0
-- Renamed to Pillowtab
+- Renamed to Back at 9
 - Chrome and Edge show site icons from the browser's own cache instead of Google's favicon service
 - New notification chime
 - Shows "Edge" instead of "Chrome" in Edge
@@ -20,7 +20,7 @@
 - Snooze the current page from the right-click menu in Chrome and Edge too
 - Snoozing a window keeps tabs that can't be snoozed open instead of closing them with the window
 - On a Saturday, "Saturday" means next Saturday
-- Windows and selected tabs snoozed from a private window reopen in a private window, without an extra blank tab; Pillowtab's own pages and normal tabs never open in a private window
+- Windows and selected tabs snoozed from a private window reopen in a private window, without an extra blank tab; Back at 9's own pages and normal tabs never open in a private window
 - Monthly repeats on the 29th to 31st wake on the last day of shorter months
 - Your own snooze options: in Settings, reorder or hide the popup's options and add your own, like "In 3 hours" or "Friday afternoon". Custom options can go on the right-click menu and have keyboard shortcuts
 - Many bug fixes: daylight-saving times, New Year in the nap room, right-click menu settings not saving, importing old Snoozz exports, startup snoozes waking when the extension updates, and more

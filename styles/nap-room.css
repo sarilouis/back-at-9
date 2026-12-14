@@ -527,7 +527,7 @@ body:not(.dark) > p {
 .popup-overlay.open iframe {
 	transform: translateY(0);
 }
-.pillowtab-border {
+.app-border {
 	padding: .25rem;
 	border-radius: .75rem;
 	background: linear-gradient(-45deg, rgba(223,78,118,1) 0%, rgba(243,184,69,1) 100%);

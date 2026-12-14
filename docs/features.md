@@ -1,6 +1,6 @@
-# Pillowtab feature inventory
+# Back at 9 feature inventory
 
-This is a precise description of what Pillowtab 3.0.0 does, written from the code on `main`. It's the baseline for deciding what to build or improve next. Where the code's behaviour is surprising or looks like a bug, that's called out in place and collected again under [Gaps and ideas](#gaps-and-ideas).
+This is a precise description of what Back at 9 3.0.0 does, written from the code on `main`. It's the baseline for deciding what to build or improve next. Where the code's behaviour is surprising or looks like a bug, that's called out in place and collected again under [Gaps and ideas](#gaps-and-ideas).
 
 Main files: `scripts/common.js` (storage, snooze choices and times, waking, helpers), `scripts/background.js` (alarms, right-click menu, keyboard commands, notifications), `scripts/popup.js`, `scripts/nap_room.js`, `scripts/settings.js`, `scripts/rise.js`.
 
@@ -31,7 +31,7 @@ Contents:
 
 ## Words used here
 
-- **Entry**: one item in Pillowtab's list. It's either a single **tab**, a **window** (several tabs snoozed together) or a **selection** (several selected tabs snoozed together). The nap room shows one row per entry; the badge counts entries, not tabs.
+- **Entry**: one item in Back at 9's list. It's either a single **tab**, a **window** (several tabs snoozed together) or a **selection** (several selected tabs snoozed together). The nap room shows one row per entry; the badge counts entries, not tabs.
 - **Sleeping**: snoozed and not yet woken. **Woken** (or "in history"): already opened again, or removed by hand.
 - **Morning** and **evening**: the two times set in Settings (9:00 AM and 6:00 PM by default).
 - **Time modifier**: the Morning / Evening / Current Time choice attached to Saturday, Next Monday, Next Week and Next Month.
@@ -50,7 +50,7 @@ If none apply, every option is greyed out and the preview says "Can't snooze thi
 
 **When?** Up to ten options numbered 1 to 9 and 0 (the ten built-in ones below unless you've changed them in [Settings › Snooze options](#your-own-snooze-options)), then **Choose your own time** and the **Repeat ?** checkbox. Each preset shows the date and time it will wake. Options whose time has already passed today ("This Morning" after the morning time, "This Evening" after the evening time) are greyed out. Saturday, Next Monday, Next Week and Next Month each have a small Morning / Evening / Current Time drop-down; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
 
-**Footer.** The Pillowtab logo, a **See Sleeping Tabs** link to the nap room with "Tabs waking up today - N" underneath (only when N > 0), a keyboard icon (hover or focus it to show the popup's key bindings), and a settings icon.
+**Footer.** The Back at 9 logo, a **See Sleeping Tabs** link to the nap room with "Tabs waking up today - N" underneath (only when N > 0), a keyboard icon (hover or focus it to show the popup's key bindings), and a settings icon.
 
 **After choosing a time**, the popup plays a short fill animation ("Snoozing tab", "Snoozing window", "Snoozing selection") and the snoozed tab, tabs or window close after the **Close popup automatically after** delay (1 second by default). The entry is saved before the animation starts.
 
@@ -160,14 +160,14 @@ A tab can be snoozed when its address starts with one of these (`isValid` in `co
 
 - `http:`, `https:`, `ftp:`
 - extension pages: `chrome-extension:`, `moz-extension:`, `web-extension:`, `extension:`
-- `read:` (Edge's reader view) and `about:reader` (Firefox's reader view; Pillowtab reopens the original page, not the reader view)
+- `read:` (Edge's reader view) and `about:reader` (Firefox's reader view; Back at 9 reopens the original page, not the reader view)
 - in **Chrome and Edge only**: `file:` (local files), the browser's own pages (`chrome:`, `edge:`, and `brave:`, `vivaldi:`, `opera:` in those browsers: settings, history, downloads, extensions and so on) and `view-source:` pages. Firefox doesn't let extensions open local files or its `about:` pages.
 
 Everything else is refused, including empty new tab pages (`chrome://newtab`, `edge://newtab`, there's nothing to save), Firefox's `about:` pages, `data:`, `blob:` and `javascript:` addresses.
 
-Separately, the popup and window snoozing skip tabs whose **title** is "New Tab" or "Start Page", or is one of Pillowtab's own pages (nap room, settings, rise and shine). This is a title check, so an ordinary website titled exactly "New Tab" is skipped too.
+Separately, the popup and window snoozing skip tabs whose **title** is "New Tab" or "Start Page", or is one of Back at 9's own pages (nap room, settings, rise and shine). This is a title check, so an ordinary website titled exactly "New Tab" is skipped too.
 
-It isn't clear from the code whether a woken `read:` (Edge reader view) address reopens correctly; Pillowtab doesn't convert it back to the original page as it does for Firefox's reader view.
+It isn't clear from the code whether a woken `read:` (Edge reader view) address reopens correctly; Back at 9 doesn't convert it back to the original page as it does for Firefox's reader view.
 
 What's saved for each tab: title (or `host/path` if the tab has no title), address, and whether it was pinned. Each entry also records whether it was snoozed from a private window, and reopens in one. Scroll position, form contents, history (back/forward), tab groups, tab position and container tabs aren't saved.
 
@@ -185,13 +185,13 @@ How they come back:
 |---|---|
 | Tab | In the background (not focused) in the focused normal window, pinned if it was. If no normal window is open, in a new window with just that tab. If it was private: in an open private window, or a new private window with just that tab. |
 | Selection | As background tabs in the focused normal window (or private window, if it was private). With no such window open, in a new window with just those tabs. |
-| Window | In a new window that starts with the [rise and shine page](#rise-and-shine-page), followed by the tabs, and the window is focused. If the focused normal window contains nothing but new-tab / Pillowtab pages, the tabs open there instead. A window snoozed from a private window comes back as a new private window with just its tabs, without the rise and shine page (Chrome and Edge don't open extension pages in private windows). |
+| Window | In a new window that starts with the [rise and shine page](#rise-and-shine-page), followed by the tabs, and the window is focused. If the focused normal window contains nothing but new-tab / Back at 9 pages, the tabs open there instead. A window snoozed from a private window comes back as a new private window with just its tabs, without the rise and shine page (Chrome and Edge don't open extension pages in private windows). |
 
-Anything snoozed from a private window reopens in a private window, and anything else in a normal window, even when a private window is in front. If Pillowtab is no longer allowed in private windows when it wakes, it reopens in a normal window. Snoozing in a private window requires allowing Pillowtab in private windows (Chrome/Edge: "Allow in Incognito/InPrivate"; Firefox: "Run in Private Windows").
+Anything snoozed from a private window reopens in a private window, and anything else in a normal window, even when a private window is in front. If Back at 9 is no longer allowed in private windows when it wakes, it reopens in a normal window. Snoozing in a private window requires allowing Back at 9 in private windows (Chrome/Edge: "Allow in Incognito/InPrivate"; Firefox: "Run in Private Windows").
 
 ## Right-click menu
 
-Right-clicking a **link** shows Pillowtab's options for that link. Right-clicking anywhere else on a **page** (not on a link, selected text or an image) shows them for the page itself. In **Firefox**, right-clicking a **tab** on the tab strip shows them too.
+Right-clicking a **link** shows Back at 9's options for that link. Right-clicking anywhere else on a **page** (not on a link, selected text or an image) shows them for the page itself. In **Firefox**, right-clicking a **tab** on the tab strip shows them too.
 
 - With **one** option chosen in Settings, the menu shows a single item, for example "Snooze in one hour".
 - With **several**, it shows a **Snooze** submenu: "till next startup", "for an hour", "till this morning", "till this evening", "till tomorrow morning", "till tomorrow evening", "till the weekend", "till next Monday", "for a week", "for a month". Custom options can be ticked too, and show as "for 3 hours" (delay) or "till Friday afternoon" (day and time, with its label).
@@ -209,7 +209,7 @@ The manifest defines these commands. **None has a key assigned by default**; set
 
 | Command | Description in the browser |
 |---|---|
-| `_execute_action` | Open the Pillowtab popup |
+| `_execute_action` | Open the Back at 9 popup |
 | `nap-room` | Show me my sleeping tabs |
 | `startup` | Snooze until the next time you launch your browser |
 | `in-an-hour` | Snooze for an hour |
@@ -259,10 +259,10 @@ Dates are compared as whole dates, so the groups and the wake-up labels ("Today 
 
 **Each History entry** shows "Woke up on …", "Woke up manually on …" (woken before its time) or "Deleted on …", and has:
 
-- **Snooze again** (Pillowtab icon): the Edit Snooze Time dialog; the entry goes back to sleep with the new time.
+- **Snooze again** (Back at 9 icon): the Edit Snooze Time dialog; the entry goes back to sleep with the new time.
 - **×**: erases the entry permanently (no confirmation for one; **clear history** asks first when removing several).
 
-History entries are erased automatically after the **Remove tabs in Pillowtab history after** setting (1 month by default). The page says "Tabs in your Pillowtab history are removed N days after they wake up" with a link to that setting, or "kept until you remove them" when it's set to Never.
+History entries are erased automatically after the **Remove tabs in Back at 9 history after** setting (1 month by default). The page says "Tabs in your Back at 9 history are removed N days after they wake up" with a link to that setting, or "kept until you remove them" when it's set to Never.
 
 **Search** (shown when there are at least two entries) filters as you type, from the first letter, after a short pause in typing, and shows "Showing X out of Y items". Each word can appear anywhere and in any order, so "pillowtab github" finds "GitHub - sarilouis/pillowtab". Every word has to be found in at least one of:
 
@@ -287,17 +287,17 @@ Search keys:
 
 "wake up all" and "clear history" act only on the entries the search shows.
 
-**Other details**: with no entries at all, the page shows first-run instructions (find and pin the toolbar icon). With entries but nothing matching, an animated alarm clock and "No tabs found :(". After an update, the nap room shows "Pillowtab has been updated to vX 🎉" with a changelog link, once. The page updates live when entries change, including a repeating entry's next wake-up time after it wakes.
+**Other details**: with no entries at all, the page shows first-run instructions (find and pin the toolbar icon). With entries but nothing matching, an animated alarm clock and "No tabs found :(". After an update, the nap room shows "Back at 9 has been updated to vX 🎉" with a changelog link, once. The page updates live when entries change, including a repeating entry's next wake-up time after it wakes.
 
 When there are tabs, the nap room also says "Tabs wake up at their time, or as soon as your browser is open again."
 
 ## Address bar search
 
-Type **zz**, then a space, in the address bar (Chrome, Edge, Firefox) to search Pillowtab without opening the nap room. It uses the [nap room's search](#the-nap-room): words in any order, across titles and addresses, and whole words like "tomorrow" or "recurring".
+Type **zz**, then a space, in the address bar (Chrome, Edge, Firefox) to search Back at 9 without opening the nap room. It uses the [nap room's search](#the-nap-room): words in any order, across titles and addresses, and whole words like "tomorrow" or "recurring".
 
 - Up to 8 suggestions, sleeping entries first (soonest first), then history (most recent first). Each shows the page's title, when it wakes ("wakes Tomorrow @ 9 AM", "paused", or "woke Mon 14 Dec") and its address; a tab inside a snoozed window or selection is suggested on its own, with the window's name. In Chrome and Edge the matching words are highlighted.
 - **Choosing a suggestion just opens the page** (in the current tab; Alt+Enter for a new tab). The entry stays snoozed and still wakes at its time, so opening one by mistake loses nothing.
-- The first line, **Search Pillowtab for "…"**, opens the nap room with that search filled in.
+- The first line, **Search Back at 9 for "…"**, opens the nap room with that search filled in.
 
 The keyword is set in the manifest (`omnibox`) and can't be changed in Settings. No extra permission is needed.
 
@@ -305,7 +305,7 @@ The keyword is set in the manifest (`omnibox`) and can't be changed in Settings.
 
 ### Scheduling
 
-Pillowtab keeps one browser alarm (`wakeUpTabs`). Whenever the list of entries changes, at startup and when an alarm fires, it finds the next sleeping, unpaused entry:
+Back at 9 keeps one browser alarm (`wakeUpTabs`). Whenever the list of entries changes, at startup and when an alarm fires, it finds the next sleeping, unpaused entry:
 
 - if it's due within the hour, the alarm is set for its exact time;
 - otherwise the alarm is set for one hour from now, to check again;
@@ -315,21 +315,21 @@ When it wakes, every due entry opens at once: one-off entries move to History, r
 
 ### Startup snoozes
 
-A startup snooze is stored with a wake time 20 years ahead and a startup flag (repeating ones too). When the browser starts, every sleeping startup entry is set to wake now. Installing, updating or reloading Pillowtab doesn't count as a start. Repeating startup entries then go back to sleep until the next start.
+A startup snooze is stored with a wake time 20 years ahead and a startup flag (repeating ones too). When the browser starts, every sleeping startup entry is set to wake now. Installing, updating or reloading Back at 9 doesn't count as a start. Repeating startup entries then go back to sleep until the next start.
 
 ### Missed wakes (browser closed, computer asleep)
 
 - **Browser closed**: entries that came due while the browser was closed wake about 3 seconds after it starts.
-- **Computer asleep**: alarms fire late. Pillowtab also checks again when the computer becomes active (Chrome and Edge: when the idle state becomes "active"; Firefox: on any idle state change).
-- **Offline**: when that wake-from-idle check runs and the browser is offline, Pillowtab waits and retries every minute until it's online, so pages don't open as errors. The regular alarm doesn't wait for a connection.
+- **Computer asleep**: alarms fire late. Back at 9 also checks again when the computer becomes active (Chrome and Edge: when the idle state becomes "active"; Firefox: on any idle state change).
+- **Offline**: when that wake-from-idle check runs and the browser is offline, Back at 9 waits and retries every minute until it's online, so pages don't open as errors. The regular alarm doesn't wait for a connection.
 
 ### Private windows
 
-Tabs, windows and selections snoozed from a private window reopen in a private window. See [This tab, window and selected tabs](#this-tab-window-and-selected-tabs). Pillowtab's own pages (nap room, settings) always open in a normal window.
+Tabs, windows and selections snoozed from a private window reopen in a private window. See [This tab, window and selected tabs](#this-tab-window-and-selected-tabs). Back at 9's own pages (nap room, settings) always open in a normal window.
 
 ## Rise and shine page
 
-When a **window** wakes (automatically or with "wake now"), its first tab is Pillowtab's rise and shine page (`html/rise-and-shine.html`). It shows:
+When a **window** wakes (automatically or with "wake now"), its first tab is Back at 9's rise and shine page (`html/rise-and-shine.html`). It shows:
 
 - "This window was snoozed at *time on date*";
 - "It was scheduled to wake up *N days later*" (or "the next time you opened Chrome/Edge/Firefox"); hover for the exact time;
@@ -349,7 +349,7 @@ The **Notifications** setting has three values: **Yes, with sound** (shows notif
 | A selection wakes automatically | *N* tabs woke up! | These tabs were put to sleep *…ago* | No |
 | Snoozed with the right-click menu or a shortcut | A new tab is now napping :) | *title or site* will wake up *Tomorrow @ 9 AM* (in the 12- or 24-hour format from Settings). | No |
 | Invalid link or time (right-click, shortcut) | Can't snooze that :( | The link you are trying to snooze is invalid. / The time you have selected is invalid. | **Yes** |
-| Pillowtab was updated | Pillowtab has been updated | Click here to see what's new. | **Yes** |
+| Back at 9 was updated | Back at 9 has been updated | Click here to see what's new. | **Yes** |
 
 Waking tabs from the nap room, and snoozing from the popup, don't notify.
 
@@ -359,7 +359,7 @@ Waking tabs from the nap room, and snoozing from the popup, don't notify.
 
 ## Toolbar badge
 
-The **Show badge on Pillowtab icon** setting: **Waking Up Today** (default) shows the number of sleeping entries due today; **All Snoozed Tabs** shows all sleeping entries (paused and startup entries included); **None** hides it. The badge is blue (`#0072BC`) and hidden when the number is 0. It counts entries, so a snoozed window counts as one. It updates whenever entries or settings change, at browser start, and on every wake-up check (at least once an hour while something is sleeping), so it's also right after a restart and soon after midnight.
+The **Show badge on Back at 9 icon** setting: **Waking Up Today** (default) shows the number of sleeping entries due today; **All Snoozed Tabs** shows all sleeping entries (paused and startup entries included); **None** hides it. The badge is blue (`#0072BC`) and hidden when the number is 0. It counts entries, so a snoozed window counts as one. It updates whenever entries or settings change, at browser start, and on every wake-up check (at least once an hour while something is sleeping), so it's also right after a restart and soon after midnight.
 
 ## Settings
 
@@ -374,13 +374,13 @@ Open Settings from the popup's gear icon, the nap room's gear icon, or the brows
 | Close popup automatically after | 0 seconds, 1 second, 2 seconds | 1 second | Length of the popup's animation before it closes and the tabs close |
 | Extension Theme | Light, Dark, System | Light | See [Themes](#themes-and-display) |
 | Notifications | Yes, with sound; Yes; No | Yes | See [Notifications](#notifications-and-the-chime) |
-| Show badge on Pillowtab icon | None; Waking Up Today; All Snoozed Tabs | Waking Up Today | See [Badge](#toolbar-badge) |
+| Show badge on Back at 9 icon | None; Waking Up Today; All Snoozed Tabs | Waking Up Today | See [Badge](#toolbar-badge) |
 | Snooze options | Move, hide, add, edit and delete popup options | The ten built-in options in their original order | See [Your own snooze options](#your-own-snooze-options) |
 | Snooze tabs using the right-click (context) menu | Checkboxes for the 10 built-in options and any custom ones, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description also mentions tabs. |
 | Custom Keyboard Shortcuts | – | – | Per-browser instructions and the list of shortcuts currently set |
-| Remove tabs in Pillowtab history after | 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | 1 month (30 days) | History retention. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
+| Remove tabs in Back at 9 history after | 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | 1 month (30 days) | History retention. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
 | Privacy | – | – | Explains where site icons come from |
-| Manage Pillowtab Data | Import, Export | – | See [Import and export](#import-and-export) |
+| Manage Back at 9 Data | Import, Export | – | See [Import and export](#import-and-export) |
 | reset settings to default | – | – | Asks for confirmation, then restores all settings (including collapsed nap room groups, and the snooze options, which deletes custom ones). Snoozed entries aren't touched. |
 
 The **About** section shows the version and links to GitHub, the changelog, bug reports, the privacy policy and the licence, and credits Snoozz.
@@ -389,7 +389,7 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 
 ## Import and export
 
-**Export** downloads `Pillowtab_export_YYYY_MM_DD.txt`, a JSON file with all entries (sleeping and history) and all settings.
+**Export** downloads `BackAt9_export_YYYY_MM_DD.txt`, a JSON file with all entries (sleeping and history) and all settings.
 
 **Import** reads such a file, or an export from older Snoozz versions, which is just a list of entries without settings.
 
@@ -406,7 +406,7 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 - Colours: a gradient from orange `#F3B845` to pink `#DF4E76` across the popup options and nap room headings.
 - Text is English only. Dates use English names.
 - Site icons: Chrome and Edge use the browser's own icon cache; Firefox uses Google's favicon service; local files get a file icon; unknown icons get a placeholder.
-- Pillowtab's pages are keyboard navigable (Tab, Enter, Escape closes dialogs).
+- Back at 9's pages are keyboard navigable (Tab, Enter, Escape closes dialogs).
 
 ## Permissions
 
@@ -421,12 +421,12 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 | `favicon` | Chrome, Edge | Site icons from the browser's cache |
 | `offscreen` | Chrome, Edge | Play the chime |
 
-`build.py` removes `favicon` and `offscreen` from the Firefox package. There are no host permissions and no content scripts: Pillowtab never reads page contents. `html/settings.html` is listed as web-accessible.
+`build.py` removes `favicon` and `offscreen` from the Firefox package. There are no host permissions and no content scripts: Back at 9 never reads page contents. `html/settings.html` is listed as web-accessible.
 
 ## Data and privacy
 
 - Entries are stored under `snoozed` and settings under `snoozedOptions` in `storage.local`. Nothing is synced between devices.
-- No analytics, accounts or servers. The only network request Pillowtab makes itself is for site icons in Firefox: Google's favicon service receives the host name of each snoozed page when it's shown in the nap room or rise and shine page. For a snoozed extension page this host name is that extension's internal ID.
+- No analytics, accounts or servers. The only network request Back at 9 makes itself is for site icons in Firefox: Google's favicon service receives the host name of each snoozed page when it's shown in the nap room or rise and shine page. For a snoozed extension page this host name is that extension's internal ID.
 - See [PRIVACY.md](PRIVACY.md).
 
 ## Browser differences
@@ -445,7 +445,7 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 | Shortcut settings | Link to `chrome://extensions/shortcuts` (also used in Edge) | Steps for about:addons |
 | Browser name in text | "Chrome" or "Edge" | "Firefox" |
 
-**Safari**: the code still has Safari branches (no window or selection snoozing, the popup and nap room ask the background to check for due tabs, shortcuts can't be set), and `docs/safari.md`, `safari.sh` and `instructions_safari.txt` describe building Snoozz for Safari. Pillowtab isn't released for Safari and the Safari build hasn't been tested since the Manifest V3 move; those files still say Snoozz.
+**Safari**: the code still has Safari branches (no window or selection snoozing, the popup and nap room ask the background to check for due tabs, shortcuts can't be set), and `docs/safari.md`, `safari.sh` and `instructions_safari.txt` describe building Snoozz for Safari. Back at 9 isn't released for Safari and the Safari build hasn't been tested since the Manifest V3 move; those files still say Snoozz.
 
 See also [compatibility.md](compatibility.md).
 

@@ -4,7 +4,7 @@ Text and answers for the Chrome Web Store, Microsoft Edge Add-ons and Firefox Ad
 
 ## Shared
 
-**Name:** Pillowtab - Snooze Tabs & Windows for later
+**Name:** Back at 9 - Snooze Tabs & Windows for later
 
 **Short description / summary**
 
@@ -14,11 +14,11 @@ Chrome and Edge show the manifest's `description` as the summary (Chrome allows 
 
 AMO has its own summary field, limited to 250 characters (this is 240):
 
-> Snooze tabs and windows until you need them. Pick a time (tonight, tomorrow morning, next week, your own date) or a repeating schedule, and Pillowtab reopens them automatically. Nap room, notifications, dark theme. No accounts, no tracking.
+> Snooze tabs and windows until you need them. Pick a time (tonight, tomorrow morning, next week, your own date) or a repeating schedule, and Back at 9 reopens them automatically. Nap room, notifications, dark theme. No accounts, no tracking.
 
 **Description:**
 
-> Too many tabs open "for later"? Snooze them. Pillowtab closes a tab, a selection of tabs or a whole window, and reopens it automatically when you want it back.
+> Too many tabs open "for later"? Snooze them. Back at 9 closes a tab, a selection of tabs or a whole window, and reopens it automatically when you want it back.
 >
 > **Snooze in two clicks**
 > • Next startup, in an hour, this morning, this evening, tomorrow morning or evening, Saturday, next Monday, next week or next month
@@ -35,7 +35,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 > See everything that's sleeping, grouped by when it wakes up, and everything that has woken. Search and filter your tabs, wake them early, change when they wake up, duplicate them, or snooze them again.
 >
 > **Never miss a wake-up**
-> Tabs that came due while your browser was closed open when it starts. After your computer wakes from sleep, Pillowtab waits for a network connection before reopening them. Snoozed windows come back in their own window, in the same order.
+> Tabs that came due while your browser was closed open when it starts. After your computer wakes from sleep, Back at 9 waits for a network connection before reopening them. Snoozed windows come back in their own window, in the same order.
 >
 > **Your tabs stay yours**
 > No accounts, no servers, no analytics. Snoozed tabs and settings are saved in your browser and leave it only if you export them yourself. (In Firefox, site icons are loaded from Google's favicon service, which receives only the site's domain name.)
@@ -47,7 +47,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 > • Export and import your tabs and settings
 > • Works with private windows and Firefox reader view; snooze local files in Chrome and Edge
 >
-> Pillowtab is free and open source (GPLv3), based on Snoozz by Rohan Bhansali. Source code, changelog and bug reports: https://github.com/sarilouis/pillowtab
+> Back at 9 is free and open source (GPLv3), based on Snoozz by Rohan Bhansali. Source code, changelog and bug reports: https://github.com/sarilouis/pillowtab
 
 **Homepage:** https://github.com/sarilouis/pillowtab
 **Support:** https://github.com/sarilouis/pillowtab/issues
@@ -69,7 +69,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 
 **Single purpose:**
 
-> Pillowtab lets you close tabs and windows and have them reopen automatically at a time you choose.
+> Back at 9 lets you close tabs and windows and have them reopen automatically at a time you choose.
 
 **Permission justifications:**
 
@@ -86,7 +86,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 
 **Remote code:** No, I am not using remote code.
 
-**Data usage:** tick nothing. Pillowtab doesn't collect or transmit any user data in Chrome: snoozed tabs stay in local storage and site icons come from the browser's cache. Then tick all three certifications (not sold, not used for unrelated purposes, not used for creditworthiness or lending).
+**Data usage:** tick nothing. Back at 9 doesn't collect or transmit any user data in Chrome: snoozed tabs stay in local storage and site icons come from the browser's cache. Then tick all three certifications (not sold, not used for unrelated purposes, not used for creditworthiness or lending).
 
 ## Microsoft Edge Add-ons
 
@@ -106,6 +106,6 @@ Edge asks for the same privacy policy URL. Use the same description, the screens
 
 **Notes for reviewers:**
 
-> Pillowtab is a fork of Snoozz (GPLv3). The package is built by build.py, which only copies files and adjusts the manifest per browser; nothing is minified. The background runs as event-page scripts in Firefox. Site icons come from https://www.google.com/s2/favicons (domain only), as declared in data_collection_permissions.
+> Back at 9 is a fork of Snoozz (GPLv3). The package is built by build.py, which only copies files and adjusts the manifest per browser; nothing is minified. The background runs as event-page scripts in Firefox. Site icons come from https://www.google.com/s2/favicons (domain only), as declared in data_collection_permissions.
 
-**Add-on ID:** `pillowtab@sarilouis`. It can't be changed after the first upload.
+**Add-on ID:** `backat9@sarilouis`. It can't be changed after the first upload.

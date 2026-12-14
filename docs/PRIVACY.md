@@ -1,15 +1,15 @@
 # Privacy
 
-Pillowtab doesn't collect or send any data about you or your tabs. There are no analytics, accounts or servers.
+Back at 9 doesn't collect or send any data about you or your tabs. There are no analytics, accounts or servers.
 
 Your snoozed tabs and settings are saved in your browser's local extension storage. They leave your device only if you export them to a file yourself.
 
 ## Site icons
 
-Pillowtab shows each website's icon next to its snoozed tabs.
+Back at 9 shows each website's icon next to its snoozed tabs.
 
 - **Chrome and Edge**: the icons come from the browser's own icon cache. Nothing leaves your device.
-- **Firefox**: extensions can't read Firefox's icon cache, so Pillowtab loads the icons from Google's favicon service (`www.google.com/s2/favicons`). This sends Google the domain name of the site (for example `example.com`), not the full address of the page. Because of this, Pillowtab's Firefox listing declares that it shares "browsing activity", and Firefox shows this when you install it. Nothing else is shared, and nothing is sent to Pillowtab's developer.
+- **Firefox**: extensions can't read Firefox's icon cache, so Back at 9 loads the icons from Google's favicon service (`www.google.com/s2/favicons`). This sends Google the domain name of the site (for example `example.com`), not the full address of the page. Because of this, Back at 9's Firefox listing declares that it shares "browsing activity", and Firefox shows this when you install it. Nothing else is shared, and nothing is sent to Back at 9's developer.
 
 ## Permissions
 
@@ -24,4 +24,4 @@ Pillowtab shows each website's icon next to its snoozed tabs.
 
 ## Differences from Snoozz
 
-Snoozz sent the snooze option you chose (for example `monday.1615`) to a statistics server, and opened pages on its website when the extension was installed or removed. Pillowtab removes both.
+Snoozz sent the snooze option you chose (for example `monday.1615`) to a statistics server, and opened pages on its website when the extension was installed or removed. Back at 9 removes both.

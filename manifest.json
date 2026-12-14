@@ -1,6 +1,6 @@
 {
-	"name": "Pillowtab - Snooze Tabs & Windows for later",
-	"short_name": "Pillowtab",
+	"name": "Back at 9 - Snooze Tabs & Windows for later",
+	"short_name": "Back at 9",
 	"description": "Declutter your browser by snoozing tabs and windows until you actually need them.",
 	"version": "3.0.0",
 	
@@ -19,7 +19,7 @@
 	"homepage_url": "https://github.com/sarilouis/pillowtab",
 	"browser_specific_settings": {
 		"gecko": {
-			"id": "pillowtab@sarilouis",
+			"id": "backat9@sarilouis",
 			"strict_min_version": "140.0",
 			"data_collection_permissions": {
 				"required": ["browsingActivity"]
@@ -50,7 +50,7 @@
 	},
 	"commands": {
 		"_execute_action": {
-            "description": "Open the Pillowtab popup"
+            "description": "Open the Back at 9 popup"
         },
 		"nap-room": {
 			"description": "Show me my sleeping tabs"

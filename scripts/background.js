@@ -114,9 +114,9 @@ async function buildContextMenus(cachedMenus) {
 		});
 	} else {
 		await chrome.contextMenus.removeAll();
-		await chrome.contextMenus.create({id: 'pillowtab', contexts: contexts, title: 'Snooze', documentUrlPatterns: ['<all_urls>']})
+		await chrome.contextMenus.create({id: 'backat9', contexts: contexts, title: 'Snooze', documentUrlPatterns: ['<all_urls>']})
 		for (var o of cm) await chrome.contextMenus.create({
-			parentId: 'pillowtab',
+			parentId: 'backat9',
 			id: o, 
 			contexts: contexts,
 			title: choices[o].menuLabel,
@@ -133,7 +133,7 @@ if (chrome.commands) chrome.commands.onCommand.addListener(async (command, tab) 
 	if (command.startsWith('custom-')) {
 		var customIds = Object.entries(await getChoices()).filter(([id, c]) => c.custom).map(([id]) => id);
 		var n = parseInt(command.replace('custom-', ''));
-		if (!customIds[n - 1]) return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', `There's no custom option ${n}. Add one in Pillowtab's settings.`, true);
+		if (!customIds[n - 1]) return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', `There's no custom option ${n}. Add one in Back at 9's settings.`, true);
 		command = customIds[n - 1];
 	}
 	tab = tab || await getTabsInWindow(true);
@@ -173,7 +173,7 @@ async function getOmniboxMatches(text) {
 	return matches;
 }
 async function omniboxInputChanged(text, suggest) {
-	chrome.omnibox.setDefaultSuggestion({description: getBrowser() === 'firefox' ? `Search Pillowtab for "${text}"` : `Search Pillowtab for <match>${escapeXml(text)}</match>`});
+	chrome.omnibox.setDefaultSuggestion({description: getBrowser() === 'firefox' ? `Search Back at 9 for "${text}"` : `Search Back at 9 for <match>${escapeXml(text)}</match>`});
 	var words = getSearchWords(text);
 	var matches = (await getOmniboxMatches(text)).slice(0, OMNIBOX_MAX);
 	suggest(matches.map(({page, label}) => ({
@@ -254,7 +254,7 @@ async function setUpExtension() {
 	options = Object.assign({}, DEFAULT_OPTIONS, options);
 	options = upgradeSettings(options);
 	await saveOptions(options);
-	// installing or updating Pillowtab isn't a browser startup, so don't wake "on next startup" tabs
+	// installing or updating Back at 9 isn't a browser startup, so don't wake "on next startup" tabs
 	await init(false);
 }
 function sendToLogs([which, p1]) {
@@ -281,7 +281,7 @@ chrome.runtime.onInstalled.addListener(async details => {
 	if (details && details.reason && details.reason == 'update' && details.previousVersion && details.previousVersion != chrome.runtime.getManifest().version) {
 		if (chrome.runtime.getManifest().version.search(/^\d{1,3}(\.\d{1,3}){1,2}$/) !== 0) return;		// skip if minor version
 		await new Promise(r => chrome.storage.local.set({'updated': true}, r));
-		if (chrome.notifications) createNotification(null, 'Pillowtab has been updated', 'icons/ext-icon-128.png', 'Click here to see what\'s new.', true);
+		if (chrome.notifications) createNotification(null, 'Back at 9 has been updated', 'icons/ext-icon-128.png', 'Click here to see what\'s new.', true);
 	}
 });
 chrome.runtime.onStartup.addListener(_ => init(true));

@@ -1,6 +1,6 @@
 # Browser compatibility
 
-Pillowtab is released for Chrome, Microsoft Edge and Firefox. Chrome and Edge are both built on Chromium, so they behave the same apart from their names. Safari isn't released: the code still has Safari-specific branches from Snoozz, but the Safari build hasn't been tested since the move to Manifest V3. The Safari column shows what the code intends, not tested behaviour.
+Back at 9 is released for Chrome, Microsoft Edge and Firefox. Chrome and Edge are both built on Chromium, so they behave the same apart from their names. Safari isn't released: the code still has Safari-specific branches from Snoozz, but the Safari build hasn't been tested since the move to Manifest V3. The Safari column shows what the code intends, not tested behaviour.
 
 Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 
@@ -56,7 +56,7 @@ Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 
 Notes:
 
-- **Reader view in Edge**: Edge's `read://` addresses are accepted for snoozing, but Pillowtab doesn't convert them back to the original page when they wake, so it's untested whether they reopen correctly. Firefox's `about:reader` pages reopen as the original page.
+- **Reader view in Edge**: Edge's `read://` addresses are accepted for snoozing, but Back at 9 doesn't convert them back to the original page when they wake, so it's untested whether they reopen correctly. Firefox's `about:reader` pages reopen as the original page.
 - **Waking after sleep**: Chrome and Edge check again when the idle state becomes "active"; Firefox checks on every idle state change. In all three, alarms that were due during sleep also fire when the computer wakes.
 - **Private windows**: tabs, windows and selections snoozed from a private window reopen in a private window. A snoozed private window doesn't get the rise and shine page. See [features.md](features.md#this-tab-window-and-selected-tabs).
 - **Storage usage display**: the Settings page used to show used and available storage. That section is now hidden in all browsers.

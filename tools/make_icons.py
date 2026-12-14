@@ -1,4 +1,4 @@
-"""Generate Pillowtab's icon set as SVG files in icons/.
+"""Generate Back at 9's icon set as SVG files in icons/.
 
 Usage: python tools/make_icons.py [output dir]
 Then run tools/render_logo.py to update the PNG toolbar icons.

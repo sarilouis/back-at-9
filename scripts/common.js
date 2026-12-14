@@ -90,7 +90,7 @@ async function saveTabs(tabs) {
 	if (!tabs) return;
 	return new Promise(r => chrome.storage.local.set({'snoozed': tabs}, r));
 }
-// Manifest V3 rejects a message nobody is listening for (for example, when no Pillowtab page is open). That's expected, so ignore it.
+// Manifest V3 rejects a message nobody is listening for (for example, when no Back at 9 page is open). That's expected, so ignore it.
 async function sendMessage(msg) {
 	try { return await chrome.runtime.sendMessage(msg) } catch (e) {}
 }
@@ -167,7 +167,7 @@ async function updateBadge(cachedTabs, cachedBadge) {
 // open tab for an extension page
 async function openExtensionTab(url) {
 	if (getBrowser() === 'safari') url = chrome.runtime.getURL(url);
-	// Pillowtab's pages open in a normal window, even when called from the background while a private window is in front
+	// Back at 9's pages open in a normal window, even when called from the background while a private window is in front
 	var target = getBrowser() === 'safari' ? null : await getTargetWindow(false);
 	if (getBrowser() !== 'safari' && !target) return chrome.windows.create({url});
 	var tabs = target ? await chrome.tabs.query({windowId: target.id}) : await getTabsInWindow();
@@ -186,7 +186,7 @@ async function openExtensionTab(url) {
 	}
 }
 
-// Opens in windowId if given; otherwise in a private window if it was snoozed from one (and Pillowtab is still
+// Opens in windowId if given; otherwise in a private window if it was snoozed from one (and Back at 9 is still
 // allowed in private windows), else in a normal window. With no such window open, in a new one.
 async function openTab(tab, windowId, automatic = false) {
 	tab.url = getOpenableUrl(tab.url);
@@ -339,7 +339,7 @@ async function snoozeWindow(snoozeTime, isASelection) {
 	sendMessage({logOptions: [isASelection ? 'selection' : 'window', sleepyGroup, snoozeTime]});	
 	return closeAfterSnoozing(tabsInWindow, validTabs);
 }
-// Close only the tabs that were snoozed: tabs Pillowtab can't reopen (new tabs, some browser pages) stay open.
+// Close only the tabs that were snoozed: tabs Back at 9 can't reopen (new tabs, some browser pages) stay open.
 // The whole window closes only when every tab in it was snoozed.
 var closeAfterSnoozing = (tabsInWindow, snoozedTabs) => snoozedTabs.length === tabsInWindow.length
 	? {windowId: tabsInWindow[0].windowId}
@@ -669,7 +669,7 @@ var sleeping = tabs => tabs.filter(t => !t.opened);
 
 var today = tabs => tabs.filter(t => t.wakeUpTime && dayjs(t.wakeUpTime).dayOfYear() === dayjs().dayOfYear() && dayjs(t.wakeUpTime).year() === dayjs().year())
 
-var isDefault = tabs => tabs.title && ['nap room | pillowtab', 'settings | pillowtab', 'rise and shine | pillowtab', 'New Tab', 'Start Page'].includes(tabs.title);
+var isDefault = tabs => tabs.title && ['nap room | back at 9', 'settings | back at 9', 'rise and shine | back at 9','New Tab', 'Start Page'].includes(tabs.title);
 
 var isValid = tabs => {
 	if (!tabs.url) return false;
