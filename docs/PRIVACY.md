@@ -6,7 +6,10 @@ Your snoozed tabs and settings are saved in your browser's local extension stora
 
 ## Site icons
 
-To show a website's icon next to each snoozed tab, Pillowtab loads it from Google's favicon service (`www.google.com/s2/favicons`). This sends Google the domain name of the site (for example `example.com`), not the full address of the page.
+Pillowtab shows each website's icon next to its snoozed tabs.
+
+- **Chrome and Edge**: the icons come from the browser's own icon cache. Nothing leaves your device.
+- **Firefox**: extensions can't read Firefox's icon cache, so Pillowtab loads the icons from Google's favicon service (`www.google.com/s2/favicons`). This sends Google the domain name of the site (for example `example.com`), not the full address of the page. Because of this, Pillowtab's Firefox listing declares that it shares "browsing activity", and Firefox shows this when you install it. Nothing else is shared, and nothing is sent to Pillowtab's developer.
 
 ## Permissions
 
@@ -16,6 +19,8 @@ To show a website's icon next to each snoozed tab, Pillowtab loads it from Googl
 - **notifications**: to tell you when a tab wakes up
 - **contextMenus**: for the right-click snooze options
 - **idle**: to check for tabs that should have woken while your computer was asleep
+- **favicon** (Chrome and Edge only): to show site icons from the browser's own icon cache
+- **offscreen** (Chrome and Edge only): to play the notification sound, which the extension's background can't do itself
 
 ## Differences from Snoozz
 

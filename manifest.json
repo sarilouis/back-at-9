@@ -2,7 +2,7 @@
 	"name": "Pillowtab - Snooze Tabs & Windows for later",
 	"short_name": "Pillowtab",
 	"description": "Declutter your browser by snoozing tabs and windows until you actually need them.",
-	"version": "2.5.8",
+	"version": "3.0.0",
 	
 	"icons": {
 		"128": "icons/ext-icon-128.png",
@@ -16,6 +16,16 @@
 		"default_popup": "html/popup.html"
 	},
 	"author": "Sari Louis (based on Snoozz by Rohan Bhansali)",
+	"homepage_url": "https://github.com/sarilouis/pillowtab",
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "pillowtab@sarilouis",
+			"strict_min_version": "140.0",
+			"data_collection_permissions": {
+				"required": ["browsingActivity"]
+			}
+		}
+	},
 	"options_ui": {
 		"page": "html/settings.html",
 		"open_in_tab": true
@@ -27,7 +37,7 @@
 	},
 	"offline_enabled": true,
 
-	"permissions": ["alarms", "contextMenus", "idle", "notifications", "offscreen", "storage", "tabs"],
+	"permissions": ["alarms", "contextMenus", "favicon", "idle", "notifications", "offscreen", "storage", "tabs"],
 
 	"web_accessible_resources": [{
 		"resources": ["html/settings.html"],

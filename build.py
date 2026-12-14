@@ -1,147 +1,68 @@
-# usage
-# python3 build.py
-# local dependencies (npm) - uglifyjs, csso
+# Build the store packages.
+#
+# Usage: python build.py
+#
+# Creates, in build/:
+#   pillowtab-<version>-chrome.zip   for the Chrome Web Store and Microsoft Edge Add-ons
+#   pillowtab-<version>-firefox.zip  for addons.mozilla.org
+#
+# The code is packaged as it is in the repository, without minifying, so store reviewers
+# can read it and Firefox doesn't need a separate source upload. Needs only Python 3.
 
+import copy
 import json
-import shutil
-from re import search
 import os
-from shell import ex
+import zipfile
 
-FOLDER = 'build_temp'
-with open('manifest.json') as m: 
-	data = json.load(m)
-VERSION = data['version']
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, 'build')
+FILES = ['html', 'icons', 'scripts', 'sounds', 'styles', 'LICENSE']
+SKIP = {'.DS_Store', 'Thumbs.db'}
 
-print('\n\nBuilding Pillowtab \x1b[1;31;34mv' + VERSION + '\x1b[0m\n');
+with open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8') as f:
+	MANIFEST = json.load(f)
+VERSION = MANIFEST['version']
 
-#
-#	delete old files if they exist
-#
-old = [FOLDER, 'pillowtab-chrome-' + VERSION, 'pillowtab-ff-' + VERSION, 'pillowtab-' + VERSION, 'pillowtab-safari-' + VERSION]
-for file in old:
-	if os.path.exists(file):
-		shutil.rmtree(file)
-oldzip = ['pillowtab-chrome-' + VERSION + '.zip', 'pillowtab-ff-' + VERSION + '.zip', 'pillowtab-' + VERSION + '.zip', 'pillowtab-safari-' + VERSION + '.zip']
-for zippy in oldzip:
-	if (os.path.exists(zippy)) :
-		os.remove(zippy)
-#
-# Copy essential files only
-#
-shitfiles = shutil.ignore_patterns('.DS_Store', '.git', '.Trashes', '.Spotlight-V100', '.github')
-shutil.copytree('html', FOLDER + '/html', ignore = shitfiles)
-# shutil.copytree('scripts', FOLDER + '/scripts', ignore = shitfiles)
-shutil.copytree('icons', FOLDER + '/icons', dirs_exist_ok=True, ignore = shitfiles)
-shutil.copytree('sounds', FOLDER + '/sounds', dirs_exist_ok=True, ignore = shitfiles)
+# Files only Chrome and Edge use
+CHROME_ONLY = ['scripts/service-worker.js', 'scripts/offscreen.js', 'html/offscreen.html']
 
-#
-# Minify Files (JS + CSS)
-#
-def minifyFilesInDirectory(directory, ext, url):
-	sameSize = '{:<16}'
-	os.mkdir(FOLDER + '/' + directory)
-	for root, dirs, files in os.walk(directory):
-		for name in files:
-			print('\n⧖ Minifying  ' + '\x1b[1;32;33m' + sameSize.format(name) + '\x1b[0m ...', end='')
-			chars = len(ext)
-			if name.endswith('.min' + ext):
-				shutil.copyfile(os.path.join(root, name), FOLDER + '/' + directory + '/' + name)
-				print('\r✓ Copied    ' + '\x1b[1;32;33m' + sameSize.format(name) + '\x1b[0m -> \x1b[1;32;32m' + name[:-chars] + '.min' + ext + '\x1b[0m', end='', flush=True)
-			elif ext == '.js' and not name.endswith('.min' + ext):
-				ex('uglifyjs ' + directory + '/' + name + ' -c -m -o ' + FOLDER + '/' + directory + '/' + name[:-chars] + '.min' + ext).stdout()
-				replaceInHTMLFiles(name, name[:-chars] + '.min' + ext)
-				replaceInManfest(name, name[:-chars] + '.min' + ext)
-				print('\r✓ Minified  ' + '\x1b[1;32;33m' + sameSize.format(name) + '\x1b[0m -> \x1b[1;32;32m' + name[:-chars] + '.min' + ext + '\x1b[0m', end='', flush=True)
-			elif ext == '.css' and not name.endswith('.min' + ext):
-				ex('csso ' + directory + '/' + name + ' -o ' + FOLDER + '/' + directory + '/' + name[:-chars] + '.min' + ext).stdout()
-				replaceInHTMLFiles(name, name[:-chars] + '.min' + ext)
-				print('\r✓ Minified  ' + '\x1b[1;32;33m' + sameSize.format(name) + '\x1b[0m -> \x1b[1;32;32m' + name[:-chars] + '.min' + ext + '\x1b[0m', end='', flush=True)
 
-def replaceInHTMLFiles(original, replacement):
-	for root, dirs, files in os.walk(FOLDER + '/html'):
-		for name in files:
-			file = open(os.path.join(root, name), 'rt')
-			h_data = file.read()
-			h_data = h_data.replace(original, replacement)
-			file.close()
-			file = open(os.path.join(root, name), 'wt')
-			file.write(h_data)
-			file.close()
+def chrome_manifest():
+	m = copy.deepcopy(MANIFEST)
+	m['background'] = {'service_worker': m['background']['service_worker']}
+	m.pop('browser_specific_settings', None)
+	return m, []
 
-def replaceInManfest(original, replacement):
-	global data
-	data = json.loads(json.dumps(data).replace(original, replacement))
 
-minifyFilesInDirectory('scripts', '.js', 'https://www.toptal.com/developers/javascript-minifier/raw')
-minifyFilesInDirectory('styles', '.css', 'https://cssminifier.com/raw')
+def firefox_manifest():
+	m = copy.deepcopy(MANIFEST)
+	m['background'] = {'scripts': m['background']['scripts']}
+	m['permissions'] = [p for p in m['permissions'] if p not in ('favicon', 'offscreen')]
+	m.pop('offline_enabled', None)
+	return m, CHROME_ONLY
 
-#
-# Update manifest file. Chrome and Edge use the service worker; Firefox and Safari use background scripts.
-#
-background = data['background']
-data['background'] = {'service_worker': background['service_worker']}
-with open(FOLDER + '/manifest.json', 'w+') as m:
-	m.write(json.dumps(data, indent=4))
 
-#
-# Build release for chrome
-#
-name = 'pillowtab-chrome-' + VERSION
-shutil.make_archive(name, 'zip', FOLDER)
-print('\n\nCreated Chrome Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
+def package(name, make_manifest):
+	manifest, exclude = make_manifest()
+	path = os.path.join(OUT, f'pillowtab-{VERSION}-{name}.zip')
+	with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+		z.writestr('manifest.json', json.dumps(manifest, indent='\t', ensure_ascii=False))
+		for item in FILES:
+			full = os.path.join(ROOT, item)
+			if os.path.isfile(full):
+				z.write(full, item)
+				continue
+			for folder, _, files in os.walk(full):
+				for file in sorted(files):
+					rel = os.path.relpath(os.path.join(folder, file), ROOT).replace(os.sep, '/')
+					if file in SKIP or rel in exclude:
+						continue
+					z.write(os.path.join(folder, file), rel)
+	print(f'Created {os.path.relpath(path, ROOT)}')
 
-#
-# Add Open popup shortcut to start of manifest.commands
-#
-del data['offline_enabled']
-data['background'] = {'scripts': background['scripts']}
-data['permissions'].remove('offscreen')
-os.remove(FOLDER + '/scripts/service-worker.js')
-os.remove(FOLDER + '/scripts/offscreen.js')
-os.remove(FOLDER + '/html/offscreen.html')
-mod_commands = {'_execute_action' : {'description': 'Open the Pillowtab popup'}}
-for key, value in data['commands'].items(): mod_commands[key] = value
 
-data['commands'] = mod_commands
-with open(FOLDER + '/manifest.json', 'w+') as m:
-	m.write(json.dumps(data, indent=4))
-
-#
-# Build release for firefox
-#
-name = 'pillowtab-ff-' + VERSION
-shutil.make_archive(name, 'zip', FOLDER)
-print('Created Firefox Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
-
-#
-# Build release for github
-#
-shutil.copy('LICENSE', FOLDER)
-
-name = 'pillowtab-' + VERSION
-shutil.make_archive(name, 'zip', FOLDER)
-print('Created GH Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
-
-#
-# Modify manifest file for safari and build
-#
-shutil.copy('docs/safari.md', FOLDER)
-shutil.copy('instructions_safari.txt', FOLDER)
-shutil.copy('safari.sh', FOLDER)
-if 'idle' in data['permissions']: data['permissions'].remove('idle')
-if 'notifications' in data['permissions']: data['permissions'].remove('notifications')
-data['permissions'] = [p.replace('tabs','activeTab') for p in data['permissions']]
-del data['commands']
-
-with open(FOLDER + '/manifest.json', 'w+') as m:
-	m.write(json.dumps(data, indent=4))
-
-name = 'pillowtab-safari-' + VERSION
-shutil.make_archive(name, 'zip', FOLDER)
-print('Created Safari Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
-
-#
-# Cleanup
-#
-shutil.rmtree(FOLDER)
+if __name__ == '__main__':
+	print(f'Building Pillowtab v{VERSION}')
+	os.makedirs(OUT, exist_ok=True)
+	package('chrome', chrome_manifest)
+	package('firefox', firefox_manifest)

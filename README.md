@@ -22,7 +22,14 @@ Firefox, Chrome and Edge. Store links will be added on the first release.
 
 ## Building
 
-`build.py` creates packages for each browser. See the [changelog](docs/changelog.md) for what's changed.
+Run `python build.py` (Python 3, nothing else to install). It creates two packages in `build/`:
+
+- `pillowtab-<version>-chrome.zip` for the Chrome Web Store and Microsoft Edge Add-ons
+- `pillowtab-<version>-firefox.zip` for Firefox Add-ons
+
+The code isn't minified, so the packages contain exactly the files in this repository. To load Pillowtab without building, load this folder as an unpacked extension (Chrome, Edge) or a temporary add-on (Firefox).
+
+`tools/` has the scripts that generate the icons and the notification sound. See the [changelog](docs/changelog.md) for what's changed.
 
 ## Colours
 

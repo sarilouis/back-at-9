@@ -1,4 +1,9 @@
 var colours = globalThis.gradientSteps ? gradientSteps('#F3B845', '#DF4E76', 100) : [];
+// The browser's name for people to read. getBrowser() treats every Chromium browser as 'chrome'.
+function getBrowserName() {
+	if (navigator.userAgent.includes('Edg/')) return 'Edge';
+	return {firefox: 'Firefox', safari: 'Safari', chrome: 'Chrome'}[getBrowser()];
+}
 function getBrowser() {
 	if (!!navigator.userAgent.match(/safari/i) && !navigator.userAgent.match(/chrome/i) && typeof document !== 'undefined' && typeof document.body.style.webkitFilter !== 'undefined') return 'safari';
 	//if (!!window.sidebar) return 'firefox';
@@ -99,7 +104,7 @@ async function createAlarm(when, willWakeUpATab) {
 }
 async function createNotification(id, title, imgUrl, message, force) {
 	var n = await getOptions('notifications');
-	if (n === 'sound') await playSound('sounds/appointed.mp3');
+	if (n === 'sound') await playSound('sounds/chime.mp3');
 	if (!chrome.notifications || (n && n === 'off' && !force)) return;
 	var options = {type: 'basic', iconUrl: chrome.runtime.getURL(imgUrl), title, message};
 	await (id ? chrome.notifications.create(String(id), options) : chrome.notifications.create(options));
@@ -527,9 +532,10 @@ async function calculateNextSnoozeTime(data) {
 /* END ASYNC FUNCTIONS */
 var getFaviconUrl = url => {
 	if (url.indexOf('file://') === 0) return '../icons/file.svg'
-	// return `https://icons.duckduckgo.com/ip3/${getHostname(url)}.ico`
+	// Chrome and Edge serve site icons from their own cache, so nothing leaves the device
+	if (getBrowser() === 'chrome' && chrome.runtime.getManifest().permissions.includes('favicon')) return chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(url)}&size=64`);
+	// Firefox and Safari have no icon cache for extensions, so ask Google's favicon service for the site's icon
 	return `https://www.google.com/s2/favicons?sz=64&domain_url=${getHostname(url)}`;
-	//return `https://besticon.herokuapp.com/icon?url=${getHostname(url)}&size=32..48..64&fallback_icon_color=${getColorForUrl(getHostname(url)).replace('#', '')}`;
 }
 var getColorForUrl = (url = 'pillowtab') => colours[url.split('').map(c => c.charCodeAt(0)).reduce((a, b) => a + b) % 100];
 
@@ -627,7 +633,7 @@ var clipboard = text => {
 }
 
 var formatSnoozedUntil = t => {
-	if (t.startUp || (t.repeat && t.repeat.type === 'startup')) return `Next ${capitalize(getBrowser())} Launch`;
+	if (t.startUp || (t.repeat && t.repeat.type === 'startup')) return `Next ${getBrowserName()} Launch`;
 	var ts = t.wakeUpTime;
 	var date = dayjs(ts);
 	if (date.dayOfYear() === dayjs().dayOfYear()) return (date.hour() > 17 ? 'Tonight' : 'Today') + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
