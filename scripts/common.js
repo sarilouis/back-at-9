@@ -244,7 +244,7 @@ async function editRecurringSnoozed(tabId, data, duplicating) {
 	['startUp', 'opened', 'deleted', 'paused'].forEach(prop => delete t[prop]);
 	t.wakeUpTime = await calculateNextSnoozeTime(data);
 	t.timeCreated = dayjs().valueOf();
-	if (data.repeat === 'startup') t.startUp = true;
+	if (data.type === 'startup') t.startUp = true;
 	t.repeat = data;
 	t.id = duplicating ? getRandomId() : t.id;
 	await saveTab(t);
@@ -254,7 +254,7 @@ async function editRecurringSnoozed(tabId, data, duplicating) {
 async function editSnoozeRecurring(tabId, data, ) {
 	var t = await getSnoozedTabs(tabId);
 	['startUp', 'opened', 'deleted', 'repeat', 'paused'].forEach(prop => delete t[prop]);
-	if (data.repeat === 'startup') t.startUp = true;
+	if (data.type === 'startup') t.startUp = true;
 	t.wakeUpTime = await calculateNextSnoozeTime(data);
 	t.modifiedTime = dayjs().valueOf();
 	t.repeat = data;
@@ -333,7 +333,7 @@ async function snoozeRecurring(target, data) {
 		sleepyObj.selection = true;
 	}
 
-	if (data.repeat === 'startup') sleepyObj.startUp = true;
+	if (data.type === 'startup') sleepyObj.startUp = true;
 
 	sleepyObj.wakeUpTime = await calculateNextSnoozeTime(data);
 	// console.log(dayjs(sleepyObj.wakeUpTime).format('DD/MM/YY HH:mm'));
