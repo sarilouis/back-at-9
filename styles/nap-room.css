@@ -547,3 +547,18 @@ body:not(.dark) > p {
 	margin-top: 0;
 	color: #888;
 }
+/* search */
+.tab-name mark {
+	background-color: rgba(243, 184, 69, .45);
+	color: inherit;
+	border-radius: .2rem;
+}
+body.dark .tab-name mark {
+	background-color: rgba(223, 78, 118, .55);
+}
+.little-tab.search-miss {
+	display: none;
+}
+.tab.search-current, .little-tab.search-current {
+	border-color: #F3B845;
+}

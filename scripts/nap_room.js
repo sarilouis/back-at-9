@@ -1,5 +1,5 @@
 const TIME_GROUPS = ['Recurring', 'Next Startup', 'Today', 'Tomorrow', 'This Week', 'Next Week', 'Later', 'History'];
-var HISTORY = -1, CACHED_TABS = [], ticktock, observer;
+var HISTORY = -1, CACHED_TABS = [], ticktock, observer, SEARCH_INDEX = new WeakMap(), SEARCH_QUERY = '';
 async function init() {
 	document.querySelector('.settings').onkeyup = e => {if (e.keyCode === 13) openExtensionTab('/html/settings.html')}
 	document.querySelector('.settings').addEventListener('click', _ => openExtensionTab('/html/settings.html'), {once:true})
@@ -21,15 +21,19 @@ async function init() {
 			updateTabs();
 		}
 	});
-	document.addEventListener('visibilitychange', _ => {setupClock();updateTabs()});
+	document.addEventListener('visibilitychange', _ => {SEARCH_INDEX = new WeakMap(); setupClock(); updateTabs()});
 	await fetchHourFormat();
-	var search = document.getElementById('search');
+	var search = document.getElementById('search'), searchTimer;
 	search.addEventListener('input', _ => {
-		document.body.classList.toggle('searching', search.value.length > 0);
-		search.parentElement.classList.toggle('searching', search.value.length > 0);
-		search.parentElement.parentElement.classList.toggle('valid-search', search.value.length > 2);
-		performSearch(search.value.toLowerCase());
+		var searching = search.value.trim().length > 0;
+		document.body.classList.toggle('searching', searching);
+		search.parentElement.classList.toggle('searching', searching);
+		search.parentElement.parentElement.classList.toggle('valid-search', searching);
+		// wait for a short pause in typing; clearing the box applies at once
+		clearTimeout(searchTimer);
+		searchTimer = setTimeout(_ => performSearch(search.value), searching ? 120 : 0);
 	});
+	setUpSearchKeys(search);
 
 	CACHED_TABS = await getSnoozedTabs();
 	HISTORY = await getOptions('history');
@@ -85,6 +89,7 @@ function updateTabs() {
 			insertIntoCorrectPosition(t)
 		}
 	});
+	if (SEARCH_QUERY) performSearch(SEARCH_QUERY);
 	updateTimeGroups();
 	observer.observe();
 }
@@ -120,12 +125,12 @@ function buildTimeGroups() {
 			innerText: tID === 'history' ? 'clear history' : 'wake up all'
 		});
 		timeAction.onclick = async _ => {
-			var ids = Array.from(document.querySelectorAll(`#${tID} .tab`)).map(t =>t.id);
+			var ids = Array.from(document.querySelectorAll(`#${tID} .tab:not(.hidden)`)).map(t =>t.id);
 			tID === 'history' ? await removeTabsFromHistory(ids) : await wakeUpTabsAbruptly(ids);
 		}
 		timeAction.onkeyup = async e => {
 			if (e.keyCode !== 13) return;
-			var ids = Array.from(document.querySelectorAll(`#${tID} .tab`)).map(t =>t.id);
+			var ids = Array.from(document.querySelectorAll(`#${tID} .tab:not(.hidden)`)).map(t =>t.id);
 			tID === 'history' ? await removeTabsFromHistory(ids) : await wakeUpTabsAbruptly(ids);
 		}
 		header.append(wrapInDiv('flex', name, wrapInDiv('expando', expando)), timeAction);
@@ -175,44 +180,143 @@ function updateTimeGroups() {
 	document.getElementById('history-message').classList.toggle('hidden', !histTabs.length || Array.from(histTabs).every(t => t.classList.contains('hidden')))
 }
 
-function matchQuery(query, against) {
-	var array = typeof against === 'string' ? against.toLowerCase().trim().split(' ') : against;
-	for (word of query.trim().split(" ")) {
-		if (!array.some(a => a.indexOf(word.toLowerCase()) > -1)) return false;
-	}
-	return true;
+/*	SEARCH 	*/
+// Words that only match as whole words: states, and the relative and absolute dates of an entry.
+// Typing part of a word ("fri", "pm") searches titles and addresses only, so dates don't flood the results.
+function getSearchIndex(t) {
+	if (SEARCH_INDEX.has(t)) return SEARCH_INDEX.get(t);
+	var words = new Set();
+	var add = list => list.forEach(w => words.add(w));
+	if (!t.opened) add(['snoozed', 'sleeping', 'asleep', 'napping']);
+	if (!t.opened && t.repeat) add(['recurring', 'repeating', 'repeat', 'every']);
+	if (!t.opened && t.paused) add(['paused']);
+	if (!t.opened && t.startUp) add(['startup', 'start', 'launch']);
+	if (t.opened) add(['history', 'woke', 'awake']);
+	if (t.opened && t.deleted) add(['deleted', 'removed']);
+	if (t.opened && !t.deleted && t.opened < t.wakeUpTime) add(['manually']);
+	if (t.tabs) add([t.selection ? 'selection' : 'window']);
+	['wakeUpTime', 'timeCreated', 'modifiedTime'].forEach(type => add(getTimeGroup(t, type, true)));
+	[t.opened || t.wakeUpTime, t.timeCreated].filter(Boolean).forEach(d => add([dayjs(d).format('dddd').toLowerCase(), dayjs(d).format('MMMM').toLowerCase()]));
+	var index = {
+		text: `${t.title || ''} ${t.url || ''}`.toLowerCase(),
+		tabs: (t.tabs || []).map(lt => `${lt.title || ''} ${lt.url || ''}`.toLowerCase()),
+		words
+	};
+	SEARCH_INDEX.set(t, index);
+	return index;
+}
+function getSearchWords(query) {
+	return query.toLowerCase()
+		.replace(/\b(this|next|last) week\b/g, '$1_week')
+		.replace(/\bnext (startup|launch)\b/g, 'startup')
+		.split(/\s+/).filter(Boolean);
+}
+// Every word has to be found somewhere: the title or address, a tab inside a window, or the whole-word list above
+function searchEntry(t, words) {
+	var index = getSearchIndex(t);
+	return words.every(w => index.text.includes(w) || index.tabs.some(lt => lt.includes(w)) || index.words.has(w));
 }
 
-function search(t, query) {
-	if (query.length < 3) return true
-	// tab props
-	if (t.url && t.url.toLowerCase().indexOf(query) > -1) return true;
-	if (t.title && t.title.toLowerCase().indexOf(query) > -1) return true;
-	// relative time
-	if (t.repeat && !t.opened && ('recurring repeated interval every').indexOf(query) > -1) return true;
-	if (t.startUp && !t.opened && ('start starting launch launching next time open opening').indexOf(query) > -1) return true;
-	if (!t.opened && ('snoozed sleeping asleep napping snoozing').indexOf(query) > -1) return true;
-	if (t.opened && ('manually deleted removed woke awake history').indexOf(query) > -1) return true;
-	if (t.tabs && t.tabs.length) {
-		if (t.tabs.map(tt => tt.url.toLowerCase()).some(url => url.indexOf(query) > -1)) return true;
-		if (t.tabs.map(tt => tt.title.toLowerCase()).some(title => title.indexOf(query) > -1)) return true;
-	}
-	// categories
-	if (matchQuery(query, getTimeGroup(t, 'wakeUpTime', true).map(tg => tg.replace(/_/g, ' ')))) return true;
-	if (matchQuery(query, getTimeGroup(t, 'timeCreated', true).map(tg => tg.replace(/_/g, ' ')))) return true;
-	if (matchQuery(query, getTimeGroup(t, 'modifiedTime', true).map(tg => tg.replace(/_/g, ' ')))) return true;
-	// absolute time
-	if ( t.opened && matchQuery(query, dayjs(t.opened).format('dddd DD MMMM A'))) return true;
-	if (!t.opened && t.wakeUpTime && matchQuery(query, dayjs(t.wakeUpTime).format('dddd DD MMMM A'))) return true;
-	if ( t.timeCreated && matchQuery(query, dayjs(t.timeCreated).format('dddd DD MMMM A'))) return true;
-	return false;
-}
-
-function performSearch(searchQuery = '') {
-	var tabs = document.querySelectorAll('.tab');
-	if (tabs) tabs.forEach(t => t.classList.toggle('hidden', !search((CACHED_TABS).find(ct => ct.id === t.id), searchQuery)));
+function performSearch(query = '') {
+	SEARCH_QUERY = query.trim();
+	var words = getSearchWords(SEARCH_QUERY);
+	var entries = new Map(CACHED_TABS.map(t => [t.id, t]));
+	document.querySelectorAll('.tab').forEach(tabDiv => {
+		var t = entries.get(tabDiv.id);
+		var match = !t || !words.length || searchEntry(t, words);
+		tabDiv.classList.toggle('hidden', !match);
+		highlightWords(tabDiv.querySelector('.tab-name'), match ? words : []);
+		if (t && t.tabs) showMatchingTabs(tabDiv, t, match ? words : []);
+	});
+	clearSearchSelection();
 	updateTimeGroups();
 	countSearchItems();
+}
+
+// In a window or selection, list only the tabs that match, expanded; with no tab matching, show it as usual
+function showMatchingTabs(tabDiv, t, words) {
+	var littleTabs = Array.from(tabDiv.querySelectorAll('.little-tab'));
+	var hits = littleTabs.map((lt, i) => words.length > 0 && words.some(w => getSearchIndex(t).tabs[i] && getSearchIndex(t).tabs[i].includes(w)));
+	var anyHit = hits.some(Boolean);
+	littleTabs.forEach((lt, i) => {
+		lt.classList.toggle('search-miss', anyHit && !hits[i]);
+		highlightWords(lt.querySelector('.tab-name'), anyHit && hits[i] ? words : []);
+	});
+	if (anyHit && tabDiv.classList.contains('collapsed')) {
+		tabDiv.classList.remove('collapsed');
+		tabDiv.classList.add('search-expanded');
+	} else if (!anyHit && tabDiv.classList.contains('search-expanded')) {
+		tabDiv.classList.add('collapsed');
+		tabDiv.classList.remove('search-expanded');
+	}
+}
+
+function highlightWords(el, words) {
+	if (!el) return;
+	if (el.dataset.text === undefined) el.dataset.text = el.textContent;
+	var text = el.dataset.text;
+	var parts = words.filter(w => !w.includes('_')).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+	if (!parts.length) {
+		if (el.querySelector('mark')) el.textContent = text;
+		return;
+	}
+	var fragment = document.createDocumentFragment();
+	text.split(new RegExp(`(${parts.join('|')})`, 'gi')).forEach((piece, i) => {
+		fragment.append(i % 2 ? Object.assign(document.createElement('mark'), {textContent: piece}) : piece);
+	});
+	el.replaceChildren(fragment);
+}
+
+/*	SEARCH KEYS 	*/
+// "/" or Ctrl+F jump to the search box; Up and Down move through the results; Enter opens one; Escape clears the search
+function setUpSearchKeys(search) {
+	document.addEventListener('keydown', e => {
+		var typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement && document.activeElement.tagName);
+		var modalOpen = document.querySelector('.overlay.open');
+		var searchShown = !document.querySelector('.search-container').classList.contains('hidden');
+		if (!modalOpen && searchShown && ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f'))) {
+			e.preventDefault();
+			search.focus();
+			search.select();
+			return;
+		}
+		if (modalOpen) return;
+		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			var results = getSearchResults();
+			var current = results.indexOf(document.activeElement);
+			if (document.activeElement !== search && current === -1) return;
+			e.preventDefault();
+			var next = document.activeElement === search ? (e.key === 'ArrowDown' ? 0 : -1) : current + (e.key === 'ArrowDown' ? 1 : -1);
+			if (next < 0) return selectSearchResult(null, search);
+			if (next < results.length) selectSearchResult(results[next]);
+		}
+		if (e.key === 'Escape' && (document.activeElement === search || getSearchResults().includes(document.activeElement))) {
+			if (search.value) {
+				search.value = '';
+				search.dispatchEvent(new Event('input'));
+			}
+			selectSearchResult(null, search);
+		}
+		if (e.key === 'Enter' && document.activeElement === search) {
+			var first = getSearchResults()[0];
+			if (first) selectSearchResult(first);
+		}
+	});
+}
+// the titles of visible entries, and the visible tabs inside expanded windows, in page order
+function getSearchResults() {
+	return Array.from(document.querySelectorAll('.time-group:not(.hidden) .tab:not(.hidden) .title-container .tab-name, .time-group:not(.hidden) .tab:not(.hidden):not(.collapsed) .little-tab:not(.search-miss) .tab-name'))
+		.filter(el => el.offsetParent !== null);
+}
+function selectSearchResult(el, fallback) {
+	clearSearchSelection();
+	if (!el) return fallback && fallback.focus();
+	(el.closest('.little-tab') || el.closest('.tab')).classList.add('search-current');
+	el.focus();
+	el.scrollIntoView({block: 'nearest'});
+}
+function clearSearchSelection() {
+	document.querySelectorAll('.search-current').forEach(el => el.classList.remove('search-current'));
 }
 
 function countSearchItems() {
@@ -322,6 +426,9 @@ function buildTab(t) {
 
 		[iconContainer, titleContainer].forEach(c => c.addEventListener('click', _ => tab.classList.toggle('collapsed')))
 		iconContainer.onkeyup = e => {if (e.keyCode === 13) tab.classList.toggle('collapsed')}
+		title.tabIndex = 0;
+		// keydown, so the Enter that jumps here from the search box doesn't also toggle it on keyup
+		title.onkeydown = e => {if (e.key === 'Enter') tab.classList.toggle('collapsed')}
 	}
 
 	var wakeUpBtn = Object.assign(document.createElement('img'), {className:'wakeup-button', src: '../icons/sun.svg', tabIndex: 0});

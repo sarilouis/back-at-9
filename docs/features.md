@@ -239,14 +239,26 @@ Dates are compared as whole dates, so the groups and the wake-up labels ("Today 
 
 History entries are erased automatically after the **Remove tabs in Pillowtab history after** setting (1 month by default). The page says "Tabs in your Pillowtab history are removed N days after they wake up" with a link to that setting, or "kept until you remove them" when it's set to Never.
 
-**Search** (shown when there are at least two entries) starts at 3 characters and shows "Showing X out of Y items". All words must match. It looks in:
+**Search** (shown when there are at least two entries) filters as you type, from the first letter, after a short pause in typing, and shows "Showing X out of Y items". Each word can appear anywhere and in any order, so "pillowtab github" finds "GitHub - sarilouis/pillowtab". Every word has to be found in at least one of:
 
-- titles and addresses, including the tabs inside windows and selections;
-- state words: "recurring", "repeated", "interval", "every" (repeating); "start", "launch", "next time", "open" (startup); "snoozed", "sleeping", "asleep", "napping" (sleeping); "woke", "awake", "manually", "deleted", "removed", "history" (woken). A search matches when it's part of one of these lists, for example "sleep";
-- relative times of the wake, creation and modification times: "today", "tomorrow", "yesterday", "this week", "next week", "last week", "later";
-- the weekday, day number, month name and AM/PM of the wake, woken and creation dates (for example "friday", "december", "pm").
+- the title or address, including the tabs inside windows and selections (part of a word is enough);
+- these whole words:
+  - state: "snoozed", "sleeping", "asleep", "napping"; "recurring", "repeating", "repeat", "every"; "paused"; "startup", "start", "launch" (or "next startup"); "history", "woke", "awake", "manually", "deleted", "removed"; "window", "selection";
+  - relative dates of the wake, creation and modification times: "today", "tomorrow", "yesterday", "this week", "next week", "last week", "later";
+  - the weekday and month of the wake (or woken) and creation dates, for example "friday" or "december".
 
-"wake up all" and "clear history" act on the whole group, **including entries hidden by the current search**.
+Dates only count as whole words, so typing "fri" or "pm" searches titles and addresses only. Matching words are highlighted in the titles. In a window or selection where some tabs match, the entry opens and lists only those tabs.
+
+Search keys:
+
+| Key | Action |
+|---|---|
+| / or Ctrl+F | Jump to the search box (Ctrl+F only when the search box is shown; otherwise the browser's own find opens) |
+| Down / Up | From the search box, move through the results: entry titles, and the matching tabs inside windows. Up from the first result goes back to the search box. |
+| Enter | In the search box, go to the first result. On a result: open the page in a new tab without waking the entry, or expand or collapse a window. |
+| Escape | Clear the search and go back to the search box |
+
+"wake up all" and "clear history" act only on the entries the search shows.
 
 **Other details**: with no entries at all, the page shows first-run instructions (find and pin the toolbar icon). With entries but nothing matching, an animated alarm clock and "No tabs found :(". After an update, the nap room shows "Pillowtab has been updated to vX 🎉" with a changelog link, once. The page updates live when entries change, including a repeating entry's next wake-up time after it wakes.
 
@@ -406,11 +418,10 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 ### Likely bugs
 
 1. **Private windows and selections reopen in normal windows.** The private flag is saved, but `openWindow` and `openSelection` (`common.js:190-229`) don't use it.
-2. **Wake up all / clear history include entries hidden by search** (`nap_room.js:123-131`).
-3. **Monthly repeats are inconsistent for short months** (`common.js:517-525`): dates a month doesn't have are dropped, and only when none are left does it fall back to the month's last day. "31st" alone wakes on 30 April; "15th and 31st" wakes only on 15 April.
-4. **Importing the same file twice in a row does nothing**: the hidden file input (`settings.js:80`) isn't cleared after an import, so picking the same file again doesn't fire `change`.
-5. **A new private window gets an extra blank tab**: when a private tab wakes and no private window is open, `createWindow` (`common.js:122`) opens a window with its default new tab, then the snoozed tab is added beside it.
-6. **`openExtensionTab` from the background may use a private window** (`common.js:156`): from the service worker, "current window" can be a private window, so the nap room (from the shortcut or a notification click) may open there.
+2. **Monthly repeats are inconsistent for short months** (`common.js:517-525`): dates a month doesn't have are dropped, and only when none are left does it fall back to the month's last day. "31st" alone wakes on 30 April; "15th and 31st" wakes only on 15 April.
+3. **Importing the same file twice in a row does nothing**: the hidden file input (`settings.js:80`) isn't cleared after an import, so picking the same file again doesn't fire `change`.
+4. **A new private window gets an extra blank tab**: when a private tab wakes and no private window is open, `createWindow` (`common.js:122`) opens a window with its default new tab, then the snoozed tab is added beside it.
+5. **`openExtensionTab` from the background may use a private window** (`common.js:156`): from the service worker, "current window" can be a private window, so the nap room (from the shortcut or a notification click) may open there.
 
 ### Rough edges
 
