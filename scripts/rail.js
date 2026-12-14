@@ -128,7 +128,10 @@ function moveRailTarget(rail, target, label) {
 
 // Render into a container, sized to it
 function renderRail(container, opts = {}) {
-	var rail = buildRail(Object.assign({width: Math.max(container.clientWidth, 240)}, opts));
+	// clientWidth includes the padding; the rail sits inside it
+	var cs = getComputedStyle(container);
+	var inner = container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+	var rail = buildRail(Object.assign({width: Math.max(inner, 240)}, opts));
 	container.replaceChildren(rail);
 	return rail;
 }

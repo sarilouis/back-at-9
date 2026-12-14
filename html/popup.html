@@ -1,109 +1,128 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>back at 9</title>
 	<link rel="stylesheet" href="../styles/common.css" />
-	<link rel="stylesheet" href="../styles/checkbox.css" />
 	<link rel="stylesheet" href="../styles/popup.css" />
 	<link rel="stylesheet" href="../styles/flatpickr.css" />
 </head>
 <body>
-	<h3 class="center">Snooze What?</h3>
-	<div class="flex header">
-		<div id="targets" class="flex">
-			<div id="tab" class="target disabled"><span>This Tab</span></div>
-			<div id="window" class="target disabled"><span>Window</span></div>
-			<div id="selection" class="target disabled"><span>Selected</span></div>
-			<div id="group" class="target disabled"><span>Group</span></div>
+	<div class="pop">
+		<header class="pop-h">
+			<h1 id="what-title" class="q">Snooze what?</h1>
+			<div id="targets" class="seg" role="group" aria-label="What to snooze">
+				<button type="button" id="tab" class="target disabled" aria-pressed="false">This tab<span class="kbd sk">T</span></button>
+				<button type="button" id="window" class="target disabled" aria-pressed="false">Window<span class="kbd sk">W</span></button>
+				<button type="button" id="selection" class="target disabled" aria-pressed="false">Selected<span class="kbd sk">S</span></button>
+				<button type="button" id="group" class="target disabled hidden" aria-pressed="false">Group</button>
+			</div>
+		</header>
+
+		<div class="pop-strip" id="strip">
+			<div id="preview" class="chip tab-shape">
+				<img id="preview-favicon" src="../icons/unknown.svg" alt="">
+				<span id="preview-text">&nbsp;</span>
+			</div>
+			<div id="ghosts" class="ghosts" aria-hidden="true"></div>
 		</div>
-		<div id="preview" class="flex">
-			<img id="preview-favicon" src="../icons/unknown.svg"><div id="preview-text">¿ ?</div>
-		</div>
-	</div>
-	<h3 class="center">When?</h3>
-	<div class="section choices">
-		<div class="form-overlay">
-			<span class="overlay-close-btn">&times;</span>
-			<div class="repeat-container hidden">
-				<div class="repeat-section">
-					<div class="repeat-interval-picker flex">
-						<div data-type="weekly" class="repeat-interval active">Weekly</div>
-						<div data-type="monthly" class="repeat-interval">Monthly</div>
-					</div>
-					<div class="repeat-week-wrapper r-section"><div></div></div>
-					<div class="repeat-month-wrapper r-section hidden"><div id="monthly"></div></div>
+
+		<div class="pop-rail" id="pop-rail" aria-hidden="true"></div>
+		<p class="pop-note" id="pop-note" aria-live="polite"></p>
+
+		<div class="pop-q2"><h2 id="when-title">When?</h2><span class="hint">press 1–9, 0</span></div>
+
+		<div class="section choices">
+			<div class="form-overlay" role="dialog" aria-labelledby="overlay-title">
+				<div class="overlay-head">
+					<h3 id="overlay-title">Choose your own time</h3>
+					<button type="button" class="overlay-close-btn ibtn" aria-label="Close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
 				</div>
-				<div class="repeat-time-wrapper">
-					<div id="repeat-time"></div>
-					<div class="flex reset-container"><div class="reset-action">Reset</div></div>
-					<div class="quick-actions">
-						<h3 class="center">Quick Actions</h3>
-						<div class="flex">
-							<div class="action" data-value="morning">Morning</div>
-							<div class="action" data-value="now">Now</div>
-							<div class="action" data-value="evening">Evening</div>
+				<div class="repeat-container hidden">
+					<div class="repeat-section">
+						<div class="repeat-interval-picker seg">
+							<button type="button" data-type="weekly" class="repeat-interval active">Weekly</button>
+							<button type="button" data-type="monthly" class="repeat-interval">Monthly</button>
+						</div>
+						<div class="repeat-week-wrapper r-section"><div></div></div>
+						<div class="repeat-month-wrapper r-section hidden"><div id="monthly"></div></div>
+					</div>
+					<div class="repeat-time-wrapper">
+						<div id="repeat-time"></div>
+						<div class="quick-actions">
+							<div class="actions three">
+								<button type="button" class="action" data-value="morning">Morning</button>
+								<button type="button" class="action" data-value="now">Now</button>
+								<button type="button" class="action" data-value="evening">Evening</button>
+							</div>
+						</div>
+						<div class="reset-container"><button type="button" class="reset-action">Reset</button></div>
+						<div class="next">
+							<h4>First back</h4>
+							<div id="next-wakeup">–</div>
 						</div>
 					</div>
-					<h3>Next Wakeup</h3>
-					<div id="next-wakeup">-</div>
 				</div>
-			</div>
-			<div class="date-wrapper"><div id="date"></div></div>
-			<div class="time-wrapper">
-				<div id="time"></div>
-				<div class="flex reset-container"><div class="reset-action">Reset</div></div>
-				<div class="quick-actions">
-					<h3 class="center">Quick Actions</h3>
-					<div class="flex">
-						<div class="action" data-value="5">+5 mins</div>
-						<div class="action" data-value="60">+1 hour</div>
-						<div class="action" data-value="1440">+1 day</div>
+				<div class="date-wrapper"><div id="date"></div></div>
+				<div class="time-wrapper">
+					<div id="time"></div>
+					<div class="quick-actions">
+						<div class="actions">
+							<button type="button" class="action" data-value="5">+5 min</button>
+							<button type="button" class="action" data-value="60">+1 hr</button>
+							<button type="button" class="action" data-value="1440">+1 day</button>
+							<button type="button" class="action" data-value="-5">−5 min</button>
+							<button type="button" class="action" data-value="-60">−1 hr</button>
+							<button type="button" class="action" data-value="-1440">−1 day</button>
+						</div>
 					</div>
-					<div class="flex">
-						<div class="action" data-value="-5">-5 mins</div>
-						<div class="action" data-value="-60">-1 hour</div>
-						<div class="action" data-value="-1440">-1 day</div>
-					</div>
+					<div class="reset-container"><button type="button" class="reset-action">Reset to now</button></div>
 				</div>
 			</div>
 		</div>
-	</div>
-	<div class="section special-choices">
-		<div class="repeat-choice-overlay flex">
-			<div class="repeat-choice flex">
-				<label class="checkbox path popup-checkbox flex">
-					<input id="repeat" type="checkbox" tabindex="0">
-					<svg viewBox="0 0 21 21">
-						<path d="M5 10.75 8.5 14.25 19.4 2.3C18.83 1.43 18.03 1 17 1L4 1C2.35 1 1 2.35 1 4L1 17C1 18.65 2.35 20 4 20L17 20C18.65 20 20 18.65 20 17L20 7.99"></path>
-					</svg>
-					<span>Repeat ?</span>
-				</label>
-			</div>
+
+		<div class="section special-choices">
+			<label class="repeat-choice" title="Repeat (R)">
+				<i class="ic" style="--i:url(../icons/repeat.svg)"></i>
+				<span>Repeat</span>
+				<input id="repeat" type="checkbox" role="switch" tabindex="0">
+				<span class="sw-t" aria-hidden="true"></span>
+			</label>
 		</div>
-	</div>
-	<div class="footer flex">
-		<div class="flex">
-			<div class="center"><img id="icon" src="../icons/logo.svg"></div>
-			<div class="empty"><img src="../icons/transparent.png"></div>
-		</div>
-		<div>
-			<a><span tabindex="0" class="nap-room-btn" data-href="/html/nap-room.html">See Sleeping Tabs</span></a>
+
+		<footer class="footer">
+			<span class="glyph" aria-hidden="true"></span>
+			<button type="button" class="nap-room-btn" data-href="/html/nap-room.html">Snoozed tabs</button>
 			<span class="upcoming" data-today=""></span>
-		</div>
-		<div class="flex">
-			<div class="keyboard show" tabindex="0"><img src="../icons/keyboard.svg"></div>
-			<div class="shortcut-overlay"><div class="shortcuts"><div class="borders"></div><div class="keys"></div></div></div>
-			<div class="settings" tabindex="0" data-href="/html/settings.html" data-hover="Settings">
-				<img data-href="/html/settings.html" src="../icons/settings.svg">
+			<span class="sp"></span>
+			<button type="button" class="keyboard show ibtn" aria-label="Keyboard shortcuts" aria-describedby="shortcuts"><i class="ic" style="--i:url(../icons/keyboard.svg)"></i></button>
+			<button type="button" class="settings ibtn" data-href="/html/settings.html" aria-label="Settings" title="Settings"><i class="ic" style="--i:url(../icons/settings.svg)"></i></button>
+			<div class="shortcut-overlay" id="shortcuts" role="tooltip">
+				<div class="shortcuts">
+					<span><span class="kbd">1</span>–<span class="kbd">9</span> <span class="kbd">0</span></span><span>Pick an option</span>
+					<span><span class="kbd">Enter</span> <span class="kbd">Space</span></span><span>Snooze with it</span>
+					<span><span class="kbd">↑</span> <span class="kbd">↓</span></span><span>Morning, evening or current time</span>
+					<span><span class="kbd">C</span></span><span>Choose your own time</span>
+					<span><span class="kbd">R</span></span><span>Repeat</span>
+					<span><span class="kbd">T</span> <span class="kbd">W</span> <span class="kbd">S</span></span><span>This tab, window, selected</span>
+				</div>
 			</div>
+		</footer>
+
+		<div class="pop-done" id="pop-done" aria-live="assertive" hidden>
+			<div class="what"><span id="done-verb">Snoozed</span><div class="chip tab-shape"><img id="done-favicon" src="../icons/unknown.svg" alt=""><span id="done-title"></span></div></div>
+			<div class="lab">Back</div>
+			<div class="day" id="done-day"></div>
+			<div class="big tm" id="done-time"></div>
+			<div class="done-rail" id="done-rail"></div>
+			<div class="close"><span id="done-close">Closing this tab</span><span class="bar"><i></i></span></div>
 		</div>
 	</div>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/flatpickr.min.js"></script>
-	<script type="text/javascript" src="../scripts/gradient.min.js"></script>
 	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/rail.js"></script>
 	<script type="text/javascript" src="../scripts/popup.js"></script>
 </body>
 </html>

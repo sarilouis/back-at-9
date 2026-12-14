@@ -454,3 +454,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 		animation-iteration-count: 1 !important;
 	}
 }
+
+/* Favicons are drawn for light pages (Chrome's own fallback icon is dark grey): in dark mode they sit on a light pad */
+body.dark img[src*="/_favicon/"], body.dark img[src*="google.com/s2/favicons"], body.dark img[src$="/icons/unknown.svg"] {
+	background: #E6EAFF;
+	border-radius: 4px;
+	padding: 1px;
+}

@@ -4,9 +4,11 @@ Back at 9 doesn't collect or send any data about you or your tabs. There are no 
 
 Your snoozed tabs and settings are saved in your browser's local extension storage. They leave your device only if you export them to a file yourself.
 
+The fonts and icons are part of the extension. Back at 9's pages don't load anything from a font service or any other website, apart from the site icons below.
+
 ## Site icons
 
-Back at 9 shows each website's icon next to its snoozed tabs.
+Back at 9 shows each website's icon next to its snoozed tabs, in the popup, on the Snoozed tabs page and on the page shown when a window comes back.
 
 - **Chrome and Edge**: the icons come from the browser's own icon cache. Nothing leaves your device.
 - **Firefox**: extensions can't read Firefox's icon cache, so Back at 9 loads the icons from Google's favicon service (`www.google.com/s2/favicons`). This sends Google the domain name of the site (for example `example.com`), not the full address of the page. Because of this, Back at 9's Firefox listing declares that it shares "browsing activity", and Firefox shows this when you install it. Nothing else is shared, and nothing is sent to Back at 9's developer.
@@ -14,11 +16,11 @@ Back at 9 shows each website's icon next to its snoozed tabs.
 ## Permissions
 
 - **tabs**: to read the address and title of the tabs you snooze, close them, and reopen them later
-- **alarms**: to wake tabs up at the right time
+- **alarms**: to bring tabs back at the right time
 - **storage**: to save your snoozed tabs and settings
-- **notifications**: to tell you when a tab wakes up
+- **notifications**: to tell you when a tab is back
 - **contextMenus**: for the right-click snooze options
-- **idle**: to check for tabs that should have woken while your computer was asleep
+- **idle**: to check for tabs that should have come back while your computer was asleep
 - **favicon** (Chrome and Edge only): to show site icons from the browser's own icon cache
 - **offscreen** (Chrome and Edge only): to play the notification sound, which the extension's background can't do itself
 

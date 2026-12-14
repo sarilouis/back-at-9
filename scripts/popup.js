@@ -1,24 +1,25 @@
-var closeDelay = 1000, colorList = [], isInEditMode = false, isInDupeMode = false, debounce;
+var closeDelay = 1000, isInEditMode = false, isInDupeMode = false, debounce;
+// the popup's rail: the user's sleeping entries, and where the option under the pointer (or keyboard) lands
+var snoozedList = [], popRail = null, railTarget = null, previewIconUrl = '../icons/unknown.svg', previewIsGroup = false;
+var MODIFIED = ['weekend', 'monday', 'week', 'month'];
+var reducedMotion = _ => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 async function init() {
 	isInEditMode = getUrlParam('type') && getUrlParam('type') === 'edit';
 	isInDupeMode = getUrlParam('type') && getUrlParam('type') === 'clone';
-
+	document.body.classList.toggle('embedded', !!(isInEditMode || isInDupeMode));
 
 	await fetchHourFormat();
+	var tabs = await getSnoozedTabs();
+	snoozedList = sleeping(tabs && tabs.length ? tabs : []).filter(t => !t.paused && !(isInEditMode && t.id === getUrlParam('tabId')));
 	await buildChoices();
 	await buildCustomChoice();
 	await buildRepeatCustomChoice();
 
-	document.querySelectorAll('.nap-room-btn, .settings').forEach(btn => btn.addEventListener('click', el => {
-		openExtensionTab(el.target.dataset.href);
+	document.querySelectorAll('.nap-room-btn, .settings').forEach(btn => btn.addEventListener('click', _ => {
+		openExtensionTab(btn.dataset.href);
 		setTimeout(_ => window.close(), 100);
 	}));
-	document.querySelectorAll('.nap-room-btn, .settings').forEach(btn => btn.onkeyup = e => {
-		if (e.which === 13 || e.which === 32) {
-			openExtensionTab(btn.dataset.href);
-			setTimeout(_ => window.close(), 100);
-		}
-	});
 	if (getBrowser() === 'firefox') {
 		chrome.tabs.onActivated.addListener(_ => setTimeout(_ => window.close(), 50))
 		chrome.runtime.onMessage.addListener(msg => {if (msg.closePopup) window.close()});
@@ -26,15 +27,23 @@ async function init() {
 	if (getBrowser() === 'safari') sendMessage({wakeUp: true});
 
 	closeDelay = await getOptions('closeDelay');
-	var tabs = await getSnoozedTabs();
+	if (typeof closeDelay !== 'number') closeDelay = 1000;
 	if (!(isInEditMode || isInDupeMode) && tabs && tabs.length) {
-		var todayCount = sleeping(tabs).filter(t => dayjs(t.wakeUpTime).dayOfYear() === dayjs().dayOfYear() && dayjs(t.wakeUpTime).year() === dayjs().year()).length;
-		if (todayCount > 0) document.querySelector('.upcoming').setAttribute('data-today', todayCount);
+		var todayCount = today(sleeping(tabs)).filter(t => !t.startUp).length;
+		var upcoming = document.querySelector('.upcoming');
+		if (todayCount > 0) {
+			upcoming.setAttribute('data-today', todayCount);
+			upcoming.replaceChildren(Object.assign(document.createElement('b'), {textContent: todayCount}), ' back today');
+		}
 	}
 	document.getElementById('repeat').addEventListener('change', toggleRepeat);
 
 	document.addEventListener('keyup', e => {
 		var isOverlayOpen = document.querySelector('.form-overlay').classList.contains('show');
+		if (document.body.classList.contains('is-snoozing')) return;
+		// typing in the time picker's boxes isn't a shortcut
+		var inField = e.target && e.target.nodeName === 'INPUT' && e.target.type !== 'checkbox';
+		if (inField) return;
 		if (e.keyCode >= 49 && e.keyCode <= 58 && !isOverlayOpen) {
 			var choices = document.querySelectorAll('.choice');
 			var selectedChoice = choices && choices.length > 0 ? choices[e.keyCode - 48 - 1] : false;
@@ -57,59 +66,164 @@ async function init() {
 		}
 		if (e.keyCode === 67 && !isOverlayOpen) document.querySelector('.custom-choice').click();
 		if (e.keyCode === 67 && isOverlayOpen) document.querySelector('.overlay-close-btn').click();
+		if (e.keyCode === 27 && isOverlayOpen) document.querySelector('.overlay-close-btn').click();
 		if (e.keyCode === 84 && !isOverlayOpen) document.getElementById('tab').click();
 		if (e.keyCode === 87 && !isOverlayOpen) document.getElementById('window').click();
 		if (e.keyCode === 83 && !isOverlayOpen) document.getElementById('selection').click();
-		if (e.keyCode === 82) document.getElementById('repeat').click();
+		if (e.keyCode === 82 && e.target.id !== 'repeat') document.getElementById('repeat').click();
 		if ((isInEditMode || isInDupeMode) && parent && parent.closeModalOnOutsideClick) parent.closeModalOnOutsideClick(e);
 	});
-	['mouseover', 'focus'].forEach(e => document.querySelector('.keyboard').addEventListener(e, _ => document.body.classList.add('show-shortcuts')));
-	['mouseout', 'blur'].forEach(e => document.querySelector('.keyboard').addEventListener(e, _ => document.body.classList.remove('show-shortcuts')));
+	var kb = document.querySelector('.keyboard');
+	['mouseover', 'focus'].forEach(e => kb.addEventListener(e, _ => document.body.classList.add('show-shortcuts')));
+	['mouseout', 'blur'].forEach(e => kb.addEventListener(e, _ => document.body.classList.remove('show-shortcuts')));
 	if (isInEditMode || isInDupeMode) {
-		initEditMode(isInDupeMode);
+		await initEditMode(isInDupeMode);
 	} else {
 		await buildTargets();
 	}
 	if ((isInEditMode || isInDupeMode) && parent && parent.resizePopupIframe) parent.resizePopupIframe();
 }
+
 async function initEditMode(isDupe) {
-	document.querySelector('h3').innerText = isDupe ? 'Duplicate What?' : 'Edit What?'
+	document.getElementById('what-title').innerText = isDupe ? 'Snooze a copy' : 'Change when it comes back';
 	document.getElementById('targets').classList.add('hidden');
-	document.querySelectorAll('target').forEach(t => t.classList.remove('active'));
 	document.querySelector('.footer').classList.add('hidden');
 	var t = await getSnoozedTabs(getUrlParam('tabId'));
+	if (!t || !t.id) return buildPopupRail();
 	if (t.repeat) document.getElementById('repeat').click();
-	document.getElementById('preview-text').innerText = t.title;
-	document.getElementById('preview-favicon').src = t.tabs ? `../icons/choices/${t.selection ? 'selection' : 'window'}.svg` : (getUrlParam('noImg') ? '../icons/unknown.svg' : getFaviconUrl(t.url));
-	document.getElementById(t.tabs ? (t.selection ? 'selection' : 'window') : 'tab').classList.add('active');
+	var type = t.tabs ? (t.selection ? 'selection' : 'window') : 'tab';
+	setPreview(t.title, t.tabs ? `../icons/choices/${type}.svg` : (getUrlParam('noImg') ? '../icons/unknown.svg' : getFaviconUrl(t.url)), !!t.tabs);
+	document.getElementById(type).classList.add('active');
+	buildPopupRail();
 }
+
+/*	WORDS AND TIMES	*/
+
+// "9:00 am" or "21:00"
+var timeText = t => HOUR_FORMAT === 24 ? t.format('HH:mm') : t.format('h:mm a');
+// a mono time with a small am/pm: <span class="tm">9:00<i>am</i></span>
+function fillTime(el, t) {
+	if (!t || t === 'startup') return el.replaceChildren();
+	if (HOUR_FORMAT === 24) return el.replaceChildren(t.format('HH:mm'));
+	el.replaceChildren(t.format('h:mm'), Object.assign(document.createElement('i'), {textContent: t.format('a')}));
+}
+function dayText(t, long) {
+	var now = dayjs();
+	if (t.isSame(now, 'd')) return 'Today';
+	if (long && t.isSame(now.add(1, 'd'), 'd')) return 'Tomorrow';
+	return t.format(long ? 'dddd D MMM' : 'ddd D MMM') + (t.diff(now, 'M') >= 6 ? t.format(' YYYY') : '');
+}
+// the label on the rail's blue tab
+function railLabel(t) {
+	if (t === 'startup') return 'Next startup';
+	var now = dayjs();
+	if (t.isSame(now, 'd')) return timeText(t);
+	if (t.startOf('d').diff(now.startOf('d'), 'd') < 7) return t.format('ddd ') + timeText(t);
+	return t.format('D MMM, ') + timeText(t);
+}
+var timedEntries = _ => snoozedList.filter(s => !s.startUp && s.wakeUpTime);
+var sameMinute = t => timedEntries().filter(s => Math.abs(s.wakeUpTime - t.valueOf()) < 6e4).length;
+var sameDay = t => timedEntries().filter(s => dayjs(s.wakeUpTime).isSame(t, 'd')).length;
+// one line under the rail when the tab lands where others already wait
+function noteFor(t) {
+	var line = [];
+	if (!t) return line;
+	if (t === 'startup') {
+		var n = snoozedList.filter(s => s.startUp).length;
+		return n ? [`Opens the next time ${getBrowserName()} starts, with `, b(`${n} other${n > 1 ? 's' : ''}`)] : [`Opens the next time ${getBrowserName()} starts`];
+	}
+	var same = sameMinute(t), day = sameDay(t);
+	if (same) return ['Lands with ', b(`${same} other${same > 1 ? 's' : ''}`), ` at ${timeText(t)}`, day > same ? ` · ${day} that day` : ''];
+	if (day) return [`${day} other${day > 1 ? 's' : ''} back that day, none at ${timeText(t)}`];
+	return line;
+}
+var b = text => Object.assign(document.createElement('b'), {textContent: text});
+
+function fitSelect(select) {
+	var d = Object.assign(document.createElement('select'), {className: select.className});
+	d.style.cssText = 'visibility:hidden;position:fixed;width:auto';
+	d.append(Object.assign(document.createElement('option'), {textContent: select.options[select.selectedIndex].text}));
+	select.after(d);
+	select.style.width = `${Math.ceil(d.getBoundingClientRect().width)}px`;
+	d.remove();
+}
+
+/*	THE RAIL	*/
+
+function buildPopupRail() {
+	var container = document.getElementById('pop-rail');
+	popRail = renderRail(container, {tabs: snoozedList, target: dayjs().valueOf(), label: '', icon: previewIconUrl});
+	moveRailTarget(popRail, null, '');
+	if (railTarget) moveTarget(railTarget);
+}
+// t: a dayjs time, 'startup', or null to hide the blue tab
+function moveTarget(t) {
+	railTarget = t;
+	if (popRail) moveRailTarget(popRail, t && t !== 'startup' ? t.valueOf() : t, t ? railLabel(t) : '');
+	if (!document.body.classList.contains('unsnoozable')) document.getElementById('pop-note').replaceChildren(...noteFor(t));
+}
+
 async function toggleRepeat(e) {
 	if (document.querySelector('.repeat-choice.disabled')) return;
 	var repeat = e.target.checked;
+	document.body.classList.toggle('repeating', repeat);
 	var choices = await getChoices();
-	var config = await getOptions(['popup']);
-	Object.entries(choices).filter(([name, o]) => !o.hidden).forEach(async ([name, o]) => {
+	for (var [name, o] of Object.entries(choices).filter(([name, o]) => !o.hidden)) {
 		var c = document.getElementById(name);
-		if (!c) return;
-		c.classList.toggle('disabled', ((!repeat && !!o.disabled) || (repeat && !!o.repeatDisabled)));
-		c.classList.toggle('always-disabled', ((!repeat && !!o.disabled) || (repeat && !!o.repeatDisabled)));
-		if (['weekend', 'monday', 'week', 'month'].includes(name)) o.time = await getTimeWithModifier(name);
-		c.querySelector('.label .text').innerText = repeat ? o.repeatLabel : o.label;
-		if (name !== 'startup') {
-			c.querySelector('.date').innerText = repeat ? o.repeatTimeString : o.timeString;
-			if (!repeat) console.log(o.label, o.time);
-			c.querySelector('.time').innerText = repeat ? o.repeatTime : dayjs(o.time).format(`${getHourFormat(dayjs(o.time).minute() !== 0)}`);
-		}
-		if (['weekend', 'monday', 'week', 'month'].includes(name)) c.querySelector('select').dispatchEvent(new Event('change'));
-	});
+		if (!c) continue;
+		var off = (!repeat && !!o.disabled) || (repeat && !!o.repeatDisabled);
+		c.classList.toggle('disabled', off);
+		c.classList.toggle('always-disabled', off);
+		c.classList.toggle('passed', !repeat && !!o.disabled);
+		c.classList.toggle('no-repeat', repeat && !!o.repeatDisabled);
+		c.tabIndex = off ? -1 : 0;
+		c.querySelector('.label .text').innerText = sayLabel(repeat && o.repeatLabel ? o.repeatLabel : o.label, !!o.custom);
+		if (MODIFIED.includes(name)) o.time = await getTimeWithModifier(name);
+		c._o = o;
+		await updateChoiceTime(c, repeat);
+	}
 	var custom = document.getElementById('custom');
-	custom.querySelector('.label').innerText = repeat ? 'Choose a custom interval' : 'Choose your own time';
+	custom.querySelector('.label').innerText = repeat ? 'Choose a schedule' : 'Choose a time';
+	document.getElementById('overlay-title').innerText = repeat ? 'Repeat on your own schedule' : 'Choose your own time';
 	document.querySelector('.repeat-container').classList.toggle('hidden', !repeat);
+	var focused = document.querySelector('.choice.focused, .choice:focus');
+	if (focused && focused._time) moveTarget(focused._time);
 }
+
+// the day and time an option shows, and where it lands on the rail. With Repeat on, its first time back.
+async function updateChoiceTime(c, repeat = document.getElementById('repeat').checked) {
+	var o = c._o, name = c.id, date = c.querySelector('.date'), time = c.querySelector('.time'), cnt = c.querySelector('.cnt');
+	if (o.startUp) {
+		c._time = 'startup';
+		date.innerText = repeat ? 'Every startup' : 'Next startup';
+		return fillTime(time);
+	}
+	var t = MODIFIED.includes(name) ? await getTimeWithModifier(name) : dayjs(o.time);
+	if (repeat && !o.repeatDisabled) {
+		var next = await calculateNextSnoozeTime(repeatData(c, t));
+		t = next ? dayjs(next) : t;
+		date.innerText = dayText(t);
+		date.title = `First back ${dayText(t, true).replace(/^(Today|Tomorrow)$/, m => m.toLowerCase())}, ${timeText(t)}`;
+	} else if (repeat) {
+		date.innerText = 'Can’t repeat';
+		date.title = '';
+	} else {
+		date.innerText = dayText(t);
+		date.title = '';
+	}
+	c._time = t;
+	fillTime(time, t);
+	var n = !repeat && !c.classList.contains('disabled') ? sameMinute(t) : 0;
+	cnt.textContent = n || '';
+	cnt.title = n ? `${n} already back at this time` : '';
+	cnt.classList.toggle('hidden', !n);
+}
+
+/*	WHAT TO SNOOZE	*/
 
 async function buildTargets() {
 	var allTabs = await getTabsInWindow();
-	if (!allTabs || !allTabs.length) return;
+	if (!allTabs || allTabs.length === 0) return buildPopupRail();
 	if (allTabs.length === undefined) allTabs = [allTabs];
 
 	var activeTab = allTabs.find(at => at.active);
@@ -119,122 +233,158 @@ async function buildTargets() {
 	document.getElementById('tab').classList.toggle('disabled', !isActiveTabValid);
 	var isWindowValid = getBrowser() !== 'safari' && (validTabs.length > 1 || validTabs.length === 1 && !isActiveTabValid);
 	document.getElementById('window').classList.toggle('disabled', !isWindowValid);
-	var isSelectionValid = getBrowser() !== 'safari' && validTabs.length > 1 && activeTab.highlighted && validTabs.filter(t => t.highlighted).length > 1;
+	var isSelectionValid = getBrowser() !== 'safari' && validTabs.length > 1 && activeTab && activeTab.highlighted && validTabs.filter(t => t.highlighted).length > 1;
 	document.getElementById('selection').classList.toggle('disabled', !isSelectionValid);
 
-	document.querySelectorAll('.target').forEach(t => t.tabIndex = t.classList.contains('disabled') ? -1 : 0);
-	document.querySelectorAll('.target').forEach(t => t.addEventListener('keyup', e => { if (e.which === 13) t.click() }));
+	document.querySelectorAll('.target').forEach(t => {
+		t.tabIndex = t.classList.contains('disabled') ? -1 : 0;
+		t.setAttribute('aria-disabled', t.classList.contains('disabled'));
+	});
 
 	if (getBrowser() !== 'chrome' || true) document.getElementById('group').style.display = 'none';
 
 	if (isSelectionValid) {
-		document.getElementById('selection').classList.add('active');
+		setActiveTarget('selection');
 	} else if (isActiveTabValid) {
-		document.getElementById('tab').classList.add('active');
+		setActiveTarget('tab');
 	} else if (isWindowValid) {
-		document.getElementById('window').classList.add('active');
+		setActiveTarget('window');
 	} else {
-		document.querySelectorAll('.choice, .custom-choice, h3, .repeat-choice, #repeat').forEach(c => {c.classList.add('disabled');c.setAttribute('tabindex','-1')});
-		return document.getElementById('preview-text').innerText = `Can't snooze this tab`;
+		document.querySelectorAll('.choice, .custom-choice, .repeat-choice, #repeat').forEach(c => {c.classList.add('disabled');c.setAttribute('tabindex','-1')});
+		document.getElementById('repeat').disabled = true;
+		document.body.classList.add('unsnoozable');
+		setPreview(activeTab && activeTab.title || 'This page', activeTab && activeTab.favIconUrl || '../icons/unknown.svg', false, allTabs.filter(t => t !== activeTab));
+		document.getElementById('pop-note').innerText = 'This page can’t be snoozed. Browser pages like Settings stay open; try a normal website.';
+		return buildPopupRail();
 	}
-	await generatePreview(document.querySelector('.target.active').id)
+	await generatePreview(document.querySelector('.target.active').id, allTabs);
+	buildPopupRail();
 
 	document.querySelectorAll('.target').forEach(t => t.addEventListener('click', async e => {
 		if (t.classList.contains('disabled') || t.classList.contains('active')) return;
-		document.querySelectorAll('.target').forEach(s => s.classList.remove('active'));
-		t.classList.add('active');
-		document.getElementById('icon').classList.toggle('flipped');
+		setActiveTarget(t.id);
 		await generatePreview(t.id);
+		buildPopupRail();
+	}));
+}
+function setActiveTarget(id) {
+	document.querySelectorAll('.target').forEach(s => {
+		s.classList.toggle('active', s.id === id);
+		s.setAttribute('aria-pressed', s.id === id);
+	});
+}
+
+// the tab chip in the strip: title and icon; other tabs in the window sit beside it as small ghost tabs
+function setPreview(text, icon, isGroup, others = []) {
+	previewIconUrl = icon;
+	previewIsGroup = isGroup;
+	var chip = document.getElementById('preview');
+	chip.classList.toggle('group', !!isGroup);
+	chip.title = text;
+	document.getElementById('preview-text').innerText = text;
+	var img = document.getElementById('preview-favicon');
+	img.onerror = _ => {img.onerror = null; img.src = '../icons/unknown.svg'};
+	img.src = icon;
+	img.style.setProperty('--i', `url(${icon})`);
+	var ghosts = document.getElementById('ghosts');
+	ghosts.replaceChildren(...others.slice(0, 3).map(t => {
+		var g = Object.assign(document.createElement('span'), {className: 'ghosttab'});
+		var gi = Object.assign(document.createElement('img'), {alt: '', src: t.favIconUrl || (t.url ? getFaviconUrl(t.url) : '../icons/unknown.svg')});
+		gi.onerror = _ => {gi.onerror = null; gi.src = '../icons/unknown.svg'};
+		g.append(gi);
+		return g;
 	}));
 }
 
-async function generatePreview(type) {
-	var previewText = document.getElementById('preview-text');
-	var previewIcon = document.getElementById('preview-favicon');
-
-	var allTabs = await getTabsInWindow();
+async function generatePreview(type, allTabs) {
+	allTabs = allTabs || await getTabsInWindow();
 	if (!allTabs || !allTabs.length) return;
 	if (allTabs.length === undefined) allTabs = [allTabs];
-	
+	var validTabs = allTabs.filter(t => !isDefault(t) && isValid(t));
+
 	if (type === 'tab') {
-		var a = allTabs.find(at => at.active)
-		previewText.innerText = a.title;
-		previewIcon.onload = _ => {if (previewIcon && previewIcon.height === 16 && previewIcon.width === 16) previewIcon.src = '../icons/unknown.svg';}
-		previewIcon.src = a.favIconUrl ? a.favIconUrl : (getBrowser() === 'safari' ? getFaviconUrl(a.url) : '../icons/unknown.svg');
+		var a = allTabs.find(at => at.active);
+		var icon = a.favIconUrl ? a.favIconUrl : (getBrowser() === 'safari' || !a.url ? (a.url ? getFaviconUrl(a.url) : '../icons/unknown.svg') : getFaviconUrl(a.url));
+		setPreview(a.title || getBetterUrl(a.url), icon, false, allTabs.filter(t => t !== a));
 	} else if (type === 'window') {
-		var validTabs = allTabs.filter(t => !isDefault(t) && isValid(t));
-		previewText.innerText = `${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`;
-		previewIcon.src = `../icons/choices/window.svg`;
+		setPreview(`${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`, '../icons/choices/window.svg', true, []);
 	} else if (type === 'selection') {
-		var validTabs = allTabs.filter(t => !isDefault(t) && isValid(t) && t.highlighted);
-		previewText.innerText = `${validTabs.length} selected tabs from ${getSiteCountLabel(validTabs)}`;
-		previewIcon.src = `../icons/choices/selection.svg`;
+		var selected = validTabs.filter(t => t.highlighted);
+		setPreview(`${selected.length} selected tabs from ${getSiteCountLabel(selected)}`, '../icons/choices/selection.svg', true, allTabs.filter(t => !t.highlighted));
 	} else {
-		previewText.innerText = `Can't snooze this tab`;
+		setPreview('This page can’t be snoozed', '../icons/unknown.svg', false);
 	}
 }
+
+/*	WHEN	*/
 
 async function buildChoices() {
 	var choices = Object.fromEntries(Object.entries(await getChoices()).filter(([name, o]) => !o.hidden));
 	var config = await getOptions(['popup']);
-	colorList = gradientSteps('#F3B845', '#DF4E76', Math.ceil(Object.keys(choices).length / 2) + 1);
-	document.querySelector('.section.choices').append(...(Object.entries(choices).map(([name, o], i) => {
-		var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/${o.icon || name}.svg`});
-		
-		var selectWrapper = '' 
-		if (['weekend', 'monday', 'week', 'month'].includes(name)) {
+	var els = Object.entries(choices).map(([name, o], i) => {
+		var key = Object.assign(document.createElement('span'), {className: 'k', textContent: o.key !== undefined ? o.key : (i + 1) % 10});
+		var icon = Object.assign(document.createElement('i'), {className: 'ic'});
+		icon.style.setProperty('--i', `url(../icons/choices/${o.icon || name}.svg)`);
+
+		var selectWrapper = '';
+		if (MODIFIED.includes(name)) {
 			var s = config.popup && config.popup[name] ? config.popup[name] : 'morning';
 			var morning = Object.assign(document.createElement('option'), {value: 'morning', innerText: 'Morning', selected: s === 'morning'});
 			var evening = Object.assign(document.createElement('option'), {value: 'evening', innerText: 'Evening', selected: s === 'evening'});
-			var now = Object.assign(document.createElement('option'), {value: 'now', innerText: 'Current Time', selected: s === 'now'});
+			var now = Object.assign(document.createElement('option'), {value: 'now', innerText: 'Current time', selected: s === 'now'});
 
-			var select = document.createElement('select');
+			var select = Object.assign(document.createElement('select'), {className: 'mod'});
 			select.tabIndex = -1;
+			select.setAttribute('aria-label', 'Time of day');
 			select.addEventListener('change', async e => {
 				await savePopupOptions();
-				// change time
-				var t = await getTimeWithModifier(name);
-				document.querySelector(`#${name} .time`).innerText = t.format(getHourFormat(t.minute() !== 0));
-				// resize dropdown
-				var d = Object.assign(document.createElement('select'), {style: {visibility: 'hidden', position: 'fixed'}});
-				var o = Object.assign(document.createElement('option'), {innerText: e.target.options[e.target.selectedIndex].text});
-				d.append(o);
-				e.target.after(d);
-				e.target.style.width = `${d.getBoundingClientRect().width}px`;
-				d.remove();
+				await updateChoiceTime(c);
+				if (document.activeElement === c || c.classList.contains('focused')) moveTarget(c._time);
 			});
 			select.append(morning, evening, now);
-			selectWrapper = wrapInDiv({classList: 'select-wrapper'}, select);
+			// browsers without field-sizing: fit the drop-down to the option shown
+			if (!(window.CSS && CSS.supports('field-sizing', 'content'))) select.addEventListener('change', _ => fitSelect(select));
+			selectWrapper = Object.assign(document.createElement('span'), {className: 'select-wrapper'});
+			selectWrapper.append(select);
 		}
 
-		var label = wrapInDiv({classList: 'label'}, wrapInDiv({className: 'text', innerText: o.label}), selectWrapper);
-		var date = wrapInDiv({classList: 'date', innerText: o.timeString});
-		var time = wrapInDiv({classList: 'time', innerText: dayjs(o.time).format(getHourFormat(dayjs(o.time).minute() !== 0))});
+		var label = Object.assign(document.createElement('span'), {className: 'label'});
+		label.append(Object.assign(document.createElement('span'), {className: 'text', innerText: sayLabel(o.label, !!o.custom)}), selectWrapper);
+		var date = Object.assign(document.createElement('span'), {className: 'date'});
+		var cnt = Object.assign(document.createElement('span'), {className: 'cnt hidden'});
+		var time = Object.assign(document.createElement('span'), {className: 'time tm'});
 
-		var c = wrapInDiv({
-			id: name,
-			classList: `choice ${o.disabled ? 'disabled always-disabled' : ''}`,
-			style: `--bg:${colorList[Math.floor(i / 2)]}`,
-			tabIndex: o.disabled ? -1 : 0,
-		}, wrapInDiv('', icon, label), o.startUp ? wrapInDiv() : wrapInDiv('', date, time));
+		var c = document.createElement('div');
+		Object.assign(c, {id: name, className: `choice ${o.disabled ? 'disabled always-disabled passed' : ''}`, tabIndex: o.disabled ? -1 : 0});
+		c.setAttribute('role', 'button');
+		c.append(key, icon, label, wrapInDiv('when', cnt, date), time);
+		c._o = o;
 		c.setAttribute('data-repeat-id', o.repeat_id);
 		// a custom day-and-time option repeats on its own weekday
 		if (o.weekday !== undefined) c.setAttribute('data-weekday', o.weekday);
-		c.addEventListener('mouseover', _ => c.classList.add('focused'))
+		c.addEventListener('mouseover', _ => {
+			if (c.classList.contains('focused')) return;
+			c.classList.add('focused');
+			if (!c.classList.contains('disabled')) moveTarget(c._time);
+		});
 		c.addEventListener('mouseout', _ => c.classList.remove('focused'));
-		if (['weekend', 'monday', 'week', 'month'].includes(name)) c.addEventListener('keydown', e => {
+		c.addEventListener('focus', _ => moveTarget(c._time));
+		if (MODIFIED.includes(name)) c.addEventListener('keydown', e => {
 			if (!e || e.which !== 38 && e.which !== 40) return;
+			e.preventDefault();
 			var options = select.querySelectorAll('option');
 			var current = Array.from(options).findIndex(o => o.selected);
 			if (e.which === 38 && current > 0) options[current - 1].selected = true;
 			if (e.which === 40 && current < options.length - 1) options[current + 1].selected = true;
 			select.dispatchEvent(new Event('change'));
 		})
-		c.onclick = e => {if (!['OPTION', 'SELECT'].includes(e.target.nodeName)) snooze(o.startUp ? 'startup' : o.time, c)}
-		c.onkeyup = e => {if (e.which === 13 || e.which === 32) snooze(o.startUp ? 'startup' : o.time, c)}
+		c.onclick = e => {if (!['OPTION', 'SELECT'].includes(e.target.nodeName) && !c.classList.contains('disabled')) snooze(o.startUp ? 'startup' : o.time, c)}
+		c.onkeyup = e => {if ((e.which === 13 || e.which === 32) && !c.classList.contains('disabled')) snooze(o.startUp ? 'startup' : o.time, c)}
 		return c
-	})));
-	document.querySelectorAll('.section.choices .choice select').forEach(s => s.dispatchEvent(new Event('change')));
+	});
+	document.querySelector('.section.choices').append(...els);
+	if (!(window.CSS && CSS.supports('field-sizing', 'content'))) document.querySelectorAll('.choice select.mod').forEach(fitSelect);
+	for (var c of els) await updateChoiceTime(c, false);
 }
 
 async function buildRepeatCustomChoice() {
@@ -258,30 +408,38 @@ async function buildRepeatCustomChoice() {
 	var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 	var firstDayOfWeek = await getOptions('weekStart') || 0;
 	var config = await getOptions(['morning', 'evening']);
+	config = upgradeSettings(config) || {};
+	config.morning = config.morning || DEFAULT_OPTIONS.morning;
+	config.evening = config.evening || DEFAULT_OPTIONS.evening;
 	dayNames.slice(firstDayOfWeek).concat(dayNames.slice(0, firstDayOfWeek)).forEach(day => {
-		var span = Object.assign(document.createElement('span'), {innerText: day});
+		var span = Object.assign(document.createElement('span'), {innerText: day, tabIndex: 0});
 		span.setAttribute('data-value', dayNames.indexOf(day));
-		span.addEventListener('click', _ => {
-			span.classList.toggle('active')
+		span.setAttribute('role', 'checkbox');
+		span.setAttribute('aria-checked', 'false');
+		var toggle = _ => {
+			span.classList.toggle('active');
+			span.setAttribute('aria-checked', span.classList.contains('active'));
 			validate();
-		});
+		}
+		span.addEventListener('click', toggle);
+		span.addEventListener('keydown', e => {if (e.which === 13 || e.which === 32) {e.preventDefault(); toggle()}});
 		document.querySelector('.repeat-week-wrapper div').append(wrapInDiv({className: 'day-choice'}, span));
 	});
 
 	var reset = _ => {
 		date.setDate([]);
 		time.setDate(dayjs().format('HH:mm'));
-		document.querySelectorAll('.day-choice span.active').forEach(s => s.classList.remove('active'));
+		document.querySelectorAll('.day-choice span.active').forEach(s => {s.classList.remove('active'); s.setAttribute('aria-checked', 'false')});
 		validate();
 	}
 
 	var validate = async _ => {
 		await new Promise(r => setTimeout(r, 50));
 		var isValid = false, isWeekly = document.querySelector('.repeat-interval.active').getAttribute('data-type') === 'weekly';
-		document.querySelector('.date-display').innerText = `Select ${isWeekly ? 'days' : 'dates'}`;
-		document.querySelector('.time-display').innerText = dayjs(time.selectedDates).format(getHourFormat(true));
+		document.querySelector('.date-display').innerText = `Pick ${isWeekly ? 'days' : 'dates'}`;
+		fillTime(document.querySelector('.time-display'), dayjs(time.selectedDates));
 		document.querySelector('.submit-btn').classList.toggle('disabled', true);
-		document.getElementById('next-wakeup').innerText = '-';
+		document.getElementById('next-wakeup').innerText = '–';
 		if (isWeekly) {
 			var days = Array.from(document.querySelectorAll('.day-choice span.active')).map(s => parseInt(s.getAttribute('data-value')));
 			if (days.length) {
@@ -291,7 +449,7 @@ async function buildRepeatCustomChoice() {
 		} else if (date.selectedDates.length) {
 			var dates = date.selectedDates, isValid = true;
 			document.querySelector('.date-display').innerText = dates.length === 1 ? `${dates.map(d => getOrdinal(dayjs(d).format('D'))).join(', ')} of every month` : `${dates.length} days every month`;
-		} 
+		}
 		document.querySelectorAll('.repeat-time-wrapper .action').forEach(a => {
 			var action = a.getAttribute('data-value'), actionValue = dayjs();
 			if (action == 'morning') actionValue = dayjs().startOf('d').hour(config.morning[0]).minute(config.morning[1]);
@@ -306,7 +464,11 @@ async function buildRepeatCustomChoice() {
 				data.monthly = document.getElementById('monthly')._flatpickr.selectedDates.map(d => dayjs(d).date()).sort(desc);
 			}
 			var wakeUpTime = await calculateNextSnoozeTime(data);
-			document.getElementById('next-wakeup').innerText = formatSnoozedUntil({wakeUpTime});
+			if (wakeUpTime) {
+				var w = dayjs(wakeUpTime);
+				document.getElementById('next-wakeup').innerText = `${dayText(w)}, ${timeText(w)}`;
+				if (document.querySelector('.form-overlay.show')) moveTarget(w);
+			}
 			document.querySelector('.submit-btn').classList.toggle('disabled', false);
 		}
 	}
@@ -331,14 +493,16 @@ async function buildRepeatCustomChoice() {
 
 	document.getElementById('repeat').addEventListener('change', e => {if (e.target.checked) validate()});
 	document.querySelectorAll('.repeat-interval').forEach(ri => ri.addEventListener('click', e => {
-		if (e.target.classList.contains('active')) return;
+		var btn = e.currentTarget;
+		if (btn.classList.contains('active')) return;
 
-		document.querySelectorAll('.repeat-interval').forEach(rs => rs.classList.remove('active'));
-		e.target.classList.add('active');
+		document.querySelectorAll('.repeat-interval').forEach(rs => {rs.classList.remove('active'); rs.setAttribute('aria-pressed', 'false')});
+		btn.classList.add('active');
+		btn.setAttribute('aria-pressed', 'true');
 
 		document.querySelectorAll('.repeat-section > div.r-section').forEach(rdw => rdw.classList.add('hidden'));
-		if (e.target.getAttribute('data-type') == 'weekly') document.querySelector('.repeat-week-wrapper').classList.remove('hidden');
-		if (e.target.getAttribute('data-type') == 'monthly') {
+		if (btn.getAttribute('data-type') == 'weekly') document.querySelector('.repeat-week-wrapper').classList.remove('hidden');
+		if (btn.getAttribute('data-type') == 'monthly') {
 			document.querySelector('.repeat-month-wrapper').classList.remove('hidden');
 			var m = document.querySelector('.repeat-month-wrapper'), days = Array.from(m.querySelectorAll('.dayContainer .f-day:not(.f-disabled):not(.nextMonthDay)'));
 			var bounds = days.map(d => d.getBoundingClientRect()).map((b, i) => ({index: i, left: b.left, right: b.right, top: b.top, bottom: b.bottom}));
@@ -358,6 +522,7 @@ async function buildRepeatCustomChoice() {
 		}
 		validate();
 	}));
+	document.querySelector('.repeat-interval.active').setAttribute('aria-pressed', 'true');
 }
 
 async function buildCustomChoice() {
@@ -377,7 +542,6 @@ async function buildCustomChoice() {
 		onChange: validate,
 		onValueUpdate: validate
 	});
-	
 
 	var getDateTime = _ => {
 		return dayjs(dayjs(date.selectedDates).format('YYYY-MM-DD') + dayjs(time.selectedDates).format('HH:mm'))
@@ -397,55 +561,71 @@ async function buildCustomChoice() {
 		});
 		if (getDateTime() < now) reset()
 		time.set('minTime', getDateTime().isSame(now, 'd') ? now.format('HH:mm') : null);
-		document.querySelector('.date-display').innerText = dayjs(date.selectedDates).format('ddd, D MMM');
-		document.querySelector('.time-display').innerText = dayjs(time.selectedDates).format(getHourFormat(true));
+		if (document.getElementById('repeat').checked) return getDateTime() > now;
+		document.querySelector('.date-display').innerText = dayText(dayjs(date.selectedDates));
+		fillTime(document.querySelector('.time-display'), dayjs(time.selectedDates));
 		document.querySelector('.submit-btn').classList.toggle('disabled', getDateTime() <= now);
+		if (document.querySelector('.form-overlay.show')) moveTarget(getDateTime());
 		return getDateTime() > now;
 	}
 
-	var submitButton = wrapInDiv({
-		classList: 'submit-btn disabled',
-		innerText: 'snooze',
-		onclick: e => {
-			if (e.target.classList.contains('disabled') || !validate()) return;
+	var submitButton = Object.assign(document.createElement('button'), {
+		type: 'button',
+		className: 'submit-btn btn primary disabled',
+		innerText: 'Snooze',
+		onclick: async e => {
+			e.stopPropagation();
+			if (e.currentTarget.classList.contains('disabled')) return;
+			if (!document.getElementById('repeat').checked && !(await validate())) return;
 			snooze(getDateTime(), customChoice)
 		}
 	});
 
-	var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/custom.svg`})
-	var label = wrapInDiv({classList: 'label', innerText: 'Choose your own time'})
+	var open = _ => {
+		if (customChoice.classList.contains('disabled') || customChoice.classList.contains('focused')) return;
+		customChoice.classList.add('focused');
+		document.body.classList.add('custom-open');
+		document.querySelectorAll('.choice').forEach(c => {c.classList.add('disabled');c.setAttribute('tabindex','-1')});
+		document.querySelector('.form-overlay').classList.add('show');
+		document.querySelector('.keyboard').classList.remove('show');
+		validate();
+		document.getElementById('repeat').checked ? document.querySelector('.repeat-interval.active').focus() : document.querySelector('.date-wrapper .f-day.selected, .date-wrapper .f-day.today') && document.querySelector('.date-wrapper .f-day.selected, .date-wrapper .f-day.today').focus();
+	}
+	var icon = Object.assign(document.createElement('i'), {className: 'ic'});
+	icon.style.setProperty('--i', 'url(../icons/choices/custom.svg)');
+	var label = Object.assign(document.createElement('span'), {className: 'label', innerText: 'Choose a time'});
+	var kbd = Object.assign(document.createElement('span'), {className: 'kbd', textContent: 'C'});
+	var display = wrapInDiv('display', Object.assign(document.createElement('span'), {className: 'date-display'}), Object.assign(document.createElement('span'), {className: 'time-display tm'}));
 	var customChoice = wrapInDiv({
 		id: 'custom',
 		classList: 'custom-choice',
-		style: `--bg: ${colorList[colorList.length - 1]}`,
 		tabIndex: 0,
-		onclick: _ => {
-			customChoice.classList.add('focused');
-			document.querySelectorAll('.choice').forEach(c => {c.classList.add('disabled');c.setAttribute('tabindex','-1')});
-			document.querySelector('.popup-checkbox input').setAttribute('tabindex', '-1');
-			document.querySelector('.form-overlay').classList.add('show');
-			document.querySelector('.keyboard').classList.remove('show');
-		},
+		onclick: open,
 		onkeydown: e => {
-			if (!e || e.which !== 13 && e.which !== 32) return;
-			customChoice.classList.add('focused');
-			document.querySelectorAll('.choice').forEach(c => {c.classList.add('disabled');c.setAttribute('tabindex','-1')});
-			document.querySelector('.form-overlay').classList.add('show');
-			document.querySelector('.keyboard').classList.remove('show');
+			if (!e || e.target !== customChoice || e.which !== 13 && e.which !== 32) return;
+			e.preventDefault();
+			open();
 		}
-	}, wrapInDiv('', icon, label), wrapInDiv('custom-info', wrapInDiv('display', wrapInDiv('date-display'), wrapInDiv('time-display')), submitButton));
+	}, icon, label, kbd, wrapInDiv('custom-info', display, submitButton));
+	customChoice.setAttribute('role', 'button');
 	document.querySelector('.section.special-choices').prepend(customChoice);
 	customChoice.setAttribute('data-repeat-id', 'custom');
 	customChoice.addEventListener('mouseover', _ => customChoice.classList.add('really-focused'))
 	customChoice.addEventListener('mouseout', _ => customChoice.classList.remove('really-focused'))
 
 	// attach listeners
-	document.querySelector('.overlay-close-btn').addEventListener('click', _ => {
+	document.querySelector('.overlay-close-btn').addEventListener('click', e => {
+		e.stopPropagation();
 		customChoice.classList.remove('focused');
-		document.querySelectorAll('.choice').forEach(c => {c.classList.remove('disabled');c.setAttribute('tabindex','0')});
-		document.querySelector('.popup-checkbox input').setAttribute('tabindex', '0');
+		document.body.classList.remove('custom-open');
+		document.querySelectorAll('.choice').forEach(c => {
+			var off = c.classList.contains('always-disabled');
+			c.classList.toggle('disabled', off);
+			c.setAttribute('tabindex', off ? '-1' : '0');
+		});
 		document.querySelector('.form-overlay').classList.remove('show');
 		document.querySelector('.keyboard').classList.add('show');
+		customChoice.focus();
 	})
 	document.querySelectorAll('.time-wrapper .action').forEach(action => action.addEventListener('click', _ => {
 		if (action.classList.contains('disabled')) return;
@@ -461,10 +641,11 @@ async function buildCustomChoice() {
 		validate();
 	}));
 	if (document.querySelector('.time-wrapper .f-am-pm')) document.querySelector('.time-wrapper .f-am-pm').addEventListener('click', validate);
-	
+
 	document.querySelector('.time-wrapper .reset-action').addEventListener('click', _ => {reset();validate()});
 
 	document.querySelector('.date-wrapper .f-days').addEventListener('click', e => {if (e.target.classList.contains('f-day')) validate()});
+	document.querySelector('.date-wrapper .f-days').addEventListener('keyup', e => {if (e.which === 13 && e.target.classList.contains('f-day')) validate()});
 	document.querySelectorAll('.time-wrapper input').forEach(i => {
 		i.addEventListener('blur', validate);
 		i.addEventListener('increment', validate);
@@ -475,47 +656,58 @@ async function buildCustomChoice() {
 	validate();
 }
 
+/*	SNOOZING	*/
+
 async function modify(time, choice) {
 	if (parent && parent.deleteTabFromDiv) parent.deleteTabFromDiv(getUrlParam('tabId'));
 	var response = await editSnoozed(getUrlParam('tabId'), time, isInDupeMode);
 	if (!response.edited && !response.duped) return;
-	await displayPreviewAnimation(choice, time.format ? time.format('.HHmm') : '', response.duped ? 'Welcome to the clone zone' : 'Going back to sleep');
+	await displayPreviewAnimation(choice, time, response.duped ? 'Copied' : 'Moved');
 	if (parent && parent.closePopupModal) setTimeout(_ => parent.closePopupModal(), closeDelay);
 }
 
+// what a repeating snooze is saved as, for an option and its time
+function repeatData(choice, time) {
+	var data = {type: choice.getAttribute('data-repeat-id')};
+	data.time = data.type === 'startup' ? [0, 0] : [time.hour(), time.minute()];
+	if (data.type === 'daily') data.time = [dayjs().hour(), dayjs().minute()];
+	if (data.type === 'weekends') data.weekly = [6];
+	if (data.type === 'mondays') data.weekly = [1];
+	if (data.type === 'weekly') data.weekly = [choice.hasAttribute('data-weekday') ? parseInt(choice.getAttribute('data-weekday')) : dayjs().day()];
+	if (data.type === 'monthly') data.monthly = [dayjs().date()];
+	if (data.type === 'custom') {
+		var pickr = dayjs(document.getElementById('repeat-time')._flatpickr.selectedDates);
+		data.time = [pickr.hour(), pickr.minute()];
+		if (document.querySelector('.repeat-interval.active').getAttribute('data-type') === 'weekly') {
+			data.weekly = Array.from(document.querySelectorAll('.day-choice span.active')).map(d => parseInt(d.getAttribute('data-value'))).sort(desc);
+		}
+		if (document.querySelector('.repeat-interval.active').getAttribute('data-type') === 'monthly') {
+			data.monthly = document.getElementById('monthly')._flatpickr.selectedDates.map(d => dayjs(d).date()).sort(desc);
+		}
+	}
+	return data;
+}
+
 async function snooze(time, choice) {
-	time = ['weekend', 'monday', 'week', 'month'].includes(choice.id) ? await getTimeWithModifier(choice.id) : time;
+	if (document.body.classList.contains('is-snoozing')) return;
+	time = MODIFIED.includes(choice.id) ? await getTimeWithModifier(choice.id) : time;
 	var response, target = document.querySelector('.target.active');
-	if (!['tab', 'window', 'selection', 'group'].includes(target.id)) return;
+	if (!target || !['tab', 'window', 'selection', 'group'].includes(target.id)) return;
 
 	if (document.getElementById('repeat').checked) {
-		var t, data = {type: choice.getAttribute('data-repeat-id')}
-		data.time = data.type === 'startup' ? [0, 0] : [time.hour(), time.minute()];
-		if (data.type === 'daily') data.time = [dayjs().hour(), dayjs().minute()];
-		if (data.type === 'weekends') data.weekly = [6];
-		if (data.type === 'mondays') data.weekly = [1];
-		if (data.type === 'weekly') data.weekly = [choice.hasAttribute('data-weekday') ? parseInt(choice.getAttribute('data-weekday')) : dayjs().day()];
-		if (data.type === 'monthly') data.monthly = [dayjs().date()];
-		if (data.type === 'custom') {
-			var pickr = dayjs(document.getElementById('repeat-time')._flatpickr.selectedDates);
-			data.time = [pickr.hour(), pickr.minute()];
-			console.log(data, document.querySelector('.repeat-interval.active').getAttribute('data-type'));
-			if (document.querySelector('.repeat-interval.active').getAttribute('data-type') === 'weekly') {
-				data.weekly = Array.from(document.querySelectorAll('.day-choice span.active')).map(d => parseInt(d.getAttribute('data-value'))).sort(desc);
-			}
-			if (document.querySelector('.repeat-interval.active').getAttribute('data-type') === 'monthly') {
-				data.monthly = document.getElementById('monthly')._flatpickr.selectedDates.map(d => dayjs(d).date()).sort(desc);
-			}
-		}
+		var data = repeatData(choice, time);
+		var next = await calculateNextSnoozeTime(data);
+		var shown = data.type === 'startup' ? 'startup' : (next ? dayjs(next) : time);
 		if ((isInEditMode || isInDupeMode) && getUrlParam('tabId')) {
 			if (parent && parent.deleteTabFromDiv) parent.deleteTabFromDiv(getUrlParam('tabId'));
 			response = await editRecurringSnoozed(getUrlParam('tabId'), data, isInDupeMode);
 			if (!response.edited && !response.duped) return;
-			await displayPreviewAnimation(choice, time.format ? time.format('.HHmm') : '', response.duped ? 'Duplicating...' : 'Going back to sleep');
+			await displayPreviewAnimation(choice, shown, response.duped ? 'Copied' : 'Moved', repeatLabelFor(choice));
 			if (parent && parent.closePopupModal) setTimeout(_ => parent.closePopupModal(), closeDelay);
-		} else {
-			response = await snoozeRecurring(target.id, data);
+			return;
 		}
+		response = await snoozeRecurring(target.id, data);
+		time = shown;
 	} else if ((isInEditMode || isInDupeMode) && getUrlParam('tabId')) {
 		return modify(time, choice);
 	} else if (target.id === 'tab') {
@@ -527,31 +719,85 @@ async function snooze(time, choice) {
 	}
 	if (!response || (!response.tabId && !response.windowId)) return;
 	await sendMessage(Object.assign(response, {close: true, delay: closeDelay}));
-	await displayPreviewAnimation(choice, time.format ? time.format('.HHmm') : '', `Snoozing ${target.id}`)
+	var closing = response.windowId ? 'Closing this window' : Array.isArray(response.tabId) && response.tabId.length > 1 ? `Closing ${response.tabId.length} tabs` : 'Closing this tab';
+	await displayPreviewAnimation(choice, time, 'Snoozed', document.getElementById('repeat').checked ? repeatLabelFor(choice) : '', closing);
+}
+var repeatLabelFor = choice => choice.id === 'custom' ? document.querySelector('.custom-choice .date-display').innerText : choice.querySelector('.label .text').innerText;
+
+// The moment after choosing: the tab and when it's back, while the tab lifts off the strip, travels along the rail and lands.
+async function displayPreviewAnimation(choice, time, verb = 'Snoozed', repeatText = '', closing = '') {
+	document.body.style.pointerEvents = 'none';
+	document.body.classList.add('is-snoozing');
+	choice.classList.add('focused');
+	var when = time === 'startup' || !time ? 'startup' : dayjs(time);
+	var delay = Math.max(closeDelay || 0, 1);
+
+	document.getElementById('done-verb').innerText = verb;
+	document.getElementById('done-title').innerText = document.getElementById('preview-text').innerText;
+	var doneChip = document.querySelector('.pop-done .chip');
+	doneChip.classList.toggle('group', previewIsGroup);
+	var doneIcon = document.getElementById('done-favicon');
+	doneIcon.onerror = _ => {doneIcon.onerror = null; doneIcon.src = '../icons/unknown.svg'};
+	doneIcon.src = previewIconUrl;
+	doneIcon.style.setProperty('--i', `url(${previewIconUrl})`);
+	document.getElementById('done-day').innerText = repeatText ? repeatText : when === 'startup' ? `Next time ${getBrowserName()} starts` : dayText(when, true);
+	var big = document.getElementById('done-time');
+	fillTime(big, when);
+	big.classList.toggle('hidden', when === 'startup');
+	if (repeatText && when !== 'startup') document.getElementById('done-day').innerText += `, first ${dayText(when).replace(/^Today$/, 'today')}`;
+	document.getElementById('done-close').innerText = isInEditMode || isInDupeMode ? 'Back to your snoozed tabs' : closing || 'Closing this tab';
+
+	var done = document.getElementById('pop-done');
+	done.hidden = false;
+	var rail = renderRail(document.getElementById('done-rail'), {tabs: snoozedList, target: when === 'startup' ? 'startup' : when.valueOf(), label: railLabel(when), icon: previewIconUrl, compact: false});
+	done.animate([{opacity: 0}, {opacity: 1}], {duration: Math.min(200, delay / 3), easing: 'ease-out', fill: 'both'});
+	document.querySelector('.pop-done .bar i').animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: delay, easing: 'linear', fill: 'both'});
+
+	var tg = rail.querySelector('.rail-target');
+	if (reducedMotion() || delay < 400 || !tg || !tg.animate) return;
+
+	// lift -> travel along the rail -> land with a small squish
+	var box = done.getBoundingClientRect(), from = doneIcon.getBoundingClientRect(), railBox = rail.getBoundingClientRect();
+	var line = rail.querySelector('.rail-line').getBoundingClientRect();
+	var to = tg.getBoundingClientRect();
+	var flyer = Object.assign(document.createElement('div'), {className: 'flyer'});
+	var fi = Object.assign(document.createElement('img'), {src: doneIcon.src, alt: ''});
+	fi.onerror = _ => {fi.onerror = null; fi.src = '../icons/unknown.svg'};
+	flyer.append(fi);
+	done.append(flyer);
+	var W = 26, H = 20;
+	var at = (x, y, extra = '') => `translate(${(x - box.left - W / 2).toFixed(1)}px, ${(y - box.top - H).toFixed(1)}px) ${extra}`;
+	var startX = from.left + from.width / 2, startY = from.bottom + 2, lineY = line.top;
+	var motion = Math.min(900, delay * .7);
+	tg.style.opacity = 0;
+	var anim = flyer.animate([
+		{transform: at(startX, startY, 'scale(1)'), offset: 0, easing: 'cubic-bezier(.2,.8,.2,1)'},
+		{transform: at(startX, startY - 12, 'scale(1.08)'), offset: .18, easing: 'cubic-bezier(.55,0,.8,.2)'},
+		{transform: at(railBox.left + 6, lineY, 'scale(1)'), offset: .45, easing: 'cubic-bezier(.2,.8,.2,1)'},
+		{transform: at(to.left, lineY, 'scale(1)'), offset: .84, easing: 'ease-out'},
+		{transform: at(to.left, lineY, 'scale(1.22, .78)'), offset: .92, easing: 'ease-out'},
+		{transform: at(to.left, lineY, 'scale(1)'), offset: 1}
+	], {duration: motion, delay: Math.min(120, delay / 8), fill: 'both'});
+	var landed = false, land = _ => {
+		if (landed) return;
+		landed = true;
+		flyer.remove();
+		tg.style.opacity = '';
+		tg.querySelector('.rail-target-flag').animate([
+			{transform: 'scale(1.12, .86)', transformOrigin: '10px 100%'},
+			{transform: 'scale(1)', transformOrigin: '10px 100%'}
+		], {duration: 160, easing: 'ease-out'});
+	};
+	anim.onfinish = land;
+	// in case frames stop (a hidden popup), still end with the tab on the rail
+	setTimeout(land, motion + Math.min(120, delay / 8) + 80);
 }
 
-async function displayPreviewAnimation(choice, time, text = 'Snoozing') {
-	document.body.style.pointerEvents = 'none';
-	choice.classList.add('focused');
-	var preview = document.getElementById('preview');
-	preview.classList.add('snoozed');
-	preview.textContent = '';
-	preview.appendChild(Object.assign(document.createElement('span'), {
-		textContent: text,
-		style: {
-			transition: `color 400ms ease-in-out ${(closeDelay/2) - 250}ms`,
-			color: '#000',
-		}
-	}));
-	preview.style.transition = `background-position ${closeDelay - 100}ms linear`
-	preview.style.backgroundImage = `linear-gradient(to right, ${getComputedStyle(choice).backgroundColor} 50%, ${getComputedStyle(preview).backgroundColor} 0)`
-	preview.classList.add('animate');
-}
 async function savePopupOptions() {
 	var o = await getOptions();
 	// a hidden option has no drop-down here, so it keeps its saved choice
 	o.popup = Object.assign({}, o.popup);
-	['weekend', 'monday', 'week', 'month'].forEach(name => {
+	MODIFIED.forEach(name => {
 		var select = document.querySelector(`#${name} select`);
 		if (select) o.popup[name] = select.value;
 	});

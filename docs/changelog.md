@@ -2,7 +2,21 @@
 
 ## Back at 9
 
-### 3.0.0
+### 3.0.0 (unreleased)
+
+**The redesign**
+- A new look: blue ink on white with one orange for "now", in light and dark themes. New line icons, a new logo (a browser tab with clock hands at nine) and an orange toolbar badge
+- Bundled fonts, Instrument Sans and Martian Mono (SIL Open Font License), loaded from the extension itself, never from the web
+- New words: the nap room is now Snoozed tabs, the rise and shine page is now Back on time, and tabs come "back" instead of waking up. The "Open Snoozed tabs" shortcut and the "Snoozed" filter follow
+- The time rail: Today, Tomorrow, This week, Next week and Later on one line, with your snoozed tabs on it. In the popup it shows where the tab you're snoozing lands, and says when it lands with others
+- Popup: a tab strip showing what you're snoozing, numbered options with their times and how many tabs already come back then, a Repeat switch, a confirmation that shows the tab landing on the rail, and a keyboard shortcuts panel
+- Snoozed tabs: a "Next back" header with counts, an overview rail, and a timeline grouped Due now, Next startup, Today, Tomorrow, This week, Next week and Later. Tabs that come back at the same time are printed under one time with "Show N more"; Later folds into a calendar strip; compact or comfortable rows; repeating snoozes and recent history in a side column; repeats of the same page fold together in history; tidier titles (display only)
+- Settings: Your day, a ruler with draggable morning and evening times; segmented buttons; the snooze options editor always open; the right-click options with their times; a table of every keyboard shortcut; a Play chime button; notices for copying and importing at the bottom of the page
+- Back on time: "Back on time.", "Back early." or "Back.", with a timeline from when the window was snoozed to when it came back, and its tabs
+- Clearer notifications: "Back: <title>" and "Window back: 5 tabs from 3 different websites", with when it was snoozed; "Snoozed until tomorrow at 9:00 am"; and plain messages for pages, links and times that can't be snoozed
+- Removed the old gradient script, the keys images, checkbox.css and clock.css
+
+**Also in 3.0.0**
 - Renamed to Back at 9
 - Chrome and Edge show site icons from the browser's own cache instead of Google's favicon service
 - New notification chime
@@ -15,7 +29,7 @@
 - Fixed waking a private tab when no private window is open
 - Fixed clicking a wake-up notification for a window or a selection
 - Only allows snoozing pages the browser can reopen (Firefox can't reopen local files). Chrome and Edge can now snooze their own pages, like settings or history
-- Faster nap room search that starts from the first letter, matches words in any order, highlights matches, opens windows to show the matching tabs, has filters (Sleeping, Repeating, Windows, History, or a site: click its icon), and has keys: / or Ctrl+F to search, arrows to move, Enter to open, Escape to clear
+- Faster Snoozed tabs search that starts from the first letter, matches words in any order, highlights matches, opens windows to show the matching tabs, has filters (Snoozed, Repeating, Windows, History, or a site: click its icon), and has keys: / or Ctrl+F to search, arrows to move, Enter to open, Escape to clear
 - Search snoozed tabs from the address bar: type zz, a space and a few words
 - Snooze the current page from the right-click menu in Chrome and Edge too
 - Snoozing a window keeps tabs that can't be snoozed open instead of closing them with the window
@@ -23,7 +37,7 @@
 - Windows and selected tabs snoozed from a private window reopen in a private window, without an extra blank tab; Back at 9's own pages and normal tabs never open in a private window
 - Monthly repeats on the 29th to 31st wake on the last day of shorter months
 - Your own snooze options: in Settings, reorder or hide the popup's options and add your own, like "In 3 hours" or "Friday afternoon". Custom options can go on the right-click menu and have keyboard shortcuts
-- Many bug fixes: daylight-saving times, New Year in the nap room, right-click menu settings not saving, importing old Snoozz exports, startup snoozes waking when the extension updates, and more
+- Many bug fixes: daylight-saving times, New Year on the Snoozed tabs page, right-click menu settings not saving, importing old Snoozz exports, startup snoozes waking when the extension updates, and more
 
 ### Changes made in the MY Snoozz fork (2.5.2 to 2.5.8)
 - Export and import now include settings
