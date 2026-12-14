@@ -183,7 +183,8 @@ async function setUpExtension() {
 	options = Object.assign(DEFAULT_OPTIONS, options);
 	options = upgradeSettings(options);
 	await saveOptions(options);
-	await init();
+	// installing or updating Pillowtab isn't a browser startup, so don't wake "on next startup" tabs
+	await init(false);
 }
 function sendToLogs([which, p1]) {
 	try {
@@ -194,9 +195,9 @@ function sendToLogs([which, p1]) {
 	} catch (e) {console.log('logError', e, which, p1)}
 }
 
-async function init() {
+async function init(browserStarted = true) {
 	var allTabs = await getSnoozedTabs();
-	if (allTabs && allTabs.length && allTabs.some(t => (t.startUp || (t.repeat && t.repeat.type === 'startup')) && !t.opened)) {
+	if (browserStarted && allTabs && allTabs.length && allTabs.some(t => (t.startUp || (t.repeat && t.repeat.type === 'startup')) && !t.opened)) {
 		allTabs.filter(t => (t.startUp || (t.repeat && t.repeat.type === 'startup')) && !t.opened).forEach(t => t.wakeUpTime = dayjs().subtract(10, 's').valueOf());
 		await saveTabs(allTabs);
 	}
@@ -212,7 +213,7 @@ chrome.runtime.onInstalled.addListener(async details => {
 		if (chrome.notifications) createNotification(null, 'Pillowtab has been updated', 'icons/ext-icon-128.png', 'Click here to see what\'s new.', true);
 	}
 });
-chrome.runtime.onStartup.addListener(init);
+chrome.runtime.onStartup.addListener(_ => init(true));
 chrome.alarms.onAlarm.addListener(async a => {
 	if (a.name === 'wakeUpTabs') await wakeUpTask();
 	if (a.name === 'wakeUpWhenOnline') await wakeUpWhenOnline();
