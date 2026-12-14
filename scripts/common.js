@@ -159,7 +159,8 @@ async function updateBadge(cachedTabs, cachedBadge) {
 	if (tabs.length > 0 && badge && ['all','today'].includes(badge)) num = badge === 'today' ? today(tabs).length : tabs.length;
 	var action = chrome.action || chrome.browserAction;
 	action.setBadgeText({text: num > 0 ? num.toString() : ''});
-	action.setBadgeBackgroundColor({color: '#0072BC'});
+	action.setBadgeBackgroundColor({color: '#FF5B2E'});
+	if (action.setBadgeTextColor) action.setBadgeTextColor({color: '#FFFFFF'});
 }
 
 /*	OPEN 	*/
