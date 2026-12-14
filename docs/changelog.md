@@ -20,6 +20,8 @@
 - Snooze the current page from the right-click menu in Chrome and Edge too
 - Snoozing a window keeps tabs that can't be snoozed open instead of closing them with the window
 - On a Saturday, "Saturday" means next Saturday
+- Windows and selected tabs snoozed from a private window reopen in a private window, without an extra blank tab; Pillowtab's own pages and normal tabs never open in a private window
+- Monthly repeats on the 29th to 31st wake on the last day of shorter months
 - Many bug fixes: daylight-saving times, New Year in the nap room, right-click menu settings not saving, importing old Snoozz exports, startup snoozes waking when the extension updates, and more
 
 ### Changes made in the MY Snoozz fork (2.5.2 to 2.5.8)

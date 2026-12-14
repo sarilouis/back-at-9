@@ -126,13 +126,13 @@ Unlike one-off snoozes, **Every Morning** and **Every Evening** read the morning
 - **Time** with quick actions **Morning**, **Now**, **Evening** and **Reset**.
 - A **Next Wakeup** preview; the snooze button is enabled once at least one day or date is chosen.
 
-Monthly dates a month doesn't have (for example the 31st in April) are skipped that month. If a month has **none** of the chosen dates, the entry wakes on that month's last day instead. So "the 31st" alone wakes on 30 April, but "the 15th and the 31st" wakes only on 15 April (see Gaps).
+A monthly date the month doesn't have (the 29th to 31st) means that month's last day. So "the 31st" wakes on 30 April and 28 February, and "the 15th and the 31st" wakes on 15 and 30 April.
 
 How the next wake is found (`calculateNextSnoozeTime` in `common.js`): for weekly and monthly types it lists the chosen days in this and the next week or month at the chosen time and takes the earliest one still in the future. After a repeating entry wakes, its next time is calculated from the moment it woke.
 
 **Pausing**: in the nap room a repeating entry's menu has **Pause Wakeups** / **Resume Wakeups**. A paused entry shows "Paused" and is skipped when scheduling. Resuming calculates the next wake from now, so missed wakes aren't made up.
 
-**Private windows**: a repeating tab snoozed in a private window reopens in a private window each time. Repeating windows and selections reopen in normal windows, like one-off ones.
+**Private windows**: a repeating tab, window or selection snoozed in a private window reopens in a private window each time.
 
 ## What can and can't be snoozed
 
@@ -149,7 +149,7 @@ Separately, the popup and window snoozing skip tabs whose **title** is "New Tab"
 
 It isn't clear from the code whether a woken `read:` (Edge reader view) address reopens correctly; Pillowtab doesn't convert it back to the original page as it does for Firefox's reader view.
 
-What's saved for each tab: title (or `host/path` if the tab has no title), address, and whether it was pinned. Each entry also records whether it was snoozed from a private window, but only single-tab entries use this when they wake. Scroll position, form contents, history (back/forward), tab groups, tab position and container tabs aren't saved.
+What's saved for each tab: title (or `host/path` if the tab has no title), address, and whether it was pinned. Each entry also records whether it was snoozed from a private window, and reopens in one. Scroll position, form contents, history (back/forward), tab groups, tab position and container tabs aren't saved.
 
 ## This tab, window and selected tabs
 
@@ -163,11 +163,11 @@ How they come back:
 
 | Entry | Reopens |
 |---|---|
-| Tab | In the background (not focused) in the current window, pinned if it was. If no normal window is open, in a new window. If it was private: in an open private window, or a new one. |
-| Selection | As background tabs in the current window (a new window only if no window is open). |
-| Window | In a new window that starts with the [rise and shine page](#rise-and-shine-page), followed by the tabs, and the window is focused. If the current window contains nothing but new-tab / Pillowtab pages, the tabs open there instead. |
+| Tab | In the background (not focused) in the focused normal window, pinned if it was. If no normal window is open, in a new window with just that tab. If it was private: in an open private window, or a new private window with just that tab. |
+| Selection | As background tabs in the focused normal window (or private window, if it was private). With no such window open, in a new window with just those tabs. |
+| Window | In a new window that starts with the [rise and shine page](#rise-and-shine-page), followed by the tabs, and the window is focused. If the focused normal window contains nothing but new-tab / Pillowtab pages, the tabs open there instead. A window snoozed from a private window comes back as a new private window with just its tabs, without the rise and shine page (Chrome and Edge don't open extension pages in private windows). |
 
-Private windows and selections: only single tabs (one-off, repeating, right-click and shortcut snoozes) reopen in a private window. A window or selection snoozed from a private window is reopened in a normal window, unless no window at all is open when a selection wakes. Snoozing in a private window requires allowing Pillowtab in private windows (Chrome/Edge: "Allow in Incognito/InPrivate"; Firefox: "Run in Private Windows").
+Anything snoozed from a private window reopens in a private window, and anything else in a normal window, even when a private window is in front. If Pillowtab is no longer allowed in private windows when it wakes, it reopens in a normal window. Snoozing in a private window requires allowing Pillowtab in private windows (Chrome/Edge: "Allow in Incognito/InPrivate"; Firefox: "Run in Private Windows").
 
 ## Right-click menu
 
@@ -301,7 +301,7 @@ A startup snooze is stored with a wake time 20 years ahead and a startup flag (r
 
 ### Private windows
 
-A private single tab reopens in an existing private window, or a new private window if there's none. See [This tab, window and selected tabs](#this-tab-window-and-selected-tabs) for windows and selections.
+Tabs, windows and selections snoozed from a private window reopen in a private window. See [This tab, window and selected tabs](#this-tab-window-and-selected-tabs). Pillowtab's own pages (nap room, settings) always open in a normal window.
 
 ## Rise and shine page
 
@@ -373,7 +373,7 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 - An entry that already exists is replaced only if the existing one is still sleeping and the imported one is newer: it has woken, or it has a later "last modified" time (or one where the existing has none). Otherwise the existing one is kept.
 - If the file has settings, they **replace** the current settings; any setting the file doesn't have gets its default, and old formats are converted. A file without settings leaves them unchanged.
 - Nothing is deleted. A message says "Settings and N tabs were imported from *file*" (without "Settings and" for a file without settings), or that the file couldn't be read.
-- Choosing the same file again straight away does nothing, because the file picker doesn't report an unchanged choice (see Gaps).
+- You can import the same file again straight away.
 
 ## Themes and display
 
@@ -430,11 +430,7 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 
 ### Likely bugs
 
-1. **Private windows and selections reopen in normal windows.** The private flag is saved, but `openWindow` and `openSelection` (`common.js:190-229`) don't use it.
-2. **Monthly repeats are inconsistent for short months** (`common.js:517-525`): dates a month doesn't have are dropped, and only when none are left does it fall back to the month's last day. "31st" alone wakes on 30 April; "15th and 31st" wakes only on 15 April.
-3. **Importing the same file twice in a row does nothing**: the hidden file input (`settings.js:80`) isn't cleared after an import, so picking the same file again doesn't fire `change`.
-4. **A new private window gets an extra blank tab**: when a private tab wakes and no private window is open, `createWindow` (`common.js:122`) opens a window with its default new tab, then the snoozed tab is added beside it.
-5. **`openExtensionTab` from the background may use a private window** (`common.js:156`): from the service worker, "current window" can be a private window, so the nap room (from the shortcut or a notification click) may open there.
+None known.
 
 ### Rough edges
 

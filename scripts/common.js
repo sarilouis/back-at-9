@@ -116,9 +116,24 @@ async function playSound(path) {
 		await sendMessage({playSound: path});
 	} catch (e) {}
 }
-async function createWindow(tabId, incognito) {
-	if (tabId) return new Promise(r => chrome.windows.create({url: `/html/rise-and-shine.html#${tabId}`}, r));
-	return new Promise(r => chrome.windows.create({incognito}, r));
+async function createWindow(tabId) {
+	return new Promise(r => chrome.windows.create({url: `/html/rise-and-shine.html#${tabId}`}, r));
+}
+var isIncognitoAllowed = _ => new Promise(r => chrome.extension.isAllowedIncognitoAccess(r));
+// The window to open tabs in: the focused one of the right kind (private or not), otherwise the last one.
+// From the background, the "current window" can be a private window, so this is picked explicitly.
+async function getTargetWindow(incognito = false) {
+	var windows = (await getAllWindows()).filter(w => !!w.incognito === !!incognito);
+	return windows.find(w => w.focused) || windows[windows.length - 1];
+}
+// Firefox reader view pages are saved as about:reader; open the original page instead
+var getOpenableUrl = url => url.startsWith('about:reader') ? decodeURIComponent(url.substr(url.lastIndexOf('url=') + 4)) : url;
+// A new window holding just these tabs (a window created empty would also get a blank new tab)
+async function createWindowWithTabs(tabs, incognito = false) {
+	var w = await chrome.windows.create({url: tabs.map(t => getOpenableUrl(t.url)), incognito});
+	var created = w.tabs && w.tabs.length ? w.tabs : await chrome.tabs.query({windowId: w.id});
+	for (var i = 0; i < tabs.length; i++) if (tabs[i].pinned && created[i]) await chrome.tabs.update(created[i].id, {pinned: true});
+	return w;
 }
 
 /*	CONFIGURE	*/
@@ -152,8 +167,12 @@ async function updateBadge(cachedTabs, cachedBadge) {
 // open tab for an extension page
 async function openExtensionTab(url) {
 	if (getBrowser() === 'safari') url = chrome.runtime.getURL(url);
-	var tabs = await getTabsInWindow();
+	// Pillowtab's pages open in a normal window, even when called from the background while a private window is in front
+	var target = getBrowser() === 'safari' ? null : await getTargetWindow(false);
+	if (getBrowser() !== 'safari' && !target) return chrome.windows.create({url});
+	var tabs = target ? await chrome.tabs.query({windowId: target.id}) : await getTabsInWindow();
 	if (getBrowser() === 'safari' && !tabs.length) tabs = [tabs];
+	if (target && !target.focused) chrome.windows.update(target.id, {focused: true});
 	var extTabs = tabs.filter(t => isDefault(t));
 	if (extTabs.length === 1){chrome.tabs.update(extTabs[0].id, {url, active: true})}
 	else if (extTabs.length > 1) {
@@ -163,41 +182,48 @@ async function openExtensionTab(url) {
 	} else {
 		var activeTab = tabs.find(t => t.active);
 		if (activeTab && ['New Tab', 'Start Page'].includes(activeTab.title)) {chrome.tabs.update(activeTab.id, {url})}
-		else {chrome.tabs.create({url})}
+		else {chrome.tabs.create(target ? {url, windowId: target.id} : {url})}
 	}
 }
 
+// Opens in windowId if given; otherwise in a private window if it was snoozed from one (and Pillowtab is still
+// allowed in private windows), else in a normal window. With no such window open, in a new one.
 async function openTab(tab, windowId, automatic = false) {
-	if (tab.url.startsWith("about:reader"))
-		tab.url = decodeURIComponent(tab.url.substr(tab.url.lastIndexOf("url=") + 4));
-	var windows = await getAllWindows();
-	if (tab.incognito) {
-		var w = windows.find(i => i.incognito) || await createWindow(undefined, tab.incognito);
-		await new Promise(r => chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId: w.id}, r));
-	} else if (!windows || !windows.filter(w => !w.incognito).length) {
-		await new Promise(r => chrome.windows.create({url: tab.url}, r));
-	} else {
-		await new Promise(r => chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId}, r));	
+	tab.url = getOpenableUrl(tab.url);
+	if (!windowId) {
+		var incognito = !!tab.incognito && await isIncognitoAllowed();
+		var target = await getTargetWindow(incognito);
+		if (target) windowId = target.id;
+		else await createWindowWithTabs([tab], incognito);
 	}
+	if (windowId) await chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId});
 	if (!automatic) return;
 	var msg = `${tab.title} -- snoozed ${dayjs(tab.timeCreated).fromNow()}`;
 	createNotification(tab.id, 'A tab woke up!', 'icons/ext-icon-128.png', msg);
 }
 
 async function openSelection(t, automatic = false) {
-	var targetWindowID = null, windows = await getAllWindows();
-	if (!windows || !windows.length || t.newWindow) {
-		var window = await createWindow(undefined, t.incognito);
-		targetWindowID = window.id;
-	}
-	for (var s of t.tabs) await openTab(s, targetWindowID);
+	// selected tabs from a private window go back to a private window
+	var incognito = !!t.incognito && await isIncognitoAllowed();
+	var target = !t.newWindow && await getTargetWindow(incognito);
+	if (target) for (var s of t.tabs) await openTab(s, target.id);
+	else await createWindowWithTabs(t.tabs, incognito);
 	if (!automatic) return;
 	var msg = `These tabs were put to sleep ${dayjs(t.timeCreated).fromNow()}`;
 	createNotification(t.id, `${t.title.split(' ')[0]} tabs woke up!`, 'icons/ext-icon-128.png', msg);
 }
 
 async function openWindow(t, automatic = false) {
-	var targetWindowID, currentWindow = await getTabsInWindow();
+	// A window snoozed from a private window comes back as a private window. It skips the rise and shine page:
+	// Chrome and Edge don't open extension pages in private windows.
+	if (t.incognito && await isIncognitoAllowed()) {
+		var privateWindow = await createWindowWithTabs(t.tabs, true);
+		chrome.windows.update(privateWindow.id, {focused: true});
+		if (automatic) createNotification(t.id, 'A window woke up!', 'icons/ext-icon-128.png', `This window was put to sleep ${dayjs(t.timeCreated).fromNow()}`);
+		return;
+	}
+	var targetWindowID, normalWindow = await getTargetWindow(false);
+	var currentWindow = normalWindow ? await chrome.tabs.query({windowId: normalWindow.id}) : [];
 	if (currentWindow.length && (currentWindow.filter(isDefault).length === currentWindow.length || (typeof t.newWindow === 'boolean' && t.newWindow === false))) {
 		await openExtensionTab(`/html/rise-and-shine.html#${t.id}`);
 		targetWindowID = currentWindow[0].windowId;
@@ -517,17 +543,12 @@ async function calculateNextSnoozeTime(data) {
 			var thisWeek = data.weekly, nextWeek = data.weekly.map(day => day + 7);
 			days = nextWeek.concat(thisWeek).map(day => dayjs().startOf('w').add(day, 'd').hour(HOUR).minute(MINUTE));
 		} else if (data.monthly) {
-			var thisMonth = data.monthly.filter(d => d <= dayjs().daysInMonth()).map(d => dayjs().startOf('M').date(d).hour(HOUR).minute(MINUTE));
-			if (thisMonth.length === 0) {
-				thisMonth = data.monthly.map(d => dayjs().endOf('M').hour(HOUR).minute(MINUTE));
-			}
-			var nextMonth = data.monthly.filter(d => d <= dayjs().add(1, 'M').daysInMonth()).map(d => dayjs().startOf('M').add(1, 'M').date(d).hour(HOUR).minute(MINUTE));
-			if (nextMonth.length === 0) {
-  				nextMonth = data.monthly.map(d => dayjs().startOf('M').add(1, 'M').endOf('M').hour(HOUR).minute(MINUTE));
-			}
-			days = nextMonth.concat(thisMonth);
+			// a date the month doesn't have (the 29th to 31st) means that month's last day
+			var inMonth = month => data.monthly.map(d => month.date(Math.min(d, month.daysInMonth())).hour(HOUR).minute(MINUTE));
+			days = inMonth(dayjs().startOf('M')).concat(inMonth(dayjs().startOf('M').add(1, 'M')));
 		}
-		return days.filter(d => d > NOW).pop().valueOf();
+		var ahead = days.filter(d => d > NOW).sort((a, b) => a - b);
+		return ahead.length ? ahead[0].valueOf() : false;
 	}
 	return false;
 }

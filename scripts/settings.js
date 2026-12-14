@@ -230,6 +230,8 @@ async function importData(e) {
 		document.querySelector('body > .import-fail').classList.add('toast');
 		setTimeout(_ => document.querySelector('body > .import-fail').classList.remove('toast'), 4000)
 	}
+	// otherwise picking the same file again doesn't fire 'change'
+	e.target.value = '';
 }
 
 function fillAbout() {
