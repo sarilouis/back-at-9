@@ -181,7 +181,7 @@ async function setUpExtension() {
 	var snoozed = await getSnoozedTabs();
 	if (!snoozed || !snoozed.length || snoozed.length === 0) await saveTabs([]);
 	var options = await getOptions();
-	options = Object.assign(DEFAULT_OPTIONS, options);
+	options = Object.assign({}, DEFAULT_OPTIONS, options);
 	options = upgradeSettings(options);
 	await saveOptions(options);
 	// installing or updating Pillowtab isn't a browser startup, so don't wake "on next startup" tabs
