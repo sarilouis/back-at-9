@@ -103,23 +103,6 @@ async function save(e) {
 	}
 
 	var options = { popup: {} }
-	if (e && ['morning', 'evening'].includes(e.target.id)) {
-		var tabs = await getSnoozedTabs();
-		var ot = parseInt(e.target.getAttribute('data-orig-value'));
-		var f = t => !t.opened && dayjs(t.wakeUpTime).hour() === ot && dayjs(t.wakeUpTime).minute() === 0 && dayjs(t.wakeUpTime).second() === 0
-		var tabsToChange = tabs.filter(f);
-		if (tabsToChange.length) {
-			var count = `${tabsToChange.length > 1 ? 'are' : 'is'} ${tabsToChange.length} tab${tabsToChange.length > 1 ? 's' : ''}`
-			if (confirm(`There ${count} scheduled to wake up at ${dayjs().minute(0).hour(ot).format(getHourFormat())}.
-Would you like to update ${tabsToChange.length > 1 ? 'them' : 'it'} to snooze till ${dayjs().minute(0).hour(e.target.value).format(getHourFormat())}?`)) {
-				tabs.filter(f).forEach(t => {
-					t.modifiedTime = dayjs().valueOf();
-					t.wakeUpTime = dayjs(t.wakeUpTime).hour(e.target.value).valueOf()
-				})
-				await saveTabs(tabs);
-			}
-		}
-	}
 	document.querySelectorAll('select.direct').forEach(s => options[s.id] = isNaN(s.value) ? s.value : parseInt(s.value));
 	document.querySelectorAll('select.popup').forEach(p => options.popup[p.id.replace('popup_', '')] = p.value);
 	// handle morning evening time separately
