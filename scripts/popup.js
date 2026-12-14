@@ -47,9 +47,10 @@ async function init() {
 			document.querySelector('.choice:last-of-type').focus();
 		}
 		if ((e.which === 13 || e.which === 32) && !isOverlayOpen) {
+			// a choice with keyboard focus snoozes through its own keyup handler; this is for the one under the mouse
 			var selectedChoice = document.querySelector('.choice.focused');
-			if (!selectedChoice) return;
-			snooze(o.time, c)
+			if (!selectedChoice || selectedChoice.classList.contains('disabled') || e.target !== document.body) return;
+			selectedChoice.click();
 		}
 		if (e.keyCode === 67 && !isOverlayOpen) document.querySelector('.custom-choice').click();
 		if (e.keyCode === 67 && isOverlayOpen) document.querySelector('.overlay-close-btn').click();
