@@ -5,7 +5,6 @@ async function init() {
 	showIconOnScroll();
 
 	var options = await getOptions();
-	if (options.icons) document.querySelector('.nap-room img').src = `../icons/${options.icons}/nap-room.png`;
 
 	var found = await fetchTabFromStorage();
 	populate(found);

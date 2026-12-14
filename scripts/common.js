@@ -163,7 +163,7 @@ async function openTab(tab, windowId, automatic = false) {
 	}
 	if (!automatic) return;
 	var msg = `${tab.title} -- snoozed ${dayjs(tab.timeCreated).fromNow()}`;
-	createNotification(tab.id, 'A tab woke up!', 'icons/logo.svg', msg);
+	createNotification(tab.id, 'A tab woke up!', 'icons/ext-icon-128.png', msg);
 }
 
 async function openSelection(t, automatic = false) {
@@ -175,7 +175,7 @@ async function openSelection(t, automatic = false) {
 	for (var s of t.tabs) await openTab(s, targetWindowID);
 	if (!automatic) return;
 	var msg = `These tabs were put to sleep ${dayjs(t.timeCreated).fromNow()}`;
-	createNotification(t.id, `${t.title.split(' ')[0]} tabs woke up!`, 'icons/logo.svg', msg);
+	createNotification(t.id, `${t.title.split(' ')[0]} tabs woke up!`, 'icons/ext-icon-128.png', msg);
 }
 
 async function openWindow(t, automatic = false) {
@@ -203,7 +203,7 @@ async function openWindow(t, automatic = false) {
 	
 	if (!automatic) return;
 	var msg = `This window was put to sleep ${dayjs(t.timeCreated).fromNow()}`;
-	createNotification(t.id, 'A window woke up!', 'icons/logo.svg', msg);
+	createNotification(t.id, 'A window woke up!', 'icons/ext-icon-128.png', msg);
 	return;
 }
 

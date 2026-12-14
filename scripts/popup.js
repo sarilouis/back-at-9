@@ -76,7 +76,7 @@ async function initEditMode(isDupe) {
 	var t = await getSnoozedTabs(getUrlParam('tabId'));
 	if (t.repeat) document.getElementById('repeat').click();
 	document.getElementById('preview-text').innerText = t.title;
-	document.getElementById('preview-favicon').src = t.tabs ? `../icons/choices/${t.selection ? 'selection' : 'window'}.png` : (getUrlParam('noImg') ? '../icons/unknown.png' : getFaviconUrl(t.url));
+	document.getElementById('preview-favicon').src = t.tabs ? `../icons/choices/${t.selection ? 'selection' : 'window'}.svg` : (getUrlParam('noImg') ? '../icons/unknown.svg' : getFaviconUrl(t.url));
 	document.getElementById(t.tabs ? (t.selection ? 'selection' : 'window') : 'tab').classList.add('active');
 }
 async function toggleRepeat(e) {
@@ -154,16 +154,16 @@ async function generatePreview(type) {
 	if (type === 'tab') {
 		var a = allTabs.find(at => at.active)
 		previewText.innerText = a.title;
-		previewIcon.onload = _ => {if (previewIcon && previewIcon.height === 16 && previewIcon.width === 16) previewIcon.src = '../icons/unknown.png';}
-		previewIcon.src = a.favIconUrl ? a.favIconUrl : (getBrowser() === 'safari' ? getFaviconUrl(a.url) : '../icons/unknown.png');
+		previewIcon.onload = _ => {if (previewIcon && previewIcon.height === 16 && previewIcon.width === 16) previewIcon.src = '../icons/unknown.svg';}
+		previewIcon.src = a.favIconUrl ? a.favIconUrl : (getBrowser() === 'safari' ? getFaviconUrl(a.url) : '../icons/unknown.svg');
 	} else if (type === 'window') {
 		var validTabs = allTabs.filter(t => !isDefault(t) && isValid(t));
 		previewText.innerText = `${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`;
-		previewIcon.src = `../icons/choices/window.png`;
+		previewIcon.src = `../icons/choices/window.svg`;
 	} else if (type === 'selection') {
 		var validTabs = allTabs.filter(t => !isDefault(t) && isValid(t) && t.highlighted);
 		previewText.innerText = `${validTabs.length} selected tabs from ${getSiteCountLabel(validTabs)}`;
-		previewIcon.src = `../icons/choices/selection.png`;
+		previewIcon.src = `../icons/choices/selection.svg`;
 	} else {
 		previewText.innerText = `Can't snooze this tab`;
 	}
@@ -174,7 +174,7 @@ async function buildChoices() {
 	var config = await getOptions(['popup']);
 	colorList = gradientSteps('#F3B845', '#DF4E76', Math.ceil(Object.keys(choices).length / 2) + 1);
 	document.querySelector('.section.choices').append(...(Object.entries(choices).map(([name, o], i) => {
-		var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/${name}.png`});
+		var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/${name}.svg`});
 		
 		var selectWrapper = '' 
 		if (['weekend', 'monday', 'week', 'month'].includes(name)) {
@@ -405,7 +405,7 @@ async function buildCustomChoice() {
 		}
 	});
 
-	var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/custom.png`})
+	var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/custom.svg`})
 	var label = wrapInDiv({classList: 'label', innerText: 'Choose your own time'})
 	var customChoice = wrapInDiv({
 		id: 'custom',

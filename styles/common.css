@@ -71,7 +71,7 @@ body.dark {
 	font-weight: 700;
 	letter-spacing: -.02em;
 }
-body.dark img[src="../icons/unknown.png"], body.dark .settings img, body.dark .keyboard img {
+body.dark img[src="../icons/unknown.svg"], body.dark .settings img, body.dark .keyboard img {
 	filter: invert(1);
 }
 .scroll-logo {

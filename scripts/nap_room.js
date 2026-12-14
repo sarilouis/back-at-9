@@ -112,7 +112,7 @@ function buildTimeGroups() {
 		var tID = t.replace(/ /g,'_').toLowerCase();
 		var timeGroup = Object.assign(document.createElement('div'), {className: 'time-group', id: tID});
 		var header = Object.assign(document.createElement('div'), {className: 'flex time-header'});
-		var expando = Object.assign(document.createElement('img'), {className: 'expanded', src: '../icons/collapse.png'});
+		var expando = Object.assign(document.createElement('img'), {className: 'expanded', src: '../icons/collapse.svg'});
 		var name = Object.assign(document.createElement('h2'), {className: 'time-name', innerText: t, style: `border-color:${colorList[i]}`});
 		var timeAction = Object.assign(document.createElement('div'), {
 			className: `time-action`,
@@ -238,12 +238,12 @@ function buildTabActions(t, tabDiv) {
 
 		// using new wakeup button as snooze again button for layout purposes
 		var newEditBtn = Object.assign(document.createElement('img'), {className:'edit-button', src: '../icons/ext-icon-128.png', tabIndex: 0});
-		newEditBtn.onclick = _ => openPopupModal(t.id, 'edit', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.png');
-		newEditBtn.onkeyup = e => {if (e.keyCode === 13) openPopupModal(t.id, 'edit', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.png')}
+		newEditBtn.onclick = _ => openPopupModal(t.id, 'edit', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.svg');
+		newEditBtn.onkeyup = e => {if (e.keyCode === 13) openPopupModal(t.id, 'edit', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.svg')}
 		tabDiv.querySelector('.wakeup-btn-container').classList.add('again')
 		tabDiv.querySelector('.wakeup-btn-container').append(newEditBtn);
 
-		var newRemoveBtn = Object.assign(document.createElement('img'), {className:'remove-button', src: '../icons/close.png', tabIndex: 0});
+		var newRemoveBtn = Object.assign(document.createElement('img'), {className:'remove-button', src: '../icons/close.svg', tabIndex: 0});
 		newRemoveBtn.onclick = async _ => await removeTabsFromHistory([t.id])
 		newRemoveBtn.onkeyup = async e => {if (e.keyCode === 13) await removeTabsFromHistory([t.id])}
 		tabDiv.querySelector('.remove-btn-container').append(newRemoveBtn)
@@ -258,11 +258,11 @@ function buildTabActions(t, tabDiv) {
 		// menu items
 		var editSnoozeTimeMenuItem = '', editDetailsMenuItem = '', dupeMenuItem = '', pauseMenuItem = '', resumeMenuItem = ''
 		editSnoozeTimeMenuItem = wrapInDiv({className: 'overflow-menu-item edit-time', innerText: 'Edit Snooze Time', tabIndex: 0});
-		editSnoozeTimeMenuItem.onclick = _ => openPopupModal(t.id, 'edit', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.png');
+		editSnoozeTimeMenuItem.onclick = _ => openPopupModal(t.id, 'edit', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.svg');
 		// editDetailsMenuItem = wrapInDiv({className: 'overflow-menu-item', innerText: `Edit ${capitalize(getTabType(t))} Details`, tabIndex: 0});
 		// editDetailsMenuItem.onclick = _ => openDetailsModal(t.id, tabDiv.querySelector('img.icon').getAttribute('src'))
 		dupeMenuItem = wrapInDiv({className: 'overflow-menu-item duplicate', innerText: 'Duplicate & Change Time', tabIndex: 0});
-		dupeMenuItem.onclick = _ => openPopupModal(t.id, 'clone', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.png');
+		dupeMenuItem.onclick = _ => openPopupModal(t.id, 'clone', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.svg');
 		if (t.repeat) {
 			if (!t.paused) {
 				pauseMenuItem = wrapInDiv({className: 'overflow-menu-item pause', innerText: 'Pause Wakeups', tabIndex: 0});
@@ -289,9 +289,9 @@ function buildTab(t) {
 	var icon = Object.assign(document.createElement('img'), {
 		className: `icon ${t.tabs ? 'dropdown':'hidden lozad'}`,
 		tabIndex: t.tabs ? 0 : -1,
-		src: '../icons/unknown.png'
+		src: '../icons/unknown.svg'
 	});
-	icon.onerror = _ => icon.src = '../icons/unknown.png';
+	icon.onerror = _ => icon.src = '../icons/unknown.svg';
 	if (t.tabs) icon.src = '../icons/dropdown.svg';
 	if (!t.tabs) icon.setAttribute('data-src', getFaviconUrl(t.url));
 	var iconContainer = wrapInDiv('icon-container', icon);
@@ -313,7 +313,7 @@ function buildTab(t) {
 		littleTabs = wrapInDiv('tabs');
 		t.tabs.forEach(lt => {
 			var littleIcon = Object.assign(document.createElement('img'), {className: 'little-icon lozad'});
-			littleIcon.onerror = _ => littleIcon.src = '../icons/unknown.png';
+			littleIcon.onerror = _ => littleIcon.src = '../icons/unknown.svg';
 			littleIcon.setAttribute('data-src', getFaviconUrl(lt.url))
 			var littleTitle = Object.assign(document.createElement('a'), {className: 'tab-name', href: lt.url, text: lt.title, target: '_blank', tabIndex: 0})
 			var littleTab = wrapInDiv({className: 'little-tab'}, littleIcon, littleTitle);
@@ -324,15 +324,15 @@ function buildTab(t) {
 		iconContainer.onkeyup = e => {if (e.keyCode === 13) tab.classList.toggle('collapsed')}
 	}
 
-	var wakeUpBtn = Object.assign(document.createElement('img'), {className:'wakeup-button', src: '../icons/sun.png', tabIndex: 0});
+	var wakeUpBtn = Object.assign(document.createElement('img'), {className:'wakeup-button', src: '../icons/sun.svg', tabIndex: 0});
 	var wakeUpBtnContainer = wrapInDiv('wakeup-btn-container tooltip', wakeUpBtn);
 
-	var overflowBtn = Object.assign(document.createElement('img'), {className:'overflow-button', src: '../icons/menu.png', tabIndex: 0});
+	var overflowBtn = Object.assign(document.createElement('img'), {className:'overflow-button', src: '../icons/menu.svg', tabIndex: 0});
 	var overflowBtnContainer = wrapInDiv('overflow-btn-container tooltip', overflowBtn);
 
 	var overflowMenuContainer = wrapInDiv({className: 'overflow-menu'});
 
-	var removeBtn = Object.assign(document.createElement('img'), {className:'remove-button', src: '../icons/close.png', tabIndex: 0});
+	var removeBtn = Object.assign(document.createElement('img'), {className:'remove-button', src: '../icons/close.svg', tabIndex: 0});
 	var removeBtnContainer = wrapInDiv('remove-btn-container tooltip', removeBtn);
 
 	tab.append(iconContainer, titleContainer, wakeUpTimeContainer, wakeUpBtnContainer, overflowBtnContainer, removeBtnContainer, overflowMenuContainer, littleTabs);
@@ -381,7 +381,7 @@ async function openDetailsModal(tabId, imgUrl) {
 	form.querySelector('#details_title').value = t.title;
 
 	if (t.tabs) {
-		form.querySelector('#details_icon').src = `../icons/choices/${t.selection ? 'selection' : 'window'}.png`;
+		form.querySelector('#details_icon').src = `../icons/choices/${t.selection ? 'selection' : 'window'}.svg`;
 		if (!t.selection) form.querySelector('.checkbox-group .new-window-checkbox input').checked = true;
 		form.querySelector('.form-group.url-group').classList.add('hidden');
 		form.querySelector('.checkbox-group .pinned-checkbox').classList.add('hidden');
@@ -418,7 +418,7 @@ async function saveDetailsModal(tabId) {
 function closeDetailsModal() {
 	var overlay = document.querySelector('body > .edit-details-overlay'), form = overlay.querySelector('.details-container');
 	form.querySelector('#save_details').replaceWith(form.querySelector('#save_details').cloneNode(true)); // reset event listener
-	form.querySelector('#details_icon').src = '../icons/unknown.png';
+	form.querySelector('#details_icon').src = '../icons/unknown.svg';
 	form.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
 	form.querySelectorAll('.checkbox-group input[type="checkbox"]').forEach(c => c.checked = false);
 	form.querySelector('.form-group.url-group').classList.remove('hidden');
@@ -502,13 +502,13 @@ async function initializeExpandos() {
 		e.addEventListener('click', async _ => {
 			var nc = await getOptions('napCollapsed') || [];
 			if (img.classList.contains('collapsed')) {
-				img.src = '../icons/collapse.png';
+				img.src = '../icons/collapse.svg';
 				img.classList.remove('collapsed');
 				img.classList.add('expanded');
 				group.classList.remove('group-collapsed');
 				await saveOption('napCollapsed', nc.filter(id => id !== group.id));
 			} else if (img.classList.contains('expanded')) {
-				img.src = '../icons/expand.png';
+				img.src = '../icons/expand.svg';
 				img.classList.remove('expanded');
 				img.classList.add('collapsed');
 				group.classList.add('group-collapsed');

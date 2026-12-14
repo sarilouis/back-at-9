@@ -5,7 +5,8 @@
 ### Unreleased
 - Renamed to Pillowtab
 - Removed usage data collection and the snoozz.me install and uninstall pages
-- Removed icon themes; one set of icons
+- New icons and logo, replacing the third-party icons Snoozz used; removed icon themes
+- Notifications use a PNG icon, which every browser can show
 - Merged the last Snoozz changes: private-window support, editing snoozed tab details in the nap room
 - Fixed waking a private tab when no private window is open
 - Fixed clicking a wake-up notification for a window or a selection

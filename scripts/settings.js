@@ -11,7 +11,6 @@ async function initialize() {
 	}
 	var options = await getOptions();
 	options = upgradeSettings(options);
-	if (options.icons) document.querySelector('.nap-room img').src = `../icons/${options.icons}/nap-room.png`;
 
 	try { updateFormValues(options) } catch (e) { }
 
