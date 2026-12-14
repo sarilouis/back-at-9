@@ -451,8 +451,8 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 - **Sync** between devices (`storage.sync` or an export to a cloud drive). The hidden Storage setting shows it was once planned.
 - **Customisable presets**: add, remove, rename or reorder popup options (for example "in 3 hours", "later today", "someday" at a random time), and set the right-click options' order.
 - **Edit a snoozed window's tabs**: remove tabs from a window or selection in the nap room, add the current tab to an existing entry from the popup ("Add to…"), and edit titles and addresses. Today you wake the window, change it, snooze it again and delete the old entry. (Snoozz's unfinished Edit details dialog was removed in 3.0.0; it could only rename entries.)
-- **Undo** right after snoozing (for example a button in the notification, or in the popup for a few seconds).
-- **Notification buttons**: "snooze again for 1 hour" on a wake-up notification.
+- **Undo** right after snoozing: bring back what was closed and delete the entry. Considered and deferred (December 2026): a mistaken snooze is recovered in a few clicks from the nap room. If it's ever needed, the cheapest useful version is a "Snoozed X · Undo" line in the popup for a few minutes after a snooze.
+- **Notification buttons**: "snooze again for 1 hour" on a wake-up notification. Considered and deferred (December 2026); Chrome and Edge only, as Firefox notifications have no buttons.
 - **Bulk actions** in the nap room: select several entries to wake, reschedule or delete; sort options; drag to reschedule.
 - **Tab groups** (Chrome/Edge): snooze a tab group and restore it with its name and colour; the hidden "Group" target is a starting point.
 - **Quiet hours / do not disturb**: hold wakes during set hours or while in full-screen, and deliver them afterwards.
