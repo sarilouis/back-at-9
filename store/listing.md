@@ -64,6 +64,8 @@ AMO has its own summary field, limited to 250 characters (this is 249):
 | `logo-300x300.png` | 300×300 | Edge store logo |
 | `icons/ext-icon-128.png` (in the package) | 128×128 | Chrome store icon |
 
+The screenshots and the promo tile come from `tools/store-screenshots/shoot-store.mjs`, which loads the built extension in headless Chrome with made-up snoozed tabs (`store-data.part`) and writes the images here. How to run it is at the top of the script.
+
 ## Chrome Web Store
 
 **Category:** Productivity › Workflow & Planning

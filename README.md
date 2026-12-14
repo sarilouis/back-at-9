@@ -36,8 +36,8 @@ For an exact description of every feature, see [docs/features.md](docs/features.
 
 <table>
 	<tr>
-		<td><img src="store/screenshot-2-nap-room.png" alt="Snoozed tabs, listing snoozed tabs on a timeline in the order they come back"></td>
-		<td><img src="store/screenshot-3-nap-room-dark.png" alt="Snoozed tabs in the dark theme"></td>
+		<td><img src="store/screenshot-2-snoozed-tabs.png" alt="Snoozed tabs, listing snoozed tabs on a timeline in the order they come back"></td>
+		<td><img src="store/screenshot-3-snoozed-tabs-dark.png" alt="Snoozed tabs in the dark theme"></td>
 	</tr>
 	<tr>
 		<td align="center">Snoozed tabs</td>
