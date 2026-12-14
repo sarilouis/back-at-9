@@ -81,6 +81,8 @@ function updateTabs() {
 
 		if (document.getElementById(tid)) {
 			if (!document.getElementById(tid).closest(`#${getTimeGroup(t)}`)) insertIntoCorrectPosition(t, true)
+			// same group, but it may have changed (a recurring tab woke up and got its next wake-up time)
+			else if (!t.opened) buildTabActions(t, document.getElementById(tid))
 		} else {
 			insertIntoCorrectPosition(t)
 		}
