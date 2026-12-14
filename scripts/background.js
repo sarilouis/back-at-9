@@ -59,7 +59,8 @@ async function setNextAlarm(tabs) {
 	if (!next) return;
 	if (next.wakeUpTime <= dayjs().valueOf()) {
 		clearTimeout(debounce)
-		debounce = setTimeout(_ => wakeMeUp(tabs), 3000)
+		// read the tabs again when the timer fires: saving the copy from 3 seconds ago would undo changes made since
+		debounce = setTimeout(async _ => wakeMeUp(await getSnoozedTabs()), 3000)
 	} else {
 		var oneHour = dayjs().add(1, 'h').valueOf();
 		bgLog(['Next tab waking up:', next.id, 'at', dayjs(next.wakeUpTime).format('HH:mm:ss DD/MM/YY')],['','green','','yellow'])
