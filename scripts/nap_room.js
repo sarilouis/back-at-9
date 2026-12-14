@@ -35,8 +35,6 @@ async function init() {
 	HISTORY = await getOptions('history');
 
 
-	if (!await isIncognitoAllowed()) document.querySelector('body > .edit-details-overlay .checkbox-group .incognito-checkbox').style.display = 'none';
-	document.querySelectorAll('body > .edit-details-overlay .details-container input[type="text"]').forEach(i => i.addEventListener('focus', function(){this.select()}));
 
 	buildTimeGroups();
 	await initializeExpandos();
@@ -260,11 +258,9 @@ function buildTabActions(t, tabDiv) {
 		removeBtn.onkeyup = async e => {if (e.keyCode === 13) await sendTabsToHistory([t.id])}
 
 		// menu items
-		var editSnoozeTimeMenuItem = '', editDetailsMenuItem = '', dupeMenuItem = '', pauseMenuItem = '', resumeMenuItem = ''
+		var editSnoozeTimeMenuItem = '', dupeMenuItem = '', pauseMenuItem = '', resumeMenuItem = ''
 		editSnoozeTimeMenuItem = wrapInDiv({className: 'overflow-menu-item edit-time', innerText: 'Edit Snooze Time', tabIndex: 0});
 		editSnoozeTimeMenuItem.onclick = _ => openPopupModal(t.id, 'edit', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.svg');
-		// editDetailsMenuItem = wrapInDiv({className: 'overflow-menu-item', innerText: `Edit ${capitalize(getTabType(t))} Details`, tabIndex: 0});
-		// editDetailsMenuItem.onclick = _ => openDetailsModal(t.id, tabDiv.querySelector('img.icon').getAttribute('src'))
 		dupeMenuItem = wrapInDiv({className: 'overflow-menu-item duplicate', innerText: 'Duplicate & Change Time', tabIndex: 0});
 		dupeMenuItem.onclick = _ => openPopupModal(t.id, 'clone', tabDiv.querySelector('img.icon').getAttribute('src') === '../icons/unknown.svg');
 		if (t.repeat) {
@@ -279,7 +275,7 @@ function buildTabActions(t, tabDiv) {
 		}
 		var menu = tabDiv.querySelector('.overflow-menu');
 		while (menu.firstChild) menu.removeChild(menu.firstChild);
-		menu.append(editSnoozeTimeMenuItem, editDetailsMenuItem, dupeMenuItem, pauseMenuItem, resumeMenuItem);
+		menu.append(editSnoozeTimeMenuItem, dupeMenuItem, pauseMenuItem, resumeMenuItem);
 	}
 	tabDiv.querySelector('.wakeup-label').innerText = t.deleted ? 'Deleted on' : (t.opened ? `Woke up ${t.opened < t.wakeUpTime ? 'manually' : ''} on` : t.repeat ? 'Next Wake Up' : 'Waking up')
 	tabDiv.querySelector('.wakeup-time').innerText = t.opened ? dayjs(t.opened).format('dddd, D MMM') : t.paused ? 'Paused' : formatSnoozedUntil(t);
@@ -379,64 +375,6 @@ function openPopupModal(tabId, type, imgMissing) {
 	overlay.addEventListener('click', closeModalOnOutsideClick, {once: true});
 	document.addEventListener('keyup', closeModalOnOutsideClick);
 }
-async function openDetailsModal(tabId, imgUrl) {
-	var t = await getSnoozedTabs(tabId);
-	closeOverflows();
-	var overlay = document.querySelector('body > .edit-details-overlay'), form = overlay.querySelector('.details-container');
-
-	form.querySelector('h2 > span').innerText = capitalize(getTabType(t));
-	form.querySelector('#details_title').value = t.title;
-
-	if (t.tabs) {
-		form.querySelector('#details_icon').src = `../icons/choices/${t.selection ? 'selection' : 'window'}.svg`;
-		if (!t.selection) form.querySelector('.checkbox-group .new-window-checkbox input').checked = true;
-		form.querySelector('.form-group.url-group').classList.add('hidden');
-		form.querySelector('.checkbox-group .pinned-checkbox').classList.add('hidden');
-	} else {
-		form.querySelector('#details_icon').src = document.getElementById(t.id).querySelector('.icon').src;
-		form.querySelector('#details_url').value = t.url;
-		form.querySelector('.checkbox-group .new-window-checkbox').classList.add('hidden');
-		if (t.pinned) form.querySelector('.checkbox-group .pinned-checkbox input').checked = true;
-	}
-	if (t.incognito) form.querySelector('.checkbox-group .incognito-checkbox input').checked = true;
-	form.querySelector('#save_details').addEventListener('click', _ => saveDetailsModal(tabId));
-
-	overlay.style.top = window.scrollY + 'px';
-	overlay.classList.add('open');
-	bsf.freeze();
-	overlay.addEventListener('click', closeModalOnOutsideClick);
-	document.addEventListener('keyup', closeModalOnOutsideClick);
-}
-
-async function saveDetailsModal(tabId) {
-	var form = document.querySelector('body > .edit-details-overlay .details-container'), t = await getSnoozedTabs(tabId);
-	['pinned', 'incognito', 'newWindow'].forEach(prop => delete t[prop]);
-	t.title = `${form.querySelector('#details_title').value}`;
-	t.url = `${form.querySelector('#details_url').value}`;
-	if (form.querySelector('.checkbox-group .pinned-checkbox input').checked) t.pinned = true;
-	if (form.querySelector('.checkbox-group .new-window-checkbox input').checked) t.newWindow = true;
-	if (form.querySelector('.checkbox-group .incognito-checkbox input').checked) t.incognito = true;
-	// console.log(t);
-	deleteTabFromDiv(tabId);
-	await saveTab(t);
-	closeDetailsModal();	
-}
-
-function closeDetailsModal() {
-	var overlay = document.querySelector('body > .edit-details-overlay'), form = overlay.querySelector('.details-container');
-	form.querySelector('#save_details').replaceWith(form.querySelector('#save_details').cloneNode(true)); // reset event listener
-	form.querySelector('#details_icon').src = '../icons/unknown.svg';
-	form.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
-	form.querySelectorAll('.checkbox-group input[type="checkbox"]').forEach(c => c.checked = false);
-	form.querySelector('.form-group.url-group').classList.remove('hidden');
-	form.querySelectorAll('.checkbox-group .checkbox').forEach(c => c.classList.remove('hidden'));
-	overlay.classList.remove('open');
-	overlay.style.top = '';
-	bsf.unfreeze()
-	overlay.removeEventListener('click', closeModalOnOutsideClick);
-	document.removeEventListener('keyup', closeModalOnOutsideClick);
-}
-
 function deleteTabFromDiv(tabId) {
 	document.getElementById(tabId).outerHTML = '';
 }
@@ -445,11 +383,9 @@ function closeModalOnOutsideClick(e) {
 	if (e.keyCode && e.keyCode === 27) {
 		closePopupModal();
 		closeOverflows();
-		closeDetailsModal();
 	}
 	if (e.target && (e.target.classList.contains('popup-overlay'))) closePopupModal();
 	if (e.target && (e.target.classList.contains('overflow-overlay'))) closeOverflows();
-	if (e.target && (e.target.classList.contains('edit-details-overlay'))) closeDetailsModal();
 }
 
 function resizePopupIframe() {

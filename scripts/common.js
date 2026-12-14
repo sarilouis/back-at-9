@@ -64,9 +64,6 @@ async function getStorageSize() {
 	var options = await getOptions();
 	return calcObjectSize(tabs) + calcObjectSize(options);
 }
-async function isIncognitoAllowed() {
-	return new Promise(r => chrome.extension.isAllowedIncognitoAccess(r));
-}
 
 /*	SAVE 	*/
 async function saveOption(key, val) {

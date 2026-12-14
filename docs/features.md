@@ -239,8 +239,6 @@ Dates are compared as whole dates, so the groups and the wake-up labels ("Today 
 
 History entries are erased automatically after the **Remove tabs in Pillowtab history after** setting (1 month by default). The page says "Tabs in your Pillowtab history are removed N days after they wake up" with a link to that setting, or "kept until you remove them" when it's set to Never.
 
-**Edit details** (title, address, pinned, private, open in new window): the dialog is still in the page and the 3.0.0 changelog lists it, but its menu item is commented out (`nap_room.js:264-265`, disabled upstream in Snoozz 2.5.1), so **users can't reach it**.
-
 **Search** (shown when there are at least two entries) starts at 3 characters and shows "Showing X out of Y items". All words must match. It looks in:
 
 - titles and addresses, including the tabs inside windows and selections;
@@ -416,7 +414,6 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 
 ### Rough edges
 
-- **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:264-265`). It only edits the title and, for single tabs, the address and options: it can't add or remove tabs in a window or selection. Planned: replace it with a proper editor for an entry's tabs.
 - "Week Starts on" doesn't affect "Saturday", "This Week" / "Next Week" grouping or the weekly repeat calculation (Day.js keeps Sunday).
 - Changing the morning/evening time doesn't move existing one-off snoozes.
 - `ftp:` is accepted but current browsers can't open FTP addresses.
@@ -429,6 +426,7 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 
 - **Sync** between devices (`storage.sync` or an export to a cloud drive). The hidden Storage setting shows it was once planned.
 - **Customisable presets**: add, remove, rename or reorder popup options (for example "in 3 hours", "later today", "someday" at a random time), and set the right-click options' order.
+- **Edit a snoozed window's tabs**: remove tabs from a window or selection in the nap room, add the current tab to an existing entry from the popup ("Add to…"), and edit titles and addresses. Today you wake the window, change it, snooze it again and delete the old entry. (Snoozz's unfinished Edit details dialog was removed in 3.0.0; it could only rename entries.)
 - **Undo** right after snoozing (for example a button in the notification, or in the popup for a few seconds).
 - **Notification buttons**: "snooze again for 1 hour" on a wake-up notification.
 - **Bulk actions** in the nap room: select several entries to wake, reschedule or delete; sort options; drag to reschedule.

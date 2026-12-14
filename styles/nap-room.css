@@ -56,7 +56,7 @@ body:not(.searching) .time-group.group-collapsed .time-action, body:not(.searchi
 	padding: .75rem 1rem;
 	cursor: pointer;
 }
-body.dark .expando img, body.dark .edit-details-overlay .form-group.url-group .icon {
+body.dark .expando img {
 	filter: invert(1);
 }
 .expando img {
@@ -533,75 +533,14 @@ body:not(.dark) > p {
 	border-radius: .75rem;
 	background: linear-gradient(-45deg, rgba(223,78,118,1) 0%, rgba(243,184,69,1) 100%);
 }
-.details-container .form-group {
-	border-radius: .5rem;
-	border: 2px solid #F3B845;
-	padding: .5rem;
-	margin-bottom: 1.25rem;
-}
-.details-container .form-group.hidden, .details-container .checkbox-group .checkbox.hidden {
-	display: none;
-}
-.details-container .form-group .icon-container {
-	padding-right: .5rem;
-	width: unset;
-}
-.details-container .form-group .icon-container .icon {
-	width: 3rem;
-	height: 3rem;
-	max-height: unset;
-	max-width: unset;
-}
-.details-input  {
-	width: 100%;
-}
-.details-input label  {
-	font-size: .8rem;
-	display: block;
-}
-.details-input input  {
-	font-size: 1.2rem;
-    border: none;
-    padding: 0;
-    width: 100%;
-    background-color: inherit;
-    color: var(--color);
-    outline: none;
-}
-.details-container .form-group, .details-container .checkbox-group {
-	justify-content: flex-start;
-}
-.details-container .checkbox-group .checkbox {
-	margin-right: 1rem;
-}
-.details-container .details-submit {
-	justify-content: flex-end;
-}
-.details-container .details-submit button {
-	background-color: #DF4E76;
-	border-radius: .25rem;
-	color: #FFF;
-	border: none;
-	padding: .5rem 1.5rem;
-	font-size: 1.2rem;
-	cursor: pointer;
-	position: relative;
-}
-.details-container .details-submit button:hover {
-	background-color: #C8466A;
-}
-.changelog-container, .details-container {
+.changelog-container {
 	background-color: var(--bg-color);
 	width: 36rem;
 	min-height: 10rem;
 	padding: 1rem 1.5rem;
 	border-radius: .5rem;
 }
-.details-container {
-	width: 42rem;
-	padding-bottom: 1.5rem;
-}
-.changelog-container h2, .details-container h2 {
+.changelog-container h2 {
 	padding-bottom: 1rem;
 }
 .changelog-container li + p, .changelog-container li + p * {
