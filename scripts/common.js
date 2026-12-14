@@ -557,9 +557,13 @@ var today = tabs => tabs.filter(t => t.wakeUpTime && dayjs(t.wakeUpTime).dayOfYe
 var isDefault = tabs => tabs.title && ['nap room | pillowtab', 'settings | pillowtab', 'rise and shine | pillowtab', 'New Tab', 'Start Page'].includes(tabs.title);
 
 var isValid = tabs => {
-	var validProtocols = ['http', 'https', 'ftp', 'chrome-extension', 'web-extension', 'moz-extension', 'extension', 'read', 'file', 'about'];
-	//if (getBrowser() == 'chrome') validProtocols.push('file');
-	return tabs.url && validProtocols.includes(tabs.url.substring(0, tabs.url.indexOf(':')));
+	if (!tabs.url) return false;
+	// Firefox reader view: openTab() converts these back to the original page's URL
+	if (tabs.url.startsWith('about:reader')) return true;
+	var validProtocols = ['http', 'https', 'ftp', 'chrome-extension', 'web-extension', 'moz-extension', 'extension', 'read'];
+	// Firefox won't let extensions open file:// URLs, so local files can only be snoozed in Chromium browsers
+	if (getBrowser() == 'chrome') validProtocols.push('file');
+	return validProtocols.includes(tabs.url.substring(0, tabs.url.indexOf(':')));
 }
 
 var isSameYear = (a, b) => dayjs(a).year() === dayjs(b).year();
