@@ -290,7 +290,7 @@ async function snoozeWindow(snoozeTime, isASelection) {
 	if (validTabs.length === 0) return {};
 	if (validTabs.length === 1) {
 		await snoozeTab(snoozeTime, validTabs[0])
-		return {windowId: tabsInWindow.find(w => w.active).windowId};
+		return closeAfterSnoozing(tabsInWindow, validTabs);
 	}
 	var sleepyGroup = {
 		id: getRandomId(),
@@ -314,8 +314,13 @@ async function snoozeWindow(snoozeTime, isASelection) {
 	});
 	await saveTab(sleepyGroup);
 	sendMessage({logOptions: [isASelection ? 'selection' : 'window', sleepyGroup, snoozeTime]});	
-	return isASelection ? {tabId: tabsInWindow.filter(t => t.highlighted).map(t => t.id)} : {windowId: tabsInWindow.find(w => w.active).windowId};
+	return closeAfterSnoozing(tabsInWindow, validTabs);
 }
+// Close only the tabs that were snoozed: tabs Pillowtab can't reopen (new tabs, some browser pages) stay open.
+// The whole window closes only when every tab in it was snoozed.
+var closeAfterSnoozing = (tabsInWindow, snoozedTabs) => snoozedTabs.length === tabsInWindow.length
+	? {windowId: tabsInWindow[0].windowId}
+	: {tabId: snoozedTabs.map(t => t.id)};
 
 async function snoozeRecurring(target, data) {
 	var sleepyObj = {
@@ -363,8 +368,7 @@ async function snoozeRecurring(target, data) {
 	await saveTab(sleepyObj);
 	sendMessage({logOptions: [target, sleepyObj, sleepyObj.wakeUpTime]});
 	if (target === 'tab') return {tabId: activeTab.id};
-	if (target === 'window') return {windowId: tabsInWindow.find(w => w.active).windowId};
-	if (target === 'selection') return {tabId: validTabs.map(t => t.id)};
+	if (target === 'window' || target === 'selection') return closeAfterSnoozing(tabsInWindow, validTabs);
 
 }
 
@@ -583,8 +587,10 @@ var isValid = tabs => {
 	// Firefox reader view: openTab() converts these back to the original page's URL
 	if (tabs.url.startsWith('about:reader')) return true;
 	var validProtocols = ['http', 'https', 'ftp', 'chrome-extension', 'web-extension', 'moz-extension', 'extension', 'read'];
-	// Firefox won't let extensions open file:// URLs, so local files can only be snoozed in Chromium browsers
-	if (getBrowser() == 'chrome') validProtocols.push('file');
+	// Chrome and Edge let extensions reopen local files and their own pages (settings, history...); Firefox allows neither
+	if (getBrowser() == 'chrome') validProtocols.push('file', 'chrome', 'edge', 'brave', 'vivaldi', 'opera', 'view-source');
+	// an empty new tab page has nothing to save
+	if (/^(chrome|edge|brave|vivaldi|opera):\/\/(newtab|new-tab-page)\b/.test(tabs.url)) return false;
 	return validProtocols.includes(tabs.url.substring(0, tabs.url.indexOf(':')));
 }
 
