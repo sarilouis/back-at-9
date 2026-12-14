@@ -25,12 +25,13 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 > • Or choose your own date and time
 > • Set what "morning" and "evening" mean to you
 > • Snooze from the toolbar, by right-clicking a link or page, or with keyboard shortcuts you set up
+> • Find a snoozed tab from the address bar: type zz, a space, and a few words
 >
 > **Repeating snoozes**
 > Bring a page back at every browser startup, every hour, every day, every morning or evening, every week or month, or on the weekdays or dates you choose. Pause and resume them any time.
 >
 > **The nap room**
-> See everything that's sleeping, grouped by when it wakes up, and everything that has woken. Search your tabs, wake them early, change when they wake up, duplicate them, or snooze them again.
+> See everything that's sleeping, grouped by when it wakes up, and everything that has woken. Search and filter your tabs, wake them early, change when they wake up, duplicate them, or snooze them again.
 >
 > **Never miss a wake-up**
 > Tabs that came due while your browser was closed open when it starts. After your computer wakes from sleep, Pillowtab waits for a network connection before reopening them. Snoozed windows come back in their own window, in the same order.

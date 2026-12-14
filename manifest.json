@@ -45,6 +45,9 @@
 		"matches": ["<all_urls>"]
 	}],
 
+	"omnibox": {
+		"keyword": "zz"
+	},
 	"commands": {
 		"_execute_action": {
             "description": "Open the Pillowtab popup"

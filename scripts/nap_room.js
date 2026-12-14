@@ -1,5 +1,5 @@
 const TIME_GROUPS = ['Recurring', 'Next Startup', 'Today', 'Tomorrow', 'This Week', 'Next Week', 'Later', 'History'];
-var HISTORY = -1, CACHED_TABS = [], ticktock, observer, SEARCH_INDEX = new WeakMap(), SEARCH_QUERY = '', FILTER = {type: null, site: null};
+var HISTORY = -1, CACHED_TABS = [], ticktock, observer, SEARCH_QUERY = '', FILTER = {type: null, site: null};
 async function init() {
 	document.querySelector('.settings').onkeyup = e => {if (e.keyCode === 13) openExtensionTab('/html/settings.html')}
 	document.querySelector('.settings').addEventListener('click', _ => openExtensionTab('/html/settings.html'), {once:true})
@@ -41,6 +41,11 @@ async function init() {
 
 	buildTimeGroups();
 	await initializeExpandos();
+	// opened from the address bar ("zz" + words): start with that search
+	if (getUrlParam('q')) {
+		search.value = getUrlParam('q');
+		search.dispatchEvent(new Event('input'));
+	}
 	observer.observe();
 
 	if (getBrowser() === 'safari') sendMessage({wakeUp: true});
@@ -180,44 +185,6 @@ function updateTimeGroups() {
 }
 
 /*	SEARCH 	*/
-// Words that only match as whole words: states, and the relative and absolute dates of an entry.
-// Typing part of a word ("fri", "pm") searches titles and addresses only, so dates don't flood the results.
-function getSearchIndex(t) {
-	if (SEARCH_INDEX.has(t)) return SEARCH_INDEX.get(t);
-	var words = new Set();
-	var add = list => list.forEach(w => words.add(w));
-	if (!t.opened) add(['snoozed', 'sleeping', 'asleep', 'napping']);
-	if (!t.opened && t.repeat) add(['recurring', 'repeating', 'repeat', 'every']);
-	if (!t.opened && t.paused) add(['paused']);
-	if (!t.opened && t.startUp) add(['startup', 'start', 'launch']);
-	if (t.opened) add(['history', 'woke', 'awake']);
-	if (t.opened && t.deleted) add(['deleted', 'removed']);
-	if (t.opened && !t.deleted && t.opened < t.wakeUpTime) add(['manually']);
-	if (t.tabs) add([t.selection ? 'selection' : 'window']);
-	['wakeUpTime', 'timeCreated', 'modifiedTime'].forEach(type => add(getTimeGroup(t, type, true)));
-	[t.opened || t.wakeUpTime, t.timeCreated].filter(Boolean).forEach(d => add([dayjs(d).format('dddd').toLowerCase(), dayjs(d).format('MMMM').toLowerCase()]));
-	var index = {
-		text: `${t.title || ''} ${t.url || ''}`.toLowerCase(),
-		tabs: (t.tabs || []).map(lt => `${lt.title || ''} ${lt.url || ''}`.toLowerCase()),
-		host: getSite(t.url),
-		tabHosts: (t.tabs || []).map(lt => getSite(lt.url)),
-		words
-	};
-	SEARCH_INDEX.set(t, index);
-	return index;
-}
-function getSearchWords(query) {
-	return query.toLowerCase()
-		.replace(/\b(this|next|last) week\b/g, '$1_week')
-		.replace(/\bnext (startup|launch)\b/g, 'startup')
-		.split(/\s+/).filter(Boolean);
-}
-// Every word has to be found somewhere: the title or address, a tab inside a window, or the whole-word list above
-function searchEntry(t, words) {
-	var index = getSearchIndex(t);
-	return words.every(w => index.text.includes(w) || index.tabs.some(lt => lt.includes(w)) || index.words.has(w));
-}
-
 function performSearch(query = SEARCH_QUERY) {
 	SEARCH_QUERY = query.trim();
 	var words = getSearchWords(SEARCH_QUERY);
@@ -327,8 +294,6 @@ function setUpSearchKeys(search) {
 	});
 }
 /*	FILTERS 	*/
-// "www.github.com" and "github.com" are the same site
-var getSite = url => { var h = url && getHostname(url); return h ? h.replace(/^www\./, '') : undefined };
 function setUpFilters() {
 	document.querySelectorAll('.filters .filter[data-filter]').forEach(b => b.addEventListener('click', _ => {
 		setFilter({type: FILTER.type === b.dataset.filter ? null : b.dataset.filter});
@@ -505,26 +470,6 @@ function buildTab(t) {
 	return tab;
 }
 
-function getTimeGroup(tab, timeType = 'wakeUpTime', searchQuery = false) {
-	if (!searchQuery && tab.opened) return 'history';
-	if (!searchQuery && tab.repeat) return 'recurring';
-	if (!searchQuery && tab.startUp) return 'next_startup';
-
-	var group = [];
-	if (!tab.opened && !tab[timeType]) return group;
-	var now = dayjs(), time = searchQuery && tab.opened ? dayjs(tab.opened) : dayjs(tab[timeType]);
-	// a sleeping tab whose time has passed but hasn't woken yet (e.g. while the browser was offline) has no group of its own
-	if (!searchQuery && time.valueOf() <= now.valueOf()) return 'today';
-	// isSame() compares the whole date, so this also works across New Year (week() and dayOfYear() restart at 1)
-	if (time.isSame(now.subtract(1, 'week'), 'week')) 	group.push('last_week');
-	if (time.isSame(now.subtract(1, 'd'), 'd')) 		group.push('yesterday');
-	if (time.isSame(now, 'd')) 							group.push('today');
-	if (time.isSame(now.add(1, 'd'), 'd')) 				group.push('tomorrow');
-	if (time.isSame(now, 'week')) 						group.push('this_week');
-	if (time.isSame(now.add(1, 'week'), 'week')) 		group.push('next_week');
-	if (time.valueOf() > now.add(1, 'week').valueOf())														group.push('later');
-	return searchQuery ? group : group[0];
-}
 
 function openPopupModal(tabId, type, imgMissing) {
 	closeOverflows();

@@ -130,6 +130,65 @@ if (chrome.commands) chrome.commands.onCommand.addListener(async (command, tab) 
 	await snoozeInBackground({menuItemId: command, pageUrl: tab.url}, tab)
 })
 
+/*	ADDRESS BAR: type "zz", a space, then words 	*/
+// Suggests matching snoozed tabs (and tabs inside snoozed windows). Choosing one just opens the page: the entry stays
+// snoozed and still wakes at its time. The first line opens the nap room with the same search.
+var OMNIBOX_MAX = 8;
+var escapeXml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'})[c]);
+// Chrome and Edge show <match>, <dim> and <url> markup; Firefox shows plain text
+function omniboxText(text, words, tag) {
+	if (getBrowser() === 'firefox') return text;
+	var parts = words.filter(w => !w.includes('_')).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+	var pieces = parts.length ? String(text).split(new RegExp(`(${parts.join('|')})`, 'gi')) : [String(text)];
+	return pieces.map((piece, i) => i % 2 ? `<match>${escapeXml(piece)}</match>` : escapeXml(piece)).join('');
+}
+async function getOmniboxMatches(text) {
+	var words = getSearchWords(text);
+	if (!words.length) return [];
+	var entries = (await getSnoozedTabs()).filter(t => searchEntry(t, words));
+	// sleeping ones first, soonest first, then history, most recent first
+	entries.sort((a, b) => (!!a.opened - !!b.opened) || (a.opened ? b.opened - a.opened : a.wakeUpTime - b.wakeUpTime));
+	var matches = [], seen = new Set();
+	for (var t of entries) {
+		var label = t.opened ? `woke ${dayjs(t.opened).format('ddd D MMM')}` : t.paused ? 'paused' : `wakes ${formatSnoozedUntil(t)}`;
+		var pages = t.tabs ? t.tabs.filter((lt, i) => words.some(w => getSearchIndex(t).tabs[i].includes(w))) : [t];
+		// a window found only by its dates or state: list its tabs
+		if (t.tabs && !pages.length) pages = t.tabs;
+		for (var page of pages) {
+			if (!page.url || seen.has(page.url)) continue;
+			seen.add(page.url);
+			matches.push({page, label: t.tabs ? `${label}, in ${t.title}` : label});
+		}
+	}
+	return matches;
+}
+async function omniboxInputChanged(text, suggest) {
+	chrome.omnibox.setDefaultSuggestion({description: getBrowser() === 'firefox' ? `Search Pillowtab for "${text}"` : `Search Pillowtab for <match>${escapeXml(text)}</match>`});
+	var words = getSearchWords(text);
+	var matches = (await getOmniboxMatches(text)).slice(0, OMNIBOX_MAX);
+	suggest(matches.map(({page, label}) => ({
+		content: page.url,
+		description: getBrowser() === 'firefox'
+			? `${page.title || page.url} (${getSite(page.url) || page.url}, ${label})`
+			: `${omniboxText(page.title || page.url, words)} <dim>- ${escapeXml(label)}</dim> <url>${omniboxText(getBetterUrl(page.url), words)}</url>`
+	})));
+}
+async function omniboxInputEntered(text, disposition) {
+	var snoozedUrls = (await getSnoozedTabs()).flatMap(t => t.tabs ? t.tabs.map(lt => lt.url) : [t.url]);
+	var url = snoozedUrls.includes(text) ? text : chrome.runtime.getURL(`html/nap-room.html?q=${encodeURIComponent(text)}`);
+	// Firefox reader view pages are saved as about:reader; open the original page, as waking up does
+	if (url.startsWith('about:reader')) url = decodeURIComponent(url.substr(url.lastIndexOf('url=') + 4));
+	if (disposition === 'currentTab') {
+		var [current] = await chrome.tabs.query({active: true, currentWindow: true});
+		if (current) return chrome.tabs.update(current.id, {url});
+	}
+	chrome.tabs.create({url, active: disposition !== 'newBackgroundTab'});
+}
+if (chrome.omnibox) {
+	chrome.omnibox.onInputChanged.addListener(omniboxInputChanged);
+	chrome.omnibox.onInputEntered.addListener(omniboxInputEntered);
+}
+
 async function snoozeInBackground(item, tab) {
 	var c = await getChoices(item.menuItemId);
 	

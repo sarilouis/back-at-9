@@ -21,6 +21,7 @@ Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 | Snooze tabs from the tab strip |  |  | ✓ |  |
 | Grey out times that have passed |  |  | ✓ |  |
 | Icons next to snooze times |  |  | ✓ |  |
+| **Address bar search** (`zz`) | ✓ | ✓ | ✓ |  |
 | **Keyboard shortcuts** |  |  |  |  |
 | Snooze the current tab with a shortcut | ✓ | ✓ | ✓ |  |
 | Open the popup or nap room with a shortcut | ✓ | ✓ | ✓ |  |

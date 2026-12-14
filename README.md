@@ -21,7 +21,8 @@ Pillowtab is based on [Snoozz](https://github.com/rohanb10/snoozz-tab-snoozing) 
 - **Repeating snoozes**: every startup, hourly, daily, every morning or evening, weekly, monthly, or on the weekdays or dates of the month you choose; pause and resume them any time
 - **Your morning and evening**: set what "morning" and "evening" mean to you
 - **Faster ways to snooze**: right-click a link or the page (or a tab, in Firefox), or set keyboard shortcuts for any snooze time
-- **The nap room**: everything that's sleeping, grouped by when it wakes, plus a history of what's woken. Search it, wake tabs early, change their wake-up time, duplicate them, or snooze them again
+- **The nap room**: everything that's sleeping, grouped by when it wakes, plus a history of what's woken. Search and filter it, wake tabs early, change their wake-up time, duplicate them, or snooze them again
+- **Search from the address bar**: type `zz`, a space and a few words to find a snoozed tab and open it
 - **Wake-up notifications**, with an optional chime, and a badge counting today's wake-ups
 - **Nothing missed**: tabs that came due while your browser was closed open when it starts again, and after your computer wakes from sleep Pillowtab waits for a network connection before opening them
 - **Private windows**, Firefox reader view, and local files and browser pages like settings or history (Chrome and Edge)

@@ -16,17 +16,18 @@ Contents:
 8. [Right-click menu](#right-click-menu)
 9. [Keyboard shortcuts](#keyboard-shortcuts)
 10. [The nap room](#the-nap-room)
-11. [Waking up](#waking-up)
-12. [Rise and shine page](#rise-and-shine-page)
-13. [Notifications and the chime](#notifications-and-the-chime)
-14. [Toolbar badge](#toolbar-badge)
-15. [Settings](#settings)
-16. [Import and export](#import-and-export)
-17. [Themes and display](#themes-and-display)
-18. [Permissions](#permissions)
-19. [Data and privacy](#data-and-privacy)
-20. [Browser differences](#browser-differences)
-21. [Gaps and ideas](#gaps-and-ideas)
+11. [Address bar search](#address-bar-search)
+12. [Waking up](#waking-up)
+13. [Rise and shine page](#rise-and-shine-page)
+14. [Notifications and the chime](#notifications-and-the-chime)
+15. [Toolbar badge](#toolbar-badge)
+16. [Settings](#settings)
+17. [Import and export](#import-and-export)
+18. [Themes and display](#themes-and-display)
+19. [Permissions](#permissions)
+20. [Data and privacy](#data-and-privacy)
+21. [Browser differences](#browser-differences)
+22. [Gaps and ideas](#gaps-and-ideas)
 
 ## Words used here
 
@@ -265,6 +266,16 @@ Search keys:
 **Other details**: with no entries at all, the page shows first-run instructions (find and pin the toolbar icon). With entries but nothing matching, an animated alarm clock and "No tabs found :(". After an update, the nap room shows "Pillowtab has been updated to vX 🎉" with a changelog link, once. The page updates live when entries change, including a repeating entry's next wake-up time after it wakes.
 
 When there are tabs, the nap room also says "Tabs wake up at their time, or as soon as your browser is open again."
+
+## Address bar search
+
+Type **zz**, then a space, in the address bar (Chrome, Edge, Firefox) to search Pillowtab without opening the nap room. It uses the [nap room's search](#the-nap-room): words in any order, across titles and addresses, and whole words like "tomorrow" or "recurring".
+
+- Up to 8 suggestions, sleeping entries first (soonest first), then history (most recent first). Each shows the page's title, when it wakes ("wakes Tomorrow @ 9 AM", "paused", or "woke Mon 14 Dec") and its address; a tab inside a snoozed window or selection is suggested on its own, with the window's name. In Chrome and Edge the matching words are highlighted.
+- **Choosing a suggestion just opens the page** (in the current tab; Alt+Enter for a new tab). The entry stays snoozed and still wakes at its time, so opening one by mistake loses nothing.
+- The first line, **Search Pillowtab for "…"**, opens the nap room with that search filled in.
+
+The keyword is set in the manifest (`omnibox`) and can't be changed in Settings. No extra permission is needed.
 
 ## Waking up
 
