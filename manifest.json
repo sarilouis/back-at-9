@@ -36,6 +36,7 @@
 		"scripts": ["scripts/dayjs.min.js", "scripts/common.js", "scripts/background.js"]
 	},
 	"offline_enabled": true,
+	"minimum_chrome_version": "116",
 
 	"permissions": ["alarms", "contextMenus", "favicon", "idle", "notifications", "offscreen", "storage", "tabs"],
 

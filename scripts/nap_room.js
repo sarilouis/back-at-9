@@ -153,7 +153,9 @@ function buildTimeGroups() {
 			buildTabActions(at, tab);
 		});
 	}
-	document.getElementById('historyHref').innerText = `${HISTORY} day${HISTORY>1?'s':''}`
+	// "Never" is stored as 99999 days
+	if (HISTORY >= 99999) document.getElementById('history-message').innerHTML = 'Tabs in your Pillowtab history are kept until you remove them. <a id="historyHref" href="./settings.html#history">Change this</a>';
+	else document.getElementById('historyHref').innerText = `${HISTORY} day${HISTORY>1?'s':''}`
 	updateTimeGroups();
 }
 
