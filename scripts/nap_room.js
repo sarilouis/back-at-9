@@ -349,6 +349,8 @@ function getTimeGroup(tab, timeType = 'wakeUpTime', searchQuery = false) {
 	var group = [];
 	if (!tab.opened && !tab[timeType]) return group;
 	var now = dayjs(), time = searchQuery && tab.opened ? dayjs(tab.opened) : dayjs(tab[timeType]);
+	// a sleeping tab whose time has passed but hasn't woken yet (e.g. while the browser was offline) has no group of its own
+	if (!searchQuery && time.valueOf() <= now.valueOf()) return 'today';
 	// isSame() compares the whole date, so this also works across New Year (week() and dayOfYear() restart at 1)
 	if (time.isSame(now.subtract(1, 'week'), 'week')) 	group.push('last_week');
 	if (time.isSame(now.subtract(1, 'd'), 'd')) 		group.push('yesterday');
