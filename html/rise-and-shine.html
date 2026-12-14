@@ -1,38 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="icon" type="image/png" sizes="96x96" href="../icons/ext-icon-128.png">
-	<title>rise and shine | back at 9</title>
+	<title>back on time | back at 9</title>
 	<link rel="stylesheet" href="../styles/common.css" />
 	<style type="text/css">
-		#when, #till {margin: 1em 0; text-align: center; font-size: 1.5em}
-		#when span, #till span {font-weight: bold}
-		.container {max-width: 50em; margin: 5em auto 0}
-		.tab-list {margin-top: 3em}
-		.tab {padding: 1em; margin: .75em 0; border-radius: .25em; cursor: pointer}
-		.tab:hover {background-color: #f7f7f7}
-		body.dark .tab:hover {background-color: #222}
-		.icon {width: 10%}
-		.icon img {height: 2em; width: 2em}
-		.tab-title {width: 90%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+		.rise {max-width: 1000px; margin: 0 auto; padding: 48px 56px 64px}
+		.rise .top {display: flex; justify-content: space-between; align-items: center; gap: 16px}
+		.brand {font-stretch: 90%}
+		.btn.ghost {background: none; color: var(--rail); border-color: var(--rail-soft)}
+		.btn.ghost:hover {background: var(--wash); border-color: var(--rail)}
+		.btn .ic {width: 18px; height: 18px}
+		.rise h1 {font-size: 64px; font-weight: 600; letter-spacing: -.045em; line-height: 1; margin: 56px 0 0; font-stretch: 88%}
+		.rise .lede {font-size: 18px; color: var(--ink2); margin: 14px 0 0; max-width: 40em}
+		.rise .lede b {color: var(--ink); font-weight: 550}
+
+		.span {position: relative; height: 104px; margin: 40px 0 8px}
+		.span .ln {position: absolute; left: 0; right: 0; top: 74px; height: 2px; background: var(--rail-soft)}
+		.span .run {position: absolute; left: 8%; right: 8%; top: 73px; height: 4px; background: var(--rail); border-radius: 2px}
+		.span .pt {position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap}
+		.span .pt.a {left: 8%}
+		.span .pt.b {left: 92%}
+		.span .pt .lab {font-size: 12.5px; color: var(--ink2)}
+		.span .pt .tm {display: block; font-size: 20px; letter-spacing: -.04em}
+		.span .pt .k {width: 14px; height: 14px; border-radius: 50%; margin: 12px auto 0; background: var(--paper); box-shadow: 0 0 0 3px var(--rail)}
+		.span .pt.b .k {background: var(--now); box-shadow: 0 0 0 4px color-mix(in srgb, var(--now) 25%, transparent)}
+		.span .mid {position: absolute; top: 88px; left: 50%; transform: translateX(-50%); font: 400 11.5px var(--mono); font-stretch: 87.5%; color: var(--rail); background: var(--paper); padding: 0 8px; white-space: nowrap}
+
+		.rise h2 {font-size: 16px; font-weight: 600; margin: 40px 0 18px}
+		.tab-list {display: grid; grid-template-columns: 1fr 1fr; gap: 18px 34px; padding: 0 10px}
+		.tab {--tab: var(--chip); --foot: 10px; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border: 0; width: 100%; text-align: left; cursor: pointer; color: var(--ink)}
+		.tab:hover, .tab:focus-visible {--tab: var(--chip-hi)}
+		.tab:focus-visible {outline-offset: 3px}
+		.tab .fav {width: 18px; height: 18px; flex: none; border-radius: 3px}
+		.tab .txt {min-width: 0; flex: 1}
+		.tab .tab-title {display: block; font-weight: 500; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+		.tab .site {display: block; font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+		.tab .go {width: 16px; height: 16px; color: var(--rail)}
+		.tab.gone {opacity: .55}
+
+		.foot {display: flex; gap: 12px; margin-top: 40px; align-items: center; flex-wrap: wrap}
+		.foot span {font-size: 13px; color: var(--ink2); margin-left: 8px}
+
+		@media (max-width: 720px) {
+			.rise {padding: 28px 20px 40px}
+			.rise h1 {font-size: 44px; margin-top: 36px}
+			.rise .lede {font-size: 16px}
+			.tab-list {grid-template-columns: 1fr}
+			.span .pt.a {left: 14%}
+			.span .pt.b {left: 86%}
+			.span .run {left: 14%; right: 14%}
+		}
 	</style>
 </head>
 <body>
-	<div class="scroll-logo hidden"><img src="../icons/logo.svg"></div>
-	<div class="flex center">
-		<img class="app-logo hoverable" src="../icons/logo.svg">
-		<span class="app-text">Back at 9</span>
-	</div>
-	<div tabindex="0" class="nap-room" data-hover="See your sleeping tabs"><img src="../icons/choices/nap-room.svg"></div>
-	<div class="container">
-		<div id="when">This window was snoozed at <span>---</span></div>
-		<div id="till">It was scheduled to wake up <span>---</span>.</div>
-		<div class="tab-list"></div>
-	</div>
-	
-	<script type="text/javascript" src="../scripts/gradient.min.js"></script>
+	<main class="rise">
+		<div class="top">
+			<div class="brand"><span class="glyph" aria-hidden="true"></span>Back at 9</div>
+			<button type="button" class="btn ghost nap-room"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i>Open Snoozed tabs</button>
+		</div>
+		<h1 id="headline">Back on time.</h1>
+		<p class="lede" id="when"></p>
+		<div class="span" aria-hidden="true">
+			<div class="ln"></div><div class="run"></div>
+			<div class="pt a"><span class="lab" id="from-day"></span><span class="tm" id="from-time"></span><div class="k"></div></div>
+			<div class="pt b"><span class="lab" id="to-day"></span><span class="tm" id="to-time"></span><div class="k"></div></div>
+			<span class="mid" id="took"></span>
+		</div>
+		<h2 id="count"></h2>
+		<div class="tab-list" role="list"></div>
+		<div class="foot">
+			<button type="button" class="btn" id="close-page"><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i>Close this page</button>
+			<span>Click a tab to go to it; this page then closes on its own.</span>
+		</div>
+	</main>
+
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/common.js"></script>
 	<script type="text/javascript" src="../scripts/rise.js"></script>

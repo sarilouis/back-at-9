@@ -1,4 +1,3 @@
-var colours = globalThis.gradientSteps ? gradientSteps('#F3B845', '#DF4E76', 100) : [];
 // The browser's name for people to read. getBrowser() treats every Chromium browser as 'chrome'.
 function getBrowserName() {
 	if (navigator.userAgent.includes('Edg/')) return 'Edge';
@@ -159,7 +158,8 @@ async function updateBadge(cachedTabs, cachedBadge) {
 	if (tabs.length > 0 && badge && ['all','today'].includes(badge)) num = badge === 'today' ? today(tabs).length : tabs.length;
 	var action = chrome.action || chrome.browserAction;
 	action.setBadgeText({text: num > 0 ? num.toString() : ''});
-	action.setBadgeBackgroundColor({color: '#0072BC'});
+	action.setBadgeBackgroundColor({color: '#FF5B2E'});
+	if (action.setBadgeTextColor) action.setBadgeTextColor({color: '#FFFFFF'});
 }
 
 /*	OPEN 	*/
@@ -186,6 +186,28 @@ async function openExtensionTab(url) {
 	}
 }
 
+/*	SAYING WHEN (notifications, the back on time page): the tab first, then the exact time 	*/
+// "9:00 am", or "21:00" with the 24-hour setting
+var formatClock = time => dayjs(time).format(HOUR_FORMAT === 24 ? 'HH:mm' : 'h:mm a');
+// "today", "yesterday", "tomorrow", "Fri" within a week either way, otherwise "Fri 11 Dec" (with the year if it isn't this one)
+function formatDay(time) {
+	var d = dayjs(time), days = d.startOf('d').diff(dayjs().startOf('d'), 'd');
+	if (days === 0) return 'today';
+	if (days === -1) return 'yesterday';
+	if (days === 1) return 'tomorrow';
+	if (Math.abs(days) < 7) return d.format('ddd');
+	return d.format(d.year() === dayjs().year() ? 'ddd D MMM' : 'ddd D MMM YYYY');
+}
+// "Fri at 4:12 pm", "today at 9:00 am"
+var formatWhen = time => `${formatDay(time)} at ${formatClock(time)}`;
+// a window's or selection's name for a notification: "5 tabs from 3 sites", or "5 tabs · Lisbon trip" once it's been renamed
+var getGroupLabel = t => /^\d+ (selected )?tabs? from /.test(t.title || '') ? t.title.replace(' selected tab', ' tab') : `${getTabCountLabel(t.tabs)} · ${t.title}`;
+async function notifyBack(t, title) {
+	await fetchHourFormat();	// the background never loads the 12/24-hour setting otherwise
+	var site = !t.tabs && t.url && getSite(t.url);
+	createNotification(t.id, title, 'icons/ext-icon-128.png', `Snoozed ${formatWhen(t.timeCreated)}${site ? ` on ${site}` : ''}`);
+}
+
 // Opens in windowId if given; otherwise in a private window if it was snoozed from one (and Back at 9 is still
 // allowed in private windows), else in a normal window. With no such window open, in a new one.
 async function openTab(tab, windowId, automatic = false) {
@@ -198,8 +220,7 @@ async function openTab(tab, windowId, automatic = false) {
 	}
 	if (windowId) await chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId});
 	if (!automatic) return;
-	var msg = `${tab.title} -- snoozed ${dayjs(tab.timeCreated).fromNow()}`;
-	createNotification(tab.id, 'A tab woke up!', 'icons/ext-icon-128.png', msg);
+	await notifyBack(tab, `Back: ${tab.title || getBetterUrl(tab.url)}`);
 }
 
 async function openSelection(t, automatic = false) {
@@ -209,17 +230,16 @@ async function openSelection(t, automatic = false) {
 	if (target) for (var s of t.tabs) await openTab(s, target.id);
 	else await createWindowWithTabs(t.tabs, incognito);
 	if (!automatic) return;
-	var msg = `These tabs were put to sleep ${dayjs(t.timeCreated).fromNow()}`;
-	createNotification(t.id, `${t.title.split(' ')[0]} tabs woke up!`, 'icons/ext-icon-128.png', msg);
+	await notifyBack(t, `Back: ${getGroupLabel(t)}`);
 }
 
 async function openWindow(t, automatic = false) {
-	// A window snoozed from a private window comes back as a private window. It skips the rise and shine page:
+	// A window snoozed from a private window comes back as a private window. It skips the back on time page:
 	// Chrome and Edge don't open extension pages in private windows.
 	if (t.incognito && await isIncognitoAllowed()) {
 		var privateWindow = await createWindowWithTabs(t.tabs, true);
 		chrome.windows.update(privateWindow.id, {focused: true});
-		if (automatic) createNotification(t.id, 'A window woke up!', 'icons/ext-icon-128.png', `This window was put to sleep ${dayjs(t.timeCreated).fromNow()}`);
+		if (automatic) await notifyBack(t, `Window back: ${getGroupLabel(t)}`);
 		return;
 	}
 	var targetWindowID, normalWindow = await getTargetWindow(false);
@@ -232,7 +252,7 @@ async function openWindow(t, automatic = false) {
 		targetWindowID = window.id;
 	}
 
-	// send message to map browser tabs to tab-list in rise-and-shine.html
+	// send message to map browser tabs to tab-list in rise-and-shine.html (the back on time page)
 	var loadingCount = 0;
 	chrome.tabs.onUpdated.addListener(async function cleanTabsAfterLoad(id, state, title) {
 		if (loadingCount > t.tabs.length) {
@@ -246,8 +266,7 @@ async function openWindow(t, automatic = false) {
 	chrome.windows.update(targetWindowID, {focused: true});
 	
 	if (!automatic) return;
-	var msg = `This window was put to sleep ${dayjs(t.timeCreated).fromNow()}`;
-	createNotification(t.id, 'A window woke up!', 'icons/ext-icon-128.png', msg);
+	await notifyBack(t, `Window back: ${getGroupLabel(t)}`);
 	return;
 }
 
@@ -632,7 +651,6 @@ var getFaviconUrl = url => {
 	// Firefox and Safari have no icon cache for extensions, so ask Google's favicon service for the site's icon
 	return `https://www.google.com/s2/favicons?sz=64&domain_url=${getHostname(url)}`;
 }
-var getColorForUrl = (url = 'pillowtab') => colours[url.split('').map(c => c.charCodeAt(0)).reduce((a, b) => a + b) % 100];
 
 var getHostname = url => {
 	try { return new URL(url).hostname || undefined } catch (e) { return undefined }
@@ -669,7 +687,7 @@ var sleeping = tabs => tabs.filter(t => !t.opened);
 
 var today = tabs => tabs.filter(t => t.wakeUpTime && dayjs(t.wakeUpTime).dayOfYear() === dayjs().dayOfYear() && dayjs(t.wakeUpTime).year() === dayjs().year())
 
-var isDefault = tabs => tabs.title && ['nap room | back at 9', 'settings | back at 9', 'rise and shine | back at 9','New Tab', 'Start Page'].includes(tabs.title);
+var isDefault = tabs => tabs.title && ['nap room | back at 9', 'snoozed tabs | back at 9', 'settings | back at 9', 'rise and shine | back at 9', 'back on time | back at 9','New Tab', 'Start Page'].includes(tabs.title);
 
 var isValid = tabs => {
 	if (!tabs.url) return false;
@@ -822,9 +840,9 @@ function getSearchIndex(t) {
 	if (!t.opened && t.repeat) add(['recurring', 'repeating', 'repeat', 'every']);
 	if (!t.opened && t.paused) add(['paused']);
 	if (!t.opened && t.startUp) add(['startup', 'start', 'launch']);
-	if (t.opened) add(['history', 'woke', 'awake']);
+	if (t.opened) add(['history', 'back', 'woke', 'awake']);
 	if (t.opened && t.deleted) add(['deleted', 'removed']);
-	if (t.opened && !t.deleted && t.opened < t.wakeUpTime) add(['manually']);
+	if (t.opened && !t.deleted && t.opened < t.wakeUpTime) add(['manually', 'early']);
 	if (t.tabs) add([t.selection ? 'selection' : 'window']);
 	['wakeUpTime', 'timeCreated', 'modifiedTime'].forEach(type => add(getTimeGroup(t, type, true)));
 	[t.opened || t.wakeUpTime, t.timeCreated].filter(Boolean).forEach(d => add([dayjs(d).format('dddd').toLowerCase(), dayjs(d).format('MMMM').toLowerCase()]));
@@ -873,4 +891,13 @@ function getTimeGroup(tab, timeType = 'wakeUpTime', searchQuery = false) {
 	if (time.isSame(now.add(1, 'week'), 'week')) 		group.push('next_week');
 	if (time.valueOf() > now.add(1, 'week').valueOf())														group.push('later');
 	return searchQuery ? group : group[0];
+}
+
+// "1. Tomorrow Morning" -> "Tomorrow morning". The user's own labels are left as they wrote them.
+var WEEKDAYS = /\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/g;
+function sayLabel(label, custom) {
+	label = String(label || '').replace(/^\d+\.\s*/, '');
+	if (custom) return label;
+	var s = label.toLowerCase().replace(/^everyday\b/, 'every day').replace(WEEKDAYS, d => d.charAt(0).toUpperCase() + d.slice(1));
+	return s.charAt(0).toUpperCase() + s.slice(1);
 }

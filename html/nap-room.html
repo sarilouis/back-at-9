@@ -1,81 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>nap room | back at 9</title>
+	<title>snoozed tabs | back at 9</title>
 	<link rel="icon" type="image/png" sizes="96x96" href="../icons/ext-icon-128.png">
 	<link rel="stylesheet" href="../styles/common.css" />
 	<link rel="stylesheet" href="../styles/nap-room.css" />
-	<link rel="stylesheet" href="../styles/clock.css" />
 </head>
 <body>
-	<div class="scroll-logo hidden"><img src="../icons/logo.svg"></div>
-	<div class="flex center">
-		<img class="app-logo hoverable" src="../icons/logo.svg">
-		<span class="app-text">Back at 9</span>
-	</div>
-	<div tabindex="0" data-hover="Settings" class="settings"><img src="../icons/settings.svg"></div>
-	<div class="overlay blur-overlay changelog-overlay">
-		<div class="app-border">
-			<div class="changelog-container"> <!-- add 'disabled' class to hide -->
-				<h2 class="center">Back at 9 has been updated <span id="v"></span>&nbsp;🎉</h2>
-				<p class="center">See the <a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md">changelog</a> for what's new in this version.</p>
-			</div>
+	<header class="nap-top">
+		<div class="nap-top-in">
+			<a class="brand" href="#" id="brand"><span class="glyph" aria-hidden="true"></span>Back at 9<small>Snoozed tabs</small></a>
+			<label class="search" id="search-box">
+				<i class="ic" style="--i:url(../icons/search.svg)" aria-hidden="true"></i>
+				<input id="search" autocomplete="off" type="search" placeholder="Search snoozed tabs" aria-label="Search snoozed tabs">
+				<span class="kbd" aria-hidden="true">/</span>
+			</label>
+			<button class="ibtn settings" type="button" aria-label="Settings" title="Settings"><i class="ic" style="--i:url(../icons/settings.svg)"></i></button>
+		</div>
+	</header>
+
+	<div class="updated hidden" id="updated" role="status">
+		<div class="updated-in">
+			<span><b>Back at 9 has been updated<span id="v"></span>.</b> See the <a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md">changelog</a> for what's new.</span>
+			<button class="ibtn" type="button" id="updated-close" aria-label="Close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
 		</div>
 	</div>
-	<div class="overlay blur-overlay popup-overlay"></div>
+
+	<main class="page" id="page">
+		<section class="nap-head" id="nap-head" aria-label="Summary">
+			<div class="next-wrap">
+				<div class="lab" id="next-lab">Next back</div>
+				<div class="next" id="next"></div>
+			</div>
+			<div class="stats" id="stats"></div>
+		</section>
+
+		<div class="nap-ov" id="overview" aria-label="Overview of when your tabs come back"></div>
+
+		<div class="filters" id="filters" role="toolbar" aria-label="Filters">
+			<button class="fl filter" type="button" data-filter="sleeping" aria-pressed="false">Snoozed <small></small></button>
+			<button class="fl filter" type="button" data-filter="repeating" aria-pressed="false">Repeating <small></small></button>
+			<button class="fl filter" type="button" data-filter="windows" aria-pressed="false">Windows <small></small></button>
+			<button class="fl filter" type="button" data-filter="history" aria-pressed="false">History <small></small></button>
+			<button class="fl filter site-filter on hidden" type="button" title="Show everything again"><img class="fav" alt=""><span></span><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i></button>
+			<span class="hint" id="site-hint">Click a site's icon to see only that site</span>
+			<span class="sp"></span>
+			<span class="count" id="count" aria-live="polite"></span>
+			<div class="seg density" id="density" role="group" aria-label="Row size">
+				<button type="button" data-density="comfortable" aria-pressed="true">Comfortable</button>
+				<button type="button" data-density="compact" aria-pressed="false">Compact</button>
+			</div>
+		</div>
+
+		<div class="nap-cols" id="cols">
+			<div class="tl" id="time-container"></div>
+			<aside class="aside" id="aside" aria-label="Repeating and history"></aside>
+		</div>
+
+		<div class="empty hidden" id="empty">
+			<div class="empty-rail" id="empty-rail" aria-hidden="true"></div>
+			<h1>Nothing snoozed</h1>
+			<p>Snooze a tab and it lines up here, in the order it comes back.</p>
+			<div class="steps instructions" id="steps"></div>
+		</div>
+
+		<footer class="nap-foot">
+			<p id="api-message" class="hidden">Tabs come back at their time, or as soon as your browser is open again.</p>
+			<p id="history-message" class="hidden">History is kept <a id="historyHref" href="./settings.html#history">-</a> after a tab comes back.</p>
+			<p class="keys"><span class="kbd">/</span> search <span class="kbd">&darr;</span> <span class="kbd">&uarr;</span> move <span class="kbd">Esc</span> clear</p>
+		</footer>
+	</main>
+
+	<div class="menu hidden" id="menu" role="menu" aria-label="More actions"></div>
 	<div class="overlay overflow-overlay"></div>
-	<div class="instructions hidden">
-		<img class="up-arrow" src="../icons/up-arrow.svg">
-		<div>Snooze your first tab or window using the pop-up menu above.</div><br>
-		<div>If you can't see the Back at 9 icon, look in your browser's Extensions menu (the puzzle piece).</div><br>
-		<div>Don't forget to pin Back at 9 to your toolbar!</div>
-	</div>
-	<div class="search-container center">
-		<div class="input-wrapper"><input id="search" autocomplete="off" type="search" placeholder="&nbsp;Search"></div>
-		<div class="filters">
-			<button class="filter" data-filter="sleeping">Sleeping</button>
-			<button class="filter" data-filter="repeating">Repeating</button>
-			<button class="filter" data-filter="windows">Windows</button>
-			<button class="filter" data-filter="history">History</button>
-			<button class="filter site-filter hidden" title="Show everything again"></button>
-		</div>
-	</div>
-	<div id="time-container"></div>
-	<div id="no-tabs" class="hidden">
-		<div class="contain-clock">
-			<div class="face-1">
-				<div class="hour"></div>
-				<div class="minute"></div>
-				<div class="second"></div>
-				<div class="middle"></div>
-			</div> 
+	<div class="overlay popup-overlay" role="dialog" aria-modal="true" aria-label="Change the time"></div>
 
-			<div class="face-2">
-				<div class="line"></div>
-				<div class="line line-2"></div>
-				<div class="line line-3"></div>
-				<div class="line line-4"></div>   
-				<div class="line line-5"></div>
-				<div class="line line-6"></div>
-			</div>
-
-			<div class="arm"></div>
-			<div class="arm arm-2"></div>
-
-			<div class="bell"></div>
-			<div class="bell bell-2"></div>
-		</div>
-		<span>No tabs found :(</span>
-	</div>
-	<p id="api-message" class="hidden">Tabs wake up at their time, or as soon as your browser is open again.</p>
-	<p id="history-message">Tabs in your Back at 9 history are removed <a id="historyHref" href="./settings.html#history">-</a> after they wake up.</p>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/BSF.min.js"></script>
-	<script type="text/javascript" src="../scripts/gradient.min.js"></script>
 	<script type="text/javascript" src="../scripts/lozad.min.js"></script>
 	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/rail.js"></script>
 	<script type="text/javascript" src="../scripts/nap_room.js"></script>
 </body>
 </html>

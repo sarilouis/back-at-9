@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,333 +9,319 @@
 	<link rel="stylesheet" href="../styles/settings.css" />
 </head>
 <body>
-	<div class="scroll-logo hidden"><img src="../icons/logo.svg"></div>
-	<div class="flex center">
-		<img class="app-logo hoverable" src="../icons/logo.svg">
-		<span class="app-text">Back at 9</span>
-	</div>
-	<div tabindex="0" class="nap-room" data-href="/html/nap-room.html" data-hover="See your sleeping tabs"><img data-href="/html/nap-room.html" src="../icons/choices/nap-room.svg"></div>
-	<div class="settings-container">
-		<h2 class="center"><span>Settings</span></h2><br>
-		<div class="input-container flex">
-			<div>
-				<h4>Morning time</h4>
-				<p>Choose the default hour to display for the morning.</p>
-			</div>
-			<div class="flex">
-				<div class="select-wrapper"><select class="am-pm" id="morning_h">
-					<option value="0">12</option>
-					<option value="1">1</option>
-					<option value="2">2</option>
-					<option value="3">3</option>
-					<option value="4">4</option>
-					<option value="5">5</option>
-					<option value="6">6</option>
-					<option value="7">7</option>
-					<option value="8">8</option>
-					<option value="9" selected>9</option>
-					<option value="10">10</option>
-					<option value="11">11</option>
-				</select></div>
-				<span class="seperator">:</span> 
-				<div class="select-wrapper"><select class="am-pm" id="morning_m">
-					<option value="0" selected>00</option>
-					<option value="5">05</option>
-					<option value="10">10</option>
-					<option value="15">15</option>
-					<option value="20">20</option>
-					<option value="25">25</option>
-					<option value="30">30</option>
-					<option value="35">35</option>
-					<option value="40">40</option>
-					<option value="45">45</option>
-					<option value="50">50</option>
-					<option value="55">55</option>
-				</select></div>
-				<span class="am-pm">AM</span>
-			</div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Evening time</h4>
-				<p>Choose the default hour to display for the evening.</p>
-			</div>
-			<div class="flex">
-				<div class="select-wrapper"><select class="am-pm" id="evening_h">
-					<option value="12">12</option>
-					<option value="13">1</option>
-					<option value="14">2</option>
-					<option value="15">3</option>
-					<option value="16">4</option>
-					<option value="17">5</option>
-					<option value="18" selected>6</option>
-					<option value="19">7</option>
-					<option value="20">8</option>
-					<option value="21">9</option>
-					<option value="22">10</option>
-					<option value="23">11</option>
-				</select></div>
-				<span class="seperator">:</span> 
-				<div class="select-wrapper"><select class="am-pm" id="evening_m">
-					<option value="0" selected>00</option>
-					<option value="5">05</option>
-					<option value="10">10</option>
-					<option value="15">15</option>
-					<option value="20">20</option>
-					<option value="25">25</option>
-					<option value="30">30</option>
-					<option value="35">35</option>
-					<option value="40">40</option>
-					<option value="45">45</option>
-					<option value="50">50</option>
-					<option value="55">55</option>
-				</select></div>
-				<span class="am-pm">PM</span>
-			</div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Time Format</h4>
-				<p><i>"Thank you for your service."</i></p>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="hourFormat">
-				<option value="12" selected>12 Hour</option>
-				<option value="24">24 Hour</option>
-			</select></div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Week Starts on</h4>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="weekStart">
-				<option value="0">Sunday</option>
-				<option value="1">Monday</option>
-				<option value="2">Tuesday</option>
-				<option value="3">Wednesday</option>
-				<option value="4">Thursday</option>
-				<option value="5">Friday</option>
-				<option value="6">Saturday</option>
-			</select></div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Close popup automatically after</h4>
-				<p>Choose to see an animation before closing the Back at 9 popup.</p>
-				<p>You may close the popup at any time. Changes will always be saved.</p>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="closeDelay">
-				<option value="1">0 seconds</option>
-				<option value="1000" selected>1 second</option>
-				<option value="2000">2 seconds</option>
-			</select></div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Extension Theme</h4>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="theme">
-				<option value="light" selected>Light</option>
-				<option value="dark">Dark</option>
-				<option value="system">System</option>
-			</select></div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Notifications</h4>
-				<p>Choose to see browser notifications for tabs and windows waking up.</p>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="notifications">
-				<option value="sound">Yes, with sound</option>
-				<option value="on" selected>Yes</option>
-				<option value="off">No</option>
-			</select></div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Show badge on Back at 9 icon</h4>
-				<p>Choose if you want to see the number of snoozed tabs<br> on top of the extension icon.</p>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="badge">
-				<option value="disabled">None</option>
-				<option value="today" selected>Waking Up Today</option>
-				<option value="all">All Snoozed Tabs</option>
-			</select></div>
-		</div>
-		<div class="input-container flex" id="snooze-options">
-			<div>
-				<h4>Snooze options</h4>
-				<p>Choose which options the popup shows and in what order, and add your own.<br>The first ten shown get the number keys 1 to 9 and 0.</p>
-			</div>
-			<div tabindex="0" class="btn"><div></div></div>
-			<div class="option-editor">
-				<div class="option-list"></div>
-				<div class="option-form"></div>
-				<div class="option-footer"><span class="option-count"></span> <a href="#" class="option-reset">Reset to the original ten</a></div>
-			</div>
-		</div>
-		<div class="input-container flex" id="right-click">
-			<div>
-				<h4>Snooze tabs using the right-click (context) menu</h4>
-				<p>Right-click a link to snooze the link, or anywhere else on a page to snooze the page<span></span>.</p>
-			</div>
-			<div tabindex="0" class="btn"><div></div></div>
-			<div id="contextMenu" class="choice-list">
-				<div><input type="checkbox" id="startup"><label for="startup"><span>On Browser Launch</span></label></div>
-				<div><input type="checkbox" id="in-an-hour"><label for="in-an-hour"><span>In One Hour</span></label></div>
-				<div><input type="checkbox" id="today-morning"><label for="today-morning"><span>This Morning</span></label></div>
-				<div><input type="checkbox" id="today-evening"><label for="today-evening"><span>This Evening</span></label></div>
-				<div><input type="checkbox" id="tom-morning"><label for="tom-morning"><span>Tomorrow Morning</span></label></div>
-				<div><input type="checkbox" id="tom-evening"><label for="tom-evening"><span>Tomorrow Evening</span></label></div>
-				<div><input type="checkbox" id="weekend"><label for="weekend">
-					<span>Weekend</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_weekend">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
-				<div><input type="checkbox" id="monday"><label for="monday">
-					<span>Next Monday</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_monday">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
-				<div><input type="checkbox" id="week"><label for="week">
-					<span>Next Week</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_week">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
-				<div><input type="checkbox" id="month"><label for="month">
-					<span>Next Month</span>
-					<div class="select-wrapper">
-						<select class="popup" id="popup_month">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current Time</option>
-						</select>
-					</div>
-				</label></div>
-			</div>
-		</div>
-		<div class="input-container flex" id="shortcut">
-			<div>
-				<h4>Custom Keyboard Shortcuts</h4>
-				<p>Set up your own shortcuts to snooze a tab without any clicks.</p>
-			</div>
-			<div tabindex="0" class="btn"><div></div></div>
-			<div class="mini firefox-info">
-				<strong>Instructions</strong>
-				<div>Firefox shortcuts can only be <a target="_blank" href="https://support.mozilla.org/en-US/kb/manage-extension-shortcuts-firefox">configured</a> on a different page, outside of this extension. To configure your custom shortcuts:</div>
-				<ol>
-					<li>Open the Firefox Add-Ons page in a new tab: <u><code>about:addons</code></u> (Click URL to copy).</li>
-					<li>Click on the <a tabindex="0" target="_blank" href="https://bug1303384.bmoattachments.org/attachment.cgi?id=9051647">gear icon</a> in the top right and select <strong>Manage Extension Shortcuts</strong>.</li> 
-					<li>Configure shortcuts using your own preferred key bindings.</li>
-				</ol>
-			</div>
-			<div class="mini chrome-info">
-				<strong>Instructions</strong>
-				<div>Configure snooze time shortcuts on the <a tabindex="0" href="#" data-href="chrome://extensions/shortcuts">Extension Shortcuts</a> page.</div>
-			</div>
-			<div class="mini safari-info">
-				<strong>Uh Oh</strong>
-				<div>Shortcuts cannot be configured for extensions in Safari. You can blame Steve Jobs for this.</div>
-			</div>
-			<div class="mini shortcuts">
-				<strong>Currently active shortcuts</strong>
-				<div class="bindings"></div>
-			</div>
-		</div>
-		<div class="input-container hidden-input">
-			<div class="flex">
-				<div>
-					<h4>Storage</h4>
-					<p>Choose to save data in this browser only or across all synced browsers.</p>
+	<header class="top">
+		<div class="brand"><span class="glyph" aria-hidden="true"></span>Back at 9<small>Settings</small></div>
+		<span class="grow"></span>
+		<button type="button" class="btn ghost nap-room" data-href="/html/nap-room.html"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i>Snoozed tabs</button>
+	</header>
+
+	<div class="layout">
+		<nav class="side" aria-label="Settings sections">
+			<a href="#your-day" class="on">Your day</a>
+			<a href="#appearance">Appearance</a>
+			<a href="#notifications-section">Notifications</a>
+			<a href="#popup-section">The popup</a>
+			<a href="#snooze-options">Snooze options</a>
+			<a href="#right-click">Right-click menu</a>
+			<a href="#shortcut">Keyboard shortcuts</a>
+			<a href="#data">History and data</a>
+			<a href="#about">About</a>
+		</nav>
+
+		<main class="settings-container">
+			<section id="your-day" aria-labelledby="h-day">
+				<h2 id="h-day">Your day</h2>
+				<p class="sh2">“Morning” and “evening” in every snooze option mean these two times. Drag them along the day, or pick them below.</p>
+				<div class="day" aria-hidden="true">
+					<div class="day-track"></div>
+					<div class="day-span"></div>
+					<div class="day-hours"></div>
+					<div class="day-handle" data-which="morning"><div class="t"><small>Morning</small><span class="tm"></span></div><span class="k"></span></div>
+					<div class="day-handle" data-which="evening"><div class="t"><small>Evening</small><span class="tm"></span></div><span class="k"></span></div>
 				</div>
-				<div class="select-wrapper"><select id="storage">
-					<option value="local">Local</option>
-				</select></div>
-			</div>
-			<div class="storage-available">
-				<div class="storage-used"></div>
-			</div>
-			<p class="storage-text">-</p>
-			<p class="storage-low hidden">Your storage is almost filled up. Consider changing your <a data-highlight="history">history</a> settings to free up some space.</p>
-			<p class="storage-full hidden">You have no free space to save more tabs. Delete your <a data-highlight="history">history</a> settings to free up some space.</p>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Remove tabs in Back at 9 history after</h4>
-				<p>Woken up tabs will be individually cleared after hanging around for this much time.</p>
-				<p>This setting <strong>only</strong> applies to Back at 9 and <strong>will not</strong> modify your browser history.</p>
-			</div>
-			<div class="select-wrapper"><select class="direct" id="history">
-				<option value="1">24 Hours</option>
-				<option value="2">48 Hours</option>
-				<option value="3">72 Hours</option>
-				<option disabled>&nbsp;</option>
-				<option value="7">7 Days</option>
-				<option value="14" selected>14 Days</option>
-				<option disabled>&nbsp;</option>
-				<option value="30">1 Month</option>
-				<option value="90">3 Months</option>
-				<option value="182">6 Months</option>
-				<option disabled>&nbsp;</option>
-				<option value="365">1 Year</option>
-				<option value="99999">Never</option>
-			</select></div>
-		</div>
-		<div class="input-container">
-			<div>
-				<h4>Privacy</h4>
-				<p>Back at 9 doesn't collect any data. Your snoozed tabs and settings stay in this browser.</p>
-				<p>In Chrome and Edge, site icons come from the browser itself. In Firefox, they're loaded from Google's favicon service, which receives the domain name of each snoozed site (not the full address).</p>
-			</div>
-		</div>
-		<div class="input-container flex">
-			<div>
-				<h4>Manage Back at 9 Data</h4>
-				<p>Import or export settings and tabs from this device.</p>
-				<p>No data will be deleted when you perform this action.</p>
-				<p>Any duplicate tabs will be intelligently combined with your existing data.</p>
-			</div>
-			<div class="flex">
-				<input type="file" accept="text/plain" id="import_hidden">
-				<div tabindex="0" id="import" class="full-btn"><div>Import</div></div>
-				<div tabindex="0" id="export" class="full-btn"><div>Export</div></div>
-			</div>
-		</div>
-		<div class="reset-container center">
-			<a tabindex="0" id="reset">reset settings to default</a>
-		</div>
-	</div><br>
-	<div class="about-container center">
-		<h2><span>About</span></h2>
-		<p id="version"></p>
-		<div class="flex links">
-			<span><a target='_blank' href="https://github.com/sarilouis/back-at-9">github</a></span>
-			<span><a target='_blank' href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md">changelog</a></span>
-			<span><a target='_blank' href="https://github.com/sarilouis/back-at-9/issues">report a bug</a></span>
-			<span><a target='_blank' href="https://github.com/sarilouis/back-at-9/blob/main/docs/PRIVACY.md">privacy</a></span>
-			<span><a target='_blank' href="https://github.com/sarilouis/back-at-9/blob/main/LICENSE">license</a></span>
-		</div>
-		<div class="flex me">
-			<span>Based on <a target='_blank' href="https://github.com/rohanb10/snoozz-tab-snoozing">Snoozz</a> by Rohan Bhansali</span>
-		</div>
+				<div class="f">
+					<label for="morning_h">Morning<span>Used by This morning, Tomorrow morning and Every morning.</span></label>
+					<div class="time-pick" role="group" aria-label="Morning time">
+						<select class="am-pm" id="morning_h" aria-label="Morning hour">
+							<option value="0">12</option>
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4</option>
+							<option value="5">5</option>
+							<option value="6">6</option>
+							<option value="7">7</option>
+							<option value="8">8</option>
+							<option value="9" selected>9</option>
+							<option value="10">10</option>
+							<option value="11">11</option>
+						</select>
+						<span class="seperator" aria-hidden="true">:</span>
+						<select class="am-pm" id="morning_m" aria-label="Morning minutes">
+							<option value="0" selected>00</option>
+							<option value="5">05</option>
+							<option value="10">10</option>
+							<option value="15">15</option>
+							<option value="20">20</option>
+							<option value="25">25</option>
+							<option value="30">30</option>
+							<option value="35">35</option>
+							<option value="40">40</option>
+							<option value="45">45</option>
+							<option value="50">50</option>
+							<option value="55">55</option>
+						</select>
+						<span class="am-pm-label">am</span>
+					</div>
+				</div>
+				<div class="f">
+					<label for="evening_h">Evening<span class="evening-hint">Used by This evening, Tomorrow evening and Every evening.</span></label>
+					<div class="time-pick" role="group" aria-label="Evening time">
+						<select class="am-pm" id="evening_h" aria-label="Evening hour">
+							<option value="12">12</option>
+							<option value="13">1</option>
+							<option value="14">2</option>
+							<option value="15">3</option>
+							<option value="16">4</option>
+							<option value="17">5</option>
+							<option value="18" selected>6</option>
+							<option value="19">7</option>
+							<option value="20">8</option>
+							<option value="21">9</option>
+							<option value="22">10</option>
+							<option value="23">11</option>
+						</select>
+						<span class="seperator" aria-hidden="true">:</span>
+						<select class="am-pm" id="evening_m" aria-label="Evening minutes">
+							<option value="0" selected>00</option>
+							<option value="5">05</option>
+							<option value="10">10</option>
+							<option value="15">15</option>
+							<option value="20">20</option>
+							<option value="25">25</option>
+							<option value="30">30</option>
+							<option value="35">35</option>
+							<option value="40">40</option>
+							<option value="45">45</option>
+							<option value="50">50</option>
+							<option value="55">55</option>
+						</select>
+						<span class="am-pm-label">pm</span>
+					</div>
+				</div>
+			</section>
+
+			<section id="appearance" aria-labelledby="h-appearance">
+				<h2 id="h-appearance">Appearance</h2>
+				<div class="f">
+					<label id="l-theme">Theme<span>System follows your computer’s dark mode when a page opens.</span></label>
+					<div class="seg" role="group" aria-labelledby="l-theme" data-for="theme">
+						<button type="button" data-value="light">Light</button>
+						<button type="button" data-value="dark">Dark</button>
+						<button type="button" data-value="system">System</button>
+					</div>
+					<select class="direct" id="theme" hidden>
+						<option value="light" selected>Light</option>
+						<option value="dark">Dark</option>
+						<option value="system">System</option>
+					</select>
+				</div>
+				<div class="f">
+					<label id="l-hourFormat">Time format</label>
+					<div class="seg" role="group" aria-labelledby="l-hourFormat" data-for="hourFormat">
+						<button type="button" data-value="12">12-hour</button>
+						<button type="button" data-value="24">24-hour</button>
+					</div>
+					<select class="direct" id="hourFormat" hidden>
+						<option value="12" selected>12-hour</option>
+						<option value="24">24-hour</option>
+					</select>
+				</div>
+				<div class="f">
+					<label for="weekStart">Week starts on<span>Used by the date picker and the repeat form. “Saturday” always means the coming Saturday.</span></label>
+					<select class="direct" id="weekStart">
+						<option value="0">Sunday</option>
+						<option value="1">Monday</option>
+						<option value="2">Tuesday</option>
+						<option value="3">Wednesday</option>
+						<option value="4">Thursday</option>
+						<option value="5">Friday</option>
+						<option value="6">Saturday</option>
+					</select>
+				</div>
+			</section>
+
+			<section id="notifications-section" aria-labelledby="h-notifications">
+				<h2 id="h-notifications">Notifications</h2>
+				<div class="f">
+					<label id="l-notifications">When a tab comes back<span>A notification names the tab and when you snoozed it.</span></label>
+					<div class="f-controls">
+						<button type="button" class="btn ghost" id="play-chime"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>Play chime</button>
+						<div class="seg" role="group" aria-labelledby="l-notifications" data-for="notifications">
+							<button type="button" data-value="sound">With sound</button>
+							<button type="button" data-value="on">Silent</button>
+							<button type="button" data-value="off">Off</button>
+						</div>
+					</div>
+					<select class="direct" id="notifications" hidden>
+						<option value="sound">With sound</option>
+						<option value="on" selected>Silent</option>
+						<option value="off">Off</option>
+					</select>
+				</div>
+				<div class="f">
+					<label id="l-badge">Number on the toolbar icon</label>
+					<div class="seg" role="group" aria-labelledby="l-badge" data-for="badge">
+						<button type="button" data-value="disabled">None</button>
+						<button type="button" data-value="today">Back today</button>
+						<button type="button" data-value="all">All snoozed</button>
+					</div>
+					<select class="direct" id="badge" hidden>
+						<option value="disabled">None</option>
+						<option value="today" selected>Back today</option>
+						<option value="all">All snoozed</option>
+					</select>
+				</div>
+			</section>
+
+			<section id="popup-section" aria-labelledby="h-popup">
+				<h2 id="h-popup">The popup</h2>
+				<div class="f">
+					<label id="l-closeDelay">Close the popup after snoozing<span>You can close it yourself at any time; the snooze is already saved.</span></label>
+					<div class="seg" role="group" aria-labelledby="l-closeDelay" data-for="closeDelay">
+						<button type="button" data-value="1">At once</button>
+						<button type="button" data-value="1000">After 1 s</button>
+						<button type="button" data-value="2000">After 2 s</button>
+					</div>
+					<select class="direct" id="closeDelay" hidden>
+						<option value="1">At once</option>
+						<option value="1000" selected>After 1 s</option>
+						<option value="2000">After 2 s</option>
+					</select>
+				</div>
+			</section>
+
+			<section id="snooze-options" aria-labelledby="h-options">
+				<h2 id="h-options">Snooze options</h2>
+				<p class="sh2">Choose which options the popup shows and in what order, and add your own. The first ten shown get the number keys 1 to 9 and 0.</p>
+				<div class="option-editor">
+					<div class="option-list"></div>
+					<div class="option-footer"><span class="option-count"></span> <button type="button" class="link option-reset">Reset to the original ten</button></div>
+					<div class="option-form"></div>
+				</div>
+			</section>
+
+			<section id="right-click" aria-labelledby="h-right-click">
+				<h2 id="h-right-click">Right-click menu</h2>
+				<p class="sh2">Choose which times appear when you right-click a link, or anywhere else on a page<span class="ff-tab"></span>.</p>
+				<div id="contextMenu" class="checks">
+					<div class="ck"><input type="checkbox" id="startup"><label for="startup"><span>On next startup</span></label></div>
+					<div class="ck"><input type="checkbox" id="in-an-hour"><label for="in-an-hour"><span>In one hour</span><span class="tm" data-time="in-an-hour"></span></label></div>
+					<div class="ck"><input type="checkbox" id="today-morning"><label for="today-morning"><span>This morning</span><span class="tm" data-time="today-morning"></span></label></div>
+					<div class="ck"><input type="checkbox" id="today-evening"><label for="today-evening"><span>This evening</span><span class="tm" data-time="today-evening"></span></label></div>
+					<div class="ck"><input type="checkbox" id="tom-morning"><label for="tom-morning"><span>Tomorrow morning</span><span class="tm" data-time="tom-morning"></span></label></div>
+					<div class="ck"><input type="checkbox" id="tom-evening"><label for="tom-evening"><span>Tomorrow evening</span><span class="tm" data-time="tom-evening"></span></label></div>
+					<div class="ck"><input type="checkbox" id="weekend"><label for="weekend"><span>Saturday</span></label>
+						<select class="popup" id="popup_weekend" aria-label="Saturday, time of day">
+							<option value="morning">Morning</option>
+							<option value="evening">Evening</option>
+							<option value="now">Current time</option>
+						</select>
+					</div>
+					<div class="ck"><input type="checkbox" id="monday"><label for="monday"><span>Next Monday</span></label>
+						<select class="popup" id="popup_monday" aria-label="Next Monday, time of day">
+							<option value="morning">Morning</option>
+							<option value="evening">Evening</option>
+							<option value="now">Current time</option>
+						</select>
+					</div>
+					<div class="ck"><input type="checkbox" id="week"><label for="week"><span>Next week</span></label>
+						<select class="popup" id="popup_week" aria-label="Next week, time of day">
+							<option value="morning">Morning</option>
+							<option value="evening">Evening</option>
+							<option value="now">Current time</option>
+						</select>
+					</div>
+					<div class="ck"><input type="checkbox" id="month"><label for="month"><span>Next month</span></label>
+						<select class="popup" id="popup_month" aria-label="Next month, time of day">
+							<option value="morning">Morning</option>
+							<option value="evening">Evening</option>
+							<option value="now">Current time</option>
+						</select>
+					</div>
+				</div>
+			</section>
+
+			<section id="shortcut" aria-labelledby="h-shortcut">
+				<h2 id="h-shortcut">Keyboard shortcuts</h2>
+				<div class="firefox-info hidden">
+					<p class="sh2">Firefox sets extension shortcuts on its own page:</p>
+					<ol>
+						<li>Open <code tabindex="0" role="button" title="Copy">about:addons</code> in a new tab (click it to copy).</li>
+						<li>Click the gear icon at the top right and choose <strong>Manage Extension Shortcuts</strong>.</li>
+						<li>Set the keys you want.</li>
+					</ol>
+				</div>
+				<p class="sh2 chrome-info hidden">Set them on <a href="#" data-href="chrome://extensions/shortcuts">the extension shortcuts page</a>. None is set until you choose one.</p>
+				<p class="sh2 safari-info hidden">Safari doesn’t let extensions have keyboard shortcuts.</p>
+				<div class="shortcuts">
+					<table class="kt"><tbody class="bindings"></tbody></table>
+				</div>
+			</section>
+
+			<section id="data" aria-labelledby="h-data">
+				<h2 id="h-data">History and data</h2>
+				<div class="f">
+					<label for="history">Remove tabs from history<span>Counted from when they come back. This is Back at 9’s own history; your browser history isn’t touched.</span></label>
+					<select class="direct" id="history">
+						<option value="1">After 24 hours</option>
+						<option value="2">After 48 hours</option>
+						<option value="3">After 72 hours</option>
+						<option value="7">After 7 days</option>
+						<option value="14">After 14 days</option>
+						<option value="30" selected>After 1 month</option>
+						<option value="90">After 3 months</option>
+						<option value="182">After 6 months</option>
+						<option value="365">After 1 year</option>
+						<option value="99999">Never</option>
+					</select>
+				</div>
+				<div class="f">
+					<label>Your snoozed tabs and settings<span>Export a file you can keep, or import one into another browser. Importing deletes nothing and combines duplicates.</span></label>
+					<div class="f-controls">
+						<input type="file" accept="text/plain,.txt,application/json" id="import_hidden" hidden>
+						<button type="button" id="import" class="btn ghost"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
+						<button type="button" id="export" class="btn ghost"><i class="ic" style="--i:url(../icons/export.svg)" aria-hidden="true"></i>Export</button>
+					</div>
+				</div>
+				<div class="f">
+					<label>Privacy<span>Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).</span></label>
+				</div>
+				<div class="f">
+					<label>Reset settings<span>Puts every setting back to its default, and the snooze options back to the original ten. Snoozed tabs stay.</span></label>
+					<button type="button" class="btn ghost danger" id="reset">Reset</button>
+				</div>
+			</section>
+
+			<footer id="about" class="about-container" aria-label="About">
+				<p id="version"></p>
+				<div class="links">
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9">GitHub</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md">Changelog</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/issues">Report a bug</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/PRIVACY.md">Privacy policy</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/LICENSE">Licence</a>
+				</div>
+				<p class="me">Based on <a target="_blank" href="https://github.com/rohanb10/snoozz-tab-snoozing">Snoozz</a> by Rohan Bhansali.</p>
+			</footer>
+		</main>
 	</div>
-	<div class="copied">Copied to clipboard</div>
-	<div class="import-success">Successfully imported data from <span></span>.</div>
-	<div class="import-fail">Unable to import data from this file.<br>Please select another one.</div>
+
+	<div class="toast-zone" role="status" aria-live="polite">
+		<div class="copied">Copied to clipboard</div>
+		<div class="import-success"></div>
+		<div class="import-fail">That file couldn’t be imported. Choose a Back at 9 export file.</div>
+	</div>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/common.js"></script>
 	<script type="text/javascript" src="../scripts/settings.js"></script>

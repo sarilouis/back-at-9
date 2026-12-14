@@ -1,35 +1,41 @@
 async function initialize() {
-	document.querySelector('.nap-room').addEventListener('keyup', e => { if (e.which === 13) openExtensionTab('/html/nap-room.html') })
 	document.querySelector('.nap-room').addEventListener('click', _ => openExtensionTab('/html/nap-room.html'));
-	showIconOnScroll();
-	fillAbout()
+	fillAbout();
+	showBrowserNotes();
+	setUpNav();
 
-	if (window.location.hash) {
-		if (document.getElementById(window.location.hash.slice(1))) highlightSetting(window.location.hash.slice(1))
-		window.location.hash = '';
-		window.history.replaceState(null, null, window.location.pathname);
-	}
 	var options = await getOptions();
 	options = upgradeSettings(options);
 
+	await fetchHourFormat();
 	try { updateFormValues(options) } catch (e) { }
 
 	addListeners();
-	await fetchHourFormat();
+	setUpDay();
 	await setUpSnoozeOptions();
+	await updateMenuTimes();
+
+	if (window.location.hash) {
+		var target = window.location.hash.slice(1);
+		if (document.getElementById(target)) highlightSetting(target);
+		window.history.replaceState(null, null, window.location.pathname);
+	}
 
 	// calculateStorage();
 	// chrome.storage.onChanged.addListener(calculateStorage);
 
-
 	if (getBrowser() === 'safari') sendMessage({ wakeUp: true });
 }
+
+// draw attention to one setting (from a link like settings.html#history)
 function highlightSetting(name, condition) {
-	var el = document.getElementById(name).closest('.input-container');
-	if (condition !== undefined) return el.classList.toggle('highlight', condition)
+	var el = document.getElementById(name).closest('.f, section');
+	if (condition !== undefined) return el.classList.toggle('highlight', condition);
 	el.classList.add('highlight');
-	setTimeout(_ => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 1000);
-	document.getElementById(name).addEventListener('click', _ => el.classList.remove('highlight'), { once: true })
+	setTimeout(_ => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+	var clear = _ => el.classList.remove('highlight');
+	document.getElementById(name).addEventListener('change', clear, { once: true });
+	setTimeout(clear, 6000);
 }
 
 async function calculateStorage() {
@@ -59,46 +65,69 @@ function updateFormValues(storage) {
 		}
 	});
 	document.querySelectorAll('#contextMenu input').forEach(c => c.checked = !!(storage.contextMenu && storage.contextMenu.includes(c.id)));
-	resizeDropdowns();
+	syncSegments();
+	renderDay();
+}
+
+/*	SEGMENTED CONTROLS: buttons that set a hidden <select class="direct">, which stays the value that's saved 	*/
+function syncSegments() {
+	document.querySelectorAll('.seg[data-for]').forEach(seg => {
+		var value = document.getElementById(seg.dataset.for).value;
+		seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === value));
+	});
+}
+function setUpSegments() {
+	document.querySelectorAll('.seg[data-for]').forEach(seg => seg.querySelectorAll('button').forEach(b => b.addEventListener('click', _ => {
+		var select = document.getElementById(seg.dataset.for);
+		if (select.value === b.dataset.value) return;
+		select.value = b.dataset.value;
+		select.dispatchEvent(new Event('change'));
+	})));
 }
 
 function addListeners() {
 	document.querySelectorAll('select').forEach(s => s.addEventListener('change', save));
-	document.querySelectorAll('#contextMenu input').forEach(c => c.addEventListener('change', save))
-
-	document.querySelector('#shortcut .btn').addEventListener('click', toggleShortcuts);
-	document.querySelector('#shortcut .btn').onkeyup = e => { if (e.which === 13) toggleShortcuts() }
-
-	document.querySelector('#right-click .btn').addEventListener('click', toggleRightClickOptions);
-	document.querySelector('#right-click .btn').onkeyup = e => { if (e.which === 13) toggleRightClickOptions() }
+	document.querySelectorAll('#contextMenu input').forEach(c => c.addEventListener('change', save));
+	setUpSegments();
 
 	document.addEventListener('visibilitychange', updateKeyBindings);
 
 	document.querySelectorAll('a[data-highlight="history"]').forEach(a => a.addEventListener('click', e => highlightSetting('history')))
 
 	document.getElementById('import').addEventListener('click', _ => document.getElementById('import_hidden').click());
-	document.getElementById('import').onkeyup = e => { if (e.which === 13) document.getElementById('import_hidden').click() }
 	document.getElementById('import_hidden').addEventListener('change', importData);
-
 	document.getElementById('export').addEventListener('click', exportData);
-	document.getElementById('export').onkeyup = e => { if (e.which === 13) exportData() }
-
 	document.getElementById('reset').addEventListener('click', _ => resetSettings());
-	document.getElementById('reset').onkeyup = e => { if (e.which === 13) resetSettings() }
+	document.getElementById('play-chime').addEventListener('click', _ => playSound('sounds/chime.mp3'));
 
-	document.querySelector('code').addEventListener('click', _ => {
-		clipboard('about:addons')
-		document.querySelector('body > .copied').classList.add('toast');
-		setTimeout(_ => document.querySelector('body > .copied').classList.remove('toast'), 4000)
-	});
+	var code = document.querySelector('#shortcut code');
+	var copy = _ => {
+		clipboard('about:addons');
+		showToast('.copied');
+	};
+	code.addEventListener('click', copy);
+	code.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy() } });
+
+	document.querySelectorAll('#shortcut a[data-href]').forEach(a => a.addEventListener('click', e => {
+		e.preventDefault();
+		chrome.tabs.create({ url: a.getAttribute('data-href'), active: true });
+	}));
+}
+
+function showToast(selector, text) {
+	var el = document.querySelector(`.toast-zone ${selector}`);
+	if (text) el.innerText = text;
+	el.classList.add('toast');
+	clearTimeout(el.timer);
+	el.timer = setTimeout(_ => el.classList.remove('toast'), 4000);
 }
 
 async function save(e) {
-	e.stopPropagation();
+	if (e && e.stopPropagation) e.stopPropagation();
 	if (e && e.target.id === 'history') {
 		var tabs = await getSnoozedTabs();
 		var count = tabs.filter(t => t.opened && dayjs().isAfter(dayjs(t.opened).add(e.target.value, 'd'))).length;
-		if (count > 0 && !window.confirm(`Changing this setting will remove ${count} tab${count > 1 ? 's' : ''} from your Back at 9 history. Are you sure you want to continue with this change?`)) {
+		if (count > 0 && !window.confirm(`This removes ${count} tab${count > 1 ? 's' : ''} from your Back at 9 history now. Change it anyway?`)) {
 			return e.target.value = e.target.getAttribute('data-orig-value');
 		}
 	}
@@ -109,79 +138,180 @@ async function save(e) {
 	// handle morning evening time separately
 	['morning', 'evening'].forEach(o => options[o] = [parseInt(document.getElementById(`${o}_h`).value), parseInt(document.getElementById(`${o}_m`).value)]);
 	options.contextMenu = Array.from(document.querySelectorAll('#contextMenu input:checked')).map(c => c.id);
-	// keep the settings this page doesn't show (snooze options, collapsed nap room groups)
+	// keep the settings this page doesn't show (snooze options, collapsed groups in Snoozed tabs)
 	await saveOptions(Object.assign(await getOptions(), options));
 	await setTheme();
 	await fetchHourFormat();
 	if (e && e.target.tagName.toLowerCase() === 'select') e.target.setAttribute('data-orig-value', e.target.value);
-}
-
-function toggleRightClickOptions(e) {
-
-	var collapsed = document.getElementById('contextMenu');
-	var s = collapsed.closest('.input-container');
-	s.classList.toggle('show');
-	collapsed.style.maxHeight = s.classList.contains('show') ? `calc(${collapsed.scrollHeight}px + 1em)` : '0px'
-}
-
-function toggleShortcuts(e) {
-	var s = document.getElementById('shortcut').closest('.input-container');
-	s.classList.toggle('show');
-	s.querySelectorAll('.mini').forEach(el => {
-		el.style.maxHeight = '0';
-		el.style.visibility = 'hidden';
-	});
-	updateKeyBindings();
-
-	var browserInfo = s.querySelector(`.${getBrowser()}-info`);
-	browserInfo.querySelectorAll('a[data-href]').forEach(s => {
-		s.onclick = e => chrome.tabs.create({ url: e.target.getAttribute('data-href'), active: true });
-		s.onkeyUp = e => { if (e.which === 13) chrome.tabs.create({ url: e.target.getAttribute('data-href'), active: true }) }
-	});
-	if (s.classList.contains('show')) {
-		browserInfo.style.maxHeight = browserInfo.scrollHeight + 'px';
-		browserInfo.style.visibility = 'visible';
+	syncSegments();
+	renderDay();
+	await updateMenuTimes();
+	// the custom option descriptions show times in the 12- or 24-hour format
+	if (e && ['hourFormat', 'morning_h', 'morning_m', 'evening_h', 'evening_m'].includes(e.target.id)) {
+		await renderSnoozeOptions();
+		updateOptionForm();
 	}
-	document.querySelector('.mini.shortcuts').style.visibility = 'visible';
+}
 
+/*	YOUR DAY: a 24-hour ruler with the morning and evening times on it. The selects stay the real inputs. 	*/
+var DAY_MINUTES = 24 * 60;
+var clockText = (h, m) => dayjs().hour(h).minute(m).format(HOUR_FORMAT === 24 ? 'HH:mm' : 'h:mm a');
+var clockHtml = (h, m) => {
+	var t = clockText(h, m);
+	return HOUR_FORMAT === 24 ? t : t.replace(/ (am|pm)$/, '<i>$1</i>');
+};
+function readTime(which) {
+	return [parseInt(document.getElementById(`${which}_h`).value), parseInt(document.getElementById(`${which}_m`).value)];
+}
+function renderDay() {
+	var day = document.querySelector('.day');
+	if (!day) return;
+	var pct = ([h, m]) => ((h * 60 + m) / DAY_MINUTES * 100) + '%';
+	var morning = readTime('morning'), evening = readTime('evening');
+	day.querySelector('.day-hours').innerHTML = [0, 3, 6, 9, 12, 15, 18, 21, 24].map(h => {
+		var label = HOUR_FORMAT === 24 ? String(h).padStart(2, '0') : (h % 12 || 12) + (h < 12 || h === 24 ? 'am' : 'pm');
+		return `<span class="h" style="left:${pct([h, 0])}">${label}</span>`;
+	}).join('');
+	[['morning', morning], ['evening', evening]].forEach(([which, time]) => {
+		var handle = day.querySelector(`.day-handle[data-which="${which}"]`);
+		handle.style.left = pct(time);
+		handle.querySelector('.tm').innerHTML = clockHtml(...time);
+	});
+	var span = day.querySelector('.day-span');
+	span.style.left = pct(morning);
+	span.style.width = `calc(${pct(evening)} - ${pct(morning)})`;
+
+	// hour menus follow the 12- or 24-hour setting
+	document.querySelectorAll('#morning_h option, #evening_h option').forEach(o => {
+		var h = parseInt(o.value);
+		o.textContent = HOUR_FORMAT === 24 ? String(h).padStart(2, '0') : String(h % 12 || 12);
+	});
+	document.querySelectorAll('.am-pm-label').forEach(l => l.hidden = HOUR_FORMAT === 24);
+
+	var label = getEveningLabel(evening[0]);
+	document.querySelector('.evening-hint').innerText = `At ${clockText(...evening)} the popup calls it “${label.charAt(0) + label.slice(1).toLowerCase()}”. Before ${clockText(17, 0)} it says “afternoon”, from ${clockText(20, 0)} “tonight”.`;
+}
+function setUpDay() {
+	var day = document.querySelector('.day');
+	day.querySelectorAll('.day-handle').forEach(handle => {
+		var which = handle.dataset.which;
+		// morning stays before noon and evening after it, as the menus allow
+		var [min, max] = which === 'morning' ? [0, 11 * 60 + 55] : [12 * 60, 23 * 60 + 55];
+		var moved = false;
+		var moveTo = e => {
+			var box = day.getBoundingClientRect();
+			var minutes = Math.round(((e.clientX - box.left) / box.width * DAY_MINUTES) / 5) * 5;
+			minutes = Math.min(max, Math.max(min, minutes));
+			var h = Math.floor(minutes / 60), m = minutes % 60;
+			if (readTime(which).join() === [h, m].join()) return;
+			document.getElementById(`${which}_h`).value = h;
+			document.getElementById(`${which}_m`).value = m;
+			moved = true;
+			renderDay();
+		};
+		handle.addEventListener('pointerdown', e => {
+			e.preventDefault();
+			handle.setPointerCapture(e.pointerId);
+			handle.classList.add('dragging');
+			moved = false;
+			handle.addEventListener('pointermove', moveTo);
+		});
+		var stop = _ => {
+			handle.removeEventListener('pointermove', moveTo);
+			handle.classList.remove('dragging');
+			if (moved) document.getElementById(`${which}_h`).dispatchEvent(new Event('change'));
+			moved = false;
+		};
+		handle.addEventListener('pointerup', stop);
+		handle.addEventListener('pointercancel', stop);
+	});
+}
+
+// the time next to each right-click option
+async function updateMenuTimes() {
+	var choices = await getChoices();
+	document.querySelectorAll('#contextMenu [data-time]').forEach(el => {
+		var c = choices[el.dataset.time];
+		if (!c || !c.time) return el.innerHTML = '';
+		var t = dayjs(c.time);
+		el.innerHTML = (t.isSame(dayjs(), 'd') ? '' : t.format('ddd ')) + clockHtml(t.hour(), t.minute());
+	});
+}
+
+function showBrowserNotes() {
+	var browser = getBrowser();
+	var note = document.querySelector(`#shortcut .${browser}-info`);
+	if (note) note.classList.remove('hidden');
+	var page = `${getBrowserName() === 'Edge' ? 'edge' : 'chrome'}://extensions/shortcuts`;
+	var link = document.querySelector('#shortcut .chrome-info a');
+	link.setAttribute('data-href', page);
+	link.innerText = page;
+	// Firefox also offers the menu on tabs (see buildContextMenus)
+	if (browser === 'firefox') document.querySelector('#right-click .ff-tab').innerText = ', or a tab';
+}
+
+// the section you're reading is marked in the side menu
+function setUpNav() {
+	var links = [...document.querySelectorAll('.side a')];
+	var sections = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+	var mark = _ => {
+		// the last section whose top has passed a third of the way down the window (or the last one, at the bottom)
+		var line = window.innerHeight / 3;
+		var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+		var i = atBottom ? sections.length - 1 : Math.max(0, sections.findLastIndex(s => s && s.getBoundingClientRect().top <= line));
+		links.forEach((a, j) => {
+			a.classList.toggle('on', j === i);
+			if (j === i) a.setAttribute('aria-current', 'true');
+			else a.removeAttribute('aria-current');
+		});
+	};
+	document.addEventListener('scroll', mark, { passive: true });
+	window.addEventListener('resize', mark);
+	mark();
 }
 
 async function updateKeyBindings() {
 	var commands = await getKeyBindings();
-	commands = commands.filter(c => c.shortcut && c.shortcut !== '');
-	if (commands.length === 0) return document.querySelector('.shortcuts').style.maxHeight = '0px';
-	var choices = await getChoices();
-
 	var bindings = document.querySelector('.bindings');
-	bindings.innerText = '';
+	if (!bindings) return;
+	var choices = await getChoices();
+	var customs = Object.values(choices).filter(o => o.custom);
 
 	var splitShortcut = s => s.split(s.indexOf('+') > -1 ? '+' : '');
-
-	commands.forEach(c => {
-		var keys = wrapInDiv('', ...splitShortcut(c.shortcut).map(s => Object.assign(document.createElement('kbd'), { innerText: s })));
-		if (choices[c.name]) bindings.append(wrapInDiv('flex', wrapInDiv({ innerText: choices[c.name].label }), keys));
+	var describe = c => {
+		if (['_execute_action', '_execute_browser_action'].includes(c.name)) return 'Open the popup';
+		if (c.name === 'nap-room') return 'Open Snoozed tabs';
 		if (c.name.startsWith('custom-')) {
-			var custom = Object.values(choices).filter(o => o.custom)[parseInt(c.name.replace('custom-', '')) - 1];
-			bindings.append(wrapInDiv('flex', wrapInDiv({ innerText: `Custom option ${c.name.replace('custom-', '')}${custom ? ': ' + custom.name : ' (none yet)'}` }), keys));
+			var n = c.name.replace('custom-', ''), custom = customs[parseInt(n) - 1];
+			return `Snooze with custom option ${n}${custom ? ': ' + custom.name : ' (none yet)'}`;
 		}
-		if (c.name === 'nap-room') bindings.append(wrapInDiv('flex', wrapInDiv({ innerText: 'Open Sleeping Tabs' }), keys));
-		if (['_execute_action', '_execute_browser_action'].includes(c.name)) bindings.append(wrapInDiv('flex', wrapInDiv({ innerText: 'Open Popup' }), keys));
-	});
-	if (document.getElementById('shortcut').classList.contains('show')) {
-		document.querySelector('.shortcuts').style.maxHeight = document.querySelector('.shortcuts').scrollHeight + 'px';
-	}
+		return c.description || (choices[c.name] ? `Snooze: ${choices[c.name].name}` : c.name);
+	};
+	// the ones that are set first
+	commands.sort((a, b) => !a.shortcut - !b.shortcut);
+	bindings.replaceChildren(...commands.map(c => {
+		var row = document.createElement('tr');
+		var name = Object.assign(document.createElement('td'), { innerText: describe(c) });
+		var keys = document.createElement('td');
+		if (c.shortcut) keys.append(...splitShortcut(c.shortcut).map(k => Object.assign(document.createElement('kbd'), { className: 'kbd', innerText: k })));
+		else keys.append(Object.assign(document.createElement('span'), { className: 'unset', innerText: 'Not set' }));
+		row.append(name, keys);
+		return row;
+	}));
 }
 
 async function resetSettings() {
-	if (!confirm('Are you sure you want to reset all settings? \nYou can\'t undo this.')) return;
+	if (!confirm('Reset every setting to its default? Custom snooze options are deleted. Your snoozed tabs stay.\nThis can’t be undone.')) return;
 	await updateSettings(DEFAULT_OPTIONS);
 }
 
 async function updateSettings(options) {
 	await saveOptions(options);
+	await setTheme();
+	await fetchHourFormat();
 	await renderSnoozeOptions();
 	updateFormValues(options);
-	await setTheme();
+	await updateMenuTimes();
 }
 
 async function exportData() {
@@ -230,19 +360,16 @@ async function importData(e) {
 		if (options) await updateSettings(upgradeSettings(Object.assign({}, DEFAULT_OPTIONS, options)));
 
 		var count = tabsArray.length;
-		document.querySelector('body > .import-success').innerText = `${options ? 'Settings and ' : ''}${count} tab${count === 1 ? ' was' : 's were'} imported from ${e.target.files[0].name}`;
-		document.querySelector('body > .import-success').classList.add('toast');
-		setTimeout(_ => document.querySelector('body > .import-success').classList.remove('toast'), 4000)
+		showToast('.import-success', `${options ? 'Settings and ' : ''}${count} tab${count === 1 ? ' was' : 's were'} imported from ${e.target.files[0].name}`);
 	} catch {
-		document.querySelector('body > .import-fail').classList.add('toast');
-		setTimeout(_ => document.querySelector('body > .import-fail').classList.remove('toast'), 4000)
+		showToast('.import-fail');
 	}
 	// otherwise picking the same file again doesn't fire 'change'
 	e.target.value = '';
 }
 
 function fillAbout() {
-	document.getElementById('version').innerText = `Back at 9 v${chrome.runtime.getManifest().version}`;
+	document.getElementById('version').innerText = `Back at 9, version ${chrome.runtime.getManifest().version}`;
 }
 
 window.onload = initialize
@@ -254,9 +381,6 @@ var getSavedOptionList = async _ => getSnoozeOptionList(await getOptions('snooze
 
 async function setUpSnoozeOptions() {
 	var section = document.getElementById('snooze-options');
-	var toggle = _ => section.classList.toggle('show');
-	section.querySelector('.btn').addEventListener('click', toggle);
-	section.querySelector('.btn').onkeyup = e => { if (e.which === 13) toggle() };
 	section.querySelector('.option-reset').addEventListener('click', async e => {
 		e.preventDefault();
 		var custom = (await getSavedOptionList()).filter(o => o.custom).length;
@@ -287,49 +411,62 @@ function showOptionMessage(text) {
 function describeOption(o) {
 	if (!o.custom) return 'Built-in';
 	var c = o.custom;
-	if (c.kind === 'delay') return `Delay: ${getDelayText(c)}`;
+	if (c.kind === 'delay') return `In ${getDelayText(c)}`;
 	var day = dayjs().day(c.weekday).format('dddd');
-	if (c.time === 'morning' || c.time === 'evening') return `Day and time: ${day}, at the ${c.time} time`;
-	return `Day and time: ${day}, ${dayjs().hour(c.time[0]).minute(c.time[1]).format(getHourFormat(true))}`;
+	if (c.time === 'morning' || c.time === 'evening') return `${day}, at the ${c.time} time`;
+	return `${day}, ${clockText(c.time[0], c.time[1])}`;
 }
 
 async function renderSnoozeOptions() {
 	if (!document.getElementById('snooze-options')) return;
 	var list = await getSavedOptionList(), choices = await getChoices();
 	var shownCount = list.filter(o => !o.hidden).length;
-	var button = (text, label, onclick, disabled) => {
-		var b = Object.assign(document.createElement('button'), {innerText: text, title: label, disabled: !!disabled});
+	// focus stays on the same button after a move, so the keyboard can keep moving an option
+	var focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.focusKey : null;
+	var button = (text, label, onclick, disabled, extra = {}) => {
+		var b = Object.assign(document.createElement('button'), { type: 'button', title: label, disabled: !!disabled, className: extra.className || 'mini-btn' });
+		if (extra.icon) b.append(Object.assign(document.createElement('i'), { className: 'ic' + (extra.flip ? ' flip' : '') }));
+		else b.innerText = text;
+		if (extra.icon) b.lastChild.style.setProperty('--i', `url(../icons/${extra.icon}.svg)`);
+		if (extra.focusKey) b.dataset.focusKey = extra.focusKey;
 		b.setAttribute('aria-label', label);
 		b.onclick = onclick;
 		return b;
 	};
 	document.querySelector('#snooze-options .option-list').replaceChildren(...list.map((o, i) => {
 		var c = choices[o.id];
-		var name = wrapInDiv({className: 'option-name', innerText: c.name});
-		if (o.custom) name.append(Object.assign(document.createElement('span'), {className: 'tag', innerText: 'custom'}));
-		name.append(Object.assign(document.createElement('small'), {innerText: o.hidden ? 'Hidden' : describeOption(o)}));
+		var name = wrapInDiv({ className: 'option-name' });
+		name.append(Object.assign(document.createElement('b'), { innerText: sayLabel(c.name, !!o.custom) }));
+		if (o.custom) name.append(Object.assign(document.createElement('span'), { className: 'tag', innerText: 'Custom' }));
+		name.append(Object.assign(document.createElement('small'), { innerText: o.hidden ? 'Hidden from the popup' : describeOption(o) }));
 		var move = async step => {
 			var l = [...list];
 			[l[i], l[i + step]] = [l[i + step], l[i]];
 			await saveSnoozeOptions(l);
 		};
 		var actions = wrapInDiv('option-actions',
-			button('↑', `Move ${c.name} up`, _ => move(-1), i === 0),
-			button('↓', `Move ${c.name} down`, _ => move(1), i === list.length - 1),
-			button(o.hidden ? 'show' : 'hide', `${o.hidden ? 'Show' : 'Hide'} ${c.name}`, async _ => {
+			button('', `Move ${c.name} up`, _ => move(-1), i === 0, { className: 'ibtn', icon: 'up-arrow', focusKey: `${o.id}-up` }),
+			button('', `Move ${c.name} down`, _ => move(1), i === list.length - 1, { className: 'ibtn', icon: 'up-arrow', flip: true, focusKey: `${o.id}-down` }),
+			button(o.hidden ? 'Show' : 'Hide', `${o.hidden ? 'Show' : 'Hide'} ${c.name}`, async _ => {
 				if (o.hidden && shownCount >= MAX_SHOWN_CHOICES) return showOptionMessage('The popup has room for ten options. Hide one first.');
 				showOptionMessage();
-				await saveSnoozeOptions(list.map(x => x.id !== o.id ? x : (o.hidden ? (({hidden, ...rest}) => rest)(x) : Object.assign({}, x, {hidden: true}))));
-			}));
+				await saveSnoozeOptions(list.map(x => x.id !== o.id ? x : (o.hidden ? (({ hidden, ...rest }) => rest)(x) : Object.assign({}, x, { hidden: true }))));
+			}, false, { focusKey: `${o.id}-hide` }));
 		if (o.custom) actions.append(
-			button('edit', `Edit ${c.name}`, _ => editCustomOption(o)),
-			button('delete', `Delete ${c.name}`, async _ => {
-				if (!confirm(`Delete the option "${c.name}"?`)) return;
+			button('Edit', `Edit ${c.name}`, _ => editCustomOption(o)),
+			button('Delete', `Delete ${c.name}`, async _ => {
+				if (!confirm(`Delete the option “${c.name}”?`)) return;
 				if (OPTION_EDITING === o.id) resetOptionForm();
 				await saveSnoozeOptions(list.filter(x => x.id !== o.id));
-			}));
-		return wrapInDiv({className: `option-row${o.hidden ? ' is-hidden' : ''}`}, wrapInDiv({className: 'option-key', innerText: c.hidden ? '–' : c.key}), name, actions);
+			}, false, { className: 'mini-btn danger' }));
+		var key = wrapInDiv({ className: 'option-key kbd', innerText: c.hidden ? '–' : c.key });
+		key.setAttribute('aria-label', c.hidden ? 'No number key' : `Number key ${c.key}`);
+		return wrapInDiv({ className: `option-row${o.hidden ? ' is-hidden' : ''}` }, key, name, actions);
 	}));
+	if (focused) {
+		var again = document.querySelector(`#snooze-options [data-focus-key="${focused}"]`);
+		if (again && !again.disabled) again.focus();
+	}
 	document.querySelector('#snooze-options .option-count').innerText = `${Math.min(shownCount, MAX_SHOWN_CHOICES)} of ${MAX_SHOWN_CHOICES} number keys used.`;
 	await renderCustomMenuChoices(list, choices);
 	updateKeyBindings();
@@ -340,14 +477,13 @@ async function renderCustomMenuChoices(list, choices) {
 	var menu = document.getElementById('contextMenu'), selected = await getOptions('contextMenu') || [];
 	menu.querySelectorAll('.custom-menu-choice').forEach(d => d.remove());
 	list.filter(o => o.custom).forEach(o => {
-		var input = Object.assign(document.createElement('input'), {type: 'checkbox', id: o.id, checked: selected.includes(o.id)});
+		var input = Object.assign(document.createElement('input'), { type: 'checkbox', id: o.id, checked: selected.includes(o.id) });
 		input.addEventListener('change', save);
 		var label = document.createElement('label');
 		label.htmlFor = o.id;
-		label.append(Object.assign(document.createElement('span'), {innerText: choices[o.id].name}));
-		menu.append(wrapInDiv('custom-menu-choice', input, label));
+		label.append(Object.assign(document.createElement('span'), { innerText: sayLabel(choices[o.id].name, !!o.custom) }));
+		menu.append(wrapInDiv('ck custom-menu-choice', input, label));
 	});
-	if (document.getElementById('right-click').classList.contains('show')) menu.style.maxHeight = `calc(${menu.scrollHeight}px + 1em)`;
 }
 
 function buildOptionForm() {
@@ -355,16 +491,16 @@ function buildOptionForm() {
 	var weekdays = [...Array(7).keys()].map(d => `<option value="${d}">${dayjs().day(d).format('dddd')}</option>`).join('');
 	var units = DELAY_UNITS.map(u => `<option value="${u}"${u === 'hour' ? ' selected' : ''}>${u}s</option>`).join('');
 	form.innerHTML = `
-		<div><strong class="option-form-title">Add an option</strong></div>
-		<div>
+		<h3 class="option-form-title">Add an option</h3>
+		<div class="option-form-row">
 			<select class="option-kind" aria-label="Kind of option"><option value="delay">Delay</option><option value="day">Day and time</option></select>
 			<span class="for-delay">in <input type="number" class="option-amount" min="1" max="999" value="3" aria-label="How many"> <select class="option-unit" aria-label="Unit">${units}</select></span>
 			<span class="for-day"><select class="option-weekday" aria-label="Day">${weekdays}</select> at <select class="option-time" aria-label="Time"><option value="morning">the morning time</option><option value="evening">the evening time</option><option value="set">a set time</option></select> <input type="time" class="option-clock" value="14:00" aria-label="Set time"></span>
 		</div>
-		<div>
-			<label>Label <input type="text" class="option-label" maxlength="40"></label>
-			<button class="option-save">Add</button>
-			<button class="option-cancel">Cancel</button>
+		<div class="option-form-row">
+			<label class="option-label-wrap">Label <input type="text" class="option-label" maxlength="40"></label>
+			<button type="button" class="btn primary option-save">Add</button>
+			<button type="button" class="btn option-cancel">Cancel</button>
 		</div>
 		<div class="option-error" role="status"></div>`;
 	form.querySelector('.option-weekday').value = '5';
@@ -380,16 +516,16 @@ async function readOptionForm() {
 	var kind = form.querySelector('.option-kind').value;
 	if (kind === 'delay') {
 		var amount = Number(form.querySelector('.option-amount').value);
-		if (!Number.isInteger(amount) || amount < 1 || amount > 999) return {error: 'Enter a whole number from 1 to 999.'};
-		return {custom: {kind, amount, unit: form.querySelector('.option-unit').value}};
+		if (!Number.isInteger(amount) || amount < 1 || amount > 999) return { error: 'Enter a whole number from 1 to 999.' };
+		return { custom: { kind, amount, unit: form.querySelector('.option-unit').value } };
 	}
 	var time = form.querySelector('.option-time').value;
 	if (time === 'set') {
 		var [h, m] = (form.querySelector('.option-clock').value || '').split(':').map(Number);
-		if (!Number.isInteger(h) || !Number.isInteger(m)) return {error: 'Enter a time.'};
+		if (!Number.isInteger(h) || !Number.isInteger(m)) return { error: 'Enter a time.' };
 		time = [h, m];
 	}
-	return {custom: {kind, weekday: parseInt(form.querySelector('.option-weekday').value), time}};
+	return { custom: { kind, weekday: parseInt(form.querySelector('.option-weekday').value), time } };
 }
 
 async function updateOptionForm(e) {
@@ -434,7 +570,8 @@ function editCustomOption(o) {
 	}
 	form.querySelector('.option-label').value = o.label || '';
 	updateOptionForm();
-	form.scrollIntoView({behavior: 'smooth', block: 'center'});
+	form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	form.querySelector('.option-kind').focus({ preventScroll: true });
 }
 
 async function saveCustomOption() {
@@ -443,10 +580,10 @@ async function saveCustomOption() {
 	var label = document.querySelector('#snooze-options .option-label').value.trim();
 	var list = await getSavedOptionList();
 	if (OPTION_EDITING) {
-		list = list.map(o => o.id !== OPTION_EDITING ? o : Object.assign({id: o.id, custom: read.custom}, label ? {label} : {}, o.hidden ? {hidden: true} : {}));
+		list = list.map(o => o.id !== OPTION_EDITING ? o : Object.assign({ id: o.id, custom: read.custom }, label ? { label } : {}, o.hidden ? { hidden: true } : {}));
 	} else {
 		if (list.filter(o => !o.hidden).length >= MAX_SHOWN_CHOICES) return showOptionMessage('The popup has room for ten options. Hide one, then add this.');
-		var option = Object.assign({id: `custom-${getRandomId()}`, custom: read.custom}, label ? {label} : {});
+		var option = Object.assign({ id: `custom-${getRandomId()}`, custom: read.custom }, label ? { label } : {});
 		// new options go after the last one shown, before the hidden ones
 		var lastShown = list.map(o => !o.hidden).lastIndexOf(true);
 		list.splice(lastShown + 1, 0, option);
@@ -454,4 +591,3 @@ async function saveCustomOption() {
 	resetOptionForm();
 	await saveSnoozeOptions(list);
 }
-
