@@ -43,7 +43,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 > • Notifications when tabs wake up, with an optional chime
 > • A badge showing how many tabs wake up today
 > • Light, dark and system themes; 12- or 24-hour clock
-> • Export and import your tabs and settings
+> • Export and import your tabs and settings, with automatic backups
 > • Works with private windows and Firefox reader view; snooze local files in Chrome and Edge
 >
 > Pillowtab is free and open source (GPLv3), based on Snoozz by Rohan Bhansali. Source code, changelog and bug reports: https://github.com/sarilouis/pillowtab
@@ -82,6 +82,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 | idle | Checks for tabs that should have woken while the computer was asleep, as soon as it's in use again. |
 | offscreen | Plays the optional notification chime, which a service worker can't do. |
 | favicon | Shows each snoozed site's icon from the browser's own icon cache. |
+| downloads (optional) | Saves the user's automatic backups to their Downloads folder. Requested only when the user turns on automatic backups in settings. |
 
 **Remote code:** No, I am not using remote code.
 

@@ -12,6 +12,7 @@ chrome.storage.onChanged.addListener(async changes => {
 		await setUpContextMenus(changes.snoozedOptions.newValue.contextMenu);
 		updateBadge(null, changes.snoozedOptions.newValue.badge);
 		if (changes.snoozedOptions.oldValue && changes.snoozedOptions.newValue.history !== changes.snoozedOptions.oldValue.history) await wakeUpTask();
+		if (!changes.snoozedOptions.oldValue || changes.snoozedOptions.newValue.backup !== changes.snoozedOptions.oldValue.backup) await scheduleBackups(changes.snoozedOptions.newValue.backup);
 	}
 	if (changes.snoozed) {
 		await updateBadge(changes.snoozed.newValue);
@@ -264,6 +265,15 @@ async function init(browserStarted = true) {
 	}
 	await wakeUpTask();
 	await setUpContextMenus();
+	await scheduleBackups();
+}
+
+// Automatic backups (Settings > Automatic backups): an hourly check, so a backup that was due while the browser was closed
+// is made soon after it opens. runBackup() decides whether one is due.
+async function scheduleBackups(setting) {
+	if (setting === undefined) setting = await getOptions('backup');
+	if (!BACKUP_EVERY[setting]) return chrome.alarms.clear('autoBackup');
+	if (!await chrome.alarms.get('autoBackup')) await chrome.alarms.create('autoBackup', {delayInMinutes: 1, periodInMinutes: 60});
 }
 
 chrome.runtime.onInstalled.addListener(async details => {
@@ -278,6 +288,7 @@ chrome.runtime.onStartup.addListener(_ => init(true));
 chrome.alarms.onAlarm.addListener(async a => {
 	if (a.name === 'wakeUpTabs') await wakeUpTask();
 	if (a.name === 'wakeUpWhenOnline') await wakeUpWhenOnline();
+	if (a.name === 'autoBackup') await runBackup();
 });
 if (chrome.idle) chrome.idle.onStateChanged.addListener(async s => {
 	if (s === 'active' || getBrowser() === 'firefox') await wakeUpWhenOnline();

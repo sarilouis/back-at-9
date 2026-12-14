@@ -290,18 +290,32 @@
 				<p>In Chrome and Edge, site icons come from the browser itself. In Firefox, they're loaded from Google's favicon service, which receives the domain name of each snoozed site (not the full address).</p>
 			</div>
 		</div>
+		<div class="input-container" id="manage-data">
+			<div class="flex">
+				<div>
+					<h4>Manage Pillowtab Data</h4>
+					<p>Save your tabs and settings to a file, or bring them in from one. You can also drop a file anywhere on this page.</p>
+					<p>Importing never deletes anything, and shows you what's in the file before it changes anything.</p>
+				</div>
+				<div class="flex">
+					<input type="file" accept=".json,.txt,.html,.htm,application/json,text/plain,text/html" id="import_hidden">
+					<div tabindex="0" id="import" class="full-btn"><div>Import</div></div>
+					<div tabindex="0" id="export" class="full-btn"><div>Export</div></div>
+				</div>
+			</div>
+			<p class="more-link"><a tabindex="0" id="paste-addresses">Snooze a list of addresses</a></p>
+		</div>
 		<div class="input-container flex">
 			<div>
-				<h4>Manage Pillowtab Data</h4>
-				<p>Import or export settings and tabs from this device.</p>
-				<p>No data will be deleted when you perform this action.</p>
-				<p>Any duplicate tabs will be intelligently combined with your existing data.</p>
+				<h4>Automatic backups</h4>
+				<p>Save a backup of your tabs and settings to the <strong>Pillowtab backups</strong> folder in Downloads. The 5 most recent are kept.</p>
+				<p id="backup-status"></p>
 			</div>
-			<div class="flex">
-				<input type="file" accept="text/plain" id="import_hidden">
-				<div tabindex="0" id="import" class="full-btn"><div>Import</div></div>
-				<div tabindex="0" id="export" class="full-btn"><div>Export</div></div>
-			</div>
+			<div class="select-wrapper"><select class="direct" id="backup">
+				<option value="off" selected>Off</option>
+				<option value="daily">Every day</option>
+				<option value="weekly">Every week</option>
+			</select></div>
 		</div>
 		<div class="reset-container center">
 			<a tabindex="0" id="reset">reset settings to default</a>
@@ -322,8 +336,60 @@
 		</div>
 	</div>
 	<div class="copied">Copied to clipboard</div>
-	<div class="import-success">Successfully imported data from <span></span>.</div>
-	<div class="import-fail">Unable to import data from this file.<br>Please select another one.</div>
+	<div class="import-success"></div>
+	<div class="import-fail"></div>
+	<div class="drop-hint">Drop the file to import it</div>
+
+	<dialog id="export-dialog">
+		<h3>Export</h3>
+		<div class="dialog-group">
+			<div><input type="checkbox" id="export-sleeping" checked><label for="export-sleeping">Sleeping tabs <span class="count"></span></label></div>
+			<div><input type="checkbox" id="export-history"><label for="export-history">History <span class="count"></span></label></div>
+			<div><input type="checkbox" id="export-settings" checked><label for="export-settings">Settings</label></div>
+		</div>
+		<div class="dialog-group">
+			<div><input type="radio" name="export-format" id="export-json" value="json" checked><label for="export-json">Backup file <span class="hint">to import again, here or in another browser</span></label></div>
+			<div><input type="radio" name="export-format" id="export-html" value="html"><label for="export-html">Readable list <span class="hint">a page of links to open in any browser</span></label></div>
+		</div>
+		<div class="dialog-buttons">
+			<button type="button" class="cancel">Cancel</button>
+			<button type="button" class="primary" id="export-go">Export</button>
+		</div>
+	</dialog>
+
+	<dialog id="import-dialog">
+		<h3>Import from <span class="file-name"></span></h3>
+		<p class="source"></p>
+		<ul class="summary"></ul>
+		<div class="dialog-group overdue">
+			<p class="overdue-text"></p>
+			<div><input type="radio" name="import-overdue" id="overdue-hour" value="hour" checked><label for="overdue-hour">Wake them in an hour</label></div>
+			<div><input type="radio" name="import-overdue" id="overdue-spread" value="spread"><label for="overdue-spread">Wake them one at a time, every 10 minutes</label></div>
+			<div><input type="radio" name="import-overdue" id="overdue-now" value="now"><label for="overdue-now">Open them now</label></div>
+		</div>
+		<div class="dialog-group settings-choice">
+			<div><input type="checkbox" id="import-settings"><label for="import-settings">Replace my settings with the ones in this file</label></div>
+		</div>
+		<div class="dialog-buttons">
+			<button type="button" class="cancel">Cancel</button>
+			<button type="button" class="primary" id="import-go">Import</button>
+		</div>
+	</dialog>
+
+	<dialog id="addresses-dialog">
+		<h3>Snooze a list of addresses</h3>
+		<p>Paste addresses, one per line, or a page of links such as a bookmarks export.</p>
+		<textarea id="addresses-text" rows="8" spellcheck="false" placeholder="https://example.com/article"></textarea>
+		<p class="addresses-count"></p>
+		<div class="dialog-group">
+			<div class="flex wake-choice"><label for="addresses-when">Wake up</label><div class="select-wrapper"><select id="addresses-when"></select></div></div>
+			<div class="together"><input type="checkbox" id="addresses-together"><label for="addresses-together">Keep them together and wake them as one window</label></div>
+		</div>
+		<div class="dialog-buttons">
+			<button type="button" class="cancel">Cancel</button>
+			<button type="button" class="primary" id="addresses-go">Snooze</button>
+		</div>
+	</dialog>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/common.js"></script>
 	<script type="text/javascript" src="../scripts/settings.js"></script>

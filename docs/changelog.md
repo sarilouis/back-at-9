@@ -2,6 +2,14 @@
 
 ## Pillowtab
 
+### Next version
+- Import shows what a file holds before anything changes: tabs to add, update or skip, a choice for tabs that should have woken already (in an hour, one at a time, or now), and settings are replaced only if you tick the box
+- Export lets you choose sleeping tabs, history and settings, as a backup file (`.json`) or a readable page of links
+- Snooze a list of addresses: paste them, or import a text file or a bookmarks export
+- Automatic daily or weekly backups to Downloads/Pillowtab backups, keeping the last 5 (asks for the downloads permission when turned on)
+- Drop a file on the settings page to import it
+- Imported addresses are checked like snoozed ones, history older than the history setting isn't imported only to be removed, and error messages say what was wrong with the file
+
 ### 3.0.0
 - Renamed to Pillowtab
 - Chrome and Edge show site icons from the browser's own cache instead of Google's favicon service

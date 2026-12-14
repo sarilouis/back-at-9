@@ -2,7 +2,7 @@
 
 Pillowtab doesn't collect or send any data about you or your tabs. There are no analytics, accounts or servers.
 
-Your snoozed tabs and settings are saved in your browser's local extension storage. They leave your device only if you export them to a file yourself.
+Your snoozed tabs and settings are saved in your browser's local extension storage. They leave your device only if you export them to a file yourself. If you turn on automatic backups, Pillowtab saves backup files to your Downloads folder; they stay on your computer.
 
 ## Site icons
 
@@ -21,6 +21,7 @@ Pillowtab shows each website's icon next to its snoozed tabs.
 - **idle**: to check for tabs that should have woken while your computer was asleep
 - **favicon** (Chrome and Edge only): to show site icons from the browser's own icon cache
 - **offscreen** (Chrome and Edge only): to play the notification sound, which the extension's background can't do itself
+- **downloads** (optional, asked for only if you turn on automatic backups): to save backup files to your Downloads folder
 
 ## Differences from Snoozz
 

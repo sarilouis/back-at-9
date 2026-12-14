@@ -355,7 +355,8 @@ Open Settings from the popup's gear icon, the nap room's gear icon, or the brows
 | Custom Keyboard Shortcuts | – | – | Per-browser instructions and the list of shortcuts currently set |
 | Remove tabs in Pillowtab history after | 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | 1 month (30 days) | History retention. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
 | Privacy | – | – | Explains where site icons come from |
-| Manage Pillowtab Data | Import, Export | – | See [Import and export](#import-and-export) |
+| Manage Pillowtab Data | Import, Export, Snooze a list of addresses | – | See [Import and export](#import-and-export) |
+| Automatic backups | Off, Every day, Every week | Off | See [Automatic backups](#automatic-backups) |
 | reset settings to default | – | – | Asks for confirmation, then restores all settings (including collapsed nap room groups). Snoozed entries aren't touched. |
 
 The **About** section shows the version and links to GitHub, the changelog, bug reports, the privacy policy and the licence, and credits Snoozz.
@@ -364,16 +365,52 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 
 ## Import and export
 
-**Export** downloads `Pillowtab_export_YYYY_MM_DD.txt`, a JSON file with all entries (sleeping and history) and all settings.
+### Export
 
-**Import** reads such a file, or an export from older Snoozz versions, which is just a list of entries without settings.
+**Export** opens a dialog to choose what to save:
 
-- Entries missing an id, title, address(es), wake time or creation time are ignored.
-- New entries (unknown id) are added.
-- An entry that already exists is replaced only if the existing one is still sleeping and the imported one is newer: it has woken, or it has a later "last modified" time (or one where the existing has none). Otherwise the existing one is kept.
-- If the file has settings, they **replace** the current settings; any setting the file doesn't have gets its default, and old formats are converted. A file without settings leaves them unchanged.
-- Nothing is deleted. A message says "Settings and N tabs were imported from *file*" (without "Settings and" for a file without settings), or that the file couldn't be read.
-- You can import the same file again straight away.
+- **Sleeping tabs** (ticked), **History** (unticked) and **Settings** (ticked), each with its count.
+- **Backup file**: `Pillowtab_export_YYYY_MM_DD.json`, which can be imported again. It holds `format: "pillowtab-export"`, a format `version` (1), the Pillowtab version, the export time, the chosen entries and, if ticked, the settings.
+- **Readable list**: `Pillowtab_tabs_YYYY_MM_DD.html`, a page of links with each entry's wake time (or when it woke), sleeping entries soonest first, then history newest first. Settings aren't included. It opens in any browser and can be imported back as a list of addresses.
+
+### Import
+
+**Import** (or dropping a file anywhere on the settings page) reads:
+
+- A Pillowtab backup file, the `{tabs, options}` `.txt` files from before 3.1, or an export from older Snoozz versions, which is just a list of entries.
+- Anything else is searched for addresses (see [A list of addresses](#a-list-of-addresses)).
+
+A file that is JSON but not one of these, a backup from a newer format version, or a file with no tabs or addresses gets a message saying so; nothing changes.
+
+For a backup, a dialog shows where it's from (export date and Pillowtab version, when the file has them) and what will happen, before anything changes:
+
+- **To add**: entries with an id that isn't here.
+- **To update**: an entry that exists here is replaced only if the one here is still sleeping and the imported one is newer: it has woken, or it has a later "last modified" time (or one where the existing has none).
+- **Already here**: everything else that exists here; it's left as it is.
+- **History older than the history setting** isn't added, as it would be removed again straight away. With "Replace my settings" ticked, the file's history setting is used.
+- **Skipped**: entries missing an id, title, address(es), wake time or creation time, and addresses this browser can't open (for example a local file exported from Chrome, imported into Firefox). Tabs of a window that can't be opened are dropped; a window with none left is skipped. If an id appears twice in the file, the later one is used.
+- **Overdue** sleeping entries (their wake time has passed; not paused) get a choice: **Wake them in an hour** (default), **Wake them one at a time, every 10 minutes**, or **Open them now**. Overdue repeating entries move to their next time, and "next startup" entries wait for the next startup, without asking.
+- **Replace my settings with the ones in this file** (unticked; shown only when the file has settings). Settings the file doesn't have get their default and old formats are converted. Automatic backups stay as they are on this device.
+
+Nothing is deleted. A message then says what happened, for example "*file*: Added 5 tabs, updated 1 and replaced your settings." You can import the same file again straight away.
+
+### A list of addresses
+
+**Snooze a list of addresses** (under Manage Pillowtab Data), or importing a file that isn't a backup, opens a dialog with a text box:
+
+- Addresses are found in plain text (`http`, `https`, `ftp` and `file` addresses, anywhere in the text) or, for a page of links such as a browser's bookmarks export or Pillowtab's readable list, in its links, using each link's text as the title. Other entries get the address as their title. Repeats and addresses this browser can't open are left out.
+- **Wake up**: In One Hour, This Evening, Tomorrow Morning, Tomorrow Evening, Saturday, Next Monday, Next Week, Next Month or On Next Startup (times that have passed today aren't offered); Tomorrow Morning is chosen first. Saturday, Next Monday, Next Week and Next Month use the right-click menu's Morning / Evening / Current Time choice. The dialog shows the resulting time.
+- **Keep them together and wake them as one window** (for two or more addresses): one window entry instead of one entry per address.
+
+### Automatic backups
+
+**Automatic backups** (Off, Every day, Every week) saves a full backup file (sleeping tabs, history and settings) to `Downloads/Pillowtab backups/Pillowtab_backup_YYYY_MM_DD_HHmm.json`, without asking where.
+
+- Turning it on asks for the `downloads` permission (an optional permission, so installing or updating Pillowtab doesn't ask for it). Saying no leaves backups off. Turning backups off gives the permission back.
+- The background checks every hour and makes a backup when the last one is a day or a week old, so a backup that was due while the browser was closed is made soon after it opens. The first one is made about a minute after turning it on.
+- Pillowtab keeps its 5 most recent backups: it deletes older files it saved itself (and their entries in the browser's download list). Files that were moved or renamed are left alone.
+- The setting shows the time of the last backup and a **Back up now** link.
+- The setting belongs to the device: importing settings doesn't change it.
 
 ## Themes and display
 
@@ -395,6 +432,7 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 | `idle` | all | Check for missed wakes when the computer is used again |
 | `favicon` | Chrome, Edge | Site icons from the browser's cache |
 | `offscreen` | Chrome, Edge | Play the chime |
+| `downloads` (optional) | all | Save [automatic backups](#automatic-backups); asked for only when they're turned on |
 
 `build.py` removes `favicon` and `offscreen` from the Firefox package. There are no host permissions and no content scripts: Pillowtab never reads page contents. `html/settings.html` is listed as web-accessible.
 

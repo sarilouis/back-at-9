@@ -313,3 +313,153 @@ big {
 		content: ' or a tab';
 	}
 }
+/*	Manage data: dialogs, drop hint, links	*/
+.more-link {
+	margin-top: .75em !important;
+}
+.settings-container p a, #backup-status a {
+	cursor: pointer;
+	text-decoration: underline;
+}
+dialog {
+	width: min(32em, calc(100vw - 2em));
+	padding: 1.5em;
+	border: 2px solid transparent;
+	border-radius: .5rem;
+	background: linear-gradient(var(--bg-color), var(--bg-color)) padding-box,
+				linear-gradient(90deg, #f3b845 0%, #df4e76 100%) border-box;
+	color: var(--color);
+	box-shadow: 0 1em 3em rgba(0, 0, 0, .3);
+}
+dialog::backdrop {
+	background-color: rgba(0, 0, 0, .4);
+	backdrop-filter: blur(3px);
+}
+dialog h3 {
+	margin: 0 0 .75em;
+	overflow-wrap: anywhere;
+}
+dialog p {
+	margin: .5em 0;
+}
+dialog .source {
+	opacity: .65;
+	font-size: .9em;
+}
+dialog .summary {
+	margin: .75em 0;
+	padding-left: 1.25em;
+	line-height: 1.5;
+}
+dialog [hidden] {
+	display: none !important;
+}
+.dialog-group {
+	margin: 1em 0;
+	padding: .75em 0 0;
+	border-top: 1px dashed rgba(128, 128, 128, .5);
+}
+.dialog-group > div {
+	display: flex;
+	align-items: center;
+	margin: .4em 0;
+}
+.dialog-group input[type=checkbox], .dialog-group input[type=radio] {
+	margin: 0 .75em 0 0;
+	flex-shrink: 0;
+}
+.dialog-group label {
+	cursor: pointer;
+}
+.dialog-group input:disabled + label {
+	opacity: .4;
+	cursor: default;
+}
+dialog .hint, dialog .count {
+	opacity: .6;
+	font-size: .9em;
+}
+dialog .hint:before {
+	content: '· ';
+}
+.dialog-group > .wake-choice {
+	justify-content: flex-start;
+}
+.wake-choice label {
+	margin-right: .75em;
+}
+#addresses-dialog select {
+	background-color: rgba(0, 0, 0, .1);
+	border-radius: .25rem;
+	padding: .2rem 1.5rem .2rem .5rem;
+}
+#addresses-text {
+	width: 100%;
+	box-sizing: border-box;
+	resize: vertical;
+	font: .9em/1.4 ui-monospace, monospace;
+	padding: .5em;
+	border-radius: .25rem;
+	border: 1px solid rgba(128, 128, 128, .6);
+	background-color: transparent;
+	color: var(--color);
+}
+.addresses-count {
+	font-size: .9em;
+	opacity: .75;
+}
+.dialog-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: .75em;
+	margin-top: 1.25em;
+}
+.dialog-buttons button {
+	font: inherit;
+	font-size: .8em;
+	text-transform: uppercase;
+	padding: .5rem 1rem;
+	border-radius: .25rem;
+	border: 1px solid var(--color);
+	background: transparent;
+	color: var(--color);
+	cursor: pointer;
+}
+.dialog-buttons button.primary {
+	border: none;
+	color: #fff;
+	background: linear-gradient(90deg, #f3b845 0%, #df4e76 100%);
+}
+.dialog-buttons button:disabled {
+	opacity: .4;
+	cursor: default;
+}
+.dialog-buttons button:focus-visible {
+	outline: 2px solid #df4e76;
+	outline-offset: 2px;
+}
+.drop-hint {
+	position: fixed;
+	inset: 1em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.5em;
+	border: 3px dashed #df4e76;
+	border-radius: .75rem;
+	background-color: rgba(255, 255, 255, .85);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity .15s ease-in-out;
+	z-index: 10;
+}
+body.dark .drop-hint {
+	background-color: rgba(30, 30, 30, .85);
+}
+body.dropping .drop-hint {
+	opacity: 1;
+}
+.import-success, .import-fail {
+	max-width: calc(100vw - 4em);
+	z-index: 11;
+}
