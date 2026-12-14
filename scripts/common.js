@@ -452,13 +452,13 @@ async function getChoices(which) {
 		'weekend': {
 			label: '7. Saturday',
 			repeatLabel: '7. Every Saturday',
-			time: NOW.startOf('d').weekday(6),
-			timeString: NOW.weekday(6).format('ddd, D MMM'),
+			// on a Saturday, this means next Saturday rather than today
+			time: NOW.startOf('d').weekday(NOW.day() === 6 ? 13 : 6),
+			timeString: NOW.weekday(NOW.day() === 6 ? 13 : 6).format('ddd, D MMM'),
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
 			repeatTimeString: `${NOW.weekday(6).format('dddd')}s at`,
 			repeat_id: 'weekends',
 			menuLabel: 'till the weekend',
-			// disabled: NOW.day() === 6,
 		},
 		'monday': {
 			label: '8. Next Monday',
