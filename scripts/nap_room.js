@@ -1,5 +1,5 @@
 const TIME_GROUPS = ['Recurring', 'Next Startup', 'Today', 'Tomorrow', 'This Week', 'Next Week', 'Later', 'History'];
-var HISTORY = -1, CACHED_TABS = [], ticktock, observer, SEARCH_INDEX = new WeakMap(), SEARCH_QUERY = '';
+var HISTORY = -1, CACHED_TABS = [], ticktock, observer, SEARCH_INDEX = new WeakMap(), SEARCH_QUERY = '', FILTER = {type: null, site: null};
 async function init() {
 	document.querySelector('.settings').onkeyup = e => {if (e.keyCode === 13) openExtensionTab('/html/settings.html')}
 	document.querySelector('.settings').addEventListener('click', _ => openExtensionTab('/html/settings.html'), {once:true})
@@ -26,14 +26,13 @@ async function init() {
 	var search = document.getElementById('search'), searchTimer;
 	search.addEventListener('input', _ => {
 		var searching = search.value.trim().length > 0;
-		document.body.classList.toggle('searching', searching);
 		search.parentElement.classList.toggle('searching', searching);
-		search.parentElement.parentElement.classList.toggle('valid-search', searching);
 		// wait for a short pause in typing; clearing the box applies at once
 		clearTimeout(searchTimer);
 		searchTimer = setTimeout(_ => performSearch(search.value), searching ? 120 : 0);
 	});
 	setUpSearchKeys(search);
+	setUpFilters();
 
 	CACHED_TABS = await getSnoozedTabs();
 	HISTORY = await getOptions('history');
@@ -89,7 +88,7 @@ function updateTabs() {
 			insertIntoCorrectPosition(t)
 		}
 	});
-	if (SEARCH_QUERY) performSearch(SEARCH_QUERY);
+	if (isFiltering()) performSearch();
 	updateTimeGroups();
 	observer.observe();
 }
@@ -200,6 +199,8 @@ function getSearchIndex(t) {
 	var index = {
 		text: `${t.title || ''} ${t.url || ''}`.toLowerCase(),
 		tabs: (t.tabs || []).map(lt => `${lt.title || ''} ${lt.url || ''}`.toLowerCase()),
+		host: getSite(t.url),
+		tabHosts: (t.tabs || []).map(lt => getSite(lt.url)),
 		words
 	};
 	SEARCH_INDEX.set(t, index);
@@ -217,26 +218,45 @@ function searchEntry(t, words) {
 	return words.every(w => index.text.includes(w) || index.tabs.some(lt => lt.includes(w)) || index.words.has(w));
 }
 
-function performSearch(query = '') {
+function performSearch(query = SEARCH_QUERY) {
 	SEARCH_QUERY = query.trim();
 	var words = getSearchWords(SEARCH_QUERY);
+	var active = isFiltering();
+	document.body.classList.toggle('searching', active);
+	document.querySelector('.search-container').classList.toggle('valid-search', active);
 	var entries = new Map(CACHED_TABS.map(t => [t.id, t]));
 	document.querySelectorAll('.tab').forEach(tabDiv => {
 		var t = entries.get(tabDiv.id);
-		var match = !t || !words.length || searchEntry(t, words);
+		var match = !t || !active || (matchesFilter(t) && searchEntry(t, words));
 		tabDiv.classList.toggle('hidden', !match);
 		highlightWords(tabDiv.querySelector('.tab-name'), match ? words : []);
-		if (t && t.tabs) showMatchingTabs(tabDiv, t, match ? words : []);
+		if (t && t.tabs) showMatchingTabs(tabDiv, t, match ? words : [], match ? FILTER.site : null);
 	});
 	clearSearchSelection();
 	updateTimeGroups();
 	countSearchItems();
 }
 
-// In a window or selection, list only the tabs that match, expanded; with no tab matching, show it as usual
-function showMatchingTabs(tabDiv, t, words) {
-	var littleTabs = Array.from(tabDiv.querySelectorAll('.little-tab'));
-	var hits = littleTabs.map((lt, i) => words.length > 0 && words.some(w => getSearchIndex(t).tabs[i] && getSearchIndex(t).tabs[i].includes(w)));
+var isFiltering = _ => SEARCH_QUERY.length > 0 || !!FILTER.type || !!FILTER.site;
+function matchesFilter(t) {
+	if (FILTER.type === 'sleeping' && t.opened) return false;
+	if (FILTER.type === 'repeating' && (t.opened || !t.repeat)) return false;
+	if (FILTER.type === 'history' && !t.opened) return false;
+	if (FILTER.type === 'windows' && !t.tabs) return false;
+	if (FILTER.site) {
+		var index = getSearchIndex(t);
+		if (index.host !== FILTER.site && !index.tabHosts.includes(FILTER.site)) return false;
+	}
+	return true;
+}
+
+// In a window or selection, list only the tabs that match (the chosen site, or the search words), expanded;
+// with no tab matching, show it as usual
+function showMatchingTabs(tabDiv, t, words, site) {
+	var littleTabs = Array.from(tabDiv.querySelectorAll('.little-tab')), index = getSearchIndex(t);
+	var hits = littleTabs.map((lt, i) => site
+		? index.tabHosts[i] === site
+		: words.length > 0 && words.some(w => index.tabs[i] && index.tabs[i].includes(w)));
 	var anyHit = hits.some(Boolean);
 	littleTabs.forEach((lt, i) => {
 		lt.classList.toggle('search-miss', anyHit && !hits[i]);
@@ -290,10 +310,13 @@ function setUpSearchKeys(search) {
 			if (next < 0) return selectSearchResult(null, search);
 			if (next < results.length) selectSearchResult(results[next]);
 		}
-		if (e.key === 'Escape' && (document.activeElement === search || getSearchResults().includes(document.activeElement))) {
+		if (e.key === 'Escape' && (document.activeElement === search || getSearchResults().includes(document.activeElement) || document.activeElement.closest('.filters'))) {
+			// first clear the words, then the filters
 			if (search.value) {
 				search.value = '';
 				search.dispatchEvent(new Event('input'));
+			} else if (FILTER.type || FILTER.site) {
+				setFilter({type: null, site: null});
 			}
 			selectSearchResult(null, search);
 		}
@@ -303,6 +326,40 @@ function setUpSearchKeys(search) {
 		}
 	});
 }
+/*	FILTERS 	*/
+// "www.github.com" and "github.com" are the same site
+var getSite = url => { var h = url && getHostname(url); return h ? h.replace(/^www\./, '') : undefined };
+function setUpFilters() {
+	document.querySelectorAll('.filters .filter[data-filter]').forEach(b => b.addEventListener('click', _ => {
+		setFilter({type: FILTER.type === b.dataset.filter ? null : b.dataset.filter});
+	}));
+	document.querySelector('.filters .site-filter').addEventListener('click', _ => setFilter({site: null}));
+}
+function setFilter(change) {
+	Object.assign(FILTER, change);
+	document.querySelectorAll('.filters .filter[data-filter]').forEach(b => {
+		b.classList.toggle('active', FILTER.type === b.dataset.filter);
+		b.setAttribute('aria-pressed', FILTER.type === b.dataset.filter);
+	});
+	var siteButton = document.querySelector('.filters .site-filter');
+	siteButton.textContent = FILTER.site || '';
+	siteButton.classList.toggle('hidden', !FILTER.site);
+	siteButton.classList.toggle('active', !!FILTER.site);
+	performSearch();
+}
+// clicking a site's icon shows everything from that site; clicking it again shows everything
+function addSiteFilterClick(icon, url) {
+	var site = getSite(url);
+	if (!site) return;
+	icon.classList.add('site-icon');
+	icon.title = `Show everything from ${site}`;
+	icon.addEventListener('click', e => {
+		e.stopPropagation();
+		setFilter({site: FILTER.site === site ? null : site});
+		window.scrollTo({top: 0, behavior: 'smooth'});
+	});
+}
+
 // the titles of visible entries, and the visible tabs inside expanded windows, in page order
 function getSearchResults() {
 	return Array.from(document.querySelectorAll('.time-group:not(.hidden) .tab:not(.hidden) .title-container .tab-name, .time-group:not(.hidden) .tab:not(.hidden):not(.collapsed) .little-tab:not(.search-miss) .tab-name'))
@@ -399,6 +456,7 @@ function buildTab(t) {
 	if (t.tabs) icon.src = '../icons/dropdown.svg';
 	if (!t.tabs) icon.setAttribute('data-src', getFaviconUrl(t.url));
 	var iconContainer = wrapInDiv('icon-container', icon);
+	if (!t.tabs) addSiteFilterClick(icon, t.url);
 
 	if (t.tabs) {
 		title = wrapInDiv({className: 'tab-name', innerText: t.title, title: t.url ?? ''});
@@ -419,6 +477,7 @@ function buildTab(t) {
 			var littleIcon = Object.assign(document.createElement('img'), {className: 'little-icon lozad'});
 			littleIcon.onerror = _ => littleIcon.src = '../icons/unknown.svg';
 			littleIcon.setAttribute('data-src', getFaviconUrl(lt.url))
+			addSiteFilterClick(littleIcon, lt.url);
 			var littleTitle = Object.assign(document.createElement('a'), {className: 'tab-name', href: lt.url, text: lt.title, target: '_blank', tabIndex: 0})
 			var littleTab = wrapInDiv({className: 'little-tab'}, littleIcon, littleTitle);
 			littleTabs.append(littleTab);

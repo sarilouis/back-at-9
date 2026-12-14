@@ -249,6 +249,8 @@ History entries are erased automatically after the **Remove tabs in Pillowtab hi
 
 Dates only count as whole words, so typing "fri" or "pm" searches titles and addresses only. Matching words are highlighted in the titles. In a window or selection where some tabs match, the entry opens and lists only those tabs.
 
+**Filters**, under the search box: **Sleeping**, **Repeating**, **Windows** (windows and selections) and **History**. Click one to show only those entries, click it again to show everything; one at a time. **Clicking a site's icon** (on an entry, or on a tab inside a window) shows everything from that site, including windows with a tab from it, which open to list just those tabs; the site appears as a button with ×, and clicking it, or the icon again, removes it. `www.` is ignored, so www.github.com and github.com are the same site. Filters combine with the search words and with each other, and the count shows how many entries are left. Escape in an empty search box clears the filters.
+
 Search keys:
 
 | Key | Action |
@@ -256,7 +258,7 @@ Search keys:
 | / or Ctrl+F | Jump to the search box (Ctrl+F only when the search box is shown; otherwise the browser's own find opens) |
 | Down / Up | From the search box, move through the results: entry titles, and the matching tabs inside windows. Up from the first result goes back to the search box. |
 | Enter | In the search box, go to the first result. On a result: open the page in a new tab without waking the entry, or expand or collapse a window. |
-| Escape | Clear the search and go back to the search box |
+| Escape | Clear the search words; press again to clear the filters |
 
 "wake up all" and "clear history" act only on the entries the search shows.
 

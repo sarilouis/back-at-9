@@ -425,11 +425,10 @@ body:not(.dark) > p {
 	background-size: 202%;
 	background-position: right;
 }
-.search-container.valid-search:after, .search-container:not(.valid-search):focus-within:before {
-	content: '3 characters minimum';
+.search-container.valid-search:after {
 	position: absolute;
 	left: 0;
-	top: 150%;
+	top: calc(100% + .75em);
 	width: 100%;
 	text-align: center;
 	color: var(--color);
@@ -561,4 +560,40 @@ body.dark .tab-name mark {
 }
 .tab.search-current, .little-tab.search-current {
 	border-color: #F3B845;
+}
+/* filters */
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .5em;
+	margin-top: 1.25em;
+}
+.filter {
+	font: inherit;
+	font-size: .9em;
+	color: var(--color);
+	background-color: transparent;
+	border: 1px solid #BBB;
+	border-radius: 1em;
+	padding: .2em .9em;
+	cursor: pointer;
+}
+.filter:hover, .filter:focus-visible {
+	border-color: #DF4E76;
+	outline: none;
+}
+.filter.active {
+	color: #FFF;
+	border-color: transparent;
+	background: linear-gradient(90deg, #F3B845 0%, #DF4E76 100%);
+}
+.filter.hidden {
+	display: none;
+}
+.site-filter:after {
+	content: ' \00D7';
+}
+.icon.site-icon, .little-icon.site-icon {
+	cursor: pointer;
 }

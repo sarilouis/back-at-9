@@ -15,7 +15,7 @@
 - Fixed waking a private tab when no private window is open
 - Fixed clicking a wake-up notification for a window or a selection
 - Only allows snoozing pages the browser can reopen (Firefox can't reopen local files). Chrome and Edge can now snooze their own pages, like settings or history
-- Faster nap room search that starts from the first letter, matches words in any order, highlights matches, opens windows to show the matching tabs, and has keys: / or Ctrl+F to search, arrows to move, Enter to open, Escape to clear
+- Faster nap room search that starts from the first letter, matches words in any order, highlights matches, opens windows to show the matching tabs, has filters (Sleeping, Repeating, Windows, History, or a site: click its icon), and has keys: / or Ctrl+F to search, arrows to move, Enter to open, Escape to clear
 - Snooze the current page from the right-click menu in Chrome and Edge too
 - Snoozing a window keeps tabs that can't be snoozed open instead of closing them with the window
 - On a Saturday, "Saturday" means next Saturday
