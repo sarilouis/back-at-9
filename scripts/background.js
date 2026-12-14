@@ -44,6 +44,8 @@ if (chrome.notifications) chrome.notifications.onClicked.addListener(async id =>
 async function wakeUpTask(cachedTabs) {
 	var tabs = cachedTabs || await getSnoozedTabs();
 	if (!tabs || !tabs.length || tabs.length === 0) return;
+	// the browser doesn't keep the badge across restarts, and "waking up today" changes at midnight
+	await updateBadge(tabs);
 	await cleanUpHistory(tabs);
 	if (sleeping(tabs).length === 0) {
 		bgLog(['No tabs are asleep'],['pink'], 'pink');
