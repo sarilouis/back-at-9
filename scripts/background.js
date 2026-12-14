@@ -83,7 +83,13 @@ async function wakeMeUp(tabs) {
 	for (var s of tabsToWakeUp) s.tabs ? (s.selection ? await openSelection(s, true) : await openWindow(s, true)) : await openTab(s, null, true);
 }
 
-async function setUpContextMenus(cachedMenus) {
+// Start-up and quick changes in settings can rebuild the menu several times at once. One rebuild's removeAll()
+// then lands between another's create() calls (duplicate ids, or old items left behind), so run them one at a time.
+var contextMenuQueue = Promise.resolve();
+function setUpContextMenus(cachedMenus) {
+	return contextMenuQueue = contextMenuQueue.catch(_ => {}).then(_ => buildContextMenus(cachedMenus));
+}
+async function buildContextMenus(cachedMenus) {
 	var cm = cachedMenus || await getOptions('contextMenu');
 	// every choice unticked in settings: take the menu away
 	if (Array.isArray(cm) && cm.length === 0) return chrome.contextMenus.removeAll();
