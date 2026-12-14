@@ -47,11 +47,11 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 > • Export and import your tabs and settings
 > • Works with private windows and Firefox reader view; snooze local files in Chrome and Edge
 >
-> Back at 9 is free and open source (GPLv3), based on Snoozz by Rohan Bhansali. Source code, changelog and bug reports: https://github.com/sarilouis/pillowtab
+> Back at 9 is free and open source (GPLv3), based on Snoozz by Rohan Bhansali. Source code, changelog and bug reports: https://github.com/sarilouis/back-at-9
 
-**Homepage:** https://github.com/sarilouis/pillowtab
-**Support:** https://github.com/sarilouis/pillowtab/issues
-**Privacy policy:** https://github.com/sarilouis/pillowtab/blob/main/docs/PRIVACY.md
+**Homepage:** https://github.com/sarilouis/back-at-9
+**Support:** https://github.com/sarilouis/back-at-9/issues
+**Privacy policy:** https://github.com/sarilouis/back-at-9/blob/main/docs/PRIVACY.md
 **Language:** English
 
 **Images** (in this folder):

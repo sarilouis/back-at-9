@@ -264,7 +264,7 @@ Dates are compared as whole dates, so the groups and the wake-up labels ("Today 
 
 History entries are erased automatically after the **Remove tabs in Back at 9 history after** setting (1 month by default). The page says "Tabs in your Back at 9 history are removed N days after they wake up" with a link to that setting, or "kept until you remove them" when it's set to Never.
 
-**Search** (shown when there are at least two entries) filters as you type, from the first letter, after a short pause in typing, and shows "Showing X out of Y items". Each word can appear anywhere and in any order, so "pillowtab github" finds "GitHub - sarilouis/pillowtab". Every word has to be found in at least one of:
+**Search** (shown when there are at least two entries) filters as you type, from the first letter, after a short pause in typing, and shows "Showing X out of Y items". Each word can appear anywhere and in any order, so "pillowtab github" finds "GitHub - sarilouis/back-at-9". Every word has to be found in at least one of:
 
 - the title or address, including the tabs inside windows and selections (part of a word is enough);
 - these whole words:

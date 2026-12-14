@@ -118,7 +118,7 @@ See the [changelog](docs/changelog.md) for what's changed.
 
 ## Contributing and bug reports
 
-Found a bug or have an idea? [Open an issue](https://github.com/sarilouis/pillowtab/issues). For bugs, please say which browser and version you use, what you did, what you expected and what happened instead. A screenshot and any errors from the extension's console help a lot (on your browser's extensions page, open Back at 9's service worker or background page to see them).
+Found a bug or have an idea? [Open an issue](https://github.com/sarilouis/back-at-9/issues). For bugs, please say which browser and version you use, what you did, what you expected and what happened instead. A screenshot and any errors from the extension's console help a lot (on your browser's extensions page, open Back at 9's service worker or background page to see them).
 
 Pull requests are welcome. Please keep changes focused, test them in Chrome or Edge and in Firefox, and describe what you changed and why.
 

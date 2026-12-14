@@ -16,7 +16,7 @@
 		"default_popup": "html/popup.html"
 	},
 	"author": "Sari Louis (based on Snoozz by Rohan Bhansali)",
-	"homepage_url": "https://github.com/sarilouis/pillowtab",
+	"homepage_url": "https://github.com/sarilouis/back-at-9",
 	"browser_specific_settings": {
 		"gecko": {
 			"id": "backat9@sarilouis",
