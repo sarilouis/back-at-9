@@ -1,44 +1,61 @@
-# Browser Compatibility
-Some browsers suck more than others.
+# Browser compatibility
 
-Chrome and Edge are both built on top of Chromium so they are effectively the same.
+Pillowtab is released for Chrome, Microsoft Edge and Firefox. Chrome and Edge are both built on Chromium, so they behave the same apart from their names. Safari isn't released: the code still has Safari-specific branches from Snoozz, but the Safari build hasn't been tested since the move to Manifest V3. The Safari column shows what the code intends, not tested behaviour.
 
-| Feature | Chrome | Edge | Firefox | Safari |
+Minimum versions: Firefox 140 (set in the manifest). Chrome and Edge have no minimum set in the manifest; the notification chime needs Chrome/Edge 116 or later.
+
+| Feature | Chrome | Edge | Firefox | Safari (unreleased) |
 |-|:-:|:-:|:-:|:-:|
-| Snooze Tabs | ✓ | ✓ | ✓ | ✓ |
-| Snooze Windows | ✓ | ✓ | ✓ |  |
-| Snooze Selected Tabs | ✓ | ✓ | ✓ |  |
-| **Context Menus** |  |  |  |  |
-| Snooze links using a context menu | ✓ | ✓ | ✓ | ✓ |
-| Snooze tabs using a context menu |  |  | ✓ |  |
-| Disable invalid times dynamically |  |  | ✓ |  |
-| Display icons next to snooze times |  |  | ✓ |  |
-| **Keyboard Shortcuts** |  |  |  |  |
-| Snooze tabs using keyboard shortcuts | ✓ | ✓ | ✓ |  |
-| Open Snoozz using keyboard shortcuts | ✓ | ✓ | ✓ |  |
+| **Snoozing** |  |  |  |  |
+| Snooze tabs | ✓ | ✓ | ✓ | ✓ |
+| Snooze windows | ✓ | ✓ | ✓ |  |
+| Snooze selected tabs | ✓ | ✓ | ✓ |  |
+| Repeating snoozes | ✓ | ✓ | ✓ | ✓ |
+| Snooze local files (`file://`) | ✓ | ✓ |  |  |
+| Snooze reader view pages |  | ✓ (`read://`, see note) | ✓ (`about:reader`) |  |
+| Snooze in private windows | ✓ | ✓ | ✓ |  |
+| **Right-click menu** |  |  |  |  |
+| Snooze links | ✓ | ✓ | ✓ | ✓ |
+| Snooze tabs from the tab strip |  |  | ✓ |  |
+| Grey out times that have passed |  |  | ✓ |  |
+| Icons next to snooze times |  |  | ✓ |  |
+| **Keyboard shortcuts** |  |  |  |  |
+| Snooze the current tab with a shortcut | ✓ | ✓ | ✓ |  |
+| Open the popup or nap room with a shortcut | ✓ | ✓ | ✓ |  |
 | **Popup** |  |  |  |  |
-| Use the popup to select a time to to snooze tabs/windows | ✓ | ✓ | ✓ | ✓ |
-| Disable options when tabs or windows cannot be snoozed | ✓ | ✓ | ✓ | ✓ |
-| Use a date and time picker to select custom snooze times | ✓ | ✓ | ✓ | ✓ |
-| **Nap Room** |  |  |  |  |
-| View your sleeping and woken up tabs | ✓ | ✓ | ✓ | ✓ |
-| Edit wake up times for sleeping tabs | ✓ | ✓ | ✓ | ✓ |
-| Wake up tabs manually or delete them from your history | ✓ | ✓ | ✓ | ✓ |
-| Fuzzy search your tabs by name, url, date, time, sleep state | ✓ | ✓ | ✓ | ✓ |
+| Choose a snooze time | ✓ | ✓ | ✓ | ✓ |
+| Disable options that can't be used | ✓ | ✓ | ✓ | ✓ |
+| Date and time picker for custom times | ✓ | ✓ | ✓ | ✓ |
+| Keyboard keys inside the popup | ✓ | ✓ | ✓ | ✓ |
+| **Nap room** |  |  |  |  |
+| View sleeping and woken tabs | ✓ | ✓ | ✓ | ✓ |
+| Edit wake-up times, duplicate, pause repeating snoozes | ✓ | ✓ | ✓ | ✓ |
+| Wake tabs manually or remove them | ✓ | ✓ | ✓ | ✓ |
+| Search by title, address, date, time and state | ✓ | ✓ | ✓ | ✓ |
 | **Settings** |  |  |  |  |
-| Accurately show used and available storage | ✓ | ✓ |  | ✓ |
-| Show currently used keyboard shortcuts | ✓ | ✓ | ✓ |  |
-| Dark Mode | ✓ | ✓ | ✓ | ✓ |
-| Export and Import your data | ✓ | ✓ | ✓ | ✓ |
+| Show currently set keyboard shortcuts | ✓ | ✓ | ✓ |  |
+| Light, dark and system themes | ✓ | ✓ | ✓ | ✓ |
+| Export and import data | ✓ | ✓ | ✓ | ✓ |
 | **Sleeping** |  |  |  |  |
-| Save the name, url and icon for each sleepy tab | ✓ | ✓ | ✓ | ✓ |
-| Save the `pinned` state for a tab | ✓ | ✓ | ✓ | ✓ |
-| Preserve the order of tabs when snoozing a window | ✓ | ✓ | ✓ |  |
-| **Waking Up** |  |  |  |  |
-| Wake up tabs when the browser is already open | ✓ | ✓ | ✓ | ✓ |
-| Wake up tabs when the browser is launched | ✓ | ✓ | ✓ |  |
-| Wake up tabs when computer comes back from standby | ✓ | ✓ |  |  |
+| Save the title and address of each tab | ✓ | ✓ | ✓ | ✓ |
+| Save the pinned state of a tab | ✓ | ✓ | ✓ | ✓ |
+| Keep the order of tabs when snoozing a window | ✓ | ✓ | ✓ |  |
+| Site icons from the browser's own cache (nothing sent online) | ✓ | ✓ |  |  |
+| Site icons from Google's favicon service |  |  | ✓ | ✓ |
+| **Waking up** |  |  |  |  |
+| Wake tabs while the browser is open | ✓ | ✓ | ✓ | ✓ |
+| Wake overdue tabs when the browser starts | ✓ | ✓ | ✓ |  |
+| Check again when the computer comes back from sleep (idle API) | ✓ | ✓ | ✓ |  |
 | **Notifications** |  |  |  |  |
-| Show notifications when tabs/windows wake up automatically | ✓ | ✓ | ✓ |  |
-| Show notifications when snoozing using the contextMenu | ✓ | ✓ | ✓ |  |
-| Show notifications when snoozing using keyboard shortcuts | ✓ | ✓ | ✓ |  |
+| Notify when tabs or windows wake up automatically | ✓ | ✓ | ✓ |  |
+| Notify when snoozing with the right-click menu or a shortcut | ✓ | ✓ | ✓ |  |
+| Notification chime | ✓ | ✓ | ✓ |  |
+
+Notes:
+
+- **Reader view in Edge**: Edge's `read://` addresses are accepted for snoozing, but Pillowtab doesn't convert them back to the original page when they wake, so it's untested whether they reopen correctly. Firefox's `about:reader` pages reopen as the original page.
+- **Waking after sleep**: Chrome and Edge check again when the idle state becomes "active"; Firefox checks on every idle state change. In all three, alarms that were due during sleep also fire when the computer wakes.
+- **Private windows**: single tabs reopen in a private window. Snoozed windows and selections from private windows reopen in normal windows, and repeating snoozes don't remember that they were private. See [features.md](features.md#this-tab-window-and-selected-tabs).
+- **Storage usage display**: the Settings page used to show used and available storage. That section is now hidden in all browsers.
+
+For the full list of differences, see [features.md](features.md#browser-differences).
