@@ -22,6 +22,7 @@
 - On a Saturday, "Saturday" means next Saturday
 - Windows and selected tabs snoozed from a private window reopen in a private window, without an extra blank tab; Pillowtab's own pages and normal tabs never open in a private window
 - Monthly repeats on the 29th to 31st wake on the last day of shorter months
+- Your own snooze options: in Settings, reorder or hide the popup's options and add your own, like "In 3 hours" or "Friday afternoon". Custom options can go on the right-click menu and have keyboard shortcuts
 - Many bug fixes: daylight-saving times, New Year in the nap room, right-click menu settings not saving, importing old Snoozz exports, startup snoozes waking when the extension updates, and more
 
 ### Changes made in the MY Snoozz fork (2.5.2 to 2.5.8)

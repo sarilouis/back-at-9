@@ -42,9 +42,12 @@ async function init() {
 			choices.forEach(c => c.classList.remove('focused'));
 			selectedChoice.focus();
 		}
+		// 0 is the tenth option, when there are ten
 		if (e.keyCode === 48 && !isOverlayOpen) {
+			var tenth = document.querySelectorAll('.choice')[9];
+			if (!tenth || tenth.classList.contains('disabled')) return;
 			document.querySelectorAll('.choice').forEach(c => c.classList.remove('focused'))
-			document.querySelector('.choice:last-of-type').focus();
+			tenth.focus();
 		}
 		if ((e.which === 13 || e.which === 32) && !isOverlayOpen) {
 			// a choice with keyboard focus snoozes through its own keyup handler; this is for the one under the mouse
@@ -85,8 +88,9 @@ async function toggleRepeat(e) {
 	var repeat = e.target.checked;
 	var choices = await getChoices();
 	var config = await getOptions(['popup']);
-	Object.entries(choices).forEach(async ([name, o]) => {
+	Object.entries(choices).filter(([name, o]) => !o.hidden).forEach(async ([name, o]) => {
 		var c = document.getElementById(name);
+		if (!c) return;
 		c.classList.toggle('disabled', ((!repeat && !!o.disabled) || (repeat && !!o.repeatDisabled)));
 		c.classList.toggle('always-disabled', ((!repeat && !!o.disabled) || (repeat && !!o.repeatDisabled)));
 		if (['weekend', 'monday', 'week', 'month'].includes(name)) o.time = await getTimeWithModifier(name);
@@ -171,11 +175,11 @@ async function generatePreview(type) {
 }
 
 async function buildChoices() {
-	var choices = await getChoices();
+	var choices = Object.fromEntries(Object.entries(await getChoices()).filter(([name, o]) => !o.hidden));
 	var config = await getOptions(['popup']);
 	colorList = gradientSteps('#F3B845', '#DF4E76', Math.ceil(Object.keys(choices).length / 2) + 1);
 	document.querySelector('.section.choices').append(...(Object.entries(choices).map(([name, o], i) => {
-		var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/${name}.svg`});
+		var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/${o.icon || name}.svg`});
 		
 		var selectWrapper = '' 
 		if (['weekend', 'monday', 'week', 'month'].includes(name)) {
@@ -214,6 +218,8 @@ async function buildChoices() {
 			tabIndex: o.disabled ? -1 : 0,
 		}, wrapInDiv('', icon, label), o.startUp ? wrapInDiv() : wrapInDiv('', date, time));
 		c.setAttribute('data-repeat-id', o.repeat_id);
+		// a custom day-and-time option repeats on its own weekday
+		if (o.weekday !== undefined) c.setAttribute('data-weekday', o.weekday);
 		c.addEventListener('mouseover', _ => c.classList.add('focused'))
 		c.addEventListener('mouseout', _ => c.classList.remove('focused'));
 		if (['weekend', 'monday', 'week', 'month'].includes(name)) c.addEventListener('keydown', e => {
@@ -488,7 +494,7 @@ async function snooze(time, choice) {
 		if (data.type === 'daily') data.time = [dayjs().hour(), dayjs().minute()];
 		if (data.type === 'weekends') data.weekly = [6];
 		if (data.type === 'mondays') data.weekly = [1];
-		if (data.type === 'weekly') data.weekly = [dayjs().day()];
+		if (data.type === 'weekly') data.weekly = [choice.hasAttribute('data-weekday') ? parseInt(choice.getAttribute('data-weekday')) : dayjs().day()];
 		if (data.type === 'monthly') data.monthly = [dayjs().date()];
 		if (data.type === 'custom') {
 			var pickr = dayjs(document.getElementById('repeat-time')._flatpickr.selectedDates);
@@ -543,12 +549,12 @@ async function displayPreviewAnimation(choice, time, text = 'Snoozing') {
 }
 async function savePopupOptions() {
 	var o = await getOptions();
-	o.popup = {
-		weekend: document.querySelector('#weekend select').value,
-		monday: document.querySelector('#monday select').value,
-		week: document.querySelector('#week select').value,
-		month: document.querySelector('#month select').value
-	}
+	// a hidden option has no drop-down here, so it keeps its saved choice
+	o.popup = Object.assign({}, o.popup);
+	['weekend', 'monday', 'week', 'month'].forEach(name => {
+		var select = document.querySelector(`#${name} select`);
+		if (select) o.popup[name] = select.value;
+	});
 	await saveOptions(o);
 }
 

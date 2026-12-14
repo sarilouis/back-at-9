@@ -22,6 +22,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 >
 > **Snooze in two clicks**
 > • Next startup, in an hour, this morning, this evening, tomorrow morning or evening, Saturday, next Monday, next week or next month
+> • Add your own options, like "In 3 hours" or "Friday afternoon", and reorder or hide the rest
 > • Or choose your own date and time
 > • Set what "morning" and "evening" mean to you
 > • Snooze from the toolbar, by right-clicking a link or page, or with keyboard shortcuts you set up
