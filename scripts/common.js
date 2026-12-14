@@ -635,11 +635,11 @@ var clipboard = text => {
 var formatSnoozedUntil = t => {
 	if (t.startUp || (t.repeat && t.repeat.type === 'startup')) return `Next ${getBrowserName()} Launch`;
 	var ts = t.wakeUpTime;
-	var date = dayjs(ts);
-	if (date.dayOfYear() === dayjs().dayOfYear()) return (date.hour() > 17 ? 'Tonight' : 'Today') + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.dayOfYear() === dayjs().add(1,'d').dayOfYear()) return 'Tomorrow' + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.week() === dayjs().week()) return date.format(`dddd [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.year() !== dayjs().year()) return date.format(`ddd, MMM D, YYYY`);
+	var date = dayjs(ts), now = dayjs();
+	if (date.isSame(now, 'd')) return (date.hour() > 17 ? 'Tonight' : 'Today') + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
+	if (date.isSame(now.add(1, 'd'), 'd')) return 'Tomorrow' + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
+	if (date.isSame(now, 'week')) return date.format(`dddd [@] ${getHourFormat(date.minute() !== 0)}`);
+	if (date.year() !== now.year()) return date.format(`ddd, MMM D, YYYY`);
 	return date.format(`ddd, MMM D [@] ${getHourFormat(date.minute() !== 0)}`);
 }
 
