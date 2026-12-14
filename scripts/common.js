@@ -493,7 +493,7 @@ async function getChoices(which) {
 async function calculateNextSnoozeTime(data) {
 	var NOW = dayjs(), TYPE = data.type, [HOUR, MINUTE] = data.time;
 	if (TYPE === 'startup') {
-		return NOW.add(20, 'y');
+		return NOW.add(20, 'y').valueOf();
 	} else if (TYPE === 'hourly') {
 		var isNextHour = NOW.minute() >= MINUTE ? 1 : 0;
 		return NOW.startOf('h').add(isNextHour, 'h').minute(MINUTE).valueOf();
