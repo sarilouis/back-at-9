@@ -213,9 +213,10 @@ async function importData(e) {
 		var text = await e.target.files[0].text();
 		var importData = JSON.parse(text);
 		if (!importData) throw false;
-		var tabsArray = importData.tabs;
-		var options = importData.options;
-		if (!tabsArray || !options) throw false;
+		// older Snoozz versions exported only the array of tabs, without settings
+		var tabsArray = Array.isArray(importData) ? importData : importData.tabs;
+		var options = Array.isArray(importData) ? undefined : importData.options;
+		if (!Array.isArray(tabsArray) || (!options && !Array.isArray(importData))) throw false;
 
 		if (tabsArray.length > 0) {
 			var allTabs = await getSnoozedTabs();
@@ -235,15 +236,16 @@ async function importData(e) {
 
 			await saveTabs(allTabs.filter(at => !needs_update.includes(at.id)).concat(tabsArray));
 		}
-		updateSettings(options);
+		// fill in settings the exported version didn't have, and convert old formats
+		if (options) await updateSettings(upgradeSettings(Object.assign({}, DEFAULT_OPTIONS, options)));
 
 		var count = tabsArray.length;
-		document.querySelector('body > .import-success').innerText = `Settings and ${count} tab${count === 1 ? ' was' : 's were'} imported from ${e.target.files[0].name}`;
+		document.querySelector('body > .import-success').innerText = `${options ? 'Settings and ' : ''}${count} tab${count === 1 ? ' was' : 's were'} imported from ${e.target.files[0].name}`;
 		document.querySelector('body > .import-success').classList.add('toast');
-		setTimeout(_ => document.querySelector('body > .import-success').remove('toast'), 4000)
+		setTimeout(_ => document.querySelector('body > .import-success').classList.remove('toast'), 4000)
 	} catch {
 		document.querySelector('body > .import-fail').classList.add('toast');
-		setTimeout(_ => document.querySelector('body > .import-fail').remove('toast'), 4000)
+		setTimeout(_ => document.querySelector('body > .import-fail').classList.remove('toast'), 4000)
 	}
 }
 
