@@ -346,6 +346,7 @@ async function snoozeRecurring(target, data) {
 			title: activeTab.title || getBetterUrl(activeTab.url),
 			url: activeTab.url,
 			...activeTab.pinned ? {pinned: true} : {},
+			...activeTab.incognito ? {incognito: true} : {},
 		});
 	} else {
 		Object.assign(sleepyObj, {
@@ -354,7 +355,8 @@ async function snoozeRecurring(target, data) {
 				title: t.title,
 				url: t.url,
 				...t.pinned ? {pinned: true} : {}
-			}))
+			})),
+			...(validTabs.some(v => v.incognito)) ? {incognito: true} : {},
 		})
 	}
 	console.log(sleepyObj);

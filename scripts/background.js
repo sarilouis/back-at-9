@@ -137,7 +137,9 @@ async function snoozeInBackground(item, tab) {
 	var title = !isHref ? tab.title : (item.linkText ? item.linkText : item.selectionText);
 	var wakeUpTime = snoozeTime.valueOf();
 	var pinned = !isHref && tab.pinned ? tab.pinned : undefined;
-	var assembledTab = Object.assign(item, {url, title, pinned, startUp, wakeUpTime})
+	// a page or link snoozed from a private window wakes up in a private window again
+	var incognito = tab && tab.incognito ? true : undefined;
+	var assembledTab = Object.assign(item, {url, title, pinned, incognito, startUp, wakeUpTime})
 
 	var snoozed = await snoozeTab(item.menuItemId === 'startup' ? 'startup' : snoozeTime.valueOf(), assembledTab);
 	
