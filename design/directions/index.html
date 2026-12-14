@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillowtab design directions</title>
+<meta name="claude:search" content="A comparison of eight design languages in two rounds for Pillowtab, a tab-snoozing browser extension. Each card shows the direction's mood image, palette, fonts, why to pick it and its main risk, and opens a full page with logo, icons, mockups, store art, motion and sound. A brand direction board or design pitch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Geist:wght@300..600&family=Nunito:wght@400..800&family=Figtree:wght@400..700&family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Archivo:wdth,wght@100..125,500..800&family=Instrument+Sans:wght@500..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#141a2b,#e8ebf3);--mute:light-dark(#5a6278,#9aa3b8);--line:light-dark(#e3e7ef,#243049);--card:light-dark(#ffffff,#141c30);--blue:light-dark(#3557a8,#8fb0f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:48px 20px 24px}
+h1{font:600 clamp(32px,5vw,52px)/1.05 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;margin:0 0 14px}
+header p{max-width:68ch;margin:0;color:var(--mute);font-size:17px}
+main{max-width:1240px;margin:0 auto;padding:8px 20px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pic{aspect-ratio:16/8;background:#ccd center/cover no-repeat}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.kind{font-size:14px;color:var(--mute);margin:0}
+h2{margin:0;font-size:34px;line-height:1.05}
+.idea{margin:0;font-size:16.5px}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:99px}
+.sw i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+a.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--blue);color:light-dark(#fff,#0e1424);font-weight:600;text-decoration:none}
+a.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Round 2: tabs first, then time</h1>
+<p>Round 2 puts the browser tab and the moment it comes back at the centre; sleep is only a wink. Round 1, which leaned too far into sleep, is kept below for reference. Each one is a complete design language: logo and toolbar icon, the 14 snooze icons, working mockups of the popup, nap room, settings, rise-and-shine page and notifications in light and dark, store screenshots and promo tile, snooze and wake motion, a chime you can play, and before/after copy. Open one to see all of it.</p>
+</header>
+<main id="cards2"></main>
+<header><h1 style="font-size:32px">Round 1: too sleepy</h1><p>Kept for comparison. These read as a sleep app rather than a tab tool.</p></header>
+<main id="cards"></main>
+<footer>The images were made with Nano Banana 3 and are concept art, not final illustrations. The mockups are hand-built HTML, so they show real type, colour and layout.</footer>
+<script>
+{
+const D=[
+ {slug:'sky',name:'Blue Hour',kind:'Your lead: blue and white',font:'Fraunces',soft:1,img:'sky/img/hero.webp',
+  idea:'A freshly made bed at first light: one soft chambray blue and a lot of pillowy white. Tabs are tucked under a quilted blue blanket, and the dark theme is the same room at night.',
+  pal:[['Pillowcase blue','#4A6FC0'],['Linen','#F4F7FC'],['Night ink','#1B2A4E'],['First light','#F4B98E']],
+  type:'Fraunces (soft) + Nunito',why:'Your own instinct made tactile: cushioned surfaces and a plump pillow mark that reads at 16px.',risk:'Blue is software’s most common colour. Without the soft details it falls back to generic SaaS.'},
+ {slug:'night',name:'Lamplight',kind:'Blue, at night',font:'Newsreader',img:'night/img/hero-night.webp',
+  idea:'A bedroom at night. Tabs sleep in a midnight-blue room under linen, and a bedside lamp switches on when one wakes. The light theme is the same room at 7 am.',
+  pal:[['Midnight ink','#151D38'],['Linen','#F4EEE3'],['Lamplight','#F4BC66']],
+  type:'Newsreader + Figtree',why:'Turns the metaphor into a place. "Light means awake" gives the one accent colour a single clear meaning.',risk:'Without the paintings and stitched seams it slides into a generic navy-and-amber dark dashboard.'},
+ {slug:'story',name:'Land of Nod',kind:'Playful, with a character',font:'Fraunces',soft:1,img:'story/img/hero.webp',
+  idea:'Every snoozed tab becomes Nod, a sleepy tab-shaped character in a striped nightcap who climbs into bed and bounds back out on time. The controls stay plain; the picture book lives in the key moments.',
+  pal:[['Pillow cream','#FFF7EA'],['Nod ink','#2B2D5C'],['Wake marigold','#F4A93B']],
+  type:'Fraunces (wonky) + Nunito',why:'Instantly ownable and self-explaining. No other tab manager has a face, and the store tile says what it does.',risk:'Can feel too cute for power users, and the character needs an illustrator to redraw the key scenes consistently.'},
+ {slug:'quiet',name:'Small hours',kind:'Quiet and typographic',font:'Geist',img:'quiet/img/hero-morning.webp',
+  idea:'Pillowtab set like a well-kept timetable. Wake times are set large and light on a single rail, and one red dot marks the moment a tab wakes.',
+  pal:[['Night ink','#1A2440'],['Morning paper','#F6F6F3'],['Wake red','#E0452C']],
+  type:'Geist only, tabular figures',why:'Makes "when does it come back?" the loudest thing on every screen. Calm, ages well, cheapest to build.',risk:'Can feel austere next to the old pillow’s warmth, and it depends on exact alignment.'}
+];
+const R2=[
+ {slug:'tab',name:'Plump',kind:'Blue and white: the tab is the pillow',font:'Bricolage Grotesque',img:'tab/img/hero.webp',
+  idea:'One plump, rounded-top tab shape is the logo, the buttons, the rows and the motion. Snoozing squishes the real tab into it; waking, it puffs back up and pops into the tab strip.',
+  pal:[['Tab blue','#2457F5'],['Pillow white','#FFFFFF'],['Ink','#0D1B3E'],['Ping yellow','#FFC23D']],
+  type:'Bricolage Grotesque + Figtree',why:'The logo is a tab with a clock in it, the popup is a tab strip, and the nap room groups are tabs. Closest to your blue-and-white instinct.',risk:'Blue and white is common; without the tab profile and the yellow ping it slides into generic SaaS.'},
+ {slug:'snooze',name:'Hit snooze',kind:'The snooze button, for tabs',font:'Archivo',img:'snooze/img/hero-key.webp',
+  idea:'Every tab gets an alarm clock’s snooze button. Press a chunky time key, it clicks, and the tab drops out of the strip; on time it rings and pops back in. "Back at 9:00 AM" is the biggest thing on screen.',
+  pal:[['Cobalt key','#2D5BFF'],['Signal yellow','#FFCF3A'],['Paper chassis','#F4F1EA'],['Ink','#141A2E']],
+  type:'Archivo (wide, heavy) + Martian Mono',why:'Snoozing becomes a small physical pleasure, and the popup is fully clickable on the page.',risk:'Depth and bold colour can tip into toy-like or retro.'},
+ {slug:'later',name:'Round Trip',kind:'Motion: out of the strip and back',font:'Bricolage Grotesque',img:'later/img/hero.webp',
+  idea:'A tab lifts out of your tab strip, waits on a shelf with its return time tied on like a luggage tag, and slides back in on time. The nap room is the shelf.',
+  pal:[['Return blue','#2F5BEA'],['Tag yellow','#FFC940'],['Strip ink','#0F1A30']],
+  type:'Bricolage Grotesque + Instrument Sans',why:'It draws the product, not a mood; the motion explains where a snoozed tab goes and how it returns. Full motion spec included.',risk:'Blue and yellow is a common pair, and the identity leans on motion surviving the build.'},
+ {slug:'rail',name:'Back at nine',kind:'A timetable for your tabs',font:'Instrument Sans',img:'rail/img/hero.webp',
+  idea:'Every snoozed tab is a tab-shaped chip parked on one blue time rail, and its return time is the biggest thing on every screen. The popup shows where the tab will land on the rail as you hover each option.',
+  pal:[['Ink','#14228A'],['Rail blue','#3352F2'],['Paper','#FFFFFF'],['Now','#FF5B2E']],
+  type:'Instrument Sans + Martian Mono',why:'One rail ties the popup, nap room, settings and store together, and it reads as tabs plus a time at once.',risk:'Blue-on-white utility is crowded; it depends on the tab shape and mono times to stand out.'}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=d=>`<article>
+<div class="pic" style="background-image:url('${d.img}')" role="img" aria-label="${e(d.name)} mood image"></div>
+<div class="body">
+<p class="kind">${e(d.kind)}</p>
+<h2 style="font-family:'${d.font}',Georgia,serif;${d.soft?'font-variation-settings:\'SOFT\' 100;':''}font-weight:${d.font==='Geist'?300:d.font==='Archivo'?'800;font-stretch:125%':600}">${e(d.name)}</h2>
+<p class="idea">${e(d.idea)}</p>
+<div class="pal">${d.pal.map(([n,h])=>`<span class="sw"><i style="background:${h}"></i>${e(n)} ${h}</span>`).join('')}</div>
+<dl><dt>Type</dt><dd>${e(d.type)}</dd><dt>Pick it for</dt><dd>${e(d.why)}</dd><dt>Watch out</dt><dd>${e(d.risk)}</dd></dl>
+<a class="go" href="${d.slug}/index.html">Open ${e(d.name)}</a>
+</div></article>`;
+document.getElementById('cards2').innerHTML=R2.map(card).join('');
+document.getElementById('cards').innerHTML=D.map(card).join('');
+}
+</script>
+</body>
+</html>

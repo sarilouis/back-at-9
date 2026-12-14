@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hit snooze · Pillowtab design direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Page theme (system by default, overridable with data-theme)
+   ========================================================= */
+:root{
+  --bg:#F4F1EA; --bg2:#ECE7DC; --panel:#FFFFFF; --fg:#141A2E; --mu:#5E6375; --ln:#DED7C8;
+  --co:#2D5BFF; --coedge:#1B3BC2; --sig:#FFCF3A; --sigedge:#D6A512; --edge:#D5CDBC;
+  --sans:"Archivo", system-ui, sans-serif; --mono:"Martian Mono", ui-monospace, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121317; --bg2:#0D0E11; --panel:#1C1E24; --fg:#F2F0EA; --mu:#A3A7B5; --ln:#2C2F38;
+    --co:#4A72FF; --coedge:#2747D6; --sig:#FFD553; --sigedge:#B98F10; --edge:#0A0B0E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121317; --bg2:#0D0E11; --panel:#1C1E24; --fg:#F2F0EA; --mu:#A3A7B5; --ln:#2C2F38;
+  --co:#4A72FF; --coedge:#2747D6; --sig:#FFD553; --sigedge:#B98F10; --edge:#0A0B0E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variation-settings:"wdth" 100}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+.back{display:inline-flex;gap:6px;margin:18px 0 0;font-size:14px;color:var(--mu);text-decoration:none}
+.back:hover{color:var(--fg)}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1}
+h2.sec{font-size:clamp(34px,5.4vw,60px);font-stretch:118%;margin:0 0 14px}
+h2.sec .hl{background:linear-gradient(transparent 62%,var(--sig) 62%,var(--sig) 92%,transparent 92%);padding:0 .06em}
+h3.sub{font-size:22px;font-stretch:112%;margin:0 0 6px;letter-spacing:-.01em}
+p.lede{font-size:18.5px;color:var(--mu);max-width:680px;margin:0 0 30px}
+section{padding:84px 0 20px}
+.small,.cap{font-size:13.5px;color:var(--mu)}
+.cap{margin:12px 0 0;max-width:560px}
+.cap b{color:var(--fg)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 4px 22px;margin:0 -4px}
+.row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.rule{height:10px;margin:0;border:0;background:radial-gradient(circle at 5px 5px,var(--ln) 2px,transparent 2.5px) 0 0/16px 10px repeat-x}
+
+/* page-level key buttons (Replay, Play, theme toggles) */
+.pk-btn{appearance:none;border:0;cursor:pointer;background:var(--panel);color:var(--fg);font-weight:650;font-size:14.5px;
+  padding:10px 16px 9px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 0 var(--edge),0 6px 14px -6px rgba(20,26,46,.25);transform:translateY(0);transition:transform .07s,box-shadow .07s}
+.pk-btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--edge),0 8px 16px -6px rgba(20,26,46,.25)}
+.pk-btn:active,.pk-btn.down{transform:translateY(3px);box-shadow:0 1px 0 var(--edge),0 2px 4px -2px rgba(20,26,46,.25)}
+.pk-btn.blue{background:var(--co);color:#fff;box-shadow:0 4px 0 var(--coedge),0 6px 14px -6px rgba(45,91,255,.5)}
+.pk-btn.blue:active{box-shadow:0 1px 0 var(--coedge)}
+.pk-btn.yel{background:var(--sig);color:#231A00;box-shadow:0 4px 0 var(--sigedge),0 6px 14px -6px rgba(214,165,18,.5)}
+.pk-btn.yel:active{box-shadow:0 1px 0 var(--sigedge)}
+.pk-btn:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.seg{display:inline-flex;gap:6px;background:var(--bg2);padding:5px;border-radius:12px}
+.seg button{appearance:none;border:0;cursor:pointer;background:transparent;color:var(--mu);font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 2px 0 var(--edge)}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.mbar h3{font-size:18px;font-stretch:108%}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center;margin-top:28px}
+@media (max-width:880px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(64px,10vw,132px);font-stretch:125%;font-weight:900;letter-spacing:-.045em;line-height:.88}
+.hero h1 span{display:block}
+.hero h1 span.dot{color:var(--co);display:inline}
+.hero .kick{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-weight:650;color:var(--mu)}
+.hero p{font-size:20px;max-width:520px;margin:22px 0 0}
+.hero p + p{font-size:17px;color:var(--mu);margin-top:12px}
+.hero .art{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:16/9;background:#EDE8DE;box-shadow:0 8px 0 var(--edge),0 30px 60px -30px rgba(20,26,46,.45)}
+.hero .art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .readout-float{position:absolute;right:4%;bottom:6%;background:#141A2E;color:#F2F0EA;border-radius:18px;padding:12px 18px 12px;
+  box-shadow:0 5px 0 #05070d,0 18px 30px -12px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+.readout-float .l{font-size:12.5px;color:#A3A7B5;display:flex;align-items:center;gap:7px}
+.readout-float .l i{width:8px;height:8px;border-radius:50%;background:#FFCF3A;box-shadow:0 0 0 3px rgba(255,207,58,.25)}
+.readout-float .t{font-size:46px;font-weight:850;font-stretch:125%;line-height:1;letter-spacing:-.03em}
+.readout-float .t small{font-size:16px;font-weight:700;margin-left:4px;letter-spacing:0}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.facts span{font-size:13.5px;padding:6px 11px;border-radius:999px;background:var(--panel);box-shadow:0 2px 0 var(--edge)}
+
+/* =========================================================
+   Foundations
+   ========================================================= */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.plate{background:var(--panel);border-radius:24px;padding:26px;box-shadow:0 4px 0 var(--edge)}
+.plate.dk{background:#17191F;color:#F2F0EA;box-shadow:0 4px 0 #050608}
+.plate.dk .small{color:#A3A7B5}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:18px 14px;margin-top:16px}
+.sw div{font-size:12px;line-height:1.35}
+.sw i{display:block;height:58px;border-radius:14px;margin-bottom:12px;box-shadow:0 5px 0 var(--e,rgba(0,0,0,.18))}
+.sw b{display:block;font-size:13px}
+.sw code{font-family:var(--mono);font-size:10.5px;opacity:.75}
+.core{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-bottom:28px}
+@media (max-width:640px){.core{grid-template-columns:1fr}}
+.core div{border-radius:22px;padding:18px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:650}
+.core div span{font-family:var(--mono);font-size:12px;font-weight:400;opacity:.8}
+.type-spec .big{font-size:clamp(84px,13vw,168px);font-stretch:125%;font-weight:850;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.type-spec .big small{font-size:.28em;letter-spacing:0;margin-left:.1em}
+.scale{display:grid;grid-template-columns:150px 1fr;gap:12px 20px;align-items:baseline;margin-top:24px}
+.scale .k{font-family:var(--mono);font-size:11px;color:var(--mu)}
+.legend-demo{font-family:var(--mono);font-size:11px;font-weight:600}
+.states{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+.states figure{margin:0;text-align:center;font-size:12.5px;color:var(--mu)}
+.states .kk{width:92px;height:56px;border-radius:14px;background:var(--panel);margin-bottom:12px;display:grid;place-items:center;font-weight:700;color:var(--fg)}
+.kk.rest{box-shadow:0 4px 0 var(--edge),0 6px 12px -6px rgba(20,26,46,.3)}
+.kk.hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--edge),0 9px 16px -6px rgba(20,26,46,.3)}
+.kk.press{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.kk.lit{background:var(--co);color:#fff;box-shadow:0 4px 0 var(--coedge)}
+.kk.flat{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ln);color:var(--mu)}
+.tokens{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px;font-size:13px}
+.tokens div{display:flex;align-items:center;gap:10px}
+.tokens i{display:inline-block;background:var(--co);opacity:.85}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.icons figure{margin:0;background:#FFFFFF;border-radius:18px;padding:18px 10px 12px;text-align:center;font-size:12.5px;color:#5E6375;box-shadow:0 4px 0 #D7CFBF}
+.icons svg{width:40px;height:40px;color:#141A2E;display:block;margin:0 auto 10px}
+.icons.dk figure{background:#22252D;box-shadow:0 4px 0 #08090b;color:#A3A7B5}
+.icons.dk svg{color:#F2F0EA}
+.logos{display:flex;gap:36px;align-items:flex-end;flex-wrap:wrap}
+.logos figure{margin:0;text-align:center;font-size:12.5px;color:var(--mu)}
+.logos svg{display:block;margin:0 auto 10px}
+.toolbar-demo{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px}
+.tbar{display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:12px;font-size:12px}
+.tbar.l{background:#FFFFFF;color:#5E6375;box-shadow:0 0 0 1px #E4DED2}
+.tbar.d{background:#2A2C33;color:#A3A7B5}
+.tbar .omni{width:170px;height:24px;border-radius:12px;background:rgba(127,127,127,.14)}
+.tb-ic{position:relative;width:28px;height:28px;display:grid;place-items:center;border-radius:6px}
+.tb-ic.hot{background:rgba(127,127,127,.18)}
+.badge{position:absolute;right:-3px;bottom:-1px;min-width:14px;height:13px;padding:0 3px;border-radius:7px;background:#FFCF3A;color:#141A2E;font:800 9.5px/13px var(--sans);text-align:center;box-shadow:0 0 0 1.5px var(--ring,#fff)}
+.tbar.d .badge{--ring:#2A2C33}
+.concepts{margin-top:26px;display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:24px;align-items:center}
+@media (max-width:700px){.concepts{grid-template-columns:1fr}}
+.concepts img{width:100%;border-radius:20px;display:block}
+
+/* =========================================================
+   UI kit (mockups). Themed per mockup with data-t
+   ========================================================= */
+.ui{font-family:var(--sans);-webkit-font-smoothing:antialiased;color:var(--ink);text-align:left;line-height:1.35}
+.ui[data-t="light"]{--ch:#F4F1EA;--ch2:#E7E1D4;--well:#ECE7DC;--cap:#FFFFFF;--capedge:#D7CFBF;--ink:#141A2E;--ink2:#5E6375;--ink3:#A09C92;
+  --co:#2D5BFF;--coedge:#1B3BC2;--sig:#FFCF3A;--sigedge:#D6A512;--on-sig:#231A00;--ln:#E0D9CA;--sh:rgba(46,38,20,.16);--hi:rgba(255,255,255,.8);--red:#D93A3F;color-scheme:light}
+.ui[data-t="dark"]{--ch:#17191F;--ch2:#0F1115;--well:#0C0D10;--cap:#2A2D35;--capedge:#0B0C0F;--ink:#F2F0EA;--ink2:#A3A7B5;--ink3:#626674;
+  --co:#4A72FF;--coedge:#2747D6;--sig:#FFD553;--sigedge:#B98F10;--on-sig:#231A00;--ln:#2C2F38;--sh:rgba(0,0,0,.5);--hi:rgba(255,255,255,.07);--red:#FF6B6B;color-scheme:dark}
+.ui svg.ic{width:22px;height:22px;flex:none}
+.ic .s{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic .a{fill:var(--sig,#FFCF3A);stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.ic .f{fill:currentColor}
+
+/* keys */
+.k{appearance:none;border:0;cursor:pointer;position:relative;background:var(--cap);color:var(--ink);border-radius:14px;
+  box-shadow:0 4px 0 var(--capedge),0 7px 14px -7px var(--sh),inset 0 1px 0 var(--hi);
+  transform:translateY(0);transition:transform .07s ease-out,box-shadow .07s ease-out,background .12s;font-family:var(--sans)}
+.k:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--capedge),0 9px 16px -7px var(--sh),inset 0 1px 0 var(--hi)}
+.k:active,.k.down{transform:translateY(3px);box-shadow:0 1px 0 var(--capedge),0 2px 4px -2px var(--sh),inset 0 1px 0 var(--hi)}
+.k:focus-visible{outline:2.5px solid var(--sig);outline-offset:2px}
+.k.on{background:var(--co);color:#fff;box-shadow:0 4px 0 var(--coedge),0 8px 16px -8px rgba(45,91,255,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.k.on:active,.k.on.down{box-shadow:0 1px 0 var(--coedge),inset 0 1px 0 rgba(255,255,255,.18)}
+.k.on .ic .a{stroke:#fff}
+.k.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ln);color:var(--ink3);cursor:default;transform:none}
+.k.off .ic .a{fill:transparent}
+.k.yel{background:var(--sig);color:var(--on-sig);box-shadow:0 4px 0 var(--sigedge),inset 0 1px 0 rgba(255,255,255,.4)}
+.led{width:7px;height:7px;border-radius:50%;background:var(--ln);display:inline-block;flex:none;transition:background .15s,box-shadow .15s}
+.led.on{background:var(--sig);box-shadow:0 0 0 3px color-mix(in srgb,var(--sig) 30%,transparent),0 0 8px var(--sig)}
+kbd{font-family:var(--mono);font-size:10px;font-weight:600;padding:1px 5px 2px;border-radius:5px;background:var(--ch);color:var(--ink2);box-shadow:0 1.5px 0 var(--capedge)}
+
+/* browser-tab silhouette */
+.tb{position:relative;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;background:var(--cap);border-radius:10px 10px 0 0;
+  font-size:12.5px;font-weight:550;min-width:0;white-space:nowrap}
+.tb::before,.tb::after{content:"";position:absolute;bottom:0;width:10px;height:10px;pointer-events:none}
+.tb::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 9.5px,var(--cap) 10px)}
+.tb::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--cap) 10px)}
+.tb .tt{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tb.ghost{background:transparent;color:var(--ink3)}
+.tb.ghost::before,.tb.ghost::after{display:none}
+.tb.ghost .fv{opacity:.55}
+.fv{width:16px;height:16px;flex:none;display:block;border-radius:4px}
+.fv svg{display:block;width:16px;height:16px}
+.strip{display:flex;align-items:flex-end;gap:12px;height:44px;padding:0 22px;background:var(--ch2);overflow:hidden}
+.strip .tb.cur{width:100%;box-shadow:0 -1px 0 var(--ln)}
+.strip .tb.ghost{flex:0 1 96px}
+.strip > .slot{flex:1 1 auto;min-width:0}
+
+/* ---------- popup ---------- */
+.pop{width:400px;background:var(--ch);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 24px 48px -20px rgba(10,14,30,.4);flex:none}
+.pop .body{padding:14px 14px 4px}
+.targets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.targets .k{height:34px;border-radius:11px;font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:7px}
+.targets .k .ic{width:17px;height:17px}
+.targets .k i{font-style:normal;font-family:var(--mono);font-size:10px;opacity:.75}
+.ro{margin:14px 0 14px;background:var(--well);border-radius:16px;padding:10px 16px 11px;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:2px 14px;
+  box-shadow:inset 0 2px 4px var(--sh),inset 0 0 0 1px var(--ln);position:relative;overflow:hidden;transition:background .2s}
+.ro-l{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink2)}
+.ro-t{font-size:44px;font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro-t small{font-size:15px;font-weight:750;letter-spacing:0;margin-left:3px}
+.ro-t.word{font-size:32px;line-height:1.1}
+.ro-d{text-align:right;font-size:13px;color:var(--ink2);padding-bottom:3px;line-height:1.3}
+.ro-d b{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.ro .bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--on-sig);opacity:.55}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:9px 8px}
+.pk{height:52px;display:grid;grid-template-columns:24px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;align-content:center;padding:0 12px 0 11px;text-align:left}
+.pk .ic{grid-row:1/3;width:23px;height:23px}
+.pk .nm{font-size:13.5px;font-weight:680;line-height:1.15;white-space:nowrap}
+.pk .wt{font-size:11.5px;color:var(--ink2);line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pk.on .wt{color:rgba(255,255,255,.82)}
+.pk.off .wt{color:var(--ink3)}
+.pk .lg{position:absolute;top:6px;right:8px;font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--ink3)}
+.pk.on .lg{color:rgba(255,255,255,.7)}
+.mod{position:absolute;right:9px;bottom:8px;display:flex;gap:3px}
+.mod i{width:5px;height:5px;border-radius:50%;background:var(--ln)}
+.mod i.on{background:var(--sig)}
+.pk.on .mod i{background:rgba(255,255,255,.3)}
+.pk.on .mod i.on{background:var(--sig)}
+.pad2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pad2 .k{height:44px;display:flex;align-items:center;gap:9px;padding:0 12px;font-size:13.5px;font-weight:680}
+.pad2 .k kbd{margin-left:auto}
+.pad2 .k .led{margin-left:auto}
+.pfoot{display:flex;align-items:center;gap:10px;padding:12px 14px 13px;margin-top:12px;border-top:1px solid var(--ln)}
+.pfoot a{font-weight:700;font-size:13.5px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.pfoot .cnt{font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.pfoot .sp{flex:1}
+.ib{appearance:none;border:0;background:var(--cap);width:34px;height:30px;border-radius:9px;display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  box-shadow:0 3px 0 var(--capedge),inset 0 1px 0 var(--hi);transition:transform .07s,box-shadow .07s}
+.ib:active{transform:translateY(2px);box-shadow:0 1px 0 var(--capedge)}
+.ib .ic{width:18px;height:18px}
+.ib.red{color:var(--red)}
+/* snoozing state */
+.pop .strip .tb.cur{transition:transform .45s cubic-bezier(.5,-0.35,.7,.6),opacity .45s}
+.pop .strip .slot{position:relative;display:flex;align-items:flex-end;min-width:0}
+.pop .strip .slot::after{content:"";position:absolute;inset:4px -4px 0 -4px;border:1.5px dashed var(--ink3);border-bottom:0;border-radius:10px 10px 0 0;opacity:0;transition:opacity .3s .2s}
+.pop.is-snoozing .strip .tb.cur{transform:translateY(105%) scale(.96,1.04);opacity:.0}
+.pop.is-snoozing .strip .slot::after{opacity:.7}
+.pop.is-static.is-snoozing .strip .tb.cur{transform:translateY(58%);opacity:.9}
+.pop.is-snoozing .ro{background:var(--sig);box-shadow:inset 0 0 0 1px var(--sigedge)}
+.pop.is-snoozing .ro *{color:var(--on-sig)!important}
+.pop.is-snoozing .ro .led{background:var(--on-sig);box-shadow:none}
+.pop.is-snoozing .ro .bar{animation:fill 1.2s linear forwards}
+.pop.is-static.is-snoozing .ro .bar{animation:none;width:62%}
+.pop.is-snoozing .pad .k:not(.down){opacity:.45}
+.pop.is-snoozing .pad2,.pop.is-snoozing .targets{opacity:.45}
+@keyframes fill{to{width:100%}}
+
+/* ---------- nap room ---------- */
+.nr{width:1060px;background:var(--ch);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 30px 60px -30px rgba(10,14,30,.4)}
+.nr-top{display:flex;align-items:center;gap:16px;padding:18px 28px;border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-stretch:118%;font-size:19px;letter-spacing:-.02em}
+.search{flex:1;max-width:520px;margin:0 auto;height:42px;border-radius:13px;background:var(--well);box-shadow:inset 0 2px 3px var(--sh),inset 0 0 0 1px var(--ln);
+  display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--ink2);font-size:14px}
+.search .ic{width:18px;height:18px}
+.search kbd{margin-left:auto}
+.nr-in{padding:22px 28px 30px}
+.nextup{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--well);border-radius:20px;padding:16px 22px;box-shadow:inset 0 2px 4px var(--sh),inset 0 0 0 1px var(--ln)}
+.nextup .ro-t{font-size:52px}
+.nextup .what{font-size:14px;color:var(--ink2)}
+.nextup .what b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.nextup .tally{display:flex;gap:22px;text-align:right}
+.nextup .tally div{font-size:12px;color:var(--ink2)}
+.nextup .tally b{display:block;font-size:26px;font-stretch:118%;font-weight:850;color:var(--ink);line-height:1.05}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 6px;align-items:center}
+.filters .k{height:34px;padding:0 13px;border-radius:11px;font-size:13px;font-weight:650;display:flex;align-items:center;gap:8px}
+.filters .k.down{background:var(--ch2)}
+.filters .k i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink2)}
+.filters .note{margin-left:auto;font-size:12.5px;color:var(--ink2)}
+.site{display:flex;align-items:center;gap:7px;height:34px;padding:0 6px 0 10px;border-radius:11px;background:var(--co);color:#fff;font-size:13px;font-weight:650}
+.site .x{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.grp{margin-top:26px}
+.grp-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.grp-h h4{margin:0;font-size:19px;font-weight:800;font-stretch:115%;letter-spacing:-.015em}
+.grp-h .n{font-family:var(--mono);font-size:11px;color:var(--ink2);background:var(--ch2);padding:2px 7px;border-radius:6px}
+.grp-h .k{margin-left:auto;height:30px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:650;display:flex;align-items:center;gap:6px}
+.grp-h .k .ic{width:16px;height:16px}
+.ent{background:var(--cap);border-radius:16px;box-shadow:0 3px 0 var(--capedge),0 8px 16px -12px var(--sh),inset 0 1px 0 var(--hi);margin-bottom:12px;overflow:hidden}
+.ent-r{display:grid;grid-template-columns:minmax(0,1fr) 236px 130px auto;gap:18px;align-items:center;padding:0 14px 0 0;min-height:64px}
+.ent .shelf{align-self:stretch;display:flex;align-items:flex-end;background:var(--ch2);padding:0 18px 0 22px;border-radius:16px 0 0 16px;min-width:0}
+.ent .shelf .tb{height:40px;font-size:14px;font-weight:650;max-width:100%;gap:10px;padding:0 14px}
+.ent .shelf .tb .chev{color:var(--ink2);margin-left:2px}
+.ent .meta{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.ent .meta b{color:var(--ink);font-weight:600}
+.ent .when{text-align:right;font-variant-numeric:tabular-nums}
+.ent .when .t{font-size:26px;font-weight:850;font-stretch:122%;letter-spacing:-.03em;line-height:1}
+.ent .when .t small{font-size:11px;font-weight:750;margin-left:2px;letter-spacing:0}
+.ent .when .d{font-size:12px;color:var(--ink2);display:flex;justify-content:flex-end;align-items:center;gap:5px}
+.ent .when .d .ic{width:13px;height:13px}
+.ent .acts{display:flex;gap:7px;align-items:center}
+.wake{height:32px;padding:0 11px;border-radius:10px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:680}
+.wake .ic{width:16px;height:16px}
+.ent .mini{background:var(--ch2);padding:12px 22px 0;display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--ln)}
+.ent .mini .tb{height:34px;font-size:12.5px;max-width:230px;background:var(--cap)}
+.ent .mini-l{font-size:12px;color:var(--ink2);padding:8px 22px 10px;background:var(--ch2)}
+.ent.hist{opacity:.72;box-shadow:inset 0 0 0 1.5px var(--ln);background:transparent}
+.ent.hist .shelf{background:transparent}
+.ent.hist .tb{background:var(--ch2)}
+.ent.hist .tb::before{background:radial-gradient(circle at 0 0,transparent 9.5px,var(--ch2) 10px)}
+.ent.hist .tb::after{background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--ch2) 10px)}
+.ent.paused .when .t{color:var(--ink3)}
+mark{background:var(--sig);color:var(--on-sig,#231A00);border-radius:3px;padding:0 1px}
+.nr-foot{margin-top:26px;font-size:12.5px;color:var(--ink2);text-align:center}
+
+/* empty state */
+.empty{width:640px;background:var(--ch);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 30px 60px -30px rgba(10,14,30,.4)}
+.empty .bodyx{padding:40px 44px 44px;text-align:center}
+.empty .estrip{display:flex;justify-content:center;align-items:flex-end;gap:14px;height:62px;padding:0 30px;background:var(--ch2);border-radius:16px;margin:0 auto 28px;max-width:440px}
+.empty .slotd{width:118px;height:42px;border:2px dashed var(--ink3);border-bottom:0;border-radius:12px 12px 0 0;opacity:.6}
+.empty h4{margin:0 0 8px;font-size:30px;font-stretch:120%;font-weight:850;letter-spacing:-.025em}
+.empty p{margin:0 auto 22px;max-width:400px;color:var(--ink2);font-size:14.5px}
+.empty .steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--ink2);align-items:center}
+
+/* settings */
+.st{width:940px;background:var(--ch);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 30px 60px -30px rgba(10,14,30,.4)}
+.st-in{display:grid;grid-template-columns:200px 1fr;gap:34px;padding:26px 30px 34px}
+.st nav{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--ink2)}
+.st nav span{padding:8px 12px;border-radius:10px}
+.st nav span.on{background:var(--cap);color:var(--ink);box-shadow:0 2px 0 var(--capedge)}
+.st h4{margin:0 0 12px;font-size:20px;font-stretch:115%;font-weight:800;letter-spacing:-.015em}
+.card{background:var(--cap);border-radius:18px;padding:6px 20px;box-shadow:0 3px 0 var(--capedge),inset 0 1px 0 var(--hi);margin-bottom:26px}
+.srow{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--ln);font-size:14px}
+.srow:first-child{border-top:0}
+.srow .lab{flex:1}
+.srow .lab b{display:block;font-weight:650}
+.srow .lab span{font-size:12.5px;color:var(--ink2)}
+.timer{display:flex;align-items:center;gap:8px}
+.timer .disp{background:var(--well);border-radius:12px;padding:5px 12px;box-shadow:inset 0 2px 3px var(--sh),inset 0 0 0 1px var(--ln);font-size:24px;font-weight:850;font-stretch:122%;letter-spacing:-.03em;min-width:118px;text-align:center;font-variant-numeric:tabular-nums}
+.timer .disp small{font-size:11px;font-weight:750;letter-spacing:0;margin-left:3px}
+.timer .k{width:32px;height:32px;border-radius:10px;font-weight:800;font-size:16px;display:grid;place-items:center}
+.segk{display:flex;gap:6px}
+.segk .k{height:32px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:650;display:flex;align-items:center;gap:7px}
+.segk .k.down{background:var(--ch2)}
+.chk{display:flex;flex-wrap:wrap;gap:7px;max-width:470px;justify-content:flex-end}
+.chk .k{height:30px;padding:0 10px;border-radius:9px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
+.chk .k.down{background:var(--ch2)}
+.keys{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--ink2)}
+.keys kbd{font-size:11px;padding:3px 7px 4px;background:var(--cap);box-shadow:0 2px 0 var(--capedge),inset 0 0 0 1px var(--ln);color:var(--ink)}
+
+/* rise page */
+.rise{width:940px;background:var(--ch);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 30px 60px -30px rgba(10,14,30,.4)}
+.rise .bstrip{height:46px;background:var(--ch2);display:flex;align-items:flex-end;padding:0 24px;gap:14px}
+.rise .bstrip .tb{max-width:200px}
+.rise-in{padding:46px 60px 50px;display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center}
+.ringwrap{position:relative;width:220px;height:220px;display:grid;place-items:center}
+.ringwrap .rg{position:absolute;inset:0;border-radius:50%;border:2.5px solid var(--sig)}
+.ringwrap .rg:nth-child(2){inset:22px;opacity:.75}
+.ringwrap .rg:nth-child(3){inset:44px;opacity:.5}
+.rise h4{margin:0;font-size:56px;font-stretch:125%;font-weight:900;letter-spacing:-.04em;line-height:.95}
+.rise p{color:var(--ink2);font-size:16px;margin:14px 0 0;max-width:520px}
+.rise p b{color:var(--ink)}
+.rise .tabs{display:flex;flex-wrap:wrap;gap:6px 26px;margin:26px 0 0;padding:10px 22px 0;background:var(--ch2);border-radius:14px}
+.rise .tabs .tb{height:36px;font-size:13px;max-width:240px}
+.rise .acts{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.rise .acts .k{height:40px;padding:0 15px;border-radius:12px;font-size:14px;font-weight:680;display:flex;align-items:center;gap:8px}
+.rise .acts .k .ic{width:18px;height:18px}
+
+/* notification */
+.toast{width:372px;max-width:100%;border-radius:14px;padding:14px 16px 16px;background:var(--cap);box-shadow:0 0 0 1px var(--ln),0 20px 40px -18px rgba(0,0,0,.45);font-size:13px}
+.toast .hd{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:12px;margin-bottom:10px}
+.toast .hd .x{margin-left:auto}
+.toast .bd{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.toast .bt{width:44px;height:44px;border-radius:12px;background:var(--ch2);display:grid;place-items:center}
+.toast .bt .fv,.toast .bt .fv svg{width:22px;height:22px}
+.toast b{display:block;font-size:14px;margin-bottom:2px}
+.toast span{color:var(--ink2)}
+.toast .tm{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;color:var(--ink);font-size:12.5px}
+.toast-row{display:flex;gap:26px;flex-wrap:wrap}
+.toast-pair{max-width:100%;padding:clamp(12px,4vw,26px);border-radius:22px;display:flex;flex-direction:column;gap:14px}
+
+/* =========================================================
+   Fit-to-width canvases (store, wide mockups)
+   ========================================================= */
+.fit{position:relative;overflow:hidden;border-radius:14px}
+.fit > .cv{position:absolute;left:0;top:0;transform-origin:0 0}
+.fit.nr-fit{border-radius:18px}
+
+/* store */
+.store{width:1280px;height:800px;position:relative;overflow:hidden;font-family:var(--sans)}
+.promo{width:440px;height:280px;position:relative;overflow:hidden;font-family:var(--sans)}
+.bw{position:absolute;border-radius:14px;overflow:hidden;background:var(--ch);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 40px 80px -30px rgba(10,14,30,.55)}
+.bw .tstrip{height:44px;background:var(--ch2);display:flex;align-items:flex-end;gap:14px;padding:0 16px 0 86px;position:relative}
+.bw .tstrip .dots{position:absolute;left:18px;top:16px;display:flex;gap:7px}
+.bw .tstrip .dots i{width:11px;height:11px;border-radius:50%;background:var(--ink3);opacity:.5}
+.bw .tstrip .tb{max-width:190px;font-size:12px}
+.bw .tstrip .tb.dim{background:transparent;color:var(--ink2)}
+.bw .tstrip .tb.dim::before,.bw .tstrip .tb.dim::after{display:none}
+.bw .tbar2{height:44px;background:var(--cap);display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--ln)}
+.bw .tbar2 .nav{display:flex;gap:12px;color:var(--ink2)}
+.bw .tbar2 .nav .ic{width:17px;height:17px}
+.bw .omni{flex:1;height:30px;border-radius:15px;background:var(--ch);display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--ink2)}
+.bw .page{position:absolute;inset:88px 0 0 0;background:var(--cap)}
+.sk{background:var(--ch2);border-radius:8px;position:absolute}
+.store h2{font-size:76px;font-stretch:125%;font-weight:900;letter-spacing:-.045em;line-height:.92;margin:0}
+.store p{font-size:24px;line-height:1.35;margin:22px 0 0}
+
+/* =========================================================
+   Motion demos
+   ========================================================= */
+.stage{position:relative;height:340px;border-radius:24px;overflow:hidden;background:var(--ch)}
+.stage .sstrip{position:absolute;z-index:2;left:0;right:0;top:0;height:54px;background:var(--ch2);display:flex;align-items:flex-end;gap:14px;padding:0 30px}
+.stage .slotw{width:150px;flex:none;display:flex;align-items:flex-end;overflow:visible}
+.stage .slotw .tb{width:150px;flex:none}
+.stage .sstrip .tb{width:150px;flex:none}
+.stage .bigkey{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:250px;height:118px;border-radius:24px;cursor:default;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 24px;text-align:left}
+.bigkey .l{font-size:13px;opacity:.85;display:flex;gap:7px;align-items:center}
+.bigkey .t{font-size:48px;font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.bigkey .t small{font-size:16px;margin-left:3px;letter-spacing:0}
+.bigkey .lg{position:absolute;top:12px;right:16px;font-family:var(--mono);font-size:11px;opacity:.7}
+.stage .rings{position:absolute;left:50%;top:209px;width:0;height:0}
+.stage .rings i{position:absolute;left:-125px;top:-59px;width:250px;height:118px;border-radius:26px;border:3px solid var(--sig);opacity:0}
+.stage .cap2{position:absolute;left:24px;bottom:16px;font-size:12.5px;color:var(--ink2)}
+.stage .clockro{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:250px;height:118px;border-radius:24px;background:var(--well);
+  box-shadow:inset 0 2px 4px var(--sh),inset 0 0 0 1px var(--ln);display:flex;flex-direction:column;justify-content:center;padding:0 24px}
+.clockro .l{font-size:13px;color:var(--ink2);display:flex;gap:7px;align-items:center}
+.clockro .t{font-size:48px;font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.clockro .t small{font-size:16px;margin-left:3px;letter-spacing:0}
+/* snooze timeline */
+.play-snooze .bigkey{animation:press 1.9s both}
+.play-snooze .flyer{animation:tabIn 1.9s both}
+.play-snooze .slotw.go{animation:collapse 1.9s both}
+.play-snooze .bigkey .l .led{animation:ledOn 1.9s both}
+@keyframes press{0%,8%{transform:translateX(-50%) translateY(0);box-shadow:0 6px 0 var(--coedge),0 12px 24px -10px rgba(45,91,255,.6)}
+  14%,46%{transform:translateX(-50%) translateY(5px);box-shadow:0 1px 0 var(--coedge),0 2px 6px -2px rgba(45,91,255,.6)}
+  56%,100%{transform:translateX(-50%) translateY(0);box-shadow:0 6px 0 var(--coedge),0 12px 24px -10px rgba(45,91,255,.6)}}
+@keyframes tabIn{0%,12%{transform:translate(0,0) scale(1);opacity:1}
+  20%{transform:translate(0,-12px) scale(1.07,.92);opacity:1}
+  27%{transform:translate(0,-14px) scale(.96,1.05)}
+  46%{transform:translate(var(--dx),150px) scale(.42,.5);opacity:1}
+  52%,100%{transform:translate(var(--dx),170px) scale(.3,.2);opacity:0}}
+@keyframes collapse{0%,40%{width:150px;margin-right:0}62%,100%{width:0;margin-right:-14px}}
+@keyframes ledOn{0%,50%{background:rgba(255,255,255,.35);box-shadow:none}60%,100%{background:#FFCF3A;box-shadow:0 0 0 3px rgba(255,207,58,.3),0 0 8px #FFCF3A}}
+/* wake timeline */
+.play-wake .clockro{animation:buzz 2.4s both}
+.play-wake .rings i{animation:ring 2.4s both}
+.play-wake .rings i:nth-child(2){animation-name:ring2}
+.play-wake .rings i:nth-child(3){animation-name:ring3}
+.play-wake .slotw.come{animation:expand 2.4s both}
+.play-wake .flyer2{animation:tabOut 2.4s both}
+.play-wake .flyer2 .halo{animation:halo 2.4s both}
+@keyframes buzz{0%,30%{transform:translateX(-50%) rotate(0)}32%{transform:translateX(-50%) rotate(-2deg)}34%{transform:translateX(-50%) rotate(2deg)}36%{transform:translateX(-50%) rotate(-2deg)}38%{transform:translateX(-50%) rotate(2deg)}40%{transform:translateX(-50%) rotate(-1deg)}42%,100%{transform:translateX(-50%) rotate(0)}}
+@keyframes ring{0%,30%{transform:scale(1);opacity:0}32%{opacity:.9}55%,100%{transform:scale(1.5,1.9);opacity:0}}
+@keyframes ring2{0%,38%{transform:scale(1);opacity:0}40%{opacity:.8}63%,100%{transform:scale(1.5,1.9);opacity:0}}
+@keyframes ring3{0%,46%{transform:scale(1);opacity:0}48%{opacity:.7}71%,100%{transform:scale(1.5,1.9);opacity:0}}
+@keyframes expand{0%,44%{width:0;margin-right:-14px}60%,100%{width:150px;margin-right:0}}
+@keyframes tabOut{0%,44%{transform:translate(var(--dx),160px) scale(.3,.3);opacity:0}
+  48%{opacity:1}
+  64%{transform:translate(0,-18px) scale(.94,1.08);opacity:1}
+  72%{transform:translate(0,3px) scale(1.08,.9)}
+  80%{transform:translate(0,-2px) scale(.98,1.02)}
+  86%,100%{transform:translate(0,0) scale(1);opacity:1}}
+@keyframes halo{0%,70%{box-shadow:0 0 0 0 rgba(255,207,58,0)}78%{box-shadow:0 0 0 4px rgba(255,207,58,.9)}100%{box-shadow:0 0 0 0 rgba(255,207,58,0)}}
+.flyer,.flyer2{transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){
+  .play-snooze .bigkey,.play-snooze .slotw.go,.play-wake .clockro,.play-wake .rings i,.play-wake .slotw.come{animation:none!important}
+  .play-snooze .flyer{animation:fadeOut .6s both}
+  .play-snooze .slotw.go{width:0;margin-right:-14px}
+  .play-wake .flyer2{animation:fadeIn .6s .5s both}
+  .play-wake .slotw.come{width:150px}
+  .k,.pk-btn{transition:none}
+  .pop.is-snoozing .strip .tb.cur{transition:opacity .2s;transform:none}
+}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* sound */
+.sound{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.sound .plate{display:flex;flex-direction:column;gap:12px}
+.wave{display:flex;align-items:center;gap:3px;height:46px}
+.wave i{width:4px;border-radius:2px;background:var(--co);opacity:.8}
+.wave.y i{background:var(--sigedge)}
+
+/* voice */
+table.voice{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--panel);border-radius:20px;overflow:hidden;box-shadow:0 4px 0 var(--edge)}
+table.voice th{text-align:left;font-weight:700;font-size:13px;color:var(--mu);padding:14px 18px;border-bottom:1px solid var(--ln)}
+table.voice td{padding:13px 18px;border-bottom:1px solid var(--ln);vertical-align:top}
+table.voice tr:last-child td{border-bottom:0}
+table.voice td:first-child{color:var(--mu);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mu) 50%,transparent);width:36%}
+table.voice td:last-child{font-weight:600}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.why .plate h3{font-size:20px;font-stretch:112%;margin:0 0 10px}
+.why .plate p,.why .plate li{font-size:15px;color:var(--mu)}
+.why ul{padding-left:18px;margin:0}
+.why li{margin-bottom:6px}
+footer{padding:70px 0 80px;color:var(--mu);font-size:13.5px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lgTab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E9EEFF"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+<a class="back" href="../index.html">← All directions</a>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <div>
+    <div class="kick"><span data-logo="32"></span>Pillowtab · direction “Hit snooze”</div>
+    <h1><span>Hit</span><span>snooze<span class="dot">.</span></span></h1>
+    <p>Every tab gets a snooze button. Pick a time key, feel it click, and the tab drops out of your tab strip; at that time it rings and pops right back in.</p>
+    <p>The whole brand is one physical object: a chunky, pressable key shaped like a browser tab, and a big readout that says when it’s back.</p>
+    <div class="facts"><span>Cobalt key, signal-yellow light, paper chassis</span><span>Archivo + Martian Mono</span><span>Click on snooze, ring on wake</span></div>
+  </div>
+  <div class="art">
+    <img src="img/hero-key.webp" alt="A cobalt keycap shaped like a browser tab, set into an off-white panel beside a round yellow key">
+    <div class="readout-float"><div class="l"><i></i>Back at</div><div class="t">9:00<small>AM</small></div></div>
+  </div>
+</header>
+
+<!-- ======================= FOUNDATIONS ======================= -->
+<section id="foundations">
+  <h2 class="sec">Foundations: <span class="hl">keys</span>, a readout, a tab.</h2>
+  <p class="lede">Three materials do all the work. Cobalt is the key you press. Signal yellow is the light that comes on: the wake time, the ring, the badge. Paper is the chassis everything sits in. Dark is the same device in graphite, not a night sky.</p>
+
+  <div class="core">
+    <div style="background:#2D5BFF;color:#fff;box-shadow:0 6px 0 #1B3BC2">Cobalt key<span>#2D5BFF · --co</span></div>
+    <div style="background:#FFCF3A;color:#231A00;box-shadow:0 6px 0 #D6A512">Signal yellow<span>#FFCF3A · --sig</span></div>
+    <div style="background:#F4F1EA;color:#141A2E;box-shadow:0 6px 0 #D7CFBF,inset 0 0 0 1px #E0D9CA">Paper chassis<span>#F4F1EA · --ch</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="plate" style="background:#FFFFFF;color:#141A2E;box-shadow:0 4px 0 #D7CFBF">
+      <h3 class="sub">Light</h3>
+      <div class="small" style="color:#5E6375">Each swatch is drawn as a key: top colour on its own edge colour.</div>
+      <div class="sw" id="swLight"></div>
+    </div>
+    <div class="plate dk">
+      <h3 class="sub">Dark</h3>
+      <div class="small">Graphite keys, brighter cobalt, the same yellow light.</div>
+      <div class="sw" id="swDark"></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="plate type-spec">
+      <h3 class="sub">Type: Archivo, all the way to 125% wide</h3>
+      <div class="small">One variable family. Times are set expanded and heavy, like a readout; everything else stays at normal width. Martian Mono only for key legends and shortcuts.</div>
+      <div class="big" style="margin-top:18px">9:00<small>AM</small></div>
+      <div class="scale">
+        <span class="k">readout · 850 / 125%</span><span style="font-size:44px;font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:1">6:00 PM</span>
+        <span class="k">display · 900 / 125%</span><span style="font-size:30px;font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:1">Back on time.</span>
+        <span class="k">title · 800 / 115%</span><span style="font-size:19px;font-weight:800;font-stretch:115%">Back tomorrow</span>
+        <span class="k">label · 680 / 100%</span><span style="font-size:13.5px;font-weight:680">Tomorrow morning</span>
+        <span class="k">body · 400 / 100%</span><span style="font-size:14px">Snoozed Monday at 9:41 AM from notebook.app</span>
+        <span class="k">legend · Martian Mono</span><span class="legend-demo">1 2 3 · ⇧⌥S · C · R</span>
+      </div>
+    </div>
+    <div class="plate">
+      <h3 class="sub">Depth, radius, spacing</h3>
+      <div class="small">Elevation is a solid edge under the key, not a blur. Pressing it removes the edge and moves the key down by the same amount, so a press always reads.</div>
+      <div class="states">
+        <figure><div class="kk rest">9:00</div>Resting · 4px edge</figure>
+        <figure><div class="kk hover">9:00</div>Hover · 5px</figure>
+        <figure><div class="kk press">9:00</div>Pressed · 1px</figure>
+        <figure><div class="kk lit">9:00</div>Chosen</figure>
+        <figure><div class="kk flat">9:00</div>Not available</figure>
+      </div>
+      <div class="tokens">
+        <div><i style="width:22px;height:22px;border-radius:6px"></i>--r-s 6 · legends</div>
+        <div><i style="width:22px;height:22px;border-radius:10px"></i>--r-m 10 · tabs</div>
+        <div><i style="width:22px;height:22px;border-radius:14px 14px 4px 4px"></i>--r-k 14 · keys</div>
+        <div><i style="width:22px;height:22px;border-radius:11px;background:var(--sig)"></i>--r-l 22 · panels</div>
+      </div>
+      <div class="small" style="margin-top:16px">Spacing on a 4px grid: 4 · 8 · 12 · 14 (key gutter) · 22 · 28 · 44. Wells (readouts, search) are inset with a 2px inner shadow: the one place where things go <i>into</i> the surface.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="mbar"><h3>Icons: line drawings with one lit part</h3><div class="seg" data-icons><button aria-pressed="true" data-v="l">Light</button><button aria-pressed="false" data-v="d">Dark</button></div></div>
+    <p class="small" style="margin:-4px 0 16px;max-width:640px">1.9px rounded strokes on a 24px grid. Every icon has exactly one signal-yellow part, the bit that is “lit”: the hour gone by, the weekend column, the active tab. No clip art, no moons.</p>
+    <div class="icons" id="iconGrid"></div>
+  </div>
+
+  <div style="margin-top:40px" class="grid2">
+    <div class="plate">
+      <h3 class="sub">Logo: the tab key</h3>
+      <div class="small">A cobalt key with real depth. On it, a browser tab; on the tab, a yellow clock reading “later”. It says tab + time at 16px.</div>
+      <div class="logos" style="margin-top:22px">
+        <figure><span data-logo="128"></span>128</figure>
+        <figure><span data-logo="48"></span>48</figure>
+        <figure><span data-logo="32"></span>32</figure>
+        <figure><span data-logo="16"></span>16</figure>
+      </div>
+      <div class="toolbar-demo">
+        <div class="tbar l"><span class="omni"></span><span class="tb-ic"><span data-logo="16"></span></span><span class="tb-ic hot"><span data-logo="16"></span><span class="badge">3</span></span></div>
+        <div class="tbar d"><span class="omni"></span><span class="tb-ic hot"><span data-logo="16"></span><span class="badge">3</span></span></div>
+      </div>
+      <div class="small" style="margin-top:10px">Toolbar badge: signal yellow with ink digits, counting tabs back today. It is the same light as the readout.</div>
+    </div>
+    <div class="plate">
+      <h3 class="sub">Material study</h3>
+      <div class="small">Generated to set the feel of the keys: soft-touch, domed, deep walls, tab-shaped caps among square ones. The UI imitates this in CSS with an edge shadow and a 1px top highlight.</div>
+      <img src="img/materials.webp" alt="Grid of cobalt, off-white, yellow and graphite keycaps, two of them shaped like browser tabs" style="width:100%;border-radius:16px;margin-top:16px;display:block">
+    </div>
+  </div>
+  <div class="concepts" id="logoConcept" hidden>
+    <img src="img/logo-concept.webp" alt="Logo concept render: a tab-shaped key with a yellow dial">
+    <p class="small">Nano Banana concept that informed the mark: a key whose top face is a tab, with a yellow dial set into it. The shipped icon is the flat SVG above.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================= POPUP ======================= -->
+<section id="popup">
+  <h2 class="sec">The popup is a <span class="hl">keypad</span>.</h2>
+  <p class="lede">The tab you’re about to snooze sits at the top, in its own little tab strip. Ten time keys, numbered like a keypad. Point at one and the readout tells you exactly when it’s back. Press it: click, the tab drops out of the strip, the readout lights up yellow. Try it: hover, press, or type 1–0. The little dots on keys 7–0 switch morning, evening and now.</p>
+  <div class="scroll"><div class="row" id="popRow">
+    <figure style="margin:0"><div data-pop="light" data-target="tab"></div><p class="cap"><b>Light · this tab.</b> “This morning” has passed, so its key sits flush.</p></figure>
+    <figure style="margin:0"><div data-pop="dark" data-target="window" data-focus="9"></div><p class="cap"><b>Dark · window.</b> The strip lifts all six tabs.</p></figure>
+    <figure style="margin:0"><div data-pop="light" data-target="tab" data-snoozing="5"></div><p class="cap"><b>Snoozing.</b> Key held down, tab sinking out of the strip, readout lit, the bar is the close-popup timer.</p></figure>
+  </div></div>
+</section>
+
+<!-- ======================= NAP ROOM ======================= -->
+<section id="naproom">
+  <h2 class="sec">The nap room: every tab, <span class="hl">and when it’s back</span>.</h2>
+  <p class="lede">Each snoozed thing is a key on the shelf: the tab itself on the left, exactly as it looked in your tab strip; the time it comes back on the right, large. A window opens into its own mini tab strip. At the top, the next thing due back.</p>
+  <div class="mbar"><h3>Snoozed tabs</h3><div class="seg" data-theme-for="nrFit"><button aria-pressed="true" data-v="light">Light</button><button aria-pressed="false" data-v="dark">Dark</button></div></div>
+  <div class="scroll"><div class="fit nr-fit" id="nrFit" data-w="1060" data-min=".62"><div class="cv" id="nrCv"></div></div></div>
+
+  <div class="mbar" style="margin-top:34px"><h3>Empty state</h3><div class="seg" data-theme-for="emptyFit"><button aria-pressed="false" data-v="light">Light</button><button aria-pressed="true" data-v="dark">Dark</button></div></div>
+  <div class="scroll"><div class="fit" id="emptyFit" data-w="640" data-min=".7"><div class="cv">
+    <div class="empty ui" data-t="dark">
+      <div class="nr-top"><div class="brand"><span data-logo="32"></span>Snoozed tabs</div></div>
+      <div class="bodyx">
+        <div class="estrip"><div class="slotd"></div><div class="slotd"></div><div class="slotd"></div></div>
+        <h4>Nothing snoozed.</h4>
+        <p>Open the Pillowtab key on any tab, press a time, and the tab goes away until then. It comes back on its own, and shows up here while it’s gone.</p>
+        <div class="steps"><button class="k" style="height:36px;padding:0 14px;border-radius:11px;font-weight:650;font-size:13px;display:flex;gap:8px;align-items:center"><span data-logo="16"></span>Pin Pillowtab to the toolbar</button><span>or press</span><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd></span></div>
+      </div>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ======================= SETTINGS ======================= -->
+<section id="settings">
+  <h2 class="sec">Settings, set <span class="hl">like a clock</span>.</h2>
+  <p class="lede">Morning and evening are readouts with − and + keys. Every choice is a row of keys where the chosen one stays pressed down, and on/off switches are latching keys with a yellow light.</p>
+  <div class="mbar"><h3>Settings</h3><div class="seg" data-theme-for="stFit"><button aria-pressed="true" data-v="light">Light</button><button aria-pressed="false" data-v="dark">Dark</button></div></div>
+  <div class="scroll"><div class="fit" id="stFit" data-w="940" data-min=".62"><div class="cv" id="stCv"></div></div></div>
+</section>
+
+<!-- ======================= RISE & NOTIFICATION ======================= -->
+<section id="wake">
+  <h2 class="sec">Back on time: the <span class="hl">wake page</span> and the ring.</h2>
+  <p class="lede">When a window comes back, its first tab says so plainly: when you snoozed it, that it’s back as planned, and its tabs, each one click away. No sunrise. Just the key, ringing.</p>
+  <div class="mbar"><h3>Rise-and-shine page (window woke)</h3><div class="seg" data-theme-for="riseFit"><button aria-pressed="true" data-v="light">Light</button><button aria-pressed="false" data-v="dark">Dark</button></div></div>
+  <div class="scroll"><div class="fit" id="riseFit" data-w="940" data-min=".62"><div class="cv" id="riseCv"></div></div></div>
+
+  <h3 class="sub" style="margin-top:40px">Notifications</h3>
+  <p class="small" style="margin:0 0 16px;max-width:620px">Title is the tab itself, prefixed “Back:”. The body says when you snoozed it and where from. The snooze confirmation (from the right-click menu or a shortcut) echoes the readout.</p>
+  <div class="toast-row" id="toasts"></div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================= STORE ======================= -->
+<section id="store">
+  <h2 class="sec">Store: <span class="hl">tabs</span> in the first second.</h2>
+  <p class="lede">Every store image starts with a real-looking browser and its tab strip. Headlines name the action and the time. The promo tile is just the mark, one tab on a key, and the readout.</p>
+  <div class="fit" id="store1" data-w="1280" data-h="800"><div class="cv" id="store1Cv"></div></div>
+  <p class="cap"><b>Screenshot 1 · 1280×800.</b> The popup open on a real-looking tab.</p>
+  <div class="fit" id="store2" data-w="1280" data-h="800" style="margin-top:28px"><div class="cv" id="store2Cv"></div></div>
+  <p class="cap"><b>Screenshot 2 · 1280×800.</b> The nap room, dark, in the browser.</p>
+  <div class="row" style="margin-top:28px">
+    <div style="flex:1 1 360px;max-width:440px"><div class="fit" id="promo" data-w="440" data-h="280"><div class="cv" id="promoCv"></div></div><p class="cap"><b>Promo tile · 440×280.</b></p></div>
+    <div style="flex:1 1 360px;max-width:440px"><div class="fit" id="promo2" data-w="440" data-h="280"><div class="cv" id="promo2Cv"></div></div><p class="cap"><b>Promo tile, photographic variant.</b> Uses the hero render.</p></div>
+  </div>
+</section>
+
+<!-- ======================= MOTION ======================= -->
+<section id="motion">
+  <h2 class="sec">Motion: <span class="hl">press</span>, drop, ring, pop.</h2>
+  <p class="lede">Two moments, both physical. Snoozing: the key goes down, the tab squishes, drops into the key, and the strip closes the gap. Waking: the readout ticks over and buzzes, rings ripple out, and the tab springs up into its old place with a small bounce and a yellow flash. With reduced motion, both become a quick fade.</p>
+  <div class="grid2">
+    <div>
+      <div class="stage ui" data-t="light" id="stSnooze">
+        <div class="sstrip">
+          <div class="tb ghost" style="width:120px"><span class="fv" data-fav="code"></span><span class="tt">Fix popup focus</span></div>
+          <div class="slotw go"><div class="tb flyer" style="--dx:40px"><span class="fv" data-fav="fare"></span><span class="tt">Flights to Lisbon</span></div></div>
+          <div class="tb ghost" style="width:120px"><span class="fv" data-fav="news"></span><span class="tt">The Brief</span></div>
+          <div class="tb ghost" style="width:120px"><span class="fv" data-fav="note"></span><span class="tt">Q4 roadmap</span></div>
+        </div>
+        <div class="bigkey k on"><span class="lg">5</span><span class="l"><span class="led"></span>Tomorrow · back at</span><span class="t">9:00<small>AM</small></span></div>
+        <div class="cap2">Snooze · 1.1 s, then the popup closes</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap">
+        <button class="pk-btn blue" data-replay="snooze">Replay snooze</button>
+        <div class="seg" data-theme-for="stSnooze"><button aria-pressed="true" data-v="light">Light</button><button aria-pressed="false" data-v="dark">Dark</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="stage ui" data-t="dark" id="stWake">
+        <div class="sstrip">
+          <div class="tb ghost" style="width:120px"><span class="fv" data-fav="code"></span><span class="tt">Fix popup focus</span></div>
+          <div class="slotw come"><div class="tb flyer2" style="--dx:40px"><span class="halo" style="position:absolute;inset:0;border-radius:10px 10px 0 0"></span><span class="fv" data-fav="fare"></span><span class="tt">Flights to Lisbon</span></div></div>
+          <div class="tb ghost" style="width:120px"><span class="fv" data-fav="news"></span><span class="tt">The Brief</span></div>
+          <div class="tb ghost" style="width:120px"><span class="fv" data-fav="note"></span><span class="tt">Q4 roadmap</span></div>
+        </div>
+        <div class="rings"><i></i><i></i><i></i></div>
+        <div class="clockro"><span class="l"><span class="led on"></span><span id="wakeLbl">Back at</span></span><span class="t"><span id="wakeT">8:59</span><small>AM</small></span></div>
+        <div class="cap2">Wake · ring at 0.7 s, tab home by 2 s</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap">
+        <button class="pk-btn yel" data-replay="wake">Replay wake</button>
+        <div class="seg" data-theme-for="stWake"><button aria-pressed="false" data-v="light">Light</button><button aria-pressed="true" data-v="dark">Dark</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="concepts" id="wakeArt" style="grid-template-columns:minmax(0,520px) 1fr" hidden>
+    <img src="img/wake-pop.webp" alt="Render: a row of tab-shaped keys, one cobalt tab springing up out of its slot">
+    <p class="small">The wake moment as an object: the tab strip is a row of keys, and the snoozed tab springs back up out of its lit slot. This render is the reference for the motion above and for store art.</p>
+  </div>
+  <p class="small" style="margin-top:14px;max-width:720px">Small transitions follow the same physics: hover lifts a key 1px, press drops it 3px in 70 ms, a chosen key turns cobalt in 120 ms. Nothing slides in from off-screen; things only go down into the surface or come back up out of it.</p>
+</section>
+
+<!-- ======================= SOUND ======================= -->
+<section id="sound">
+  <h2 class="sec">Sound: <span class="hl">click</span> and ring.</h2>
+  <p class="lede">The snooze sound is the key itself: a short plastic click with a soft low thump underneath. The wake chime is a clock’s ring made gentle: two quick bright double-strikes, bell-like, under a second. Both are synthesized here with Web Audio; the extension would ship them as two small files.</p>
+  <div class="sound">
+    <div class="plate"><h3 class="sub">Snooze click</h3><div class="wave" id="wv1"></div><div><button class="pk-btn blue" data-sound="click">Press to snooze</button></div><div class="small">~120 ms. Optional, off by default; on when notifications are “with sound”.</div></div>
+    <div class="plate"><h3 class="sub">Wake ring</h3><div class="wave y" id="wv2"></div><div><button class="pk-btn yel" data-sound="ring">Ring</button></div><div class="small">~900 ms. Replaces the current two-bell chime.</div></div>
+    <div class="plate"><h3 class="sub">Pop back</h3><div class="wave" id="wv3"></div><div><button class="pk-btn" data-sound="pop">Pop</button></div><div class="small">A tiny upward blip when you bring a tab back by hand in the nap room.</div></div>
+  </div>
+</section>
+
+<!-- ======================= VOICE ======================= -->
+<section id="voice">
+  <h2 class="sec">Voice: short, <span class="hl">about the tab and the time</span>.</h2>
+  <p class="lede">Say what happens to the tab and when it’s back. Plain verbs (snooze, back, bring back), real times, no emoticons, no bedtime talk.</p>
+  <table class="voice">
+    <thead><tr><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Snooze what? · When?</td><td>(The tab is shown) · Back at 9:00 AM</td></tr>
+      <tr><td>On Next Startup</td><td>Next launch · “when you next open Chrome”</td></tr>
+      <tr><td>Choose your own time · Repeat ?</td><td>Pick a time · Repeat</td></tr>
+      <tr><td>See Sleeping Tabs · Tabs waking up today - 2</td><td>Snoozed tabs · 2 back today</td></tr>
+      <tr><td>Started napping at 9:41 AM · Waking up Tomorrow @ 9 AM</td><td>Snoozed Mon 9:41 AM · Back tomorrow, 9:00 AM</td></tr>
+      <tr><td>(sun icon) · wake up all</td><td>Bring back · Bring all back</td></tr>
+      <tr><td>A tab woke up! · Flights – snoozed 2 days ago</td><td>Back: Flights to Lisbon · Snoozed Saturday from skyfare.example</td></tr>
+      <tr><td>A new tab is now napping :)</td><td>Snoozed. Back tomorrow at 9:00 AM.</td></tr>
+      <tr><td>Can't snooze that :(</td><td>This page can’t be snoozed. Browser pages like Settings stay where they are.</td></tr>
+      <tr><td>No tabs found :(</td><td>Nothing matches “lisbon”. Try a site, or a day like friday.</td></tr>
+      <tr><td>This window was snoozed at… It was scheduled to wake up 3 days later</td><td>Back on time. You snoozed this window Friday at 4:20 PM, for Monday 9:00 AM.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= WHY ======================= -->
+<section id="why">
+  <h2 class="sec">Why <span class="hl">Hit snooze</span>.</h2>
+  <div class="why">
+    <div class="plate"><h3>Why it suits Pillowtab</h3><p>It is about the act, not the sleep. The tab is on screen in every surface and the time is the biggest thing on it, so in one glance it reads “browser tabs, back at a time”. Snoozing becomes a small physical pleasure (press, click, gone), which is what makes people actually use a snooze tool instead of hoarding tabs. Keys also map to what already exists: numbered presets, keyboard shortcuts, latching settings.</p></div>
+    <div class="plate"><h3>What it risks</h3><ul>
+      <li>Skeuomorphism can tip into toy-like or retro if the edges get bigger, the colours brighter or the readout turns into a fake LCD. Keep edges at 3–5px and the readout in plain type.</li>
+      <li>Lots of raised keys is visually busy in the nap room; rows must stay calm (one raised key per row).</li>
+      <li>Cobalt + yellow is bold next to the old soft look; some users will find it loud.</li>
+      <li>Sound on snooze is divisive, hence off by default.</li></ul></div>
+    <div class="plate"><h3>How hard to build</h3><ul>
+      <li><b>Easy:</b> everything is CSS: box-shadow edges, border-radius, two radial-gradient feet for the tab shape. No images in the UI, no framework.</li>
+      <li><b>Medium:</b> reshaping the popup grid (existing keys 1–0, T/W/S, C, R map one to one), the readout that follows hover/focus, Archivo as a bundled variable font (~90 KB).</li>
+      <li><b>Small extras:</b> two short sound files, new icon set (14 SVGs), the yellow badge (<code>setBadgeBackgroundColor</code> + <code>setBadgeTextColor</code>).</li></ul></div>
+  </div>
+</section>
+<footer>Pillowtab design direction “Hit snooze” · round 2 · all UI drawn in HTML/CSS; images in img/ generated with Nano Banana.</footer>
+</div>
+
+<script>
+(function(){
+/* ---------------- icons ---------------- */
+const I = {
+  tab:'<path class="s" d="M2 19.5h20"/><path class="a" d="M5 19.5V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v10.5Z"/><rect class="f" x="8" y="9.4" width="3.2" height="3.2" rx=".9"/>',
+  startup:'<path class="s" d="M7.6 6.8a7.2 7.2 0 1 0 8.8 0"/><rect class="a" x="10.4" y="2.6" width="3.2" height="9.4" rx="1.6"/>',
+  hour:'<circle class="s" cx="12" cy="12.5" r="8.5"/><path class="a" d="M12 12.5V4a8.5 8.5 0 0 1 7.36 4.25Z"/><path class="s" d="M12 12.5l-3.2 2.6"/>',
+  morning:'<path class="s" d="M2.5 17.5h19"/><path class="a" d="M6.5 17.5a5.5 5.5 0 0 1 11 0Z"/><path class="s" d="M12 4.5V7M5.2 8.2l1.7 1.7M18.8 8.2l-1.7 1.7M9.5 21h5"/>',
+  evening:'<path class="s" d="M2.5 15.5h19"/><path class="a" d="M8 15.5a4 4 0 0 1 8 0Z"/><path class="s" d="M12 3.5v6M9.4 7.1 12 9.7l2.6-2.6M7 19.5h10"/>',
+  tmorning:'<path class="s" d="M2 17.5h13"/><path class="a" d="M4 17.5a4.5 4.5 0 0 1 9 0Z"/><path class="s" d="M8.5 6.5v2.2M3.5 9.6l1.4 1.4M13.5 9.6l-1.4 1.4M17.5 8.5 21 12l-3.5 3.5"/>',
+  tevening:'<path class="s" d="M2 15.5h13"/><path class="a" d="M5.2 15.5a3.3 3.3 0 0 1 6.6 0Z"/><path class="s" d="M8.5 4v5M6.4 7l2.1 2.1L10.6 7M17.5 8.5 21 12l-3.5 3.5M4 19.5h9"/>',
+  saturday:'<rect class="s" x="3" y="4.5" width="18" height="16.5" rx="3"/><path class="s" d="M3 9.5h18M8 2.5v4M16 2.5v4"/><rect class="a" x="13.8" y="12.2" width="4.6" height="6.2" rx="1.3"/><path class="s" d="M6.5 13h3.5M6.5 16.6h3.5"/>',
+  monday:'<rect class="s" x="3" y="4.5" width="18" height="16.5" rx="3"/><path class="s" d="M3 9.5h18M8 2.5v4M16 2.5v4"/><rect class="a" x="5.6" y="12.2" width="4.6" height="6.2" rx="1.3"/><path class="s" d="M13 15.3h4.5M15.6 13.3l2 2-2 2"/>',
+  week:'<rect class="s" x="3" y="4.5" width="18" height="16.5" rx="3"/><path class="s" d="M3 9.5h18M8 2.5v4M16 2.5v4"/><rect class="a" x="5.5" y="13" width="13" height="4.6" rx="1.6"/>',
+  month:'<path class="s" d="M3.2 16V6.2a3 3 0 0 1 3-3h10"/><rect class="s" x="6.5" y="6.5" width="14.5" height="14.5" rx="3"/><path class="s" d="M6.5 10.6h14.5"/><rect class="a" x="9.4" y="13.2" width="8.7" height="4.8" rx="1.5"/>',
+  custom:'<circle class="s" cx="12" cy="13.2" r="8"/><path class="s" d="M9.8 2.6h4.4M12 2.6v2.6M12 13.2l4-4M19.4 5.4l1.4 1.4"/><circle class="a" cx="12" cy="13.2" r="2.4"/>',
+  repeat:'<path class="s" d="M4.2 11.5a7.6 7.6 0 0 1 13.4-4.6"/><path class="s" d="M19.8 12.5a7.6 7.6 0 0 1-13.4 4.6"/><path class="a" d="M18.6 2.8v5.2h-5.2Z"/><path class="a" d="M5.4 21.2V16h5.2Z"/>',
+  window:'<rect class="s" x="2.5" y="4.5" width="19" height="16" rx="3"/><path class="s" d="M2.5 10.5h19"/><path class="a" d="M5 10.5V8.4A1.6 1.6 0 0 1 6.6 6.8h4.2a1.6 1.6 0 0 1 1.6 1.6v2.1Z"/>',
+  selection:'<path class="s" d="M1.5 18.5h21"/><path class="a" d="M2.8 18.5v-7a2 2 0 0 1 2-2h1.6a2 2 0 0 1 2 2v7Z"/><path class="a" d="M9.6 18.5v-7a2 2 0 0 1 2-2h1.6a2 2 0 0 1 2 2v7Z"/><path class="s" d="M16.4 18.5v-7a2 2 0 0 1 2-2h.8a2 2 0 0 1 2 2v7"/>',
+  gear:'<circle class="s" cx="12" cy="12" r="3"/><path class="s" d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle class="s" cx="12" cy="12" r="6.8"/>',
+  kbd:'<rect class="s" x="2.5" y="6" width="19" height="12.5" rx="2.5"/><path class="s" d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14.5h8"/>',
+  search:'<circle class="s" cx="10.5" cy="10.5" r="6.5"/><path class="s" d="m15.5 15.5 5 5"/>',
+  up:'<path class="s" d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9"/><path class="s" d="M4 14v4a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-4"/>',
+  more:'<circle class="f" cx="5.5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18.5" cy="12" r="1.7"/>',
+  x:'<path class="s" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  chev:'<path class="s" d="m6 9.5 6 6 6-6"/>',
+  pause:'<path class="s" d="M9 6v12M15 6v12"/>',
+  again:'<path class="s" d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path class="s" d="M3.5 3.5v4.4h4.4"/><path class="s" d="M12 8v4.3l2.8 1.8"/>'
+};
+const ic = (n,cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------------- favicons (generic, drawn here) ---------------- */
+const F = {
+  note:'<rect width="16" height="16" rx="4" fill="#0F9D8A"/><path d="M4.5 5h7M4.5 8h7M4.5 11h4.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>',
+  fare:'<rect width="16" height="16" rx="4" fill="#FF7A45"/><path d="M3.5 8.6 12.8 4.2 10 12.3 8.1 9.2Z" fill="#fff"/>',
+  code:'<circle cx="8" cy="8" r="8" fill="#1F2328"/><path d="M6.4 5.3 3.8 8l2.6 2.7M9.6 5.3 12.2 8l-2.6 2.7" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  loaf:'<circle cx="8" cy="8" r="8" fill="#C9772B"/><path d="M4 9.5a4 3 0 0 1 8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M6.5 7.6 7.2 6.4M9.3 7.6l.7-1.2" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>',
+  cal:'<rect width="16" height="16" rx="4" fill="#fff"/><rect width="16" height="5" rx="2" fill="#E5484D"/><rect y="2.5" width="16" height="2.5" fill="#E5484D"/><rect x=".5" y=".5" width="15" height="15" rx="3.5" fill="none" stroke="#E2DED5"/><path d="M5 9h6M5 12h4" stroke="#E5484D" stroke-width="1.4" stroke-linecap="round"/>',
+  news:'<rect width="16" height="16" rx="4" fill="#1F2328"/><path d="M5 11.5v-7l6 7v-7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+  rent:'<rect width="16" height="16" rx="4" fill="#46A758"/><path d="M3.8 8.2 8 4.5l4.2 3.7V12H3.8Z" fill="#fff"/><rect x="7" y="9" width="2" height="3" fill="#46A758"/>',
+  hotel:'<rect width="16" height="16" rx="4" fill="#B54A2D"/><path d="M5 4.5v7M11 4.5v7M5 8h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>',
+  tram:'<rect width="16" height="16" rx="4" fill="#FFB224"/><rect x="4.5" y="4" width="7" height="7" rx="1.6" fill="#3B2A00"/><rect x="5.7" y="5.3" width="4.6" height="2.4" rx=".6" fill="#FFB224"/><path d="M5.5 13l1-2M10.5 13l-1-2" stroke="#3B2A00" stroke-width="1.3" stroke-linecap="round"/>',
+  guide:'<circle cx="8" cy="8" r="8" fill="#0091FF"/><path d="M8 3.5 9.6 8 8 12.5 6.4 8Z" fill="#fff"/>',
+  maps:'<rect width="16" height="16" rx="4" fill="#30A46C"/><path d="M8 13s3.6-3.4 3.6-6A3.6 3.6 0 0 0 4.4 7c0 2.6 3.6 6 3.6 6Z" fill="#fff"/><circle cx="8" cy="7" r="1.3" fill="#30A46C"/>',
+  video:'<rect width="16" height="16" rx="4" fill="#E5484D"/><path d="M6.4 5v6l5-3Z" fill="#fff"/>',
+  mail:'<rect width="16" height="16" rx="4" fill="#3E63DD"/><rect x="3.3" y="5" width="9.4" height="6.5" rx="1.2" fill="#fff"/><path d="m3.8 5.6 4.2 3.2 4.2-3.2" stroke="#3E63DD" stroke-width="1.2" fill="none"/>',
+  field:'<rect width="16" height="16" rx="4" fill="#6B7F2A"/><path d="M5.5 12V4.5h5M5.5 8.2h4" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  win:'<rect width="16" height="16" rx="4" fill="#2D5BFF"/><rect x="3" y="4" width="10" height="8" rx="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M3 6.8h10" stroke="#fff" stroke-width="1.4"/>'
+};
+document.querySelectorAll('[data-fav]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 16 16">${F[e.dataset.fav]}</svg>`);
+const fav = n => `<span class="fv"><svg viewBox="0 0 16 16">${F[n]}</svg></span>`;
+const tab = (f,t,cls='') => `<div class="tb ${cls}">${fav(f)}<span class="tt">${t}</span></div>`;
+
+/* ---------------- logo ---------------- */
+function logo(px){
+  if(px<=16) return `<svg width="${px}" height="${px}" viewBox="0 0 16 16" aria-label="Pillowtab"><rect x=".5" y=".5" width="15" height="15" rx="4" fill="#2D5BFF"/><path d="M1.6 12.6c1.3 0 1.9-.6 1.9-1.8V6.6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v4.2c0 1.2.6 1.8 1.9 1.8Z" fill="#fff"/><circle cx="8" cy="8.6" r="2.5" fill="#FFCF3A"/></svg>`;
+  if(px<=32) return `<svg width="${px}" height="${px}" viewBox="0 0 32 32" aria-label="Pillowtab"><rect x="1" y="2.5" width="30" height="28.5" rx="8" fill="#1B3BC2"/><rect x="1" y="1" width="30" height="27" rx="8" fill="#2D5BFF"/><path d="M3.5 23.5c2.6 0 3.5-1 3.5-3V12a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 25 12v8.5c0 2 .9 3 3.5 3Z" fill="#fff"/><circle cx="16" cy="16" r="4.6" fill="#FFCF3A"/><path d="M16 13.2V16l2 1.3" stroke="#141A2E" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg width="${px}" height="${px}" viewBox="0 0 128 128" aria-label="Pillowtab"><rect x="4" y="12" width="120" height="112" rx="30" fill="#1B3BC2"/><rect x="4" y="4" width="120" height="108" rx="30" fill="#2D5BFF"/><rect x="4" y="4" width="120" height="108" rx="30" fill="url(#lgFace)"/><path d="M14 92c11 0 15-4 15-13V50a15 15 0 0 1 15-15h40a15 15 0 0 1 15 15v29c0 9 4 13 15 13Z" fill="url(#lgTab)"/><circle cx="64" cy="63" r="18" fill="#FFCF3A"/><circle cx="64" cy="63" r="18" fill="none" stroke="#D6A512" stroke-width="2"/><path d="M64 51.5V63l8.5 5.5" stroke="#141A2E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=logo(+e.dataset.logo));
+
+/* ---------------- swatches ---------------- */
+const SW_L=[['Chassis','--ch','#F4F1EA','#D7CFBF'],['Strip & shelf','--ch2','#E7E1D4','#CFC6B4'],['Key','--cap','#FFFFFF','#D7CFBF'],['Readout well','--well','#ECE7DC','#D7CFBF'],
+  ['Cobalt key','--co','#2D5BFF','#1B3BC2'],['Signal','--sig','#FFCF3A','#D6A512'],['Ink','--ink','#141A2E','#000000'],['Ink 2','--ink2','#5E6375','#3E4252'],['Line','--ln','#E0D9CA','#C9C0AE'],['Remove','--red','#D93A3F','#A62226']];
+const SW_D=[['Chassis','--ch','#17191F','#050608'],['Strip & shelf','--ch2','#0F1115','#000'],['Key','--cap','#2A2D35','#0B0C0F'],['Readout well','--well','#0C0D10','#000'],
+  ['Cobalt key','--co','#4A72FF','#2747D6'],['Signal','--sig','#FFD553','#B98F10'],['Ink','--ink','#F2F0EA','#9A978F'],['Ink 2','--ink2','#A3A7B5','#5F6370'],['Line','--ln','#2C2F38','#15171C'],['Remove','--red','#FF6B6B','#B33E3E']];
+const sw = a => a.map(([n,t,h,e])=>`<div><i style="background:${h};--e:${e};${h==='#FFFFFF'||h==='#F4F1EA'||h==='#ECE7DC'?'outline:1px solid #E0D9CA;outline-offset:-1px;':''}"></i><b>${n}</b><code>${t} ${h}</code></div>`).join('');
+document.getElementById('swLight').innerHTML=sw(SW_L);
+document.getElementById('swDark').innerHTML=sw(SW_D);
+
+/* ---------------- icon grid ---------------- */
+const IG=[['startup','On next startup'],['hour','In an hour'],['morning','This morning'],['evening','This evening'],['tmorning','Tomorrow morning'],['tevening','Tomorrow evening'],
+  ['saturday','Saturday'],['monday','Next Monday'],['week','Next week'],['month','Next month'],['custom','Pick a time'],['repeat','Repeat'],['window','Window'],['selection','Selected tabs'],['tab','This tab'],['up','Bring back']];
+const ig=document.getElementById('iconGrid');
+ig.innerHTML=IG.map(([n,l])=>`<figure class="ui" data-t="light">${ic(n)}${l}</figure>`).join('');
+document.querySelector('[data-icons]').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  [...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const d=b.dataset.v==='d'; ig.classList.toggle('dk',d);
+  ig.querySelectorAll('.ui').forEach(f=>f.dataset.t=d?'dark':'light');
+});
+
+/* ---------------- popup ---------------- */
+const MODS=[['9:00','AM','morning'],['6:00','PM','evening'],['10:56','AM','now']];
+const P=[
+  {n:1,ic:'startup',nm:'Next launch',rep:'Every launch',big:'Next launch',day:'When Chrome opens',dd:'Next time you open Chrome'},
+  {n:2,ic:'hour',nm:'In an hour',rep:'Every hour',t:'11:56',ap:'AM',day:'Today',long:'In an hour'},
+  {n:3,ic:'morning',nm:'This morning',rep:null,t:'9:00',ap:'AM',day:'Today',off:true},
+  {n:4,ic:'evening',nm:'This evening',rep:'Every day, now',t:'6:00',ap:'PM',day:'Today',long:'This evening'},
+  {n:5,ic:'tmorning',nm:'Tomorrow morning',rep:'Every morning',t:'9:00',ap:'AM',day:'Tue 15 Dec',long:'Tomorrow morning'},
+  {n:6,ic:'tevening',nm:'Tomorrow evening',rep:'Every evening',t:'6:00',ap:'PM',day:'Tue 15 Dec',long:'Tomorrow evening'},
+  {n:7,ic:'saturday',nm:'Saturday',rep:'Every Saturday',day:'Sat 19 Dec',mod:0,long:'Saturday'},
+  {n:8,ic:'monday',nm:'Next Monday',rep:'Every Monday',day:'Mon 21 Dec',mod:0,long:'Next Monday'},
+  {n:9,ic:'week',nm:'Next week',rep:'Every week',day:'Mon 21 Dec',mod:0,long:'Next week'},
+  {n:0,ic:'month',nm:'Next month',rep:'Every month',day:'Thu 14 Jan',mod:0,long:'Next month'}
+];
+function tOf(p,mods){ if(p.mod!==undefined){const m=MODS[mods[p.n]];return [m[0],m[1]];} return [p.t,p.ap]; }
+function keyHTML(p,st){
+  const [t,ap]=tOf(p,st.mods);
+  const off=p.off||(st.repeat&&!p.rep);
+  const nm=st.repeat&&p.rep?p.rep:p.nm;
+  const wt=p.big?p.day:`${p.day==='Today'?'Today':p.day} · ${t} ${ap}`;
+  const mod=p.mod!==undefined?`<span class="mod" title="Morning · evening · now" data-mod="${p.n}">${[0,1,2].map(i=>`<i class="${st.mods[p.n]===i?'on':''}"></i>`).join('')}</span>`:'';
+  const on=st.focus===p.n&&!off;
+  return `<button class="k pk ${off?'off':''} ${on?'on':''} ${st.snoozing===p.n?'down on':''}" data-n="${p.n}" ${off?'aria-disabled="true" tabindex="-1"':''}>${ic(p.ic)}<span class="nm">${nm}</span><span class="wt">${off&&!st.repeat?'Passed · 9:00 AM':wt}</span><span class="lg">${p.n}</span>${mod}</button>`;
+}
+function readout(st){
+  const p=P.find(x=>x.n===(st.snoozing??st.focus));
+  const lab = st.snoozing!=null ? 'Snoozed. Back at' : (st.repeat?'Back every':'Back at');
+  if(p.big) return `<div class="ro-l"><span class="led ${st.snoozing!=null?'':'on'}"></span>${st.snoozing!=null?'Snoozed. Back':'Back'}</div><div class="ro-t word">${st.repeat?'Every launch':'Next launch'}</div><div class="ro-d"><b>&nbsp;</b>${p.dd}</div>`;
+  const [t,ap]=tOf(p,st.mods);
+  let top=p.day==='Today'?'Today':(p.n===5||p.n===6?'Tomorrow':p.day.split(' ')[0]==='Mon'?'Monday':p.day.split(' ')[0]==='Sat'?'Saturday':'Thursday');
+  let sub=p.day==='Today'?(p.n===2?'In an hour · Mon 14 Dec':'Mon 14 Dec'):p.day;
+  if(st.repeat){top=(p.rep||'').replace('Every ','Every ');sub=p.n===2?'At :56 past each hour':'Starting '+(p.day==='Today'?'tomorrow':p.day);}
+  return `<div class="ro-l"><span class="led on"></span>${lab}</div><div class="ro-t">${t}<small>${ap}</small></div><div class="ro-d"><b>${top}</b>${sub}</div><span class="bar"></span>`;
+}
+const WTABS=[['fare','Cheap flights to Lisbon in March'],['hotel','Hotel Alfama – rooms'],['tram','Tram 28 timetable'],['guide','Lisbon in 3 days'],['maps','Maps – Lisbon'],['cal','Trip dates']];
+function stripHTML(st){
+  if(st.target==='window'){
+    return `<div class="strip" style="gap:10px;padding:0 16px">${WTABS.slice(0,4).map(([f,t],i)=>`<div class="slot" style="flex:1 1 0;min-width:0"><div class="tb cur" style="width:100%;padding:0 9px;gap:6px">${fav(f)}<span class="tt">${t}</span></div></div>`).join('')}<span style="align-self:center;font-size:11.5px;color:var(--ink2);white-space:nowrap;font-weight:600">+2</span></div>`;
+  }
+  return `<div class="strip">${tab('code','Fix popup focus ring · #482','ghost')}<div class="slot">${tab('fare','Cheap flights to Lisbon in March','cur')}</div>${tab('news','The Brief','ghost')}</div>`;
+}
+function popHTML(st){
+  return `<div class="pop ui ${st.static?'is-static':''} ${st.snoozing!=null?'is-snoozing':''}" data-t="${st.theme}" tabindex="-1">
+    ${stripHTML(st)}
+    <div class="body">
+      <div class="targets">
+        <button class="k ${st.target==='tab'?'on':''}" data-tg="tab">${ic('tab')}This tab</button>
+        <button class="k ${st.target==='window'?'on':''}" data-tg="window">${ic('window')}Window <i>6</i></button>
+        <button class="k off" aria-disabled="true">${ic('selection')}Selected</button>
+      </div>
+      <div class="ro">${readout(st)}</div>
+      <div class="pad">${P.map(p=>keyHTML(p,st)).join('')}</div>
+      <div class="pad2">
+        <button class="k">${ic('custom')}Pick a time<kbd>C</kbd></button>
+        <button class="k ${st.repeat?'down':''}" data-rep>${ic('repeat')}Repeat<span class="led ${st.repeat?'on':''}"></span></button>
+      </div>
+    </div>
+    <div class="pfoot">
+      <a href="#naproom">${logo(16)}Snoozed tabs</a><span class="cnt"><span class="led on"></span>2 back today</span><span class="sp"></span>
+      <button class="ib" title="1–0 pick a time · T W S what to snooze · C pick a time · R repeat">${ic('kbd')}</button>
+      <button class="ib" title="Settings">${ic('gear')}</button>
+    </div></div>`;
+}
+function mountPop(host){
+  const st={theme:host.dataset.pop,target:host.dataset.target,focus:+(host.dataset.focus||5),repeat:false,mods:{7:0,8:0,9:0,0:0},
+    snoozing:host.dataset.snoozing!=null?+host.dataset.snoozing:null,static:host.dataset.snoozing!=null};
+  if(st.static) st.focus=st.snoozing;
+  const render=()=>{host.innerHTML=popHTML(st);};
+  render();
+  const setFocus=n=>{ if(st.snoozing!=null) return; const p=P.find(x=>x.n===n); if(!p||p.off||(st.repeat&&!p.rep)) return;
+    st.focus=n; host.querySelectorAll('.pk').forEach(k=>k.classList.toggle('on',+k.dataset.n===n)); host.querySelector('.ro').innerHTML=readout(st); };
+  host.addEventListener('mouseover',e=>{const k=e.target.closest('.pk'); if(k) setFocus(+k.dataset.n);});
+  host.addEventListener('focusin',e=>{const k=e.target.closest('.pk'); if(k) setFocus(+k.dataset.n);});
+  host.addEventListener('click',e=>{
+    const m=e.target.closest('[data-mod]');
+    if(m&&!st.static){ e.stopPropagation(); const n=+m.dataset.mod; st.mods[n]=(st.mods[n]+1)%3; st.focus=n; render(); Snd.tick(); return; }
+    const tg=e.target.closest('[data-tg]'); if(tg&&!st.static&&st.snoozing==null){st.target=tg.dataset.tg; render(); Snd.tick(); return;}
+    if(e.target.closest('[data-rep]')&&!st.static&&st.snoozing==null){st.repeat=!st.repeat; if(st.repeat&&!P.find(p=>p.n===st.focus).rep) st.focus=5; render(); Snd.tick(); return;}
+    const k=e.target.closest('.pk'); if(!k||k.classList.contains('off')||st.static||st.snoozing!=null) return;
+    st.focus=+k.dataset.n; st.snoozing=st.focus; Snd.click(); render();
+    setTimeout(()=>{st.snoozing=null; render();},2600);
+  });
+  host.addEventListener('keydown',e=>{
+    if(/^[0-9]$/.test(e.key)){const b=host.querySelector(`.pk[data-n="${e.key}"]`); if(b&&!b.classList.contains('off')) b.focus();}
+    if(e.key==='r'||e.key==='R'){host.querySelector('[data-rep]').click();}
+  });
+}
+document.querySelectorAll('[data-pop]').forEach(mountPop);
+
+/* ---------------- nap room ---------------- */
+function ent(o){
+  const t=o.t?`<div class="t">${o.t}<small>${o.ap}</small></div>`:`<div class="t" style="font-size:19px">${o.word}</div>`;
+  const acts=o.hist?`<button class="k wake">${ic('again')}Snooze again</button><button class="ib red" title="Erase">${ic('x')}</button>`
+    :`<button class="k wake">${ic('up')}Bring back</button><button class="ib" title="Change time, duplicate, pause">${ic('more')}</button><button class="ib red" title="Remove">${ic('x')}</button>`;
+  return `<div class="ent ${o.hist?'hist':''} ${o.paused?'paused':''}"><div class="ent-r">
+    <div class="shelf">${`<div class="tb">${fav(o.f)}<span class="tt">${o.title}</span>${o.win?`<span class="chev">${ic('chev')}</span>`:''}</div>`}</div>
+    <div class="meta">${o.meta}</div>
+    <div class="when">${t}<div class="d">${o.rep?ic('repeat'):''}${o.day}</div></div>
+    <div class="acts">${acts}</div></div>
+    ${o.win?`<div class="mini">${o.win.map(([f,t])=>tab(f,t)).join('')}</div><div class="mini-l">Opens as a window, with a page saying it’s back. Click a tab to open just that page.</div>`:''}</div>`;
+}
+function grp(h,n,items,all){
+  return `<div class="grp"><div class="grp-h"><h4>${h}</h4><span class="n">${n}</span>${all?`<button class="k">${ic('up')}${all}</button>`:''}</div>${items.map(ent).join('')}</div>`;
+}
+function napHTML(th){
+  return `<div class="nr ui" data-t="${th}">
+  <div class="nr-top"><div class="brand">${logo(32)}Snoozed tabs</div>
+    <div class="search">${ic('search')}Search titles, sites, or days like “friday”<kbd>/</kbd></div>
+    <button class="ib" title="Settings">${ic('gear')}</button></div>
+  <div class="nr-in">
+    <div class="nextup"><div><div class="ro-l" style="margin-bottom:4px"><span class="led on"></span>Next one back at</div><div class="ro-t" style="font-size:52px">11:56<small>AM</small></div></div>
+      <div class="what"><b>Q4 roadmap draft – Notebook</b>Today, in 1 hour · then “Flights to Lisbon” this evening</div>
+      <div class="tally"><div><b>9</b>snoozed</div><div><b>2</b>back today</div><div><b>2</b>repeating</div></div></div>
+    <div class="filters"><button class="k down"><span class="led on"></span>Sleeping <i>9</i></button><button class="k"><span class="led"></span>Repeating <i>2</i></button><button class="k"><span class="led"></span>Windows <i>1</i></button><button class="k"><span class="led"></span>History <i>14</i></button>
+      <span class="note">Click a site’s icon to see only that site</span></div>
+    ${grp('Repeating',2,[
+      {f:'rent',title:'Rent payment – Homeportal',meta:'Every month on the 1st<br><b>homeportal.example</b>',t:'9:00',ap:'AM',day:'Fri 1 Jan',rep:1},
+      {f:'cal',title:'Weekly team sync agenda',meta:'Every Monday · paused since Dec 7<br><b>calendar.example</b>',word:'Paused',day:'Mondays 9:00 AM',rep:1,paused:1}
+    ])}
+    ${grp('Back today',2,[
+      {f:'note',title:'Q4 roadmap draft – Notebook',meta:'Snoozed today at 10:56 AM<br><b>notebook.app</b>',t:'11:56',ap:'AM',day:'Today'},
+      {f:'fare',title:'Cheap flights to Lisbon in March',meta:'Snoozed Sat 12 Dec at 8:12 PM<br><b>skyfare.example</b>',t:'6:00',ap:'PM',day:'Today'}
+    ],'Bring both back')}
+    ${grp('Back tomorrow',3,[
+      {f:'win',title:'Trip planning · 4 tabs',meta:'Window, snoozed Fri 11 Dec at 4:20 PM<br><b>4 sites</b>',t:'9:00',ap:'AM',day:'Tue 15 Dec',
+        win:[['hotel','Hotel Alfama – rooms'],['tram','Tram 28 timetable'],['guide','Lisbon in 3 days – guide'],['maps','Maps – Lisbon']]},
+      {f:'code',title:'Fix popup focus ring · Pull request #482',meta:'Snoozed today at 9:41 AM<br><b>codehub.example</b>',t:'9:00',ap:'AM',day:'Tue 15 Dec'},
+      {f:'loaf',title:'Sourdough starter, day 3 – The Loaf',meta:'Snoozed Sun 13 Dec at 7:02 PM<br><b>theloaf.blog</b>',t:'6:00',ap:'PM',day:'Tue 15 Dec'}
+    ],'Bring all 3 back')}
+    ${grp('Later',2,[
+      {f:'field',title:'How to write a design brief – Field Notes',meta:'Snoozed today at 10:30 AM<br><b>fieldnotes.example</b>',t:'9:00',ap:'AM',day:'Sat 19 Dec'},
+      {f:'video',title:'Conference talk: Calm interfaces (42 min)',meta:'Snoozed Thu 10 Dec at 1:15 PM<br><b>tube.example</b>',t:'9:00',ap:'AM',day:'Thu 14 Jan'}
+    ])}
+    ${grp('History',14,[
+      {f:'mail',title:'Invoice #2291 – reply needed',meta:'Back on time, Mon 14 Dec at 9:00 AM<br><b>mail.example</b>',word:'Back',day:'today 9:00 AM',hist:1}
+    ])}
+    <div class="nr-foot">Tabs come back at their time, or as soon as your browser is open again. History is cleared after 1 month.</div>
+  </div></div>`;
+}
+document.getElementById('nrCv').innerHTML=napHTML('light');
+
+/* ---------------- settings ---------------- */
+function stHTML(th){
+  const seg=(arr,on)=>`<div class="segk">${arr.map((a,i)=>`<button class="k ${i===on?'down':''}">${i===on?'<span class="led on"></span>':''}${a}</button>`).join('')}</div>`;
+  return `<div class="st ui" data-t="${th}">
+  <div class="nr-top"><div class="brand">${logo(32)}Settings</div><span class="sp" style="flex:1"></span><button class="k" style="height:34px;padding:0 13px;border-radius:11px;font-size:13px;font-weight:650;display:flex;align-items:center;gap:7px">${logo(16)}Snoozed tabs</button></div>
+  <div class="st-in">
+    <nav><span class="on">Times</span><span>Look</span><span>Waking up</span><span>Snoozing</span><span>Shortcuts</span><span>Your data</span></nav>
+    <div>
+      <h4>Times</h4>
+      <div class="card">
+        <div class="srow"><div class="lab"><b>Morning</b><span>For “This morning”, “Tomorrow morning” and the morning dot</span></div><div class="timer"><button class="k">−</button><div class="disp">9:00<small>AM</small></div><button class="k">+</button></div></div>
+        <div class="srow"><div class="lab"><b>Evening</b><span>6 PM reads “evening”; after 8 PM it says “tonight”</span></div><div class="timer"><button class="k">−</button><div class="disp">6:00<small>PM</small></div><button class="k">+</button></div></div>
+        <div class="srow"><div class="lab"><b>Clock</b></div>${seg(['12-hour','24-hour'],0)}</div>
+        <div class="srow"><div class="lab"><b>Week starts on</b><span>Used by the date picker</span></div>${seg(['Sunday','Monday'],1)}</div>
+      </div>
+      <h4>Look</h4>
+      <div class="card"><div class="srow"><div class="lab"><b>Theme</b></div>${seg(['Light','Dark','Same as system'],2)}</div></div>
+      <h4>Waking up</h4>
+      <div class="card">
+        <div class="srow"><div class="lab"><b>When a tab is back</b><span>Notification with a short ring</span></div>${seg(['Ring','Silent','Nothing'],0)}</div>
+        <div class="srow"><div class="lab"><b>Badge on the toolbar key</b></div>${seg(['Back today','All snoozed','None'],0)}</div>
+      </div>
+      <h4>Snoozing</h4>
+      <div class="card">
+        <div class="srow"><div class="lab"><b>Close the popup after</b><span>Time to see the tab go</span></div>${seg(['At once','1 second','2 seconds'],1)}</div>
+        <div class="srow"><div class="lab"><b>Right-click menu</b><span>Times shown when you right-click a page or link</span></div><div class="chk">${['Next launch','In an hour','This evening','Tomorrow morning','Saturday','Next Monday','Next week'].map((a,i)=>`<button class="k ${[0,1,2,3,4].includes(i)?'down':''}"><span class="led ${[0,1,2,3,4].includes(i)?'on':''}"></span>${a}</button>`).join('')}</div></div>
+      </div>
+      <h4>Shortcuts</h4>
+      <div class="card">
+        <div class="srow"><div class="lab"><b>Open Pillowtab</b></div><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd></span></div>
+        <div class="srow"><div class="lab"><b>Snooze until tomorrow morning</b></div><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd></span></div>
+        <div class="srow"><div class="lab"><b>Change shortcuts</b><span>Chrome sets these on its own page</span></div><button class="k" style="height:32px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:650">Open chrome://extensions/shortcuts</button></div>
+      </div>
+      <h4>Your data</h4>
+      <div class="card">
+        <div class="srow"><div class="lab"><b>Keep history for</b></div>${seg(['1 week','1 month','1 year','Always'],1)}</div>
+        <div class="srow"><div class="lab"><b>Move to another browser</b><span>A single file with everything snoozed and your settings</span></div><div class="segk"><button class="k">Export</button><button class="k">Import</button></div></div>
+      </div>
+    </div></div></div>`;
+}
+document.getElementById('stCv').innerHTML=stHTML('light');
+
+/* ---------------- rise page ---------------- */
+function riseHTML(th){
+  const tabs=[['hotel','Hotel Alfama – rooms'],['tram','Tram 28 timetable'],['guide','Lisbon in 3 days – guide'],['maps','Maps – Lisbon']];
+  return `<div class="rise ui" data-t="${th}">
+    <div class="bstrip">${tab('win','Back on time · Pillowtab')}${tabs.map(([f,t])=>tab(f,t,'ghost')).join('')}</div>
+    <div class="rise-in">
+      <div class="ringwrap"><span class="rg"></span><span class="rg"></span><span class="rg"></span>${logo(96)}</div>
+      <div>
+        <div class="ro-l" style="font-size:14px;margin-bottom:10px"><span class="led on"></span>Back at 9:00 AM, Monday 14 December</div>
+        <h4>Back on time.</h4>
+        <p>You snoozed this window on <b>Friday at 4:20 PM</b>, for Monday morning. Here are its 4 tabs. Pick one to jump to it; this page closes itself.</p>
+        <div class="tabs">${tabs.map(([f,t])=>tab(f,t)).join('')}</div>
+        <div class="acts"><button class="k on">${ic('up')}Go to first tab</button><button class="k">${ic('again')}Snooze window again</button><button class="k">${logo(16)}Snoozed tabs</button></div>
+      </div>
+    </div></div>`;
+}
+document.getElementById('riseCv').innerHTML=riseHTML('light');
+
+/* ---------------- toasts ---------------- */
+function toast(th,f,title,body,tm){
+  return `<div class="toast ui" data-t="${th}"><div class="hd">${logo(16)}Pillowtab · Chrome<span class="x">${ic('x')}</span></div>
+    <div class="bd"><div class="bt">${fav(f)}</div><div><b>${title}</b><span>${body}</span>${tm?`<div class="tm"><span class="led on"></span>${tm}</div>`:''}</div></div></div>`;
+}
+document.getElementById('toasts').innerHTML=
+  `<div class="toast-pair" style="background:#E7E1D4">${toast('light','fare','Back: Cheap flights to Lisbon in March','Snoozed Saturday from skyfare.example','Back at 6:00 PM, as planned')}${toast('light','code','Snoozed. Back tomorrow at 9:00 AM.','Fix popup focus ring · Pull request #482')}</div>
+   <div class="toast-pair" style="background:#0B0C0F">${toast('dark','fare','Back: Cheap flights to Lisbon in March','Snoozed Saturday from skyfare.example','Back at 6:00 PM, as planned')}${toast('dark','win','Back: Trip planning, 4 tabs','Window snoozed Friday at 4:20 PM')}</div>`;
+
+/* ---------------- store ---------------- */
+function browser(th,x,y,w,h,inner,tabs,active,url){
+  return `<div class="bw ui" data-t="${th}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+    <div class="tstrip"><span class="dots"><i></i><i></i><i></i></span>${tabs.map(([f,t],i)=>tab(f,t,i===active?'':'dim')).join('')}</div>
+    <div class="tbar2"><span class="nav">${ic('chev')}${ic('again')}</span><div class="omni">${url}</div><span class="tb-ic hot" style="position:relative">${logo(16)}<span class="badge" style="--ring:var(--cap)">2</span></span></div>
+    <div class="page">${inner}</div></div>`;
+}
+const fakePage=`<div class="sk" style="left:40px;top:36px;width:260px;height:26px"></div><div class="sk" style="left:40px;top:80px;width:420px;height:14px"></div><div class="sk" style="left:40px;top:104px;width:380px;height:14px"></div>
+  ${[0,1,2,3].map(i=>`<div class="sk" style="left:40px;top:${150+i*86}px;width:600px;height:70px;border-radius:14px;opacity:${1-i*.15}"></div>`).join('')}`;
+const TABS1=[['code','Fix popup focus ring · #482'],['fare','Cheap flights to Lisbon'],['note','Q4 roadmap draft'],['news','The Brief']];
+document.getElementById('store1Cv').innerHTML=`<div class="store" style="background:#F4F1EA;color:#141A2E">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:520px;background:#2D5BFF"></div>
+  <img src="img/store-bg.webp" alt="" style="position:absolute;left:0;top:0;width:520px;height:800px;object-fit:cover" onerror="this.remove()">
+  <div style="position:absolute;left:64px;top:84px;width:420px;color:#fff">
+    <div style="display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800;font-stretch:118%">${logo(48)}Pillowtab</div>
+    <h2 style="margin-top:56px">Hit snooze on any tab.</h2>
+    <p>Pick a time. The tab closes now and pops back into your tab strip right on time.</p>
+  </div>
+  ${browser('light',470,96,780,650,fakePage,TABS1,1,'skyfare.example/lisbon?month=march')}
+  <div style="position:absolute;left:836px;top:176px;transform:scale(.9);transform-origin:0 0">${popHTML({theme:'light',target:'tab',focus:5,repeat:false,mods:{7:0,8:0,9:0,0:0},snoozing:null})}</div>
+</div>`;
+const napInner=`<div style="transform:scale(.72);transform-origin:0 0;width:1060px">${napHTML('dark').replace('class="nr ui"','class="nr ui" style="border-radius:0;box-shadow:none"')}</div>`;
+const TABS2=[['win','Snoozed tabs · Pillowtab'],['mail','Inbox'],['note','Q4 roadmap draft']];
+document.getElementById('store2Cv').innerHTML=`<div class="store" style="background:#121317;color:#F2F0EA">
+  <img src="img/store-dark.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9" onerror="this.remove()">
+  <div style="position:absolute;left:64px;top:70px;width:440px">
+    <h2>Every tab back on time.</h2>
+    <p style="color:#C9CCD6">See what’s snoozed, when each tab is back, and bring any of them back early with one key.</p>
+    <div style="display:flex;gap:12px;margin-top:36px;align-items:center">${logo(48)}<span style="font-size:22px;font-weight:800;font-stretch:118%">Pillowtab</span></div>
+  </div>
+  ${browser('dark',520,64,764,680,napInner,TABS2,0,'Pillowtab / snoozed tabs')}
+</div>`;
+document.getElementById('promoCv').innerHTML=`<div class="promo" style="background:#2D5BFF;color:#fff">
+  <div style="position:absolute;left:28px;top:28px;display:flex;align-items:center;gap:10px;font-weight:850;font-stretch:118%;font-size:22px;letter-spacing:-.02em">${logo(40)}Pillowtab</div>
+  <div style="position:absolute;left:28px;top:92px;font-size:36px;font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:.95">Snooze tabs.<br>Back on time.</div>
+  <div class="ui" data-t="light" style="position:absolute;left:0;right:0;bottom:0;height:62px;background:#1B3BC2;display:flex;align-items:flex-end;gap:12px;padding:0 0 0 30px">
+    ${tab('code','Pull request #482','ghost').replace('class="tb ghost"','class="tb ghost" style="color:#9FB2FF"')}
+    <div class="tb" style="transform:translateY(-14px) rotate(-2deg);box-shadow:0 10px 0 #0E2690,0 0 0 3px #FFCF3A;border-radius:10px;font-weight:700">${fav('fare')}<span class="tt">Flights to Lisbon</span></div>
+  </div>
+  <div style="position:absolute;right:22px;top:40px;background:#141A2E;color:#F2F0EA;border-radius:16px;padding:10px 14px;box-shadow:0 5px 0 #05070d">
+    <div style="font-size:11px;color:#A3A7B5;display:flex;gap:6px;align-items:center"><span style="width:7px;height:7px;border-radius:50%;background:#FFCF3A"></span>Back at</div>
+    <div style="font-size:38px;font-weight:850;font-stretch:125%;letter-spacing:-.03em;line-height:1">9:00<small style="font-size:13px;margin-left:2px">AM</small></div></div>
+</div>`;
+document.getElementById('promo2Cv').innerHTML=`<div class="promo" style="background:#EDE8DE">
+  <img src="img/hero-key.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%">
+  <div style="position:absolute;left:22px;top:20px;display:flex;align-items:center;gap:10px;font-weight:850;font-stretch:118%;font-size:21px;color:#141A2E;letter-spacing:-.02em">${logo(36)}Pillowtab</div>
+  <div style="position:absolute;right:20px;bottom:20px;background:#141A2E;color:#F2F0EA;border-radius:16px;padding:10px 14px;box-shadow:0 5px 0 #05070d">
+    <div style="font-size:11px;color:#A3A7B5;display:flex;gap:6px;align-items:center"><span style="width:7px;height:7px;border-radius:50%;background:#FFCF3A"></span>Snooze tabs · back at</div>
+    <div style="font-size:36px;font-weight:850;font-stretch:125%;letter-spacing:-.03em;line-height:1">9:00<small style="font-size:13px;margin-left:2px">AM</small></div></div>
+</div>`;
+
+/* ---------------- fit scaling ---------------- */
+function fitAll(){
+  document.querySelectorAll('.fit').forEach(f=>{
+    const cv=f.querySelector('.cv'); const W=+f.dataset.w; const min=+(f.dataset.min||0);
+    const avail=f.parentElement.clientWidth || W;
+    let s=Math.min(1,avail/W); if(min&&s<min) s=min;
+    const H=f.dataset.h?+f.dataset.h:cv.firstElementChild.offsetHeight;
+    cv.style.transform=`scale(${s})`; f.style.width=(W*s)+'px'; f.style.height=(H*s)+'px';
+  });
+}
+window.addEventListener('resize',fitAll); fitAll();
+if(document.fonts) document.fonts.ready.then(fitAll);
+window.addEventListener('load',fitAll);
+
+/* theme toggles for single mockups */
+document.querySelectorAll('[data-theme-for]').forEach(seg=>{
+  seg.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    [...seg.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const el=document.getElementById(seg.dataset.themeFor);
+    const target=el.classList.contains('ui')?el:el.querySelector('.ui');
+    target.dataset.t=b.dataset.v;
+    Snd.tick();
+  });
+});
+
+/* ---------------- sound (Web Audio, only from clicks) ---------------- */
+let AC=null;
+const ac=()=>{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC; };
+function noise(c,t,dur,freq,q,gain){
+  const len=Math.floor(c.sampleRate*dur), b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq; f.Q.value=q;
+  const g=c.createGain(); g.gain.value=gain; s.connect(f).connect(g).connect(c.destination); s.start(t);
+}
+function tone(c,t,f,dur,gain,type='sine',f2){
+  const o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur*.8);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(gain,t+0.004); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.02);
+}
+function bell(c,t,f,gain){ [[1,1,.9],[2.76,.35,.45],[5.4,.12,.22],[.5,.18,.7]].forEach(([m,a,d])=>tone(c,t,f*m,d,gain*a)); }
+const Snd={
+  tick(){ try{const c=ac(),t=c.currentTime; noise(c,t,.012,3800,1.2,.12);}catch(e){} },
+  click(at){ try{const c=ac(),t=at??c.currentTime; noise(c,t,.018,3200,1.4,.5); noise(c,t+.045,.014,2200,1.2,.28); tone(c,t,140,.11,.32,'sine',70);}catch(e){} },
+  ring(at){ try{const c=ac(),t=at??c.currentTime; [0,.09,.42,.51].forEach((d,i)=>bell(c,t+d,i%2?1318.5:1046.5,.16));}catch(e){} },
+  pop(at){ try{const c=ac(),t=at??c.currentTime; tone(c,t,420,.14,.22,'sine',980); noise(c,t,.01,4000,1,.08);}catch(e){} }
+};
+document.querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('click',()=>Snd[b.dataset.sound]()));
+
+/* waveform glyphs */
+function wave(id,arr){document.getElementById(id).innerHTML=arr.map(h=>`<i style="height:${h}px"></i>`).join('');}
+wave('wv1',[4,40,30,12,8,26,14,7,5,4,3,3,2,2]);
+wave('wv2',[4,36,30,40,26,16,10,8,6,34,28,38,24,16,12,8,6,5,4,3,3,2]);
+wave('wv3',[3,6,10,16,22,30,24,14,7,4,2]);
+
+/* ---------------- motion replays ---------------- */
+function replay(stage,cls){ stage.classList.remove(cls); void stage.offsetWidth; stage.classList.add(cls); }
+document.querySelector('[data-replay="snooze"]').addEventListener('click',()=>{
+  const s=document.getElementById('stSnooze'); replay(s,'play-snooze');
+  const c=ac(); Snd.click(c.currentTime+.18);
+});
+let wt=[];
+document.querySelector('[data-replay="wake"]').addEventListener('click',()=>{
+  const s=document.getElementById('stWake'); const T=document.getElementById('wakeT');
+  const L=document.getElementById('wakeLbl'); wt.forEach(clearTimeout); T.textContent='8:59'; L.textContent='Back at'; replay(s,'play-wake');
+  const c=ac(); Snd.ring(c.currentTime+.72); Snd.pop(c.currentTime+1.45);
+  wt=[setTimeout(()=>{T.textContent='9:00';L.textContent='Back now';},700)];
+});
+/* show the end state before the first replay */
+document.getElementById('stSnooze').classList.add('play-snooze');
+document.getElementById('stWake').classList.add('play-wake');
+document.getElementById('wakeT').textContent='9:00';
+document.getElementById('wakeLbl').textContent='Back now';
+
+/* optional generated art */
+[['logoConcept','img/logo-concept.webp'],['wakeArt','img/wake-pop.webp']].forEach(([id,src])=>{
+  const im=new Image(); im.onload=()=>{document.getElementById(id).hidden=false;}; im.src=src;
+});
+})();
+</script>
+</body>
+</html>

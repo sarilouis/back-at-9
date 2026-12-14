@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamplight · Pillowtab design direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* ---------- page theme (follows system, overridable with data-theme) ---------- */
+:root{
+  --pg:#EDF1F7; --pg2:#E2E8F2; --card:#FBF8F2; --tx:#17203D; --mu:#5A6589; --ln:#D2D9E6;
+  --lamp:#F2B45E; --lamp-tx:#8F530E; --on-lamp:#1A2140;
+  --serif:"Newsreader", Georgia, serif; --sans:"Figtree", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --pg:#0F1529; --pg2:#151D38; --card:#1A2242; --tx:#F2ECE0; --mu:#9BA5CB; --ln:#27315A;
+    --lamp:#F4BC66; --lamp-tx:#F6C77E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --pg:#0F1529; --pg2:#151D38; --card:#1A2242; --tx:#F2ECE0; --mu:#9BA5CB; --ln:#27315A;
+  --lamp:#F4BC66; --lamp-tx:#F6C77E; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--pg);color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+.back{display:inline-block;margin:18px 0 0;font-size:14px;color:var(--mu);text-decoration:none}
+.back:hover{color:var(--tx)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+h2.sec{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px}
+h2.sec em{font-style:italic;color:var(--lamp-tx)}
+h3.sub{font-size:26px;margin:0 0 6px}
+p.lede{font-size:18px;color:var(--mu);max-width:640px;margin:0 0 28px}
+section{padding:72px 0 24px}
+.stitch{border:0;border-top:1.5px dashed var(--ln);margin:0}
+.small{font-size:13.5px;color:var(--mu)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 18px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13.5px;color:var(--mu);margin:10px 0 0}
+.cap b{color:var(--tx);font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin-top:16px;border-radius:28px;overflow:hidden;min-height:520px;color:#F2ECE0;
+  background:#141B36}
+.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.hero .bg.morning{opacity:0;transition:opacity 1.2s ease}
+.hero.is-morning .bg.morning{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,17,36,.92) 0%,rgba(12,17,36,.72) 34%,rgba(12,17,36,0) 62%);transition:background 1.2s}
+.hero.is-morning::after{background:linear-gradient(90deg,rgba(226,233,243,.94) 0%,rgba(226,233,243,.7) 34%,rgba(226,233,243,0) 62%)}
+.hero-in{position:relative;z-index:2;padding:64px 56px;max-width:560px;transition:color 1.2s}
+.hero.is-morning .hero-in{color:#17203D}
+.hero .mark{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px}
+.hero h1{font-size:clamp(52px,8vw,92px);line-height:.95;margin:28px 0 18px;font-weight:400}
+.hero h1 i{color:#F4BC66}
+.hero.is-morning h1 i{color:#B5701B}
+.hero p{font-size:19px;line-height:1.5;margin:0 0 14px;opacity:.92}
+.hero .switch{margin-top:26px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(242,236,224,.28);
+  background:rgba(15,21,41,.4);color:inherit;border-radius:999px;padding:8px 16px 8px 10px;font:600 14px var(--sans);cursor:pointer}
+.hero.is-morning .switch{border-color:rgba(23,32,61,.2);background:rgba(255,255,255,.5)}
+.hero .switch .bulb{width:22px;height:22px;border-radius:50%;background:#F4BC66;box-shadow:0 0 18px 4px rgba(244,188,102,.6)}
+@media (max-width:720px){.hero{min-height:620px}.hero::after{background:linear-gradient(180deg,rgba(12,17,36,.9) 0%,rgba(12,17,36,.7) 55%,rgba(12,17,36,.1) 100%)}
+  .hero.is-morning::after{background:linear-gradient(180deg,rgba(226,233,243,.94) 0%,rgba(226,233,243,.7) 55%,rgba(226,233,243,.1) 100%)}
+  .hero-in{padding:36px 24px}}
+
+/* ---------- foundations ---------- */
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--ln)}
+.sw .chip{height:78px}
+.sw .t{padding:9px 12px 11px;font-size:12.5px;line-height:1.35}
+.sw .t b{display:block;font-size:13.5px;font-weight:600}
+.sw .t code{font-size:12px;color:var(--mu)}
+.core{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:22px}
+.core div{border-radius:22px;padding:18px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.core b{font-family:var(--serif);font-size:28px;font-weight:400;display:block}
+@media (max-width:720px){.core{grid-template-columns:1fr}}
+.themecols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:860px){.themecols{grid-template-columns:1fr}}
+.themecols h3{font-size:22px;margin-bottom:10px}
+
+.type{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:28px}
+.type .ln{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1.5px dashed var(--ln)}
+.type .ln:last-child{border:0}
+.type .ln span{font-size:12.5px;color:var(--mu)}
+@media (max-width:640px){.type .ln{grid-template-columns:1fr;gap:2px}}
+
+.tokens{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.tokens{grid-template-columns:1fr}}
+.tok{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:22px}
+.tok h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 14px}
+.radii{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.radii div{width:58px;height:58px;border:1.5px solid var(--lamp);background:color-mix(in srgb,var(--lamp) 14%,transparent);font-size:11px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;color:var(--mu)}
+.space div{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu);margin:4px 0}
+.space i{display:block;height:10px;background:var(--lamp);border-radius:3px}
+.elev{display:grid;gap:12px}
+.elev div{border-radius:14px;padding:12px 14px;font-size:13px;background:var(--card)}
+
+.icons{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+@media (max-width:860px){.icons{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:480px){.icons{grid-template-columns:repeat(3,1fr)}}
+.icn{border-radius:18px;padding:18px 8px 12px;text-align:center;font-size:12px;line-height:1.3}
+.icn svg{width:40px;height:40px;display:block;margin:0 auto 10px}
+.iconsets{display:grid;gap:14px}
+.iconset{border-radius:24px;padding:16px}
+
+/* shared icon styling */
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+svg.ic .g{fill:var(--glow,#F4BC66);stroke:none}
+svg.ic .gf{fill:var(--glow,#F4BC66)}
+svg.ic .gs{stroke:var(--glow-s,#E9A44A)}
+
+.logo-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+@media (max-width:860px){.logo-grid{grid-template-columns:1fr}}
+.logo-sizes{border-radius:24px;padding:28px;display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.logo-sizes figure{margin:0;text-align:center;font-size:12px}
+.logo-sizes figcaption{margin-top:8px;opacity:.7}
+.toolbar{display:flex;align-items:center;gap:14px;border-radius:12px;padding:8px 14px;margin-top:10px;font-size:12px}
+.toolbar .url{flex:1;height:26px;border-radius:13px;min-width:80px}
+.tb-light{background:#F1F3F4;color:#5F6368}.tb-light .url{background:#fff}
+.tb-dark{background:#35363A;color:#BDC1C6}.tb-dark .url{background:#202124}
+.tb-icon{position:relative;width:16px;height:16px;line-height:0}.tb-icon svg,.logo16 svg{display:block}.logo16{display:inline-block;line-height:0}
+.tb-icon .badge{position:absolute;right:-7px;bottom:-5px;background:#F4BC66;color:#151D38;font:700 9px/1 var(--sans);
+  border-radius:4px;padding:1.5px 3px;min-width:11px;text-align:center}
+.tb-light .tb-icon .badge{box-shadow:0 0 0 1px #F1F3F4}.tb-dark .tb-icon .badge{box-shadow:0 0 0 1px #35363A}
+.zoom16{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap}
+.zoom16 canvas{width:64px;height:64px;image-rendering:pixelated;border-radius:4px}
+.zoom16 div{border-radius:14px;padding:14px;display:flex;align-items:center;gap:14px;font-size:12px}
+.concepts{border-radius:24px;overflow:hidden;background:#111829}
+.concepts img{display:block;width:100%}
+.wordmark{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:44px;letter-spacing:-.02em}
+
+/* ---------- mockup themes ---------- */
+.mt{--m-field:#131A33;--m-field2:#18203F;--m-surf:#1E2748;--m-surf2:#262F55;--m-tx:#F2ECE0;--m-mu:#9AA4CB;--m-ln:#2C3762;
+  --m-lamp:#F4BC66;--m-lamp-tx:#F6C77E;--m-on-lamp:#1A2140;--m-dis:.38;--glow:#F4BC66;--glow-s:#F4BC66;
+  --m-weave:rgba(255,255,255,.022);--m-shadow:0 30px 60px -20px rgba(4,7,20,.7),0 0 0 1px rgba(255,255,255,.04);
+  --m-sky:radial-gradient(110% 60% at 88% -8%,rgba(129,146,222,.22),transparent 62%);
+  color:var(--m-tx);font-family:var(--sans);line-height:1.35}
+.mt[data-mt="light"]{--m-field:#E8EDF5;--m-field2:#DDE4EF;--m-surf:#FBF8F2;--m-surf2:#F1EBDF;--m-tx:#18203C;--m-mu:#5C6688;--m-ln:#D6DDE9;
+  --m-lamp:#F2B45E;--m-lamp-tx:#8F530E;--m-on-lamp:#1A2140;--m-dis:.4;--glow:#F2B45E;--glow-s:#D98E2F;
+  --m-weave:rgba(24,32,60,.025);--m-shadow:0 30px 60px -24px rgba(40,56,100,.35),0 0 0 1px rgba(24,32,60,.05);
+  --m-sky:radial-gradient(110% 60% at 88% -8%,rgba(255,255,255,.95),transparent 62%)}
+.weave{background-image:repeating-linear-gradient(0deg,var(--m-weave) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--m-weave) 0 1px,transparent 1px 4px)}
+.mt svg.ic{color:var(--m-tx)}
+
+.mock-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.mock-head h3{font-size:24px}
+.tgl{display:inline-flex;background:var(--pg2);border:1px solid var(--ln);border-radius:999px;padding:3px}
+.tgl button{border:0;background:transparent;color:var(--mu);font:600 13px var(--sans);padding:6px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tgl button[aria-pressed="true"]{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tgl button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* ---------- popup ---------- */
+.pop{width:400px;border-radius:16px;overflow:hidden;position:relative;background:var(--m-sky),var(--m-field);box-shadow:var(--m-shadow);flex:none}
+.pop .in{padding:14px 14px 0}
+.seg{display:flex;background:var(--m-field2);border-radius:12px;padding:3px;gap:2px;border:1px solid var(--m-ln)}
+.seg span{flex:1;text-align:center;font-size:13px;font-weight:600;padding:6px 0;border-radius:9px;color:var(--m-mu);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg span svg{width:15px;height:15px}
+.seg span.on{background:var(--m-surf);color:var(--m-tx);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.seg span.off{opacity:.45}
+.pv{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--m-surf);border:1px solid var(--m-ln)}
+.pv .t{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv .u{font-size:12px;color:var(--m-mu)}
+.pv>div{min-width:0}
+.when{display:flex;align-items:baseline;justify-content:space-between;margin:14px 2px 8px}
+.when h4{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px}
+.when span{font-size:12px;color:var(--m-mu)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.opt{position:relative;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;padding:9px 10px 9px 11px;border-radius:12px;
+  background:var(--m-surf);border:1px solid var(--m-ln);transition:box-shadow .25s,background .25s}
+.opt svg{width:24px;height:24px}
+.opt .l{font-size:13.5px;font-weight:600;white-space:nowrap;padding-right:10px}
+.opt .m{font-size:12px;color:var(--m-mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt .m u{text-decoration:1px dotted underline;text-underline-offset:3px;color:var(--m-tx);cursor:pointer}
+.opt .m u::after{content:" ▾";font-size:9px;text-decoration:none;display:inline-block;margin-left:1px;opacity:.7}
+.opt .k{position:absolute;top:6px;right:8px;font-size:10.5px;color:var(--m-mu);font-variant-numeric:tabular-nums}
+.opt.dis{opacity:var(--m-dis)}
+.opt.focus{background:color-mix(in srgb,var(--m-lamp) 9%,var(--m-surf));box-shadow:0 0 0 1.5px var(--m-lamp),0 8px 26px -8px color-mix(in srgb,var(--m-lamp) 70%,transparent)}
+.opt.focus .k{color:var(--m-lamp-tx)}
+.rep{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:12px;border:1px dashed var(--m-ln)}
+.rep .l{font-size:13.5px;font-weight:600}.rep .m{font-size:12px;color:var(--m-mu)}
+.sw-t{width:38px;height:22px;border-radius:999px;background:var(--m-field2);border:1px solid var(--m-ln);position:relative;flex:none}
+.sw-t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--m-mu);
+  box-shadow:inset -4px -1px 0 0 var(--m-field2)}
+.sw-t.on{background:var(--m-lamp);border-color:var(--m-lamp)}
+.sw-t.on::after{left:18px;background:#fff;box-shadow:none}
+.pf{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;border-top:1.5px dashed var(--m-ln)}
+.pf .nrl{font-weight:700;font-size:14px}
+.pf .wt{font-size:12px;color:var(--m-mu);display:flex;align-items:center;gap:5px}
+.pf .wt i{width:6px;height:6px;border-radius:50%;background:var(--m-lamp);box-shadow:0 0 8px var(--m-lamp)}
+.pf .sp{flex:1}.pf>svg{flex:none}
+.pf .ib{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--m-mu)}
+.pf .ib svg{width:19px;height:19px}
+
+/* snoozing state */
+.pop.snoozing .in,.pop.snoozing .pf{filter:blur(1.5px);opacity:.35}
+.sz{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,rgba(19,26,51,.55),rgba(11,15,32,.94) 60%);color:#F2ECE0}
+.mt[data-mt="light"] .sz{background:linear-gradient(180deg,rgba(232,237,245,.5),rgba(206,216,234,.96) 60%);color:#18203C}
+.sz .bed{position:relative;width:280px;height:120px}
+.sz .tabc{position:absolute;left:34px;right:34px;top:8px;white-space:nowrap;height:46px;border-radius:12px;background:var(--m-surf);border:1px solid var(--m-ln);
+  display:flex;align-items:center;gap:9px;padding:0 12px;font-size:13px;font-weight:600;color:var(--m-tx);animation:sinkTab 3.2s ease-in-out infinite}
+.sz .blank{position:absolute;left:0;bottom:-6px;width:280px;height:96px;animation:blanket 3.2s cubic-bezier(.2,.8,.2,1) infinite}
+.sz .moon{position:absolute;right:12px;top:-14px;width:34px;height:34px;animation:moonRise 3.2s ease-out infinite}
+.sz h5{font-family:var(--serif);font-weight:400;font-size:26px;margin:14px 0 4px}
+.sz p{margin:0;font-size:13.5px;opacity:.8}
+.sz .dim{margin-top:18px;width:160px;height:3px;border-radius:3px;background:rgba(244,188,102,.2);overflow:hidden}
+.sz .dim i{display:block;height:100%;background:#F4BC66;animation:dim 3.2s linear infinite;transform-origin:left}
+@keyframes sinkTab{0%,10%{transform:translateY(-4px)}45%,100%{transform:translateY(12px)}}
+@keyframes blanket{0%,12%{transform:translateY(70px);opacity:0}20%{opacity:1}55%,100%{transform:translateY(0)}}
+@keyframes moonRise{0%,45%{opacity:0;transform:translateY(12px) rotate(-12deg)}75%,100%{opacity:1;transform:none}}
+@keyframes dim{0%{transform:scaleX(1)}85%,100%{transform:scaleX(0)}}
+
+/* ---------- nap room ---------- */
+.nr{width:1060px;border-radius:18px;overflow:hidden;background:var(--m-sky),var(--m-field);box-shadow:var(--m-shadow);position:relative;flex:none}
+.nr .chrome{height:34px;background:var(--m-field2);display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--m-ln)}
+.nr .chrome i{width:10px;height:10px;border-radius:50%;background:var(--m-ln)}
+.nr .chrome span{margin-left:14px;font-size:12px;color:var(--m-mu);background:var(--m-field);padding:3px 14px;border-radius:7px 7px 0 0;align-self:flex-end;display:flex;gap:7px;align-items:center}
+.nr .body{padding:34px 64px 48px;position:relative}
+.nr .moonart{position:absolute;right:56px;top:22px;width:150px;opacity:.95}
+.nr .ttl{display:flex;align-items:flex-end;gap:16px}
+.nr h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1}
+.nr .stat{font-size:14px;color:var(--m-mu);margin:8px 0 0}
+.nr .stat b{color:var(--m-lamp-tx);font-weight:600}
+.srch{margin-top:24px;display:flex;align-items:center;gap:10px;width:520px;height:46px;border-radius:14px;background:var(--m-surf);border:1px solid var(--m-ln);padding:0 14px;font-size:14.5px;color:var(--m-mu)}
+.srch svg{width:18px;height:18px}
+.srch kbd{margin-left:auto;font:600 11.5px var(--sans);border:1px solid var(--m-ln);border-radius:6px;padding:2px 7px;color:var(--m-mu)}
+.srch .typed{color:var(--m-tx)}
+.fl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fl span{font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--m-ln);color:var(--m-mu);display:flex;align-items:center;gap:6px}
+.fl span.on{background:var(--m-tx);color:var(--m-field);border-color:var(--m-tx)}
+.fl span svg{width:14px;height:14px}
+.grp{margin-top:34px}
+.gh{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px dashed var(--m-ln)}
+.gh h2{font-family:var(--serif);font-style:italic;font-size:26px;font-weight:400}
+.gh .n{font-size:13px;color:var(--m-mu)}
+.gh svg{width:18px;height:18px}
+.gh .wa{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--m-lamp-tx);display:flex;gap:6px;align-items:center}
+.gh .wa svg{width:16px;height:16px;color:var(--m-lamp-tx)}
+.en{display:grid;grid-template-columns:28px 1fr 160px 120px;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;background:var(--m-surf);border:1px solid var(--m-ln);margin-bottom:8px;position:relative}
+.en .tt{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en .mm{font-size:12.5px;color:var(--m-mu);margin-top:2px}
+.en .wk{font-variant-numeric:tabular-nums;text-align:right}
+.en .wk b{display:block;font-size:16px;font-weight:600}
+.en .wk span{font-size:12px;color:var(--m-mu)}
+.en .ac{display:flex;justify-content:flex-end;gap:4px}
+.en .ac i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--m-mu)}
+.en .ac i svg{width:18px;height:18px}
+.en .ac i.wake{color:var(--m-lamp-tx)}
+.en.hov{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--m-lamp) 55%,transparent)}
+.en.hov .ac i.wake{background:var(--m-lamp);color:var(--m-on-lamp);box-shadow:0 0 18px -2px color-mix(in srgb,var(--m-lamp) 80%,transparent)}
+.tip{position:absolute;right:92px;top:-30px;background:var(--m-tx);color:var(--m-field);font-size:12px;font-weight:600;padding:4px 9px;border-radius:7px;white-space:nowrap}
+.fav{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 12px/1 var(--sans);color:#fff;flex:none}
+.kids{margin:-2px 0 10px 30px;padding:6px 0 4px 22px;border-left:1.5px dashed var(--m-ln)}
+.kid{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px}
+.kid .fav{width:18px;height:18px;font-size:9.5px;border-radius:5px}
+.kid span{color:var(--m-mu);font-size:12.5px}
+.chev{width:20px;height:20px;color:var(--m-mu)}
+.note{margin-top:30px;font-size:13px;color:var(--m-mu);display:flex;gap:8px;align-items:center}
+.rbadge{font-size:11.5px;font-weight:600;color:var(--m-mu);border:1px solid var(--m-ln);border-radius:999px;padding:1px 8px;margin-left:6px}
+
+/* empty state */
+.empty{width:720px;border-radius:18px;overflow:hidden;background:var(--m-sky),var(--m-field);box-shadow:var(--m-shadow);padding:44px 40px;text-align:center;flex:none}
+.empty img{width:230px;height:230px;border-radius:50%;box-shadow:0 0 0 6px var(--m-surf),0 0 0 7px var(--m-ln);object-fit:cover;display:block;margin:0 auto 6px}
+.empty h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:8px 0 6px}
+.empty p{margin:0 auto;max-width:440px;color:var(--m-mu);font-size:15px;line-height:1.5}
+.empty .pin{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;border-radius:14px;border:1px dashed var(--m-ln);font-size:13.5px}
+
+/* ---------- settings ---------- */
+.st{width:1060px;border-radius:18px;overflow:hidden;background:var(--m-sky),var(--m-field);box-shadow:var(--m-shadow);display:grid;grid-template-columns:230px 1fr;flex:none}
+.st nav{padding:34px 18px 34px 30px;border-right:1.5px dashed var(--m-ln)}
+.st nav .brand{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-size:22px;margin-bottom:26px}
+.st nav svg.ic{width:24px;height:24px}
+.st nav a{display:block;text-decoration:none;font-size:14px;padding:7px 12px;border-radius:10px;color:var(--m-mu);font-weight:500}
+.st nav a.on{background:var(--m-surf);color:var(--m-tx);font-weight:600}
+.st main{padding:34px 48px 40px}
+.st h1{font-family:var(--serif);font-weight:400;font-size:40px;margin:0 0 22px}
+.card{background:var(--m-surf);border:1px solid var(--m-ln);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:400;margin:0 0 2px}
+.card .d{font-size:13px;color:var(--m-mu);margin:0 0 14px}
+.sline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-top:1.5px dashed var(--m-ln);font-size:14px}
+.sline:first-of-type{border-top:0}
+.sline .h{font-size:12.5px;color:var(--m-mu)}
+.pills{display:inline-flex;white-space:nowrap;background:var(--m-field2);border:1px solid var(--m-ln);border-radius:11px;padding:3px}
+.pills span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:8px;color:var(--m-mu)}
+.pills span.on{background:var(--m-surf);color:var(--m-tx);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sel{font-size:13.5px;font-weight:600;border:1px solid var(--m-ln);border-radius:10px;padding:6px 12px;background:var(--m-field2)}
+.sel::after{content:"  ▾";color:var(--m-mu);font-size:11px}
+.arc{position:relative;height:130px;margin:6px 0 10px}
+.arc>svg{position:absolute;inset:0;width:100%;height:100%}.arc .lbl svg{width:30px;height:30px;display:block;margin:0 auto 4px;background:var(--m-surf);border-radius:50%;padding:3px}
+.arc .lbl{position:absolute;font-size:12.5px;text-align:center;transform:translateX(-50%)}
+.arc .lbl b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.th{border-radius:14px;border:1px solid var(--m-ln);padding:8px;font-size:13px;font-weight:600}
+.th.on{box-shadow:0 0 0 2px var(--m-lamp)}
+.th .pr{height:62px;border-radius:9px;margin-bottom:7px;position:relative;overflow:hidden}
+.th .pr::before{content:"";position:absolute;left:10px;right:30px;top:14px;height:8px;border-radius:4px;background:currentColor;opacity:.25}
+.th .pr::after{content:"";position:absolute;left:10px;right:50px;top:30px;height:8px;border-radius:4px;background:currentColor;opacity:.18}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px}
+.chk span{display:flex;align-items:center;gap:9px}
+.chk i{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--m-ln);display:grid;place-items:center;flex:none}
+.chk i.on{background:var(--m-lamp);border-color:var(--m-lamp)}
+.chk i.on::after{content:"";width:8px;height:4px;border-left:2px solid var(--m-on-lamp);border-bottom:2px solid var(--m-on-lamp);transform:rotate(-45deg) translate(1px,-1px)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--sans);border-radius:11px;padding:8px 14px;border:1px solid var(--m-ln);background:var(--m-field2);color:var(--m-tx)}
+.btn.lamp{background:var(--m-lamp);border-color:var(--m-lamp);color:var(--m-on-lamp);box-shadow:0 6px 18px -8px var(--m-lamp)}
+.btn svg{width:16px;height:16px}
+.kbrow{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0}
+.kbrow kbd{font:600 12px var(--sans);border:1px solid var(--m-ln);border-bottom-width:2px;border-radius:6px;padding:1px 7px;margin-left:3px;background:var(--m-field2)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ---------- rise and shine ---------- */
+.rs{width:1060px;height:640px;border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--m-shadow);flex:none;background:var(--m-field)}
+.rs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.rs .rm{display:none}.mt[data-mt="light"] .rs .rm{display:block}.mt[data-mt="light"] .rs .rn{display:none}
+.rs .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,38,.94) 0,rgba(13,18,38,.75) 38%,rgba(13,18,38,.05) 70%)}
+.mt[data-mt="light"] .rs .veil{background:linear-gradient(90deg,rgba(232,237,245,.96) 0,rgba(232,237,245,.78) 38%,rgba(232,237,245,.05) 70%)}
+.rs .ct{position:relative;padding:56px 60px;max-width:520px}
+.rs .hi{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;margin:22px 0 14px}
+.rs .hi i{color:var(--m-lamp-tx)}
+.rs p{font-size:16px;line-height:1.5;color:var(--m-mu);margin:0 0 22px}
+.rs p b{color:var(--m-tx);font-weight:600}
+.rs .tabs{background:var(--m-surf);border:1px solid var(--m-ln);border-radius:16px;padding:6px}
+.rs .tabs div{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;font-size:14px;font-weight:600}
+.rs .tabs div+div{border-top:1.5px dashed var(--m-ln);border-radius:0}
+.rs .tabs div span:not(.fav){margin-left:auto;font-size:12px;color:var(--m-mu);font-weight:500}
+.rs .tabs div.h{background:color-mix(in srgb,var(--m-lamp) 14%,transparent);border-radius:11px}
+.rs .acts{display:flex;gap:10px;margin-top:18px}
+
+/* ---------- notification ---------- */
+.nt{width:368px;border-radius:10px;padding:14px 16px 16px;font-family:"Segoe UI",system-ui,sans-serif;flex:none}
+.nt.d{background:#2C2C2C;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.45);border:1px solid #3a3a3a}
+.nt.l{background:#F3F3F3;color:#1b1b1b;box-shadow:0 12px 40px rgba(30,40,70,.18);border:1px solid #e2e2e2}
+.nt .src{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.75;margin-bottom:12px}
+.nt .src svg{width:16px;height:16px}
+.nt .bd{display:grid;grid-template-columns:48px 1fr;gap:14px}
+.nt .bd b{display:block;font-size:14.5px;font-weight:600;margin-bottom:2px}
+.nt .bd p{margin:0;font-size:13.5px;opacity:.85;line-height:1.4}
+.nt .bd small{display:block;margin-top:4px;font-size:12px;opacity:.6}
+
+/* ---------- store ---------- */
+.shot-wrap{position:relative;width:100%;aspect-ratio:1280/800;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
+.shot-wrap.promo{aspect-ratio:440/280;max-width:440px}
+.shot{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden}
+.promo .shot{width:440px;height:280px}
+.shot>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-copy{position:absolute;z-index:3}
+.s-copy h2{font-family:var(--serif);font-weight:400;font-size:76px;line-height:.98;letter-spacing:-.02em;margin:22px 0 18px}
+.s-copy p{font-size:23px;line-height:1.45;margin:0;opacity:.88}
+.storegrid{display:grid;gap:26px}
+.promos{display:flex;gap:22px;flex-wrap:wrap}
+.promos>div{flex:1 1 300px;max-width:440px}
+
+/* ---------- motion ---------- */
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:860px){.stages{grid-template-columns:1fr}}
+.stage{position:relative;height:340px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#2A3566,#161E3D);color:#F2ECE0}
+.stage .dark{position:absolute;inset:0;background:linear-gradient(180deg,#121933,#0A0F22);opacity:0}
+.stage .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#F7E7C6;opacity:0}
+.stage .tabc{position:absolute;left:50%;top:150px;width:250px;margin-left:-125px;height:54px;border-radius:14px;background:#FBF8F2;color:#18203C;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.stage .blank{position:absolute;left:-10px;width:calc(100% + 20px);bottom:0;height:170px;transform:translateY(100%)}
+.stage.wake .blank{left:120px;width:calc(100% - 110px)}
+.stage.snooze .blank{height:140px}
+.stage.snooze .capt{top:34px;bottom:auto;left:40px;right:auto;text-align:left}
+.stage .table{position:absolute;left:22px;bottom:0;width:96px;height:118px;border-radius:6px 6px 0 0;background:#2A3358;z-index:2}
+.stage .moon{position:absolute;right:56px;top:36px;width:46px;height:46px;opacity:0}
+.stage .capt{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:var(--serif);font-size:24px;opacity:0;z-index:4}
+.stage .capt small{display:block;font-family:var(--sans);font-size:13px;opacity:.75}
+.stage .replay{position:absolute;right:14px;top:14px;z-index:6;font:600 13px var(--sans);border:1px solid rgba(242,236,224,.3);background:rgba(10,14,30,.4);color:#F2ECE0;border-radius:999px;padding:6px 14px;cursor:pointer}
+.stage .lamp{position:absolute;left:35px;bottom:116px;width:70px;height:110px;z-index:3}
+.stage .glow{position:absolute;left:-140px;bottom:-40px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,206,130,.55),rgba(244,188,102,.18) 40%,transparent 68%);opacity:0;transform:scale(.6)}
+.stage.wake{background:linear-gradient(180deg,#121933,#0A0F22)}
+.stage.wake .blank{transform:none}
+.stage.wake .tabc{transform:translateY(26px)}
+.stage.wake .shade{fill:#3A4570;transition:fill .2s}
+/* snooze play */
+.stage.snooze.run .dark{animation:fadeIn 1.4s .1s ease forwards}
+.stage.snooze.run .tabc{animation:sink 1s .2s ease-in-out forwards}
+.stage.snooze.run .blank{animation:cover 1s .35s cubic-bezier(.2,.8,.2,1) forwards}
+.stage.snooze.run .moon{animation:rise 1s 1.1s ease-out forwards}
+.stage.snooze.run .star{animation:twinkle 2.4s ease-in-out infinite;animation-delay:calc(1.2s + var(--d))}
+.stage.snooze.run .capt{animation:fadeUp .7s 1.5s ease-out forwards}
+/* wake play */
+.stage.wake.run .shade{animation:lampOn .25s .35s steps(1) forwards}
+.stage.wake.run .glow{animation:bloom 1.2s .4s cubic-bezier(.2,.8,.2,1) forwards}
+.stage.wake.run .warm{animation:fadeIn 1.4s .5s ease forwards}
+.stage.wake.run .blank{animation:uncover .9s .9s cubic-bezier(.5,0,.3,1) forwards}
+.stage.wake.run .tabc{animation:wakeUp .8s 1.2s cubic-bezier(.3,1.5,.5,1) forwards}
+.stage.wake.run .capt{animation:fadeUp .7s 1.6s ease-out forwards}
+.stage .warm{position:absolute;inset:0;background:linear-gradient(180deg,#3C3F6C,#2A2847 60%,#4A3A3A);opacity:0}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes sink{to{transform:translateY(34px) scale(.96)}}
+@keyframes cover{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes uncover{from{transform:none}to{transform:translateY(100%)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes lampOn{to{fill:#F4BC66}}
+@keyframes bloom{to{opacity:1;transform:scale(1)}}
+@keyframes wakeUp{from{transform:translateY(26px)}to{transform:translateY(-6px)}}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media (max-width:720px){.mini{grid-template-columns:1fr}}
+.mini div{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px 18px;font-size:14px}
+.mini b{font-family:var(--serif);font-weight:400;font-size:19px;display:block;margin-bottom:4px}
+.mini code{font-size:12px;color:var(--mu)}
+@media (prefers-reduced-motion: reduce){
+  .stage.snooze.run .tabc,.stage.snooze.run .blank{animation:fadeIn .5s forwards;transform:none}
+  .stage.snooze.run .blank{opacity:0}
+  .stage.snooze.run .moon{animation:fadeIn .5s .3s forwards;transform:none}
+  .stage.snooze.run .star{animation:fadeIn .5s .3s forwards}
+  .stage.wake.run .blank{animation:fadeOut .5s .3s forwards}
+  .stage.wake.run .tabc{animation:none;transform:none}
+  .stage.wake.run .glow{animation:fadeIn .6s .2s forwards;transform:none}
+  .stage.snooze.run .capt,.stage.wake.run .capt{animation:fadeIn .5s .4s forwards}
+  .sz .tabc,.sz .blank,.sz .moon,.sz .dim i{animation:none}
+  .hero .bg.morning,.hero::after{transition:none}
+}
+@keyframes fadeOut{to{opacity:0}}
+
+/* ---------- sound / voice / why ---------- */
+.sounds{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:720px){.sounds{grid-template-columns:1fr}}
+.snd{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:22px;display:flex;gap:18px;align-items:center}
+.play{flex:none;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;background:var(--lamp);color:var(--on-lamp);display:grid;place-items:center;
+  box-shadow:0 0 0 0 rgba(244,188,102,.6);transition:box-shadow .4s}
+.play.on{box-shadow:0 0 0 14px rgba(244,188,102,.0),0 0 40px 8px rgba(244,188,102,.55)}
+.play svg{width:24px;height:24px}
+.snd h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 4px}
+.snd p{margin:0;font-size:14px;color:var(--mu)}
+table.voice{width:100%;border-collapse:collapse;font-size:15px}
+table.voice th{text-align:left;font-weight:600;font-size:13px;color:var(--mu);padding:0 14px 10px}
+table.voice td{padding:13px 14px;border-top:1.5px dashed var(--ln);vertical-align:top}
+table.voice td:first-child{color:var(--mu);width:28%}
+table.voice td:nth-child(2){text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mu) 60%,transparent);color:var(--mu);width:30%}
+table.voice td:last-child{font-family:var(--serif);font-size:18px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+.why div{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:24px}
+.why h3{font-size:24px;margin-bottom:8px}
+.why p,.why li{font-size:15px;color:var(--mu);margin:0 0 8px}
+.why ul{padding-left:18px;margin:0}
+footer{padding:60px 0 70px;color:var(--mu);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← All directions</a>
+
+<!-- =============== 1. NAME + IDEA =============== -->
+<header class="hero" id="hero">
+  <img class="bg" src="img/hero-night.webp" alt="A painted bedroom at night: a crescent moon in the window, linen sheets, and one small bedside lamp glowing warm.">
+  <img class="bg morning" src="img/hero-morning.webp" alt="The same bedroom in the early morning, pale and airy, with the lamp still on.">
+  <div class="hero-in">
+    <div class="mark"><span class="logo-slot" data-size="34"></span> Pillowtab</div>
+    <h1>Lamp<i>light</i></h1>
+    <p>Pillowtab becomes a bedroom, not a control panel: your tabs are tucked into a deep midnight-blue room under linen sheets, with the moon keeping time in the window.</p>
+    <p>When a tab is due, a small bedside lamp switches on. That warm glow is the only accent in the whole system, so it always means one thing: something is waking, or waiting for you to act.</p>
+    <button class="switch" id="heroSwitch" type="button"><span class="bulb"></span><span>Show the morning theme</span></button>
+  </div>
+</header>
+
+<!-- =============== 2. FOUNDATIONS =============== -->
+<section id="foundations">
+  <h2 class="sec">Foundations</h2>
+  <p class="lede">Three materials do all the work: midnight ink for the room, linen for anything you read or touch, and lamplight, used as sparingly as a real night-light.</p>
+
+  <div class="core">
+    <div style="background:#151D38;color:#F2ECE0"><b>Midnight ink</b>#151D38 · the room</div>
+    <div style="background:#F4EEE3;color:#151D38;border:1px solid var(--ln)"><b>Linen</b>#F4EEE3 · content</div>
+    <div style="background:radial-gradient(circle at 30% 30%,#FFE0A8,#F4BC66 60%);color:#151D38"><b>Lamplight</b>#F4BC66 · wake &amp; act</div>
+  </div>
+
+  <div class="themecols">
+    <div><h3>Night <span class="small">(dark, the default)</span></h3><div class="pal" id="palDark"></div></div>
+    <div><h3>Morning <span class="small">(light, the same room at 7 am)</span></h3><div class="pal" id="palLight"></div></div>
+  </div>
+  <p class="cap">Lamplight is never text on linen in the morning theme; there it becomes <b>lamp-ink #8F530E</b> for links and counts, and stays a fill for the one primary action. Contrast: linen on ink 14.1:1, ink on lamp 9.6:1, lamp-ink on linen 6.2:1.</p>
+
+  <h3 class="sub" style="margin-top:44px">Typography</h3>
+  <p class="small" style="margin:0 0 14px">Newsreader (a bookish serif with a soft italic, for anything that would be read aloud at bedtime) and Figtree (a friendly, round-shouldered sans for the working UI). Both on Google Fonts.</p>
+  <div class="type">
+    <div class="ln"><span>Display · Newsreader 400, 64/1</span><div style="font-family:var(--serif);font-size:clamp(40px,6vw,64px);line-height:1">Good <i>morning.</i></div></div>
+    <div class="ln"><span>Page title · Newsreader 400, 40</span><div style="font-family:var(--serif);font-size:38px;line-height:1.1">Nap room</div></div>
+    <div class="ln"><span>Group · Newsreader italic, 26</span><div style="font-family:var(--serif);font-style:italic;font-size:26px">Tomorrow</div></div>
+    <div class="ln"><span>Body strong · Figtree 600, 15</span><div style="font-weight:600;font-size:15px">How long should a nap be? – Wikipedia</div></div>
+    <div class="ln"><span>Body · Figtree 400, 15</span><div style="font-size:15px">Tabs wake at their time, or as soon as your browser is open again.</div></div>
+    <div class="ln"><span>Meta · Figtree 400, 12.5, tabular</span><div style="font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums">Tucked in Sat 12 Dec, 9:56 pm · wakes Tue 15 Dec, 9 am</div></div>
+  </div>
+
+  <h3 class="sub" style="margin-top:44px">Shape, space and depth</h3>
+  <p class="small" style="margin:0 0 14px">Corners are pillow-soft, dividers are stitched (a dashed seam, never a hairline), and depth comes from light, not borders.</p>
+  <div class="tokens">
+    <div class="tok"><h4>Radius</h4>
+      <div class="radii"><div style="border-radius:6px">6 chip</div><div style="border-radius:12px">12 tile</div><div style="border-radius:18px">18 card</div><div style="border-radius:28px">28 sheet</div></div>
+      <p class="small" style="margin:12px 0 0">Plus the seam: <code>1.5px dashed</code> for every divider.</p></div>
+    <div class="tok"><h4>Spacing (4 pt)</h4><div class="space">
+      <div><i style="width:4px"></i>4 · s1</div><div><i style="width:8px"></i>8 · s2</div><div><i style="width:12px"></i>12 · s3</div><div><i style="width:16px"></i>16 · s4</div><div><i style="width:24px"></i>24 · s6</div><div><i style="width:36px"></i>36 · s9</div><div><i style="width:56px"></i>56 · s14</div></div></div>
+    <div class="tok"><h4>Elevation</h4><div class="elev">
+      <div style="border:1px solid var(--ln)"><b>Rest</b> · flat, 1px linen edge</div>
+      <div style="box-shadow:0 14px 30px -14px rgba(8,12,30,.55)"><b>Lifted</b> · 0 14 30 −14 ink/55%</div>
+      <div style="box-shadow:0 0 0 1.5px var(--lamp),0 8px 26px -8px rgba(244,188,102,.7)"><b>Lamp-lit</b> · focus and wake only</div></div></div>
+  </div>
+
+  <h3 class="sub" style="margin-top:44px">Iconography</h3>
+  <p class="small" style="margin:0 0 14px">Drawn on a 24 px grid with a 1.6 px round stroke, like a fine pen on linen. Each icon holds one small lit element (a sun, a moon, a steam curl) in lamplight. Next month is one turn of the moon.</p>
+  <div class="iconsets">
+    <div class="iconset mt weave" data-mt="dark" style="background-color:var(--m-field)"><div class="icons" id="iconsDark"></div></div>
+    <div class="iconset mt" data-mt="light" style="background:var(--m-field)"><div class="icons" id="iconsLight"></div></div>
+  </div>
+
+  <h3 class="sub" style="margin-top:44px">Logo and app icon</h3>
+  <p class="small" style="margin:0 0 14px">The moon, tucked in. A lamp-coloured crescent sinks under a fold of linen on a midnight tile. The 16 px version is redrawn, not shrunk: no star, no fold line, a fatter moon and a flat blanket edge, so it holds on a light or dark toolbar.</p>
+  <div class="logo-grid">
+    <div>
+      <div class="logo-sizes" style="background:var(--card);border:1px solid var(--ln)">
+        <figure><span class="logo-slot" data-size="128"></span><figcaption>128</figcaption></figure>
+        <figure><span class="logo-slot" data-size="48"></span><figcaption>48</figcaption></figure>
+        <figure><span class="logo-slot" data-size="32"></span><figcaption>32</figcaption></figure>
+        <figure><span class="logo16"></span><figcaption>16</figcaption></figure>
+      </div>
+      <div class="toolbar tb-light"><span>⟵ ⟶</span><span class="url"></span><span class="tb-icon"><span class="logo16"></span><span class="badge">2</span></span><span>⋮</span></div>
+      <div class="toolbar tb-dark"><span>⟵ ⟶</span><span class="url"></span><span class="tb-icon"><span class="logo16"></span><span class="badge">2</span></span><span>⋮</span></div>
+      <div class="zoom16" id="px16">
+        <div style="background:#F1F3F4;color:#5F6368"><canvas data-bg="#F1F3F4" width="64" height="64"></canvas>Real 16 px pixels, ×4<br>light toolbar</div>
+        <div style="background:#35363A;color:#BDC1C6"><canvas data-bg="#35363A" width="64" height="64"></canvas>Real 16 px pixels, ×4<br>dark toolbar</div>
+        <div style="background:#35363A;color:#BDC1C6"><span style="position:relative;display:inline-block;width:64px;height:64px"><span class="logo16" data-z="4" style="position:absolute;inset:0"></span><span style="position:absolute;right:-14px;bottom:-10px;background:#F4BC66;color:#151D38;font:700 26px/1 var(--sans);border-radius:12px;padding:5px 9px;box-shadow:0 0 0 3px #35363A">2</span></span><span style="margin-left:10px">Badge: lamp on ink</span></div>
+      </div>
+      <div class="wordmark" style="margin-top:24px"><span class="logo-slot" data-size="48"></span>Pillowtab</div>
+      <p class="cap">Wordmark set in Newsreader 400 with tightened spacing. The badge is lamplight with ink numerals (<code>setBadgeBackgroundColor('#F4BC66')</code>, <code>setBadgeTextColor('#151D38')</code>): the count of tabs waking today, lit like a little lamp.</p>
+    </div>
+    <div>
+      <div class="concepts"><img src="img/logo-concepts.webp" alt="Four Nano Banana logo concepts: moon on a pillow, moon under a blanket, a glowing lamp, a pillow with a moon cut-out."></div>
+      <p class="cap">Nano Banana concepts. The top-right one (moon under the blanket) won: two big shapes, one warm, one pale, that still read as a sleeping moon at 16 px. The lamp became the motion and the badge instead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 3. MOCKUPS =============== -->
+<section id="mockups">
+  <h2 class="sec">The <em>rooms</em></h2>
+  <p class="lede">Every surface in both themes, with real data from a Monday, 14 December at 10:56 am. Night first, because that is where tabs go to sleep.</p>
+
+  <div class="mock-head"><h3>Popup</h3><span class="small">Night and morning side by side · tile 5 is focused (keys 1–9, 0)</span></div>
+  <div class="scroll"><div class="row" style="flex-wrap:nowrap">
+    <div class="mt" data-mt="dark" id="popDark"></div>
+    <div class="mt" data-mt="light" id="popLight"></div>
+  </div></div>
+
+  <div class="mock-head" style="margin-top:34px"><h3>Popup, snoozing</h3><span class="small">The lamp dims as the blanket comes up (loops here; once in the product)</span></div>
+  <div class="scroll"><div class="row" style="flex-wrap:nowrap">
+    <div class="mt" data-mt="dark" id="popSzDark"></div>
+    <div class="mt" data-mt="light" id="popSzLight"></div>
+  </div></div>
+
+  <div class="mock-head" style="margin-top:44px"><h3>Nap room</h3><div class="tgl" data-target="nrMock"></div></div>
+  <div class="scroll"><div class="mt" data-mt="dark" id="nrMock"></div></div>
+  <p class="cap">One window is open to show its tabs along a stitched seam. Hovering an entry lights its <b>wake now</b> lamp; the moon-phase beside each group heading fills as wake time gets closer.</p>
+
+  <div class="mock-head" style="margin-top:44px"><h3>Nap room, empty</h3><div class="tgl" data-target="emptyMock"></div></div>
+  <div class="scroll"><div class="mt" data-mt="dark" id="emptyMock"></div></div>
+
+  <div class="mock-head" style="margin-top:44px"><h3>Settings</h3><div class="tgl" data-target="stMock"></div></div>
+  <div class="scroll"><div class="mt" data-mt="dark" id="stMock"></div></div>
+
+  <div class="mock-head" style="margin-top:44px"><h3>Rise and shine</h3><div class="tgl" data-target="rsMock"></div></div>
+  <div class="scroll"><div class="mt" data-mt="dark" id="rsMock"></div></div>
+
+  <div class="mock-head" style="margin-top:44px"><h3>Wake-up notification</h3><span class="small">The OS draws the frame; Pillowtab brings the icon and the words</span></div>
+  <div class="scroll"><div class="row" style="flex-wrap:nowrap" id="ntMock"></div></div>
+</section>
+
+<!-- =============== 4. STORE =============== -->
+<section id="store">
+  <h2 class="sec">In the <em>store</em></h2>
+  <p class="lede">Two 1280 × 800 screenshots and the 440 × 280 promo tile, built from the room paintings so the listing feels like a picture book among dashboards.</p>
+  <div class="storegrid">
+    <div class="shot-wrap"><div class="shot" id="shot1"></div></div>
+    <div class="shot-wrap"><div class="shot" id="shot2"></div></div>
+    <div class="promos">
+      <div><div class="shot-wrap promo"><div class="shot" id="promo1"></div></div><p class="cap">Promo tile, night</p></div>
+      <div><div class="shot-wrap promo"><div class="shot" id="promo2"></div></div><p class="cap">Alternate, morning</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 5. MOTION =============== -->
+<section id="motion">
+  <h2 class="sec">Tuck in, <em>lamp on</em></h2>
+  <p class="lede">Two moments carry the brand. Snoozing is a blanket drawn up as the room dims. Waking is a lamp clicking on, its glow blooming before the tab sits up.</p>
+  <div class="stages">
+    <div>
+      <div class="stage snooze" id="stSnooze"></div>
+      <p class="cap"><b>Snooze</b> · 1.6 s. Tab sinks 34 px, blanket rises on <code>cubic-bezier(.2,.8,.2,1)</code>, the room dims, the moon rises and stars begin to twinkle. The popup closes when the blanket lands.</p>
+    </div>
+    <div>
+      <div class="stage wake" id="stWake"></div>
+      <p class="cap"><b>Wake</b> · 2 s. A hard cut on the lamp shade (a real switch has no ease), then a 1.2 s glow bloom, the blanket slides off and the tab sits up with a small overshoot.</p>
+    </div>
+  </div>
+  <div class="mini">
+    <div><b>Small transitions</b>Hover and focus fade in a lamp ring over 250 ms. Groups fold like a sheet: height and opacity, 300 ms.</div>
+    <div><b>Repeat toggle</b>The knob is a crescent at rest and turns into a full lamp-lit circle when on.</div>
+    <div><b>Reduced motion</b>No movement: the blanket, moon and glow cross-fade in 500 ms. The meaning (dim to sleep, light to wake) survives.</div>
+  </div>
+</section>
+
+<!-- =============== 6. SOUND =============== -->
+<section id="sound">
+  <h2 class="sec">Sound</h2>
+  <p class="lede">The chime is a lamp being switched on in a quiet room: a tiny click, then a soft music-box fifth over a warm hum. Nothing that would startle someone in a meeting.</p>
+  <div class="sounds">
+    <div class="snd"><button class="play" id="playWake" type="button" aria-label="Play the wake chime"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <div><h4>Wake chime</h4><p>Switch click, then D–A–F♯ in a music-box timbre over a low warm pad. 2.2 s, synthesized live.</p></div></div>
+    <div class="snd"><button class="play" id="playSnooze" type="button" aria-label="Play the snooze sound"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <div><h4>Tuck-in</h4><p>A soft linen swish (filtered noise falling in pitch) and one low note settling. Optional, off by default.</p></div></div>
+  </div>
+</section>
+
+<!-- =============== 7. VOICE =============== -->
+<section id="voice">
+  <h2 class="sec">Voice</h2>
+  <p class="lede">A kind, sleepy grown-up. Bedtime words for the moments (tuck in, wake, quiet), plain words for the controls, and no exclamation marks or emoticons.</p>
+  <div class="scroll"><table class="voice" style="min-width:620px">
+    <thead><tr><th>Where</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Popup headings</td><td>SNOOZE WHAT? · WHEN?</td><td>This tab / Window / Selected · <i>Wake it…</i></td></tr>
+      <tr><td>Footer link</td><td>See Sleeping Tabs · TABS WAKING UP TODAY - 2</td><td>Nap room · 2 waking today</td></tr>
+      <tr><td>Snoozing</td><td>Snoozing tab</td><td>Tucking in… Sleeps till Tue 15 Dec, 9 am</td></tr>
+      <tr><td>Entry meta</td><td>STARTED NAPPING AT 9:56 PM ON SAT 12 DEC 2026</td><td>Tucked in Sat 12 Dec, 9:56 pm</td></tr>
+      <tr><td>Notification</td><td>A tab woke up! · Nap – Wikipedia -- snoozed 2 days ago</td><td>Your tab is awake · Nap – Wikipedia slept for 2 days</td></tr>
+      <tr><td>Right-click snooze</td><td>A new tab is now napping :)</td><td>Tucked in. Wakes tomorrow at 9 am.</td></tr>
+      <tr><td>Error</td><td>Can't snooze that :( The link you are trying to snooze is invalid.</td><td>That one can't nap. Browser pages like Settings have to stay up.</td></tr>
+      <tr><td>No results</td><td>No tabs found :(</td><td>Nothing in the nap room matches "recipe".</td></tr>
+      <tr><td>Empty nap room</td><td>(first-run instructions)</td><td>The room is quiet. Tabs you put to bed rest here until it's their time.</td></tr>
+      <tr><td>Rise and shine</td><td>This window was snoozed at 9:56 PM on Sat 12 Dec</td><td>Good morning. This window slept for 2 days.</td></tr>
+      <tr><td>Group action</td><td>wake up all</td><td>Wake both · Wake all 4</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- =============== 8. WHY =============== -->
+<section id="why">
+  <h2 class="sec">Why <em>Lamplight</em></h2>
+  <div class="why">
+    <div><h3>Why it fits</h3><p>Snoozing is literally putting something to bed. A bedroom (sheets, moon, lamp) makes that metaphor quiet and physical instead of cute, and gives Pillowtab a story no productivity tool tells. One accent with one meaning (light = awake / act now) makes the UI easy to read at a glance.</p></div>
+    <div><h3>What it risks</h3><ul>
+      <li>Dark-first can feel heavy in a bright office; the morning theme must be equally loved, not an afterthought.</li>
+      <li>Lamplight sits near the generic "navy + amber" dashboard. It's kept honest by the painted room, linen, serif and stitched seams; lose those and it goes corporate.</li>
+      <li>The paintings set a high bar for any future illustration.</li></ul></div>
+    <div><h3>How hard to build</h3><p>Moderate. Everything is plain CSS: custom properties for the two themes, two Google Fonts (or bundled woff2), inline SVG icons, keyframes for blanket and lamp. The room art is three webp files (~250 KB). The chime is regenerated with <code>tools/make_sound.py</code>. Biggest jobs: the popup grid rewrite and replacing the icon set; about one to two weeks.</p></div>
+  </div>
+</section>
+
+<footer><hr class="stitch"><p>Lamplight · a design direction for Pillowtab · paintings made with Nano Banana, everything else is HTML, CSS and SVG.</p></footer>
+</div>
+
+<script>
+(function(){
+/* ---------------- palettes ---------------- */
+const dark=[["field","#131A33","Room"],["field-2","#18203F","Recessed"],["surface","#1E2748","Moonlit linen"],["surface-2","#262F55","Pressed"],["line","#2C3762","Seam"],["text","#F2ECE0","Linen text"],["muted","#9AA4CB","Dusk"],["lamp","#F4BC66","Lamplight"],["lamp-text","#F6C77E","Lamp text"],["sky","#8192DE","Moonlight haze"]];
+const light=[["field","#E8EDF5","Morning air"],["field-2","#DDE4EF","Recessed"],["surface","#FBF8F2","Linen"],["surface-2","#F1EBDF","Pressed"],["line","#D6DDE9","Seam"],["text","#18203C","Ink"],["muted","#5C6688","Slate"],["lamp","#F2B45E","Lamplight"],["lamp-text","#8F530E","Lamp ink"],["sky","#FFFFFF","Daylight"]];
+function pal(id,arr){document.getElementById(id).innerHTML=arr.map(([t,h,n])=>`<div class="sw"><div class="chip" style="background:${h}${h==="#FFFFFF"||h==="#FBF8F2"?";box-shadow:inset 0 -1px 0 var(--ln)":""}"></div><div class="t"><b>${n}</b><code>--${t}</code><br>${h}</div></div>`).join("")}
+pal("palDark",dark);pal("palLight",light);
+
+/* ---------------- icons ---------------- */
+function cres(cx,cy,r,o){o=o||.55;const r2=r*.9,dx=o*r*.92,dy=-o*r*.42,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,a=(r*r-r2*r2+d*d)/(2*d),h=Math.sqrt(r*r-a*a),bx=cx+a*ux,by=cy+a*uy,f=n=>+n.toFixed(2);
+ const p1=[f(bx-h*uy),f(by+h*ux)],p2=[f(bx+h*uy),f(by-h*ux)];return `M${p1}A${r} ${r} 0 1 1 ${p2}A${f(r2)} ${f(r2)} 0 0 0 ${p1}Z`}
+const I={
+ startup:`<path d="M7.6 7.2a6.6 6.6 0 1 0 8.8 0"/><path d="M12 7.5v4.5"/><circle class="g" cx="12" cy="4.6" r="1.7"/>`,
+ hour:`<circle cx="12" cy="13" r="7.4"/><path d="M12 9.2V13l2.7 1.7"/><path d="M9.6 3.2h4.8"/><circle class="g" cx="12" cy="13" r="1.2"/>`,
+ morning:`<path d="M3 17.5h18M7 21h10"/><path class="gf" d="M7.2 17.5a4.8 4.8 0 0 1 9.6 0z"/><path d="M12 6.2v2.2M5.4 9.6l1.5 1.4M18.6 9.6l-1.5 1.4"/>`,
+ evening:`<path d="M3 15.5h18M7 19.5h10"/><path class="gf" d="M8.4 15.5a3.6 3.6 0 0 1 7.2 0z"/><path class="g" d="M17.6 3.8l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/><circle class="g" cx="7" cy="6.6" r=".9"/>`,
+ tmorning:`<path d="M5.2 20.5V10a6.8 6.8 0 0 1 13.6 0v10.5"/><path d="M3.2 20.5h17.6"/><circle class="gf" cx="12" cy="13.6" r="3"/>`,
+ tevening:`<path d="M5.2 20.5V10a6.8 6.8 0 0 1 13.6 0v10.5"/><path d="M3.2 20.5h17.6"/><path class="gf" d="${cres(12,13.6,3.5,.65)}"/>`,
+ saturday:`<path d="M5 10.5h11v3.2a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11.6h1.3a2.2 2.2 0 0 1 0 4.4h-1.7"/><path d="M4 21.2h13"/><path class="gs" d="M8.8 3.6c-1 1.1.9 2.1 0 3.6M12.4 3.6c-1 1.1.9 2.1 0 3.6"/>`,
+ monday:`<rect x="3.5" y="8" width="17" height="11.8" rx="2.6"/><path d="M9 8V6.6A1.6 1.6 0 0 1 10.6 5h2.8A1.6 1.6 0 0 1 15 6.6V8M3.5 13.2h17"/><rect class="gf" x="10.4" y="11.6" width="3.2" height="3.2" rx=".9"/>`,
+ week:`<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><rect class="gf" x="6.6" y="13.2" width="10.8" height="3.4" rx="1.7"/>`,
+ month:`<circle cx="4.6" cy="12" r="2.9"/><circle cx="12" cy="12" r="2.9"/><circle cx="19.4" cy="12" r="2.9"/><path class="g" d="${cres(4.6,12,2.9,1.1)}" transform="rotate(180 4.6 12)"/><path class="g" d="M12 9.1a2.9 2.9 0 0 1 0 5.8z"/><circle class="g" cx="19.4" cy="12" r="2.9"/>`,
+ custom:`<path d="M10.5 20.2H6a2.5 2.5 0 0 1-2.5-2.5V7.5A2.5 2.5 0 0 1 6 5h11a2.5 2.5 0 0 1 2.5 2.5v2.3"/><path d="M3.5 10h8.5M8 3v4M15 3v4"/><circle cx="17" cy="17" r="4.4"/><path class="gs" d="M17 14.8V17l1.5 1"/>`,
+ repeat:`<path d="M18.8 8.4A7.8 7.8 0 0 0 5.4 7.6"/><path d="M5 3.8v4.1h4.1"/><path d="M5.2 15.6A7.8 7.8 0 0 0 18.6 16.4"/><path d="M19 20.2v-4.1h-4.1"/><path class="g" d="${cres(12,12,3,.65)}"/>`,
+ window:`<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9.2h18"/><path d="M6.5 13.2h7M6.5 16h4.5"/><circle class="g" cx="6.2" cy="6.9" r="1"/><circle cx="9.2" cy="6.9" r=".5"/>`,
+ selection:`<path d="M7.5 7.8V6.6A2.6 2.6 0 0 1 10.1 4h7.3A2.6 2.6 0 0 1 20 6.6v7a2.6 2.6 0 0 1-2.6 2.6h-1"/><rect x="4" y="8" width="12.5" height="12" rx="2.6"/><path class="gs" d="M7.2 14.2l2 2 3.6-4"/>`,
+ tab:`<path d="M3 19.5h18M5.5 19.5V9.5A2.5 2.5 0 0 1 8 7h8a2.5 2.5 0 0 1 2.5 2.5v10"/>`,
+ search:`<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>`,
+ gear:`<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>`,
+ keys:`<rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/>`,
+ lamp:`<path d="M8 4h8l2.5 7h-13z"/><path d="M12 11v7M8.5 20.5h7"/><path d="M15 11v2.5"/>`,
+ lampOn:`<path class="gf" d="M8 4h8l2.5 7h-13z"/><path d="M12 11v7M8.5 20.5h7"/>`,
+ dots:`<circle cx="12" cy="6" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="12" cy="18" r=".9"/>`,
+ x:`<path d="M7 7l10 10M17 7L7 17"/>`,
+ chev:`<path d="M7 10l5 5 5-5"/>`,
+ phaseFull:`<circle class="g" cx="12" cy="12" r="7"/>`,
+ phaseGib:`<circle cx="12" cy="12" r="7"/><path class="g" d="M12 5a7 7 0 0 1 0 14a4 7 0 0 1 0-14z"/>`,
+ phaseHalf:`<circle cx="12" cy="12" r="7"/><path class="g" d="M12 5a7 7 0 0 1 0 14z"/>`,
+ phaseCres:`<circle cx="12" cy="12" r="7"/><path class="g" d="M12 5a7 7 0 0 1 0 14a4 7 0 0 0 0-14z"/>`,
+ phaseRep:`<path d="M18.8 8.4A7.8 7.8 0 0 0 5.4 7.6"/><path d="M5 3.8v4.1h4.1"/><path d="M5.2 15.6A7.8 7.8 0 0 0 18.6 16.4"/><path d="M19 20.2v-4.1h-4.1"/>`,
+ phaseStart:`<path d="M7.6 7.2a6.6 6.6 0 1 0 8.8 0"/><path d="M12 4v7"/>`,
+ history:`<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/>`,
+ download:`<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>`,
+ upload:`<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/>`,
+ bell:`<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>`
+};
+const ic=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const names=[["startup","Next startup"],["hour","In an hour"],["morning","This morning"],["evening","This evening"],["tmorning","Tomorrow morning"],["tevening","Tomorrow evening"],["saturday","Saturday"],["monday","Next Monday"],["week","Next week"],["month","Next month"],["custom","Choose a time"],["repeat","Repeat"],["window","Window"],["selection","Selected tabs"]];
+["iconsDark","iconsLight"].forEach(id=>{document.getElementById(id).innerHTML=names.map(([n,l])=>`<div class="icn">${ic(n)}${l}</div>`).join("")});
+
+/* ---------------- logo ---------------- */
+let lgN=0;
+function logo(size){const id="lg"+(lgN++);
+ return `<svg width="${size}" height="${size}" viewBox="0 0 128 128" role="img" aria-label="Pillowtab"><defs>
+ <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28335F"/><stop offset="1" stop-color="#121A35"/></linearGradient>
+ <radialGradient id="${id}b" cx=".46" cy=".4" r=".42"><stop offset="0" stop-color="#F4BC66" stop-opacity=".38"/><stop offset="1" stop-color="#F4BC66" stop-opacity="0"/></radialGradient></defs>
+ <rect width="128" height="128" rx="30" fill="url(#${id}a)"/><rect width="128" height="128" rx="30" fill="url(#${id}b)"/>
+ <path d="${cres(60,54,32,.62)}" fill="#F4BC66"/>
+ <path d="M95.5 24.5l1.6 3.9 3.9 1.6-3.9 1.6-1.6 3.9-1.6-3.9-3.9-1.6 3.9-1.6z" fill="#F9E0B0"/>
+ <path d="M0 82C22 70 48 90 74 82S112 68 128 76V98A30 30 0 0 1 98 128H30A30 30 0 0 1 0 98Z" fill="#F4EEE3"/>
+ <path d="M16 101C42 92 72 108 112 95" fill="none" stroke="#CFC5B2" stroke-width="3.5" stroke-linecap="round"/></svg>`}
+function logo16(z){const s=16*(z||1);
+ return `<svg width="${s}" height="${s}" viewBox="0 0 16 16" role="img" aria-label="Pillowtab" shape-rendering="geometricPrecision">
+ <rect width="16" height="16" rx="3.6" fill="#1B2448"/>
+ <rect x=".5" y=".5" width="15" height="15" rx="3.1" fill="none" stroke="#3B4A82" stroke-width="1"/>
+ <path d="${cres(7.4,7.1,5.4,.82)}" fill="#F4BC66"/>
+ <path d="M0 10.2C3 8.9 6 11 9.4 10S14.4 8.7 16 9.6V12.4A3.6 3.6 0 0 1 12.4 16H3.6A3.6 3.6 0 0 1 0 12.4Z" fill="#F4EEE3"/></svg>`}
+document.querySelectorAll(".logo-slot").forEach(e=>e.innerHTML=logo(+e.dataset.size));
+document.querySelectorAll(".logo16").forEach(e=>e.innerHTML=logo16(+e.dataset.z||1));
+
+/* real-pixel 16px preview */
+(function(){const svg=logo16().replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');const im=new Image();
+ im.onload=()=>document.querySelectorAll("#px16 canvas").forEach(cv=>{const c=document.createElement("canvas");c.width=c.height=16;const x=c.getContext("2d");x.fillStyle=cv.dataset.bg;x.fillRect(0,0,16,16);x.drawImage(im,0,0,16,16);const y=cv.getContext("2d");y.imageSmoothingEnabled=false;y.drawImage(c,0,0,64,64)});
+ im.onerror=()=>document.querySelectorAll("#px16 canvas").forEach(cv=>{const sp=document.createElement("span");sp.innerHTML=logo16(4);cv.replaceWith(sp)});
+ im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})();
+/* ---------------- favicons ---------------- */
+const F={wiki:["W","#fff","#111","Georgia,serif"],keep:["K","#F6BF26","#3a2b00"],gh:["◐","#24292F","#fff"],food:["GF","#1E1E1E","#fff"],notion:["N","#fff","#111"],osm:["O","#7EBC6F","#fff"],voy:["V","#2E6BB3","#fff"],carris:["C","#F5C400","#222"],belem:["B","#7A4A2A","#fff"],book:["b","#5B3A8E","#fff"],yt:["▶","#E33","#fff"],mdn:["M","#000","#fff"]};
+const fav=k=>{const [t,bg,c,ff]=F[k];return `<span class="fav" style="background:${bg};color:${c};${ff?"font-family:"+ff+";":""}${bg==="#fff"?"box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);":""}">${t}</span>`};
+
+/* ---------------- popup ---------------- */
+const OPTS=[["1","startup","Next startup","When Chrome opens"],["2","hour","In an hour","Today, 11:56 am"],["3","morning","This morning","Today, 9 am",1],["4","evening","This evening","Today, 6 pm"],["5","tmorning","Tomorrow morning","Tue 15 Dec, 9 am",0,0,1],["6","tevening","Tomorrow evening","Tue 15 Dec, 6 pm"],["7","saturday","Saturday","Sat 19 Dec, ",0,"9 am"],["8","monday","Next Monday","Mon 21 Dec, ",0,"9 am"],["9","week","Next week","Mon 21 Dec, ",0,"9 am"],["0","month","Next month","Thu 14 Jan, ",0,"9 am"]];
+function popup(snoozing){
+ const opts=OPTS.map(([k,i,l,m,dis,mod,foc])=>`<div class="opt${dis?" dis":""}${foc&&!snoozing?" focus":""}">${ic(i)}<div><div class="l">${l}</div><div class="m">${m}${mod?`<u title="Morning">${mod}</u>`:""}</div></div><span class="k">${k}</span></div>`).join("");
+ return `<div class="pop${snoozing?" snoozing":""} weave"><div class="in">
+  <div class="seg"><span class="on">${ic("tab")}This tab</span><span>${ic("window")}Window</span><span class="off">${ic("selection")}Selected</span></div>
+  <div class="pv">${fav("wiki")}<div><div class="t">How long should a nap be? – Wikipedia</div><div class="u">en.wikipedia.org</div></div></div>
+  <div class="when"><h4>Wake it…</h4><span>press 1–9, 0</span></div>
+  <div class="grid">${opts}
+   <div class="opt">${ic("custom")}<div><div class="l">Choose a time</div><div class="m">Any day, any minute</div></div><span class="k">C</span></div>
+   <div class="rep"><div><div class="l">Repeat</div><div class="m">Every time, not once</div></div><span class="sw-t"></span></div>
+  </div></div>
+  <div class="pf">${logo(24)}<div><div class="nrl">Nap room</div><div class="wt"><i></i>2 waking today</div></div><span class="sp"></span><span class="ib" title="Keyboard shortcuts">${ic("keys")}</span><span class="ib" title="Settings">${ic("gear")}</span></div>
+  ${snoozing?`<div class="sz"><div class="bed">
+    <div class="tabc">${fav("wiki")}How long should a nap be?</div>
+    <svg class="moon" viewBox="0 0 24 24"><path d="${cres(12,12,9,.6)}" fill="#F4BC66"/></svg>
+    <svg class="blank" viewBox="0 0 280 96" preserveAspectRatio="none"><defs><linearGradient id="bk${++lgN}" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#F4EEE3"/><stop offset="1" stop-color="#F4EEE3" stop-opacity="0"/></linearGradient></defs><path d="M8 34C46 14 94 42 140 28S232 10 272 28Q280 32 279 42V96H1V44Q1 37 8 34Z" fill="url(#bk${lgN})"/><path d="M6 50C50 34 96 58 140 46S234 30 274 46" stroke="#1E2748" stroke-opacity=".22" stroke-width="7" fill="none"/><path d="M18 66C62 54 110 74 262 60" stroke="#B9AE98" stroke-width="1.6" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/></svg>
+   </div><h5>Tucking in…</h5><p>Sleeps till Tue 15 Dec, 9 am</p><div class="dim"><i></i></div></div>`:""}
+ </div>`}
+popDark.innerHTML=popup();popLight.innerHTML=popup();popSzDark.innerHTML=popup(1);popSzLight.innerHTML=popup(1);
+
+/* ---------------- nap room ---------------- */
+function entry(fk,t,m,wk,wd,o={}){return `<div class="en${o.hov?" hov":""}">${o.win?`<svg class="ic chev" viewBox="0 0 24 24">${I.chev}</svg>`:fav(fk)}<div style="min-width:0"><div class="tt">${t}${o.badge?`<span class="rbadge">${o.badge}</span>`:""}</div><div class="mm">${m}</div></div><div class="wk"><b>${wk}</b><span>${wd}</span></div><div class="ac">${o.hov?`<span class="tip">Wake now</span>`:""}<i class="wake" title="Wake now">${ic(o.hov?"lampOn":"lamp")}</i><i title="More">${ic("dots")}</i><i title="Remove">${ic("x")}</i></div></div>`}
+function grp(ph,name,n,wa,body){return `<div class="grp"><div class="gh">${ic(ph)}<h2>${name}</h2><span class="n">${n}</span>${wa?`<span class="wa">${ic("lamp")}${wa}</span>`:""}</div>${body}</div>`}
+function napRoom(){return `<div class="nr weave"><div class="chrome"><i></i><i></i><i></i><span>${logo16()}Nap room</span></div><div class="body">
+ <svg class="moonart" viewBox="0 0 150 110" aria-hidden="true"><path d="${cres(108,44,30,.6)}" fill="var(--m-lamp)" opacity=".9"/><g fill="var(--m-lamp)" opacity=".7"><circle cx="40" cy="26" r="1.6"/><circle cx="62" cy="70" r="1.2"/><circle cx="20" cy="60" r="1"/></g><path d="M50 12l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="var(--m-lamp)" opacity=".8"/></svg>
+ <div class="ttl">${logo(52)}<div><h1>Nap room</h1><p class="stat">8 asleep · <b>2 waking today</b></p></div></div>
+ <div class="srch">${ic("search")}<span>Search titles, sites, or words like “tomorrow”</span><kbd>/</kbd></div>
+ <div class="fl"><span class="on">${ic("lamp")}Sleeping</span><span>${ic("repeat")}Repeating</span><span>${ic("window")}Windows</span><span>${ic("history")}History</span></div>
+ ${grp("phaseRep","Repeating","1","",entry("notion","Daily stand-up notes – Notion","Every weekday morning · tucked in Mon 7 Dec","9 am","tomorrow",{badge:"Weekdays"}))}
+ ${grp("phaseFull","Today","2","Wake both",entry("wiki","How long should a nap be? – Wikipedia","Tucked in Sat 12 Dec, 9:56 pm","1:30 pm","today",{hov:1})+entry("keep","Weekly grocery list – Google Keep","Tucked in Sat 12 Dec, 2:56 pm","6 pm","tonight"))}
+ ${grp("phaseGib","Tomorrow","2","Wake both",entry("gh","Fix the date picker on small screens · Pull request #212","Tucked in Sat 12 Dec, 7:56 am","9 am","Tue 15 Dec")+entry("food","Slow cooker chilli – BBC Good Food","Tucked in Sat 12 Dec, 12:56 am","6 pm","Tue 15 Dec"))}
+ ${grp("phaseHalf","This week","1","",entry("","4 tabs from openstreetmap.org, wikivoyage.org and 2 more","Window · tucked in Sun 13 Dec, 8:56 am","7 pm","Fri 18 Dec",{win:1})+`<div class="kids">
+   <div class="kid">${fav("voy")}Lisbon – Travel guide at Wikivoyage<span>wikivoyage.org</span></div>
+   <div class="kid">${fav("osm")}Alfama, Lisbon – OpenStreetMap<span>openstreetmap.org</span></div>
+   <div class="kid">${fav("carris")}Tram 28 timetable – Carris<span>carris.pt</span></div>
+   <div class="kid">${fav("belem")}Pastéis de Belém – Opening hours<span>pasteisdebelem.pt</span></div></div>`)}
+ ${grp("phaseCres","Later","2","",entry("book","The Overstory by Richard Powers – Bookshop.org","Tucked in Fri 11 Dec, 11:02 pm","9 am","Thu 14 Jan")+entry("mdn","View Transitions API – MDN Web Docs","Tucked in Thu 10 Dec, 4:40 pm","9 am","Mon 4 Jan"))}
+ <p class="note">${ic("phaseCres")}Tabs wake at their time, or as soon as your browser is open again.</p>
+ </div></div>`}
+nrMock.innerHTML=napRoom();
+emptyMock.innerHTML=`<div class="empty weave"><img src="img/empty-moon.webp" alt=""><h2>The room is quiet.</h2><p>Tabs you put to bed rest here until it's their time. Click the moon in your toolbar whenever a tab can wait.</p><div class="pin">${logo16()}Tip: pin Pillowtab to your toolbar so the moon is always in reach.</div></div>`;
+
+/* ---------------- settings ---------------- */
+stMock.innerHTML=`<div class="st weave"><nav><div class="brand">${logo(30)}Pillowtab</div>
+ <a class="on">Your day</a><a>Look</a><a>Wake-ups</a><a>Right-click menu</a><a>Keyboard</a><a>History</a><a>Your data</a><a>About</a>
+ <div style="margin-top:30px;padding:14px;border-radius:14px;border:1px dashed var(--m-ln);font-size:12.5px;color:var(--m-mu)">${ic("lamp")}<br>Changes are saved as you make them.</div></nav>
+ <main><h1>Settings</h1>
+ <div class="card"><h3>Your day</h3><p class="d">When “morning” and “evening” mean for you. Tabs already asleep keep their time.</p>
+  <div class="arc"><svg viewBox="0 0 700 130" preserveAspectRatio="none" aria-hidden="true"><path d="M20 124C150 -14 550 -14 680 124" fill="none" stroke="var(--m-ln)" stroke-width="2" stroke-dasharray="6 6"/><path d="M20 126H680" stroke="var(--m-ln)" stroke-width="1.5"/></svg>
+   <div class="lbl" style="left:24%;top:30px">${ic("morning")}<b>9:00 am</b><span style="color:var(--m-mu)">Morning</span></div>
+   <div class="lbl" style="left:76%;top:30px">${ic("evening")}<b>6:00 pm</b><span style="color:var(--m-mu)">Evening · “this evening”</span></div></div>
+  <div class="sline"><div>Clock<div class="h">How times are shown everywhere</div></div><div class="pills"><span class="on">12-hour</span><span>24-hour</span></div></div>
+  <div class="sline"><div>Week starts on<div class="h">For the date picker and custom repeats</div></div><span class="sel">Monday</span></div></div>
+ <div class="twocol">
+  <div class="card"><h3>Look</h3><p class="d">Night is the room with the lights off; morning is the same room at 7 am.</p>
+   <div class="themes"><div class="th on"><div class="pr" style="background:#151D38;color:#F4EEE3"></div>Night</div><div class="th"><div class="pr" style="background:#E8EDF5;color:#18203C"></div>Morning</div><div class="th"><div class="pr" style="background:linear-gradient(90deg,#151D38 50%,#E8EDF5 50%);color:#9AA4CB"></div>Follow system</div></div>
+   <div class="sline" style="margin-top:10px"><div>Close the popup after<div class="h">Time for the blanket to come up</div></div><div class="pills"><span>0 s</span><span class="on">1 s</span><span>2 s</span></div></div></div>
+  <div class="card"><h3>Wake-ups</h3><p class="d">How Pillowtab lets you know a tab is up.</p>
+   <div class="sline"><div>Notifications</div><div class="pills"><span class="on">With chime</span><span>Quiet</span><span>Off</span></div></div>
+   <div class="sline"><div>Chime<div class="h">A lamp click and a soft fifth</div></div><span class="btn">${ic("bell")}Play</span></div>
+   <div class="sline"><div>Toolbar badge</div><span class="sel">Waking today</span></div></div>
+ </div>
+ <div class="card"><h3>Right-click menu</h3><p class="d">Choose which times appear when you right-click a page or link.</p>
+  <div class="chk"><span><i class="on"></i>Next startup</span><span><i class="on"></i>In an hour</span><span><i></i>This morning</span><span><i class="on"></i>This evening</span><span><i class="on"></i>Tomorrow morning</span><span><i></i>Tomorrow evening</span><span><i class="on"></i>Saturday · morning</span><span><i></i>Next Monday · morning</span></div></div>
+ <div class="twocol">
+  <div class="card"><h3>Keyboard</h3><p class="d">Set these in chrome://extensions/shortcuts.</p>
+   <div class="kbrow">Open Pillowtab<span><kbd>Alt</kbd><kbd>S</kbd></span></div><div class="kbrow">Snooze for an hour<span><kbd>Alt</kbd><kbd>H</kbd></span></div><div class="kbrow">Tomorrow morning<span style="color:var(--m-mu)">not set</span></div></div>
+  <div class="card"><h3>Your data</h3><p class="d">Everything stays in this browser. History is cleared after <b>1 month</b>.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn lamp">${ic("download")}Export</span><span class="btn">${ic("upload")}Import</span></div></div>
+ </div></main></div>`;
+
+/* ---------------- rise and shine ---------------- */
+rsMock.innerHTML=`<div class="rs"><img class="rn" src="img/rise.webp" alt=""><img class="rm" src="img/rise-morning.webp" alt=""><div class="veil"></div><div class="ct">
+ <div style="display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px">${logo(28)}Pillowtab</div>
+ <div class="hi">Good <i>morning.</i></div>
+ <p>This window went to bed on <b>Sun 13 Dec at 8:56 am</b> and slept for <b>5 days</b>, right on time. Its four tabs are open behind this page.</p>
+ <div class="tabs"><div class="h">${fav("voy")}Lisbon – Travel guide at Wikivoyage<span>switch to tab</span></div><div>${fav("osm")}Alfama, Lisbon – OpenStreetMap</div><div>${fav("carris")}Tram 28 timetable – Carris</div><div>${fav("belem")}Pastéis de Belém – Opening hours</div></div>
+ <div class="acts"><span class="btn lamp">Go to first tab</span><span class="btn">Nap room</span></div></div></div>`;
+
+/* ---------------- notification ---------------- */
+const chromeG=`<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#4285F4"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg>`;
+const nt=(cls,t,b,s)=>`<div class="nt ${cls}"><div class="src">${chromeG}Google Chrome · now</div><div class="bd">${logo(48)}<div><b>${t}</b><p>${b}</p><small>${s}</small></div></div></div>`;
+ntMock.innerHTML=nt("d","Your tab is awake","How long should a nap be? – Wikipedia slept for 2 days.","Pillowtab · click to see it")+nt("l","Your window is awake","4 tabs from your Lisbon trip slept for 5 days.","Pillowtab · click to see it")+nt("d","Tucked in","Weekly grocery list wakes tonight at 6 pm.","Pillowtab · right-click snooze");
+
+/* ---------------- per-mockup theme toggles ---------------- */
+document.querySelectorAll(".tgl").forEach(t=>{const tg=document.getElementById(t.dataset.target);
+ t.innerHTML=`<button type="button" data-v="dark" aria-pressed="true"><i style="background:#151D38;box-shadow:0 0 0 1px #9AA4CB"></i>Night</button><button type="button" data-v="light" aria-pressed="false"><i style="background:#F4EEE3;box-shadow:0 0 0 1px #9AA4CB"></i>Morning</button>`;
+ t.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tg.dataset.mt=b.dataset.v;t.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))})});
+
+/* ---------------- hero switch ---------------- */
+const hero=document.getElementById("hero"),hs=document.getElementById("heroSwitch");
+hs.addEventListener("click",()=>{const m=hero.classList.toggle("is-morning");hs.lastElementChild.textContent=m?"Back to night":"Show the morning theme"});
+
+/* ---------------- store ---------------- */
+shot1.innerHTML=`<img class="bg" src="img/store-night.webp" alt=""><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,17,36,0) 30%,rgba(12,17,36,.85) 78%),linear-gradient(90deg,rgba(12,17,36,.55),rgba(12,17,36,0) 50%)"></div>
+ <div class="s-copy" style="left:640px;top:396px;width:560px;color:#F2ECE0"><div style="display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:30px">${logo(52)}Pillowtab</div>
+ <h2 style="font-size:68px">Put tabs to bed. <i style="color:#F4BC66">Wake them</i> when it's time.</h2><p style="font-size:21px">Close what you're not ready for. It comes back on its own: this evening, next Monday, or whenever you say.</p></div>
+ <div class="mt" data-mt="dark" style="position:absolute;left:96px;top:66px;transform:scale(1.1);transform-origin:top left">${popup()}</div>`;
+shot2.innerHTML=`<img class="bg" src="img/hero-morning.webp" alt="" style="object-position:80% 50%"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(232,237,245,.95),rgba(232,237,245,.7) 40%,rgba(232,237,245,.1))"></div>
+ <div class="s-copy" style="left:86px;top:170px;width:400px;color:#17203D"><h2>Every sleeping tab, in one <i style="color:#B5701B">quiet</i> room.</h2><p>Find anything in a keystroke. See what wakes today, tomorrow and later.</p></div>
+ <div class="mt" data-mt="light" style="position:absolute;left:492px;top:72px;transform:scale(.72);transform-origin:top left;border-radius:18px;overflow:hidden;height:1000px;box-shadow:0 40px 80px -30px rgba(40,56,100,.45)">${napRoom()}</div>`;
+promo1.innerHTML=`<img class="bg" src="img/hero-night.webp" alt="" style="object-position:78% 50%"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,17,36,.92) 10%,rgba(12,17,36,.4) 60%,transparent)"></div>
+ <div style="position:absolute;left:30px;top:52px;color:#F2ECE0">${logo(64)}<div style="font-family:var(--serif);font-size:46px;line-height:1;margin-top:16px;letter-spacing:-.02em">Pillowtab</div><div style="font-size:17px;opacity:.85;margin-top:8px">Put tabs to bed till later.</div></div>`;
+promo2.innerHTML=`<img class="bg" src="img/hero-morning.webp" alt="" style="object-position:78% 50%"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(232,237,245,.95) 10%,rgba(232,237,245,.45) 60%,transparent)"></div>
+ <div style="position:absolute;left:30px;top:52px;color:#17203D">${logo(64)}<div style="font-family:var(--serif);font-size:46px;line-height:1;margin-top:16px;letter-spacing:-.02em">Pillowtab</div><div style="font-size:17px;opacity:.8;margin-top:8px">Tabs that wake when you do.</div></div>`;
+function fit(){document.querySelectorAll(".shot-wrap").forEach(w=>{const s=w.querySelector(".shot");s.style.transform=`scale(${w.clientWidth/s.offsetWidth})`})}
+addEventListener("resize",fit);fit();
+
+/* ---------------- motion stages ---------------- */
+const stars=[[40,40,0],[90,70,.4],[150,30,.9],[230,56,.2],[300,24,.6],[360,80,1.1],[420,40,.3],[480,66,.8]].map(([x,y,d])=>`<i class="star" style="left:${x}px;top:${y}px;--d:${d}s"></i>`).join("");
+const blanket=`<svg class="blank" viewBox="0 0 520 200" preserveAspectRatio="none"><path d="M0 46C90 8 180 64 270 40S430 4 520 30V200H0Z" fill="#F4EEE3"/><path d="M0 62C90 26 180 80 270 56S430 20 520 46" fill="none" stroke="#2C3762" stroke-width="10" opacity=".9"/><path d="M30 104C130 78 250 120 490 88" stroke="#CFC5B2" stroke-width="3" fill="none" stroke-dasharray="8 8" stroke-linecap="round"/></svg>`;
+const tabc=`<div class="tabc">${fav("wiki")}How long should a nap be?</div>`;
+stSnooze.innerHTML=`<div class="dark"></div>${stars}<svg class="moon" viewBox="0 0 24 24"><path d="${cres(12,12,10,.6)}" fill="#F4BC66"/></svg>${tabc}${blanket}<div class="capt">Tucked in.<small>Sleeps till Tue 15 Dec, 9 am</small></div><button class="replay" type="button">Replay</button>`;
+stWake.innerHTML=`<div class="warm"></div><div class="glow"></div><div class="table"></div><svg class="lamp" viewBox="0 0 70 110"><path class="shade" d="M14 10h42l12 40H2z"/><rect x="31" y="50" width="8" height="40" fill="#CFC5B2"/><path d="M14 104c0-10 42-10 42 0z" fill="#CFC5B2"/><path d="M50 50v14" stroke="#CFC5B2" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="66" r="2.5" fill="#CFC5B2"/></svg>${tabc}${blanket}<div class="capt">Good morning.<small>Your tab is awake</small></div><button class="replay" type="button">Replay</button>`;
+function play(st){st.classList.remove("run");void st.offsetWidth;st.classList.add("run")}
+document.querySelectorAll(".stage").forEach(st=>{st.querySelector(".replay").addEventListener("click",()=>play(st));
+ new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>play(st),300);o.disconnect()}})},{threshold:.5}).observe(st)});
+
+/* ---------------- sound ---------------- */
+let AC,master;
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.8;master.connect(comp);comp.connect(AC.destination)}if(AC.state==="suspended")AC.resume();return AC}
+function bell(t,f,dur,g){const a=ac();[[1,1,1],[2.0,.18,.5],[3.01,.08,.35],[5.4,.03,.2]].forEach(([m,gm,dm])=>{const o=a.createOscillator(),v=a.createGain();o.type="sine";o.frequency.value=f*m;
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g*gm,t+.006);v.gain.exponentialRampToValueAtTime(.0001,t+dur*dm);o.connect(v);v.connect(master);o.start(t);o.stop(t+dur*dm+.05)})}
+function noise(t,dur,type,f1,f2,g,q){const a=ac(),n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+ const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type;fl.Q.value=q||.7;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const v=a.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+Math.min(.004,dur/4));v.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(v);v.connect(master);s.start(t);s.stop(t+dur)}
+function pad(t,fs,dur,g){const a=ac(),lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;const v=a.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.35);v.gain.exponentialRampToValueAtTime(.0001,t+dur);lp.connect(v);v.connect(master);
+ fs.forEach((f,i)=>{[-4,4].forEach(dt=>{const o=a.createOscillator();o.type="triangle";o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+dur+.1)})})}
+function wakeChime(){const t=ac().currentTime+.05;noise(t,.018,"bandpass",2600,2400,.35,3);noise(t+.012,.03,"lowpass",900,500,.2);
+ pad(t+.06,[146.8,220],2.2,.05);bell(t+.1,587.3,1.6,.16);bell(t+.32,880,1.8,.13);bell(t+.56,740,2,.11)}
+function snoozeSound(){const a=ac(),t=a.currentTime+.05;noise(t,.9,"lowpass",2200,260,.22,.6);
+ const o=a.createOscillator(),v=a.createGain();o.type="sine";o.frequency.setValueAtTime(392,t+.25);o.frequency.exponentialRampToValueAtTime(293.7,t+.9);v.gain.setValueAtTime(0,t+.25);v.gain.linearRampToValueAtTime(.09,t+.4);v.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(v);v.connect(master);o.start(t+.25);o.stop(t+1.7);
+ bell(t+.85,293.7,1.2,.05)}
+function hook(id,fn,ms){const b=document.getElementById(id);b.addEventListener("click",()=>{fn();b.classList.add("on");setTimeout(()=>b.classList.remove("on"),ms)})}
+hook("playWake",wakeChime,1600);hook("playSnooze",snoozeSound,1100);
+document.querySelectorAll(".st .btn").forEach(b=>{if(b.textContent.trim()==="Play")b.addEventListener("click",wakeChime)});
+})();
+</script>
+</body>
+</html>
