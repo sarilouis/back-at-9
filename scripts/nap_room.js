@@ -1,5 +1,5 @@
 const TIME_GROUPS = ['Recurring', 'Next Startup', 'Today', 'Tomorrow', 'This Week', 'Next Week', 'Later', 'History'];
-var HISTORY = -1, CACHED_TABS = [], ticktock, observer, iconTheme;
+var HISTORY = -1, CACHED_TABS = [], ticktock, observer;
 async function init() {
 	document.querySelector('.settings').onkeyup = e => {if (e.keyCode === 13) openExtensionTab('/html/settings.html')}
 	document.querySelector('.settings').addEventListener('click', _ => openExtensionTab('/html/settings.html'), {once:true})
@@ -34,8 +34,6 @@ async function init() {
 	CACHED_TABS = await getSnoozedTabs();
 	HISTORY = await getOptions('history');
 
-	iconTheme = await getOptions('icons');
-	if (!iconTheme) iconTheme = 'human';
 
 	if (!await isIncognitoAllowed()) document.querySelector('body > .edit-details-overlay .checkbox-group .incognito-checkbox').style.display = 'none';
 	document.querySelectorAll('body > .edit-details-overlay .details-container input[type="text"]').forEach(i => i.addEventListener('focus', function(){this.select()}));
@@ -383,7 +381,7 @@ async function openDetailsModal(tabId, imgUrl) {
 	form.querySelector('#details_title').value = t.title;
 
 	if (t.tabs) {
-		form.querySelector('#details_icon').src = `../icons/${iconTheme}/${t.selection ? 'selection' : 'window'}.png`;
+		form.querySelector('#details_icon').src = `../icons/choices/${t.selection ? 'selection' : 'window'}.png`;
 		if (!t.selection) form.querySelector('.checkbox-group .new-window-checkbox input').checked = true;
 		form.querySelector('.form-group.url-group').classList.add('hidden');
 		form.querySelector('.checkbox-group .pinned-checkbox').classList.add('hidden');

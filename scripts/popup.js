@@ -1,10 +1,8 @@
-var closeDelay = 1000, colorList = [], isInEditMode = false, isInDupeMode = false, iconTheme, debounce;
+var closeDelay = 1000, colorList = [], isInEditMode = false, isInDupeMode = false, debounce;
 async function init() {
 	isInEditMode = getUrlParam('type') && getUrlParam('type') === 'edit';
 	isInDupeMode = getUrlParam('type') && getUrlParam('type') === 'clone';
 
-	iconTheme = await getOptions('icons');
-	if (!iconTheme) iconTheme = 'human';
 
 	await fetchHourFormat();
 	await buildChoices();
@@ -78,7 +76,7 @@ async function initEditMode(isDupe) {
 	var t = await getSnoozedTabs(getUrlParam('tabId'));
 	if (t.repeat) document.getElementById('repeat').click();
 	document.getElementById('preview-text').innerText = t.title;
-	document.getElementById('preview-favicon').src = t.tabs ? `../icons/${iconTheme}/${t.selection ? 'selection' : 'window'}.png` : (getUrlParam('noImg') ? '../icons/unknown.png' : getFaviconUrl(t.url));
+	document.getElementById('preview-favicon').src = t.tabs ? `../icons/choices/${t.selection ? 'selection' : 'window'}.png` : (getUrlParam('noImg') ? '../icons/unknown.png' : getFaviconUrl(t.url));
 	document.getElementById(t.tabs ? (t.selection ? 'selection' : 'window') : 'tab').classList.add('active');
 }
 async function toggleRepeat(e) {
@@ -161,11 +159,11 @@ async function generatePreview(type) {
 	} else if (type === 'window') {
 		var validTabs = allTabs.filter(t => !isDefault(t) && isValid(t));
 		previewText.innerText = `${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`;
-		previewIcon.src = `../icons/${iconTheme}/window.png`;
+		previewIcon.src = `../icons/choices/window.png`;
 	} else if (type === 'selection') {
 		var validTabs = allTabs.filter(t => !isDefault(t) && isValid(t) && t.highlighted);
 		previewText.innerText = `${validTabs.length} selected tabs from ${getSiteCountLabel(validTabs)}`;
-		previewIcon.src = `../icons/${iconTheme}/selection.png`;
+		previewIcon.src = `../icons/choices/selection.png`;
 	} else {
 		previewText.innerText = `Can't snooze this tab`;
 	}
@@ -176,7 +174,7 @@ async function buildChoices() {
 	var config = await getOptions(['popup']);
 	colorList = gradientSteps('#F3B845', '#DF4E76', Math.ceil(Object.keys(choices).length / 2) + 1);
 	document.querySelector('.section.choices').append(...(Object.entries(choices).map(([name, o], i) => {
-		var icon = Object.assign(document.createElement('img'), {src: `../icons/${iconTheme}/${name}.png`});
+		var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/${name}.png`});
 		
 		var selectWrapper = '' 
 		if (['weekend', 'monday', 'week', 'month'].includes(name)) {
@@ -407,7 +405,7 @@ async function buildCustomChoice() {
 		}
 	});
 
-	var icon = Object.assign(document.createElement('img'), {src: `../icons/${iconTheme}/custom.png`})
+	var icon = Object.assign(document.createElement('img'), {src: `../icons/choices/custom.png`})
 	var label = wrapInDiv({classList: 'label', innerText: 'Choose your own time'})
 	var customChoice = wrapInDiv({
 		id: 'custom',

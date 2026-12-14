@@ -52,7 +52,7 @@ function updateFormValues(storage) {
 	['weekend', 'monday', 'week', 'month'].forEach(po => {
 		document.querySelector(`#popup_${po}`).value = storage.popup && storage.popup[po] ? storage.popup[po] : (storage.timeOfDay || 'morning');
 	});
-	['history', 'icons', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart'].forEach(o => {
+	['history', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart'].forEach(o => {
 		if (storage[o] !== undefined && document.querySelector(`#${o} option[value="${storage[o]}"]`)) {
 			document.getElementById(o).value = storage[o].toString()
 			document.getElementById(o).setAttribute('data-orig-value', storage[o]);
@@ -129,7 +129,6 @@ Would you like to update ${tabsToChange.length > 1 ? 'them' : 'it'} to snooze ti
 	await saveOptions(options);
 	await setTheme();
 	await fetchHourFormat();
-	await changeIcons(options.icons);
 	if (e && e.target.tagName.toLowerCase() === 'select') e.target.setAttribute('data-orig-value', e.target.value);
 }
 
@@ -194,12 +193,6 @@ async function updateSettings(options) {
 	await saveOptions(options);
 	updateFormValues(options);
 	await setTheme();
-}
-
-async function changeIcons(name) {
-	if (!name) name = await getOptions('icons');
-	if (!name || !name.length) name = 'human';
-	document.querySelector('.nap-room img').src = `../icons/${name}/nap-room.png`;
 }
 
 async function exportData() {

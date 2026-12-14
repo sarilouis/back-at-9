@@ -95,7 +95,7 @@ async function setUpContextMenus(cachedMenus) {
 			contexts: contexts, 
 			title: `Snoozz ${choices[cm[0]].label.toLowerCase()}`, 
 			documentUrlPatterns: ['<all_urls>'],
-			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/${cm[0]}.png`}} : {}
+			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${cm[0]}.png`}} : {}
 		});
 	} else {
 		await chrome.contextMenus.removeAll();
@@ -105,7 +105,7 @@ async function setUpContextMenus(cachedMenus) {
 			id: o, 
 			contexts: contexts,
 			title: choices[o].menuLabel,
-			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/${o}.png`}} : {}
+			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${o}.png`}} : {}
 		});
 	}
 	chrome.contextMenus.onClicked.addListener(snoozeInBackground);

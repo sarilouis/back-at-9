@@ -589,7 +589,6 @@ const DEFAULT_OPTIONS = {
 	morning: [9, 0],
 	evening: [18, 0],
 	hourFormat: 12,
-	icons: 'human',
 	theme: 'light',
 	notifications: 'on',
 	history: 30,
