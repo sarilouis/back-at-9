@@ -6,9 +6,15 @@ Text and answers for the Chrome Web Store, Microsoft Edge Add-ons and Firefox Ad
 
 **Name:** Pillowtab - Snooze Tabs & Windows for later
 
-**Short description** (Chrome and Edge show the manifest description; AMO's summary is limited to 250 characters):
+**Short description / summary**
+
+Chrome and Edge show the manifest's `description` as the summary (Chrome allows 132 characters; this is 81). Changing it means changing `manifest.json`:
 
 > Declutter your browser by snoozing tabs and windows until you actually need them.
+
+AMO has its own summary field, limited to 250 characters (this is 240):
+
+> Snooze tabs and windows until you need them. Pick a time (tonight, tomorrow morning, next week, your own date) or a repeating schedule, and Pillowtab reopens them automatically. Nap room, notifications, dark theme. No accounts, no tracking.
 
 **Description:**
 
@@ -17,20 +23,27 @@ Text and answers for the Chrome Web Store, Microsoft Edge Add-ons and Firefox Ad
 > **Snooze in two clicks**
 > • Next startup, in an hour, this morning, this evening, tomorrow morning or evening, Saturday, next Monday, next week or next month
 > • Or choose your own date and time
-> • Repeat a snooze daily, on chosen weekdays, or on chosen days of the month
-> • Snooze from the toolbar, the right-click menu or keyboard shortcuts
+> • Set what "morning" and "evening" mean to you
+> • Snooze from the toolbar, by right-clicking a link, or with keyboard shortcuts you set up
+>
+> **Repeating snoozes**
+> Bring a page back at every browser startup, every hour, every day, every morning or evening, every week or month, or on the weekdays or dates you choose. Pause and resume them any time.
 >
 > **The nap room**
-> See everything that's sleeping and everything that has woken up. Search your tabs, wake them early, change when they wake up, or edit their title and address.
+> See everything that's sleeping, grouped by when it wakes up, and everything that has woken. Search your tabs, wake them early, change when they wake up, duplicate them, or snooze them again.
+>
+> **Never miss a wake-up**
+> Tabs that came due while your browser was closed open when it starts. After your computer wakes from sleep, Pillowtab waits for a network connection before reopening them. Snoozed windows come back in their own window, in the same order.
 >
 > **Your tabs stay yours**
-> No accounts, no servers, no analytics. Snoozed tabs and settings are saved in your browser and leave it only if you export them yourself.
+> No accounts, no servers, no analytics. Snoozed tabs and settings are saved in your browser and leave it only if you export them yourself. (In Firefox, site icons are loaded from Google's favicon service, which receives only the site's domain name.)
 >
 > **And more**
 > • Notifications when tabs wake up, with an optional chime
-> • Light and dark themes
+> • A badge showing how many tabs wake up today
+> • Light, dark and system themes; 12- or 24-hour clock
 > • Export and import your tabs and settings
-> • Works with private windows
+> • Works with private windows and Firefox reader view; snooze local files in Chrome and Edge
 >
 > Pillowtab is free and open source (GPLv3), based on Snoozz by Rohan Bhansali. Source code, changelog and bug reports: https://github.com/sarilouis/pillowtab
 
@@ -64,7 +77,7 @@ Text and answers for the Chrome Web Store, Microsoft Edge Add-ons and Firefox Ad
 | alarms | Wakes snoozed tabs at the scheduled time, even when the service worker isn't running. |
 | storage | Saves the user's snoozed tabs and settings locally. |
 | notifications | Tells the user when a snoozed tab or window reopens. |
-| contextMenus | Adds "Snooze" options to the right-click menu for links and tabs. |
+| contextMenus | Adds "Snooze" options to the right-click menu for links. |
 | idle | Checks for tabs that should have woken while the computer was asleep, as soon as it's in use again. |
 | offscreen | Plays the optional notification chime, which a service worker can't do. |
 | favicon | Shows each snoozed site's icon from the browser's own icon cache. |
