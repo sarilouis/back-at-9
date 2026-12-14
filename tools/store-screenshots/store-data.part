@@ -1,0 +1,37 @@
+	var S = [
+		tab('Standup notes, Monday - Google Docs', 'https://docs.google.com/document/u/0/', N + 52 * M),
+		tab('Pull request #482: Faster search · GitHub', 'https://github.com/pulls', N + 3 * H + 10 * M),
+		tab('Circadian rhythm - Wikipedia', 'https://en.wikipedia.org/wiki/Circadian_rhythm', at(1, 9)),
+		tab('How to shape a sourdough loaf - YouTube', 'https://www.youtube.com/results?search_query=sourdough', at(1, 9)),
+		tab('Quarterly plan, draft 3 - Google Sheets', 'https://docs.google.com/spreadsheets/u/0/', at(1, 9)),
+		tab('Design review: onboarding - Figma', 'https://www.figma.com/', at(1, 9)),
+		Object.assign(tab('5 tabs from 4 different websites', null, at(1, 18)), {url: undefined, tabs: [
+			{title: 'Lisbon apartments with a view - Airbnb', url: 'https://www.airbnb.com/'},
+			{title: 'Lisbon - Wikivoyage', url: 'https://en.wikivoyage.org/wiki/Lisbon'},
+			{title: 'Lisbon - Google Maps', url: 'https://www.google.com/maps'},
+			{title: 'Trip budget - Google Sheets', url: 'https://docs.google.com/spreadsheets/u/0/'},
+			{title: 'Things to do in Lisbon - Tripadvisor', url: 'https://www.tripadvisor.com/'}]}),
+		Object.assign(tab('3 selected tabs from 1 website', null, at(3, 9)), {url: undefined, selection: true, tabs: [
+			{title: 'Issue #12: Dark mode for the popup · GitHub', url: 'https://github.com/issues'},
+			{title: 'Issue #13: Keyboard shortcuts · GitHub', url: 'https://github.com/issues'},
+			{title: 'Issue #14: Export to CSV · GitHub', url: 'https://github.com/issues'}]}),
+		tab('Concert tickets on sale - Ticketmaster', 'https://www.ticketmaster.com/', at(3, 10)),
+		tab('Return window closes - Amazon', 'https://www.amazon.com/gp/css/order-history', at(4, 18)),
+		tab('The long read - The Guardian', 'https://www.theguardian.com/news/series/the-long-read', at(8, 9)),
+		tab('Hacker News', 'https://news.ycombinator.com/', at(9, 9)),
+		tab('Invoice due Friday - Stripe', 'https://dashboard.stripe.com/', at(10, 14)),
+		tab('Pastéis de nata recipe - NYT Cooking', 'https://cooking.nytimes.com/', at(16, 9)),
+		tab('Book review: The Overstory - Goodreads', 'https://www.goodreads.com/', at(22, 9)),
+		tab('Tax season checklist - IRS', 'https://www.irs.gov/', at(38, 9)),
+		tab('Renew passport - travel.state.gov', 'https://travel.state.gov/', at(61, 9)),
+		tab('Hacker News: Who is hiring?', 'https://news.ycombinator.com/', N + 20 * 365 * D, {startUp: true}),
+		Object.assign(tab('Team dashboard - Notion', 'https://www.notion.so/', at(1, 9)), {repeat: {type: 'weekly', time: [9, 0], weekly: [1, 2, 3, 4, 5]}, paused: false}),
+		Object.assign(tab('Daily journal - Day One', 'https://dayoneapp.com/', at(0, 21)), {repeat: {type: 'daily', time: [21, 0]}, paused: false}),
+		Object.assign(tab('Timesheet - Harvest', 'https://www.getharvest.com/', at(5, 17)), {repeat: {type: 'weekly', time: [17, 0], weekly: [5]}, paused: false}),
+	];
+	var hist = [
+		Object.assign(tab('Weekly reading list - Pocket', 'https://getpocket.com/', at(0, 9)), {opened: at(0, 9)}),
+		Object.assign(tab('Flights to Lisbon - Google Flights', 'https://www.google.com/travel/flights', at(0, 13)), {opened: at(0, 13)}),
+		Object.assign(tab('Concert presale - Ticketmaster', 'https://www.ticketmaster.com/', at(0, 12)), {opened: at(0, 8, 41)}),
+		Object.assign(tab('Daily journal - Day One', 'https://dayoneapp.com/', at(-1, 21)), {opened: at(-1, 21)}),
+	];
