@@ -85,6 +85,8 @@ async function wakeMeUp(tabs) {
 
 async function setUpContextMenus(cachedMenus) {
 	var cm = cachedMenus || await getOptions('contextMenu');
+	// every choice unticked in settings: take the menu away
+	if (Array.isArray(cm) && cm.length === 0) return chrome.contextMenus.removeAll();
 	if (!cm || !cm.length || cm.length === 0) return;
 	var choices = await getChoices();
 	var contexts = getBrowser() === 'firefox' ? ['link', 'tab'] : ['link'];
