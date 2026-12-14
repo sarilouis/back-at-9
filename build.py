@@ -13,16 +13,16 @@ with open('manifest.json') as m:
 	data = json.load(m)
 VERSION = data['version']
 
-print('\n\nBuilding Snoozz \x1b[1;31;34mv' + VERSION + '\x1b[0m\n');
+print('\n\nBuilding Pillowtab \x1b[1;31;34mv' + VERSION + '\x1b[0m\n');
 
 #
 #	delete old files if they exist
 #
-old = [FOLDER, 'snoozz-chrome-' + VERSION, 'snoozz-ff-' + VERSION, 'snoozz-' + VERSION, 'snoozz-safari-' + VERSION]
+old = [FOLDER, 'pillowtab-chrome-' + VERSION, 'pillowtab-ff-' + VERSION, 'pillowtab-' + VERSION, 'pillowtab-safari-' + VERSION]
 for file in old:
 	if os.path.exists(file):
 		shutil.rmtree(file)
-oldzip = ['snoozz-chrome-' + VERSION + '.zip', 'snoozz-ff-' + VERSION + '.zip', 'snoozz-' + VERSION + '.zip', 'snoozz-safari-' + VERSION + '.zip']
+oldzip = ['pillowtab-chrome-' + VERSION + '.zip', 'pillowtab-ff-' + VERSION + '.zip', 'pillowtab-' + VERSION + '.zip', 'pillowtab-safari-' + VERSION + '.zip']
 for zippy in oldzip:
 	if (os.path.exists(zippy)) :
 		os.remove(zippy)
@@ -85,7 +85,7 @@ with open(FOLDER + '/manifest.json', 'w+') as m:
 #
 # Build release for chrome
 #
-name = 'snoozz-chrome-' + VERSION
+name = 'pillowtab-chrome-' + VERSION
 shutil.make_archive(name, 'zip', FOLDER)
 print('\n\nCreated Chrome Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
 
@@ -93,7 +93,7 @@ print('\n\nCreated Chrome Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
 # Add Open popup shortcut to start of manifest.commands
 #
 del data['offline_enabled']
-mod_commands = {'_execute_browser_action' : {'description': 'Open the Snoozz popup'}}
+mod_commands = {'_execute_browser_action' : {'description': 'Open the Pillowtab popup'}}
 for key, value in data['commands'].items(): mod_commands[key] = value
 
 data['commands'] = mod_commands
@@ -103,7 +103,7 @@ with open(FOLDER + '/manifest.json', 'w+') as m:
 #
 # Build release for firefox
 #
-name = 'snoozz-ff-' + VERSION
+name = 'pillowtab-ff-' + VERSION
 shutil.make_archive(name, 'zip', FOLDER)
 print('Created Firefox Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
 
@@ -112,7 +112,7 @@ print('Created Firefox Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
 #
 shutil.copy('LICENSE', FOLDER)
 
-name = 'snoozz-' + VERSION
+name = 'pillowtab-' + VERSION
 shutil.make_archive(name, 'zip', FOLDER)
 print('Created GH Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
 
@@ -130,7 +130,7 @@ del data['commands']
 with open(FOLDER + '/manifest.json', 'w+') as m:
 	m.write(json.dumps(data, indent=4))
 
-name = 'snoozz-safari-' + VERSION
+name = 'pillowtab-safari-' + VERSION
 shutil.make_archive(name, 'zip', FOLDER)
 print('Created Safari Release: ' + '\x1b[35m ' + name + '.zip' + '\x1b[0m')
 

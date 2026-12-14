@@ -189,7 +189,7 @@ function search(t, query) {
 	// relative time
 	if (t.repeat && !t.opened && ('recurring repeated interval every').indexOf(query) > -1) return true;
 	if (t.startUp && !t.opened && ('start starting launch launching next time open opening').indexOf(query) > -1) return true;
-	if (!t.opened && ('snoozed sleeping asleep napping snoozzed snoozing snoozzing').indexOf(query) > -1) return true;
+	if (!t.opened && ('snoozed sleeping asleep napping snoozing').indexOf(query) > -1) return true;
 	if (t.opened && ('manually deleted removed woke awake history').indexOf(query) > -1) return true;
 	if (t.tabs && t.tabs.length) {
 		if (t.tabs.map(tt => tt.url.toLowerCase()).some(url => url.indexOf(query) > -1)) return true;

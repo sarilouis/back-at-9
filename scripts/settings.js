@@ -98,7 +98,7 @@ async function save(e) {
 	if (e && e.target.id === 'history') {
 		var tabs = await getSnoozedTabs();
 		var count = tabs.filter(t => t.opened && dayjs().isAfter(dayjs(t.opened).add(e.target.value, 'd'))).length;
-		if (count > 0 && !window.confirm(`Changing this setting will remove ${count} tab${count > 1 ? 's' : ''} from your Snoozz history. Are you sure you want to continue with this change?`)) {
+		if (count > 0 && !window.confirm(`Changing this setting will remove ${count} tab${count > 1 ? 's' : ''} from your Pillowtab history. Are you sure you want to continue with this change?`)) {
 			return e.target.value = e.target.getAttribute('data-orig-value');
 		}
 	}
@@ -202,7 +202,7 @@ async function exportData() {
 	var now = dayjs();
 	var element = document.createElement('a');
 	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportData)));
-	element.setAttribute('download', `Snoozz_export_${now.format('YYYY')}_${now.format('MM')}_${now.format('DD')}.txt`);
+	element.setAttribute('download', `Pillowtab_export_${now.format('YYYY')}_${now.format('MM')}_${now.format('DD')}.txt`);
 	element.style.display = 'none';
 	document.body.appendChild(element);
 	element.click();
@@ -251,7 +251,7 @@ async function importData(e) {
 function fillAbout() {
 	var emojis = ['🥭', '🌶️', '🍛', '🐅', '🐘', '🦚', '🍄', '☔', '🏏', '🚃', '🛺', '🪁', '🪔'];
 	document.querySelector('.emoji').innerText = emojis[[Math.floor(Math.random() * emojis.length)]];
-	document.getElementById('version').innerText = `Snoozz v${chrome.runtime.getManifest().version}`;
+	document.getElementById('version').innerText = `Pillowtab v${chrome.runtime.getManifest().version}`;
 }
 
 window.onload = initialize

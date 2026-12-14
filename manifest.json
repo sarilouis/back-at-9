@@ -1,6 +1,6 @@
 {
-	"name": "MY Snoozz - Snooze Tabs & Windows for later",
-	"short_name": "Snoozz",
+	"name": "Pillowtab - Snooze Tabs & Windows for later",
+	"short_name": "Pillowtab",
 	"description": "Declutter your browser by snoozing tabs and windows until you actually need them.",
 	"version": "2.5.8",
 	
@@ -15,7 +15,7 @@
 	"browser_action": {
 		"default_popup": "html/popup.html"
 	},
-	"author": "Sari Louis (forked from original by Rohan Bhansali)",
+	"author": "Sari Louis (based on Snoozz by Rohan Bhansali)",
 	"options_ui": {
 		"page": "html/settings.html",
 		"open_in_tab": true
@@ -32,7 +32,7 @@
 
 	"commands": {
 		"_execute_browser_action": {
-            "description": "Open the Snoozz popup"
+            "description": "Open the Pillowtab popup"
         },
 		"nap-room": {
 			"description": "Show me my sleeping tabs"

@@ -398,7 +398,7 @@ async function buildCustomChoice() {
 
 	var submitButton = wrapInDiv({
 		classList: 'submit-btn disabled',
-		innerText: 'snoozz',
+		innerText: 'snooze',
 		onclick: e => {
 			if (e.target.classList.contains('disabled') || !validate()) return;
 			snooze(getDateTime(), customChoice)

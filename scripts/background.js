@@ -93,15 +93,15 @@ async function setUpContextMenus(cachedMenus) {
 		await chrome.contextMenus.create({
 			id: cm[0], 
 			contexts: contexts, 
-			title: `Snoozz ${choices[cm[0]].label.toLowerCase()}`, 
+			title: `Snooze ${choices[cm[0]].label.replace(/^\d\. /, '').toLowerCase()}`, 
 			documentUrlPatterns: ['<all_urls>'],
 			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${cm[0]}.png`}} : {}
 		});
 	} else {
 		await chrome.contextMenus.removeAll();
-		await chrome.contextMenus.create({id: 'snoozz', contexts: contexts, title: 'Snoozz', documentUrlPatterns: ['<all_urls>']})
+		await chrome.contextMenus.create({id: 'pillowtab', contexts: contexts, title: 'Snooze', documentUrlPatterns: ['<all_urls>']})
 		for (var o of cm) await chrome.contextMenus.create({
-			parentId: 'snoozz',
+			parentId: 'pillowtab',
 			id: o, 
 			contexts: contexts,
 			title: choices[o].menuLabel,
@@ -122,12 +122,12 @@ async function snoozeInBackground(item, tab) {
 	
 	var isHref = item.linkUrl && item.linkUrl.length;
 	var url = isHref ? item.linkUrl : item.pageUrl;
-	if(!isValid({url})) return createNotification(null, `Can't snoozz that :(`, 'icons/logo.svg', 'The link you are trying to snooze is invalid.', true);
+	if(!isValid({url})) return createNotification(null, `Can't snooze that :(`, 'icons/logo.svg', 'The link you are trying to snooze is invalid.', true);
 
 	var snoozeTime = c && c.time;
 	if (c && ['weekend', 'monday', 'week', 'month'].includes(item.menuItemId)) snoozeTime = await getTimeWithModifier(item.menuItemId);
 	if (!snoozeTime || c.disabled || dayjs().isAfter(dayjs(snoozeTime))) {
-		return createNotification(null, `Can't snoozz that :(`, 'icons/logo.svg', 'The time you have selected is invalid.', true);
+		return createNotification(null, `Can't snooze that :(`, 'icons/logo.svg', 'The time you have selected is invalid.', true);
 	}
 	// add attributes
 	var startUp = item.menuItemId === 'startup' ? true : undefined;
@@ -194,7 +194,7 @@ chrome.runtime.onInstalled.addListener(async details => {
 	if (details && details.reason && details.reason == 'update' && details.previousVersion && details.previousVersion != chrome.runtime.getManifest().version) {
 		if (chrome.runtime.getManifest().version.search(/^\d{1,3}(\.\d{1,3}){1,2}$/) !== 0) return;		// skip if minor version
 		await new Promise(r => chrome.storage.local.set({'updated': true}, r));
-		if (chrome.notifications) createNotification(null, 'Snoozz has been updated', 'icons/logo.svg', 'Click here to see what\'s new.', true);
+		if (chrome.notifications) createNotification(null, 'Pillowtab has been updated', 'icons/logo.svg', 'Click here to see what\'s new.', true);
 	}
 });
 chrome.runtime.onStartup.addListener(init);

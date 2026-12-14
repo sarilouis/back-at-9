@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>settings | snoozz</title>
+	<title>settings | pillowtab</title>
 	<link rel="icon" type="image/png" sizes="96x96" href="../icons/ext-icon-128.png">
 	<link rel="stylesheet" href="../styles/common.css" />
 	<link rel="stylesheet" href="../styles/settings.css" />
@@ -11,8 +11,8 @@
 <body>
 	<div class="scroll-logo hidden"><img src="../icons/logo.svg"></div>
 	<div class="flex center">
-		<img class="snoozz-logo hoverable" src="../icons/logo.svg">
-		<img class="snoozz-text" src="../icons/snoozz.png">
+		<img class="pillowtab-logo hoverable" src="../icons/logo.svg">
+		<span class="pillowtab-text">Pillowtab</span>
 	</div>
 	<div tabindex="0" class="nap-room" data-href="/html/nap-room.html" data-hover="See your sleeping tabs"><img data-href="/html/nap-room.html" src="../icons/choices/nap-room.png"></div>
 	<div class="settings-container">
@@ -120,7 +120,7 @@
 		<div class="input-container flex">
 			<div>
 				<h4>Close popup automatically after</h4>
-				<p>Choose to see an animation before closing the Snoozz popup.</p>
+				<p>Choose to see an animation before closing the Pillowtab popup.</p>
 				<p>You may close the popup at any time. Changes will always be saved.</p>
 			</div>
 			<div class="select-wrapper"><select class="direct" id="closeDelay">
@@ -141,7 +141,7 @@
 		</div>
 		<div class="input-container flex">
 			<div>
-				<h4>Snoozz Notifications</h4>
+				<h4>Notifications</h4>
 				<p>Choose to see browser notifcations for tabs and windows waking up.</p>
 			</div>
 			<div class="select-wrapper"><select class="direct" id="notifications">
@@ -152,8 +152,8 @@
 		</div>
 		<div class="input-container flex">
 			<div>
-				<h4>Show badge on Snoozz icon</h4>
-				<p>Choose if you want to see the number of snoozzed tabs<br> on top of the extension icon.</p>
+				<h4>Show badge on Pillowtab icon</h4>
+				<p>Choose if you want to see the number of snoozed tabs<br> on top of the extension icon.</p>
 			</div>
 			<div class="select-wrapper"><select class="direct" id="badge">
 				<option value="disabled">None</option>
@@ -163,7 +163,7 @@
 		</div>
 		<div class="input-container flex" id="right-click">
 			<div>
-				<h4>Snoozz tabs using the right-click (context) menu</h4>
+				<h4>Snooze tabs using the right-click (context) menu</h4>
 				<p>The option will only appear when you click on a valid link<span></span>.</p>
 				<p>You may select up to five choices.</p>
 			</div>
@@ -264,9 +264,9 @@
 		</div>
 		<div class="input-container flex">
 			<div>
-				<h4>Remove tabs in Snoozz history after</h4>
+				<h4>Remove tabs in Pillowtab history after</h4>
 				<p>Woken up tabs will be individually cleared after hanging around for this much time.</p>
-				<p>This setting <strong>only</strong> applies to Snoozz and <strong>will not</strong> modify your browser history.</p>
+				<p>This setting <strong>only</strong> applies to Pillowtab and <strong>will not</strong> modify your browser history.</p>
 			</div>
 			<div class="select-wrapper"><select class="direct" id="history">
 				<option value="1">24 Hours</option>
@@ -286,7 +286,7 @@
 		</div>
 		<div class="input-container flex">
 			<div>
-				<h4>Manage Snoozz Data</h4>
+				<h4>Manage Pillowtab Data</h4>
 				<p>Import or Export settings tabs from this device.</p>
 				<p>No data will be deleted when you peform this action.</p>
 				<p>Any duplicate tabs will be intelligently combined with your existing data.</p>
@@ -305,18 +305,15 @@
 		<h2><span>About</span></h2>
 		<p id="version"></p>
 		<div class="flex links">
-			<span><a target='_blank' href="https://snoozz.me/">snooozz.me</a></span>
-			<span><a target='_blank' href="https://github.com/rohanb10/snoozz-tab-snoozing/">github</a></span>
-			<span><a target='_blank' href="https://snoozz.me/changelog.html">changelog</a></span>
-			<span><a target='_blank' href="https://github.com/rohanb10/snoozz-tab-snoozing/issues/new/choose">report a bug</a></span>
-			<span><a target='_blank' href="https://snoozz.me/privacy">privacy</a></span>
-			<span><a target='_blank' href="https://snoozz.me/attribution">attribution</a></span>
-			<span><a target='_blank' href="https://github.com/rohanb10/snoozz-tab-snoozing/blob/master/LICENSE">license</a></span>
+			<span><a target='_blank' href="https://github.com/sarilouis/pillowtab">github</a></span>
+			<span><a target='_blank' href="https://github.com/sarilouis/pillowtab/blob/main/docs/changelog.md">changelog</a></span>
+			<span><a target='_blank' href="https://github.com/sarilouis/pillowtab/issues">report a bug</a></span>
+			<span><a target='_blank' href="https://github.com/sarilouis/pillowtab/blob/main/docs/PRIVACY.md">privacy</a></span>
+			<span><a target='_blank' href="https://github.com/rohanb10/snoozz-web/blob/HEAD/attribution.html">attribution</a></span>
+			<span><a target='_blank' href="https://github.com/sarilouis/pillowtab/blob/main/LICENSE">license</a></span>
 		</div>
 		<div class="flex me">
-			<span><span class="fake-emoji">&nbsp;</span>Developed by <a target='blank' href="https://rohan.xyz">rohan</a></span>
-			<span>Built with <span class="emoji"></span> in Mumbai</span>
-			<span><a target="_blank" href="https://www.buymeacoffee.com/rohanb10">Donate</a> to Snoozz<span class="fake-emoji">&nbsp;</span></span>
+			<span>Based on <a target='_blank' href="https://github.com/rohanb10/snoozz-tab-snoozing">Snoozz</a> by Rohan Bhansali</span>
 		</div>
 	</div>
 	<div class="copied">Copied to clipboard</div>

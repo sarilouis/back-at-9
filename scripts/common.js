@@ -515,7 +515,7 @@ var getFaviconUrl = url => {
 	return `https://www.google.com/s2/favicons?sz=64&domain_url=${getHostname(url)}`;
 	//return `https://besticon.herokuapp.com/icon?url=${getHostname(url)}&size=32..48..64&fallback_icon_color=${getColorForUrl(getHostname(url)).replace('#', '')}`;
 }
-var getColorForUrl = (url = 'snoozz.me') => colours[url.split('').map(c => c.charCodeAt(0)).reduce((a, b) => a + b) % 100];
+var getColorForUrl = (url = 'pillowtab') => colours[url.split('').map(c => c.charCodeAt(0)).reduce((a, b) => a + b) % 100];
 
 var getHostname = url => {
 	var h = Object.assign(document.createElement('a'), {href: url}).hostname;
@@ -554,7 +554,7 @@ var sleeping = tabs => tabs.filter(t => !t.opened);
 
 var today = tabs => tabs.filter(t => t.wakeUpTime && dayjs(t.wakeUpTime).dayOfYear() === dayjs().dayOfYear() && dayjs(t.wakeUpTime).year() === dayjs().year())
 
-var isDefault = tabs => tabs.title && ['nap room | snoozz', 'settings | snoozz', 'rise and shine | snoozz', 'New Tab', 'Start Page'].includes(tabs.title);
+var isDefault = tabs => tabs.title && ['nap room | pillowtab', 'settings | pillowtab', 'rise and shine | pillowtab', 'New Tab', 'Start Page'].includes(tabs.title);
 
 var isValid = tabs => {
 	var validProtocols = ['http', 'https', 'ftp', 'chrome-extension', 'web-extension', 'moz-extension', 'extension', 'read', 'file', 'about'];
