@@ -416,7 +416,7 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 
 ### Rough edges
 
-- **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:264-265`). Decision: keep it hidden for now, and use it as the editor for [scheduled sites](#scheduled-sites) when that's built.
+- **Edit details** (title, address, pinned, private, open in new window) is built but unreachable (`nap_room.js:264-265`). It only edits the title and, for single tabs, the address and options: it can't add or remove tabs in a window or selection. Planned: replace it with a proper editor for an entry's tabs.
 - "Week Starts on" doesn't affect "Saturday", "This Week" / "Next Week" grouping or the weekly repeat calculation (Day.js keeps Sunday).
 - Changing the morning/evening time doesn't move existing one-off snoozes.
 - `ftp:` is accepted but current browsers can't open FTP addresses.
@@ -438,15 +438,5 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 - **Wake into the same window** the tab came from, or a chosen window.
 - **Statistics** kept locally (how many tabs snoozed, most snoozed sites).
 - **Localisation** of the interface and date formats.
-- Snooze from the **page** context menu in Chrome and Edge, and window/selection shortcuts.
+- Window/selection shortcuts.
 
-### Scheduled sites
-
-Comparable extensions such as Tab Siesta let you **schedule sites**: open a set of addresses on a schedule (for example a news site every weekday at 8 AM, or a timesheet every Friday at 4 PM) without first having them open. Pillowtab's repeating snoozes already contain most of the machinery: an entry with one or more addresses (`url` or `tabs`), a `repeat` schedule (`calculateNextSnoozeTime` supports hourly, daily, weekly days and monthly dates), pausing, and opening as a tab, selection or window. What's missing to make it a feature:
-
-- a way to **create** a schedule from the nap room or settings by typing or pasting addresses (or "use the current tabs"), instead of snoozing an open tab;
-- **editing** the addresses and title of a schedule (the unreachable Edit details dialog could be the basis);
-- options per schedule: open in a new window or the current one, focus it or open in the background, and **skip opening if the site is already open**;
-- a separate "Scheduled" group in the nap room, or a dedicated page, so schedules don't mix with snoozed tabs;
-- an end date or number of repeats, and one-off schedules for a future date;
-- including schedules in export/import (already true for repeating entries).
