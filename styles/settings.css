@@ -307,8 +307,9 @@ big {
 	font-size: 1.25em;
 	margin-left: .5rem;
 }
-@media screen and (min--moz-device-pixel-ratio:0) {
-	.right-click span:after {
+/* Firefox also offers the menu on tabs (see setUpContextMenus) */
+@supports (-moz-appearance: none) {
+	#right-click p span:after {
 		content: ' / tab';
 	}
 }
