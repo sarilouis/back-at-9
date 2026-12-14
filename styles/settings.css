@@ -307,9 +307,9 @@ big {
 	font-size: 1.25em;
 	margin-left: .5rem;
 }
-/* Firefox also offers the menu on tabs (see setUpContextMenus) */
+/* Firefox also offers the menu on tabs (see buildContextMenus) */
 @supports (-moz-appearance: none) {
 	#right-click p span:after {
-		content: ' / tab';
+		content: ' or a tab';
 	}
 }

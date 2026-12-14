@@ -24,7 +24,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 > • Next startup, in an hour, this morning, this evening, tomorrow morning or evening, Saturday, next Monday, next week or next month
 > • Or choose your own date and time
 > • Set what "morning" and "evening" mean to you
-> • Snooze from the toolbar, by right-clicking a link, or with keyboard shortcuts you set up
+> • Snooze from the toolbar, by right-clicking a link or page, or with keyboard shortcuts you set up
 >
 > **Repeating snoozes**
 > Bring a page back at every browser startup, every hour, every day, every morning or evening, every week or month, or on the weekdays or dates you choose. Pause and resume them any time.
@@ -77,7 +77,7 @@ AMO has its own summary field, limited to 250 characters (this is 240):
 | alarms | Wakes snoozed tabs at the scheduled time, even when the service worker isn't running. |
 | storage | Saves the user's snoozed tabs and settings locally. |
 | notifications | Tells the user when a snoozed tab or window reopens. |
-| contextMenus | Adds "Snooze" options to the right-click menu for links. |
+| contextMenus | Adds "Snooze" options to the right-click menu for links and pages. |
 | idle | Checks for tabs that should have woken while the computer was asleep, as soon as it's in use again. |
 | offscreen | Plays the optional notification chime, which a service worker can't do. |
 | favicon | Shows each snoozed site's icon from the browser's own icon cache. |

@@ -20,7 +20,7 @@ Pillowtab is based on [Snoozz](https://github.com/rohanb10/snoozz-tab-snoozing) 
 - **Your own time**: pick any date and time, with quick +5 minutes / +1 hour / +1 day buttons
 - **Repeating snoozes**: every startup, hourly, daily, every morning or evening, weekly, monthly, or on the weekdays or dates of the month you choose; pause and resume them any time
 - **Your morning and evening**: set what "morning" and "evening" mean to you
-- **Faster ways to snooze**: right-click a link (or a tab, in Firefox), or set keyboard shortcuts for any snooze time
+- **Faster ways to snooze**: right-click a link or the page (or a tab, in Firefox), or set keyboard shortcuts for any snooze time
 - **The nap room**: everything that's sleeping, grouped by when it wakes, plus a history of what's woken. Search it, wake tabs early, change their wake-up time, duplicate them, or snooze them again
 - **Wake-up notifications**, with an optional chime, and a badge counting today's wake-ups
 - **Nothing missed**: tabs that came due while your browser was closed open when it starts again, and after your computer wakes from sleep Pillowtab waits for a network connection before opening them
@@ -65,7 +65,7 @@ After installing, pin Pillowtab to your toolbar: click the Extensions (puzzle pi
 Tips:
 
 - In the popup, press the number keys 1 to 0 to pick a time, T / W / S to switch between tab, window and selection, C for a custom time and R for repeat.
-- Right-click any link to snooze it without opening it. Choose which times appear in the menu in Settings.
+- Right-click any link to snooze it without opening it, or anywhere else on the page to snooze the page. Choose which times appear in the menu in Settings.
 - Set keyboard shortcuts on `chrome://extensions/shortcuts` (Chrome), `edge://extensions/shortcuts` (Edge) or about:addons › gear icon › Manage Extension Shortcuts (Firefox). None are set by default.
 - To snooze tabs in private windows, allow Pillowtab in private windows in your browser's extension settings.
 

@@ -170,14 +170,14 @@ Private windows and selections: only single tabs (one-off, repeating, right-clic
 
 ## Right-click menu
 
-Right-clicking a **link** shows Pillowtab's options; in **Firefox**, right-clicking a **tab** on the tab strip shows them too. There's no option on the page itself.
+Right-clicking a **link** shows Pillowtab's options for that link. Right-clicking anywhere else on a **page** (not on a link, selected text or an image) shows them for the page itself. In **Firefox**, right-clicking a **tab** on the tab strip shows them too.
 
 - With **one** option chosen in Settings, the menu shows a single item, for example "Snooze in one hour".
 - With **several**, it shows a **Snooze** submenu: "till next startup", "for an hour", "till this morning", "till this evening", "till tomorrow morning", "till tomorrow evening", "till the weekend", "till next Monday", "for a week", "for a month".
 - Default options: next startup, in an hour, this evening, tomorrow morning, the weekend.
 - Firefox shows each option's icon and greys out options whose time has passed. Chrome and Edge always show all options; choosing one that has passed shows a "Can't snooze that :( / The time you have selected is invalid." notification.
 
-Snoozing a **link** saves the link's address with the link text as its title (or the selected text if there's no link text) and leaves the current page open; it doesn't need the link to be open. Snoozing a **tab** (Firefox) saves the clicked tab's own address and title, then closes that tab. A link or tab snoozed from a private window reopens in a private window. A "A new tab is now napping :)" notification confirms when it will wake. A link that can't be snoozed gives "Can't snooze that :( / The link you are trying to snooze is invalid."
+Snoozing a **link** saves the link's address with the link text as its title (or the selected text if there's no link text) and leaves the current page open; it doesn't need the link to be open. Snoozing a **page**, or a **tab** (Firefox), saves that tab's address, title and pinned state, then closes the tab. A link, page or tab snoozed from a private window reopens in a private window. A "A new tab is now napping :)" notification confirms when it will wake. A link that can't be snoozed gives "Can't snooze that :( / The link you are trying to snooze is invalid."
 
 Right-click snoozes are always one-off, never repeating.
 
@@ -328,7 +328,7 @@ Open Settings from the popup's gear icon, the nap room's gear icon, or the brows
 | Extension Theme | Light, Dark, System | Light | See [Themes](#themes-and-display) |
 | Notifications | Yes, with sound; Yes; No | Yes | See [Notifications](#notifications-and-the-chime) |
 | Show badge on Pillowtab icon | None; Waking Up Today; All Snoozed Tabs | Waking Up Today | See [Badge](#toolbar-badge) |
-| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 preset options, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description says "link / tab". |
+| Snooze tabs using the right-click (context) menu | Checkboxes for the 10 preset options, plus the Morning / Evening / Current Time choice for Weekend, Next Monday, Next Week, Next Month | Next startup, in one hour, this evening, tomorrow morning, weekend; all modifiers Morning | See [Right-click menu](#right-click-menu). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description also mentions tabs. |
 | Custom Keyboard Shortcuts | – | – | Per-browser instructions and the list of shortcuts currently set |
 | Remove tabs in Pillowtab history after | 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | 1 month (30 days) | History retention. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
 | Privacy | – | – | Explains where site icons come from |
@@ -387,7 +387,7 @@ A **Storage** section (local vs synced storage, with a usage bar) is still in th
 |---|---|---|
 | Background | Manifest V3 service worker (`scripts/service-worker.js`) | Event page scripts (`background.scripts`) |
 | Minimum version | Chrome and Edge 116 (`minimum_chrome_version`; the chime uses `runtime.getContexts`) | 140 (`strict_min_version`) |
-| Right-click menu | Links only; past times shown but refused with a notification; no icons | Links and tabs; past times greyed out; icons |
+| Right-click menu | Links and pages; past times shown but refused with a notification; no icons | Links, pages and tabs; past times greyed out; icons |
 | Local files (`file:`) | Can be snoozed | Can't |
 | Reader view | Edge `read:` addresses accepted (see note above) | `about:reader` reopens the original page |
 | Site icons | Browser icon cache | Google favicon service |
@@ -421,7 +421,6 @@ Everything in this section is a **candidate** for the maintainer to decide on, n
 - Changing the morning/evening time doesn't move existing one-off snoozes.
 - `ftp:` is accepted but current browsers can't open FTP addresses.
 - Shortcuts and the right-click menu only snooze single tabs, never windows or selections, and never repeat.
-- In Chrome and Edge the right-click menu only appears on links, so the current page can only be snoozed from the popup or a shortcut.
 - The popup's hidden "Group" target and hidden Storage setting are dead UI.
 - Safari files and docs still describe Snoozz.
 - No automated tests.

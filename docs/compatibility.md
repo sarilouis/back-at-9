@@ -17,6 +17,7 @@ Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 | Snooze in private windows | ✓ | ✓ | ✓ |  |
 | **Right-click menu** |  |  |  |  |
 | Snooze links | ✓ | ✓ | ✓ | ✓ |
+| Snooze the current page | ✓ | ✓ | ✓ |  |
 | Snooze tabs from the tab strip |  |  | ✓ |  |
 | Grey out times that have passed |  |  | ✓ |  |
 | Icons next to snooze times |  |  | ✓ |  |

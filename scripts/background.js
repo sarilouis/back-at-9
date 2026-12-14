@@ -98,7 +98,8 @@ async function buildContextMenus(cachedMenus) {
 	if (Array.isArray(cm) && cm.length === 0) return chrome.contextMenus.removeAll();
 	if (!cm || !cm.length || cm.length === 0) return;
 	var choices = await getChoices();
-	var contexts = getBrowser() === 'firefox' ? ['link', 'tab'] : ['link'];
+	// 'page' covers a right-click anywhere on the page that isn't a link (or selected text, an image...)
+	var contexts = getBrowser() === 'firefox' ? ['link', 'page', 'tab'] : ['link', 'page'];
 	if (cm.length === 1) {
 		await chrome.contextMenus.removeAll();
 		await chrome.contextMenus.create({
@@ -133,7 +134,7 @@ async function snoozeInBackground(item, tab) {
 	var c = await getChoices(item.menuItemId);
 	
 	var isHref = item.linkUrl && item.linkUrl.length;
-	// for a tab (Firefox's tab menu, or a keyboard shortcut) use the tab's own address; pageUrl isn't always that tab's
+	// for a page, a tab (Firefox's tab menu) or a keyboard shortcut use the tab's own address; pageUrl isn't always that tab's
 	var url = isHref ? item.linkUrl : (tab && tab.url) || item.pageUrl;
 	if(!isValid({url})) return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', 'The link you are trying to snooze is invalid.', true);
 

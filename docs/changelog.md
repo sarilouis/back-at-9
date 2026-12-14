@@ -15,6 +15,7 @@
 - Fixed waking a private tab when no private window is open
 - Fixed clicking a wake-up notification for a window or a selection
 - Only allows snoozing pages the browser can reopen (Firefox can't reopen local files). Chrome and Edge can now snooze their own pages, like settings or history
+- Snooze the current page from the right-click menu in Chrome and Edge too
 - Snoozing a window keeps tabs that can't be snoozed open instead of closing them with the window
 - On a Saturday, "Saturday" means next Saturday
 - Many bug fixes: daylight-saving times, New Year in the nap room, right-click menu settings not saving, importing old Snoozz exports, startup snoozes waking when the extension updates, and more
