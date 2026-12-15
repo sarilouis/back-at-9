@@ -428,7 +428,7 @@ Open Settings from the popup's gear icon, the gear icon on Snoozed tabs, or the 
 | History and data | Snooze a list of links | Paste links | – | See [A list of links](#a-list-of-links) |
 | History and data | Automatic backups | Off, Daily, Weekly | Off | See [Automatic backups](#automatic-backups) |
 | History and data | Privacy | – | – | Explains where site icons come from |
-| History and data | Reset settings | Reset | – | Asks for confirmation, then restores all settings (including collapsed Snoozed tabs groups, and the snooze options, which deletes custom ones). Snoozed tabs aren't touched. |
+| History and data | Reset settings | Reset | – | Asks for confirmation, then restores all settings (including collapsed Snoozed tabs groups, and the snooze options, which deletes custom ones). Automatic backups go back to Off and the downloads permission is given back. Snoozed tabs aren't touched. |
 
 **Your day** also draws the day as a 24-hour ruler with the morning and evening times on it. Drag either handle to change its time, in 5-minute steps; morning stays before noon and evening after it, as the menus allow. The menus under the ruler stay the real inputs.
 
@@ -481,7 +481,7 @@ Nothing is deleted. A notice then says what happened, for example "*file*: Added
 
 **Automatic backups** (Off, Daily, Weekly) saves a full backup file (snoozed tabs, history and settings) to `Downloads/Back at 9 backups/BackAt9_backup_YYYY_MM_DD_HHmm.json`, without asking where.
 
-- Turning it on asks for the `downloads` permission (an optional permission, so installing or updating Back at 9 doesn't ask for it). Saying no leaves backups off. Turning backups off gives the permission back.
+- Turning it on asks for the `downloads` permission (an optional permission, so installing or updating Back at 9 doesn't ask for it). Saying no leaves backups off. Turning backups off, or resetting settings, gives the permission back.
 - The background checks every hour and makes a backup when the last one is a day or a week old, so a backup that was due while the browser was closed is made soon after it opens. The first one is made about a minute after turning it on.
 - Back at 9 keeps its 5 newest backups: it deletes older files it saved itself (and their entries in the browser's download list). Files that were moved or renamed are left alone.
 - Under the setting: the time of the last backup and a **Back up now** link.

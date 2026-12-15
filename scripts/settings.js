@@ -327,6 +327,8 @@ async function updateKeyBindings() {
 
 async function resetSettings() {
 	if (!confirm('Reset every setting to its default? Custom snooze options are deleted. Your snoozed tabs stay.\nThis can’t be undone.')) return;
+	// automatic backups go back to off, so give back the downloads permission they asked for, as the Off button does
+	try { await chrome.permissions.remove({permissions: ['downloads']}) } catch (e) {}
 	await updateSettings(DEFAULT_OPTIONS);
 }
 
