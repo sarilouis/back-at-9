@@ -792,7 +792,9 @@ const DEFAULT_OPTIONS = {
 	weekStart: 0,
 	popup: {weekend: 'morning', monday: 'morning', week: 'morning', month: 'morning'},
 	contextMenu: ['startup', 'in-an-hour', 'today-evening', 'tom-morning', 'weekend'],
-	backup: 'off'
+	backup: 'off',
+	// with sync on (Settings › Sync), where a due tab comes back: 'active', the device you're using; 'all', every device
+	syncWake: 'active'
 }
 
 /*	EXPORT AND BACKUPS	*/

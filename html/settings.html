@@ -24,6 +24,7 @@
 			<a href="#snooze-options">Snooze options</a>
 			<a href="#right-click">Right-click menu</a>
 			<a href="#shortcut">Keyboard shortcuts</a>
+			<a href="#sync">Sync</a>
 			<a href="#data">History and data</a>
 			<a href="#about">About</a>
 		</nav>
@@ -282,6 +283,44 @@
 				</div>
 			</section>
 
+			<section id="sync" aria-labelledby="h-sync">
+				<h2 id="h-sync">Sync</h2>
+				<p class="sh2 sync-unavailable" hidden>Safari doesn’t sync extensions’ data between devices, so Back at 9 can’t sync here. Export and import move your snoozed tabs instead.</p>
+				<div class="f sync-switch">
+					<label id="l-syncOn">Sync snoozed tabs across devices<span class="sync-how"></span><span>Turn it on in each browser that should share them. Snoozes from private windows and your history stay on each device.</span></label>
+					<div class="seg" role="group" aria-labelledby="l-syncOn" data-for="syncOn">
+						<button type="button" data-value="off">Off</button>
+						<button type="button" data-value="on">On</button>
+					</div>
+					<select id="syncOn" data-local hidden>
+						<option value="off" selected>Off</option>
+						<option value="on">On</option>
+					</select>
+				</div>
+				<div class="f sync-on" hidden>
+					<label id="l-syncWake">Bring tabs back on<span>The device you’re using: the one you used most recently. If you aren’t at any of them, a tab waits for the first one you use. All your devices: each one opens it.</span></label>
+					<div class="seg" role="group" aria-labelledby="l-syncWake" data-for="syncWake">
+						<button type="button" data-value="active">The device I’m using</button>
+						<button type="button" data-value="all">All my devices</button>
+					</div>
+					<select class="direct" id="syncWake" hidden>
+						<option value="active" selected>The device I’m using</option>
+						<option value="all">All my devices</option>
+					</select>
+				</div>
+				<div class="f sync-on" hidden>
+					<label for="deviceName">This device’s name<span>Your other devices show it next to the snoozes made here.</span></label>
+					<input type="text" id="deviceName" maxlength="40" spellcheck="false" autocomplete="off">
+				</div>
+				<div class="f sync-on" hidden>
+					<label>Synced<span id="sync-status"></span><span class="sync-meter" aria-hidden="true"><span></span></span><span id="sync-devices"></span></label>
+				</div>
+				<div class="f sync-on" hidden>
+					<label>Remove synced data<span>Turns sync off here and removes Back at 9’s data from your browser account. Your snoozed tabs stay on this device. Devices that still have sync on put theirs back.</span></label>
+					<button type="button" class="btn ghost danger" id="sync-remove">Turn off and remove</button>
+				</div>
+			</section>
+
 			<section id="data" aria-labelledby="h-data">
 				<h2 id="h-data">History and data</h2>
 				<div class="f">
@@ -325,7 +364,7 @@
 					</select>
 				</div>
 				<div class="f">
-					<label>Privacy<span>Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).</span></label>
+					<label>Privacy<span>Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser, unless you turn on Sync, which shares them through your browser account’s own sync. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).</span></label>
 				</div>
 				<div class="f">
 					<label>Reset settings<span>Puts every setting back to its default, and the snooze options back to the original ten. Snoozed tabs stay.</span></label>
@@ -410,6 +449,7 @@
 	</dialog>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/sync.js"></script>
 	<script type="text/javascript" src="../scripts/settings.js"></script>
 </body>
 </html>

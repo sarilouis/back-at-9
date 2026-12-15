@@ -12,6 +12,7 @@ async function initialize() {
 	try { updateFormValues(options) } catch (e) { }
 
 	addListeners();
+	await setUpSync();
 	setUpDay();
 	await setUpSnoozeOptions();
 	await updateMenuTimes();
@@ -59,7 +60,7 @@ function updateFormValues(storage) {
 	['weekend', 'monday', 'week', 'month'].forEach(po => {
 		document.querySelector(`#popup_${po}`).value = storage.popup && storage.popup[po] ? storage.popup[po] : (storage.timeOfDay || 'morning');
 	});
-	['history', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart', 'comeBack', 'backup'].forEach(o => {
+	['history', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart', 'comeBack', 'backup', 'syncWake'].forEach(o => {
 		if (storage[o] !== undefined && document.querySelector(`#${o} option[value="${storage[o]}"]`)) {
 			document.getElementById(o).value = storage[o].toString()
 			document.getElementById(o).setAttribute('data-orig-value', storage[o]);
@@ -87,8 +88,8 @@ function setUpSegments() {
 }
 
 function addListeners() {
-	// the dialogs have their own lists, which aren't settings
-	document.querySelectorAll('.settings-container select').forEach(s => s.addEventListener('change', save));
+	// the dialogs have their own lists, which aren't settings; data-local ones belong to this device (Sync)
+	document.querySelectorAll('.settings-container select:not([data-local])').forEach(s => s.addEventListener('change', save));
 	document.querySelectorAll('#contextMenu input').forEach(c => c.addEventListener('change', save));
 	setUpSegments();
 
@@ -158,6 +159,7 @@ async function save(e) {
 		}
 	}
 
+	SAVED_HERE = Date.now();
 	var options = { popup: {} }
 	document.querySelectorAll('select.direct').forEach(s => options[s.id] = isNaN(s.value) ? s.value : parseInt(s.value));
 	document.querySelectorAll('select.popup').forEach(p => options.popup[p.id.replace('popup_', '')] = p.value);
@@ -177,6 +179,82 @@ async function save(e) {
 		await renderSnoozeOptions();
 		updateOptionForm();
 	}
+}
+
+/*	SYNC 	*/
+var SAVED_HERE = 0;
+var SYNC_HOW = {
+	Chrome: 'Uses Chrome’s own sync, like your bookmarks: sign in to Chrome with sync on, with Extensions ticked. Nothing goes to Back at 9.',
+	Edge: 'Uses Edge’s own sync, like your favourites: sign in to Edge with sync on, with Extensions ticked. Nothing goes to Back at 9.',
+	Firefox: 'Uses Firefox’s own sync, like your bookmarks: sign in to your Mozilla account, with Add-ons ticked in Firefox’s sync settings. Nothing goes to Back at 9.',
+};
+async function setUpSync() {
+	if (!syncAvailable()) {
+		document.querySelector('#sync .sync-unavailable').hidden = false;
+		document.querySelector('#sync .sync-switch').hidden = true;
+		return;
+	}
+	document.querySelector('#sync .sync-how').innerText = SYNC_HOW[getBrowserName()] || SYNC_HOW.Chrome;
+	var onSelect = document.getElementById('syncOn');
+	onSelect.addEventListener('change', async _ => {
+		onSelect.value === 'on' ? await turnSyncOn() : await turnSyncOff();
+	});
+	var name = document.getElementById('deviceName');
+	var saveName = async _ => {
+		var value = name.value.trim() || await defaultDeviceName();
+		name.value = value;
+		if (value !== (await getSyncConfig()).name) await setSyncConfig({name: value});
+	};
+	name.addEventListener('change', saveName);
+	name.addEventListener('keydown', e => { if (e.key === 'Enter') name.blur() });
+	document.getElementById('sync-remove').addEventListener('click', async _ => {
+		if (!confirm('Turn sync off and remove Back at 9’s data from your browser account?\nYour snoozed tabs stay on this device.')) return;
+		await turnSyncOff(true);
+		showToast('.import-success', 'Sync is off, and the synced data is removed.');
+	});
+	chrome.storage.onChanged.addListener((changes, area) => {
+		if (area === 'sync' || changes.syncConfig || changes.syncState) showSync();
+		// settings that came from another device: show them (not the ones this page has just saved)
+		if (area === 'local' && changes.snoozedOptions && changes.snoozedOptions.newValue && Date.now() - SAVED_HERE > 2000) refreshFromSync(changes.snoozedOptions.newValue);
+	});
+	await showSync();
+	setInterval(showSync, 30000);	// "synced a minute ago" moves on
+}
+async function refreshFromSync(options) {
+	await setTheme();
+	await fetchHourFormat();
+	updateFormValues(upgradeSettings(Object.assign({}, options)));
+	await renderSnoozeOptions();
+	await updateMenuTimes();
+}
+async function showSync() {
+	var [config, state, devices] = await Promise.all([getSyncConfig(), getSyncState(), getSyncDevices()]);
+	var onSelect = document.getElementById('syncOn');
+	onSelect.value = config.on ? 'on' : 'off';
+	syncSegments();
+	document.querySelectorAll('#sync .sync-on').forEach(f => f.hidden = !config.on);
+	var name = document.getElementById('deviceName');
+	if (document.activeElement !== name) name.value = config.name || '';
+	if (!config.on) return;
+
+	var status = [], kb = n => (n / 1024).toFixed(1).replace(/\.0$/, '');
+	if (state.lastSync) status.push(`Last synced ${dayjs(state.lastSync).isSame(dayjs(), 'd') ? 'today' : dayjs(state.lastSync).format('D MMM')} at ${formatClock(state.lastSync)}.`);
+	else status.push('Syncing…');
+	if (state.bytes !== undefined) status.push(`${kb(state.bytes)} KB of the ${kb(SYNC_LIMITS.total)} KB your browser allows Back at 9.`);
+	var unsynced = (state.unsynced || []).length;
+	if (unsynced) status.push(`${unsynced} snooze${unsynced === 1 ? ' doesn’t' : 's don’t'} fit, and stay${unsynced === 1 ? 's' : ''} on this device. Removing old snoozes makes room.`);
+	if (state.error) status.push(`The last try didn’t work (${state.error}). Back at 9 tries again in a few minutes.`);
+	document.getElementById('sync-status').innerText = status.join(' ');
+	var share = Math.min(1, (state.bytes || 0) / SYNC_LIMITS.total);
+	var meter = document.querySelector('#sync .sync-meter');
+	meter.style.setProperty('--used', `${(share * 100).toFixed(1)}%`);
+	meter.classList.toggle('full', !!unsynced || share > .9);
+	highlightSetting('sync-status', !!unsynced);
+
+	var others = Object.entries(devices).filter(([id]) => id !== config.device).sort(([, a], [, b]) => (b.a || 0) - (a.a || 0));
+	document.getElementById('sync-devices').innerText = others.length
+		? `Also syncing: ${others.map(([, d]) => `${d.n || 'another device'} (last used ${formatDay(d.a)})`).join(', ')}.`
+		: 'No other device has synced yet. Turn sync on in your other browsers.';
 }
 
 /*	YOUR DAY: a 24-hour ruler with the morning and evening times on it. The selects stay the real inputs. 	*/

@@ -29,6 +29,13 @@
 - "Week starts on" now decides where This week and Next week begin on Snoozed tabs and the rail, and the order of weekdays in repeating entries and custom options. Saturday and Next Monday still mean the coming one, and weekly repeats come back on their weekday whatever the week start
 - Search understands the new words: "due", "on time", "early", "back" and "removed", as well as Snoozz's old ones
 
+**Sync**
+- Settings › Sync shares your snoozed tabs and settings between your browsers, through the browser's own sync (your Google, Microsoft or Mozilla account). No Back at 9 server. Off until you turn it on, in each browser
+- Bring tabs back on the device you're using (the one used most recently; a tab due while you're away waits for the first one you use), or on all your devices
+- History and private-window snoozes stay on each device; automatic backups stay a per-device setting
+- Snoozed tabs says which device a snooze came from. Big windows are split to fit the browser's limits; a snooze that doesn't fit the 100 KB the browser allows stays on its device and says "not synced", and Settings shows the space used
+- Turn off and remove deletes the synced copy and keeps your snoozes
+
 **Also in 3.0.0**
 - Renamed to Back at 9
 - The Safari build instructions and script build Back at 9 (still unreleased and untested for Safari)

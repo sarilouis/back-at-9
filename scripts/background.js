@@ -7,7 +7,14 @@ chrome.runtime.onMessage.addListener(async msg => {
 		sendMessage({closePopup: true});
 	}, msg.delay || 2000);
 });
-chrome.storage.onChanged.addListener(async changes => {
+chrome.storage.onChanged.addListener(async (changes, area) => {
+	if (area === 'sync') return onSyncAreaChanged(changes);
+	if (changes.syncConfig) {
+		SYNC_ME = changes.syncConfig.newValue && changes.syncConfig.newValue.device;
+		await scheduleSyncTick(changes.syncConfig.newValue && changes.syncConfig.newValue.on);
+		await onSyncConfigChanged(changes.syncConfig);
+	}
+	if (changes.snoozed || changes.snoozedOptions) scheduleSync();
 	if (changes.snoozedOptions) {
 		await setUpContextMenus(changes.snoozedOptions.newValue.contextMenu);
 		updateBadge(null, changes.snoozedOptions.newValue.badge);
@@ -64,6 +71,8 @@ async function setNextAlarm(tabs) {
 		clearTimeout(debounce)
 		// read the tabs again when the timer fires: saving the copy from 3 seconds ago would undo changes made since
 		debounce = setTimeout(async _ => wakeMeUp(await getSnoozedTabs()), 3000)
+		// with sync, a due tab can be waiting for another device to bring it back: look again in a minute
+		await createAlarm(dayjs().add(1, 'm').valueOf(), false);
 	} else {
 		var oneHour = dayjs().add(1, 'h').valueOf();
 		bgLog(['Next tab waking up:', next.id, 'at', dayjs(next.wakeUpTime).format('HH:mm:ss DD/MM/YY')],['','green','','yellow'])
@@ -73,7 +82,9 @@ async function setNextAlarm(tabs) {
 
 async function wakeMeUp(tabs) {
 	var now = dayjs().valueOf();
-	var wakingUp = t => !t.paused && !t.opened && (t.url || (t.tabs && t.tabs.length && t.tabs.length > 0)) && t.wakeUpTime && t.wakeUpTime <= now;
+	// with sync on, a due tab comes back on the device you're using, or on every device (Settings › Sync)
+	var ctx = await getWakeContext();
+	var wakingUp = t => !t.paused && !t.opened && (t.url || (t.tabs && t.tabs.length && t.tabs.length > 0)) && t.wakeUpTime && t.wakeUpTime <= now && bringsBackHere(t, ctx, now);
 	var tabsToWakeUp = tabs.filter(wakingUp);
 	if (tabsToWakeUp.length === 0) return;
 	bgLog(['Waking up tabs', tabsToWakeUp.map(t => t.id).join(', ')], ['', 'green'], 'yellow');
@@ -257,6 +268,7 @@ async function cleanUpHistory(tabs) {
 }
 
 async function setUpExtension() {
+	await getSyncConfig();	// this device's id and name for sync, made here before a page could make a second one
 	var snoozed = await getSnoozedTabs();
 	if (!snoozed || !snoozed.length || snoozed.length === 0) await saveTabs([]);
 	var options = await getOptions();
@@ -281,9 +293,30 @@ async function init(browserStarted = true) {
 		allTabs.filter(t => (t.startUp || (t.repeat && t.repeat.type === 'startup')) && !t.opened).forEach(t => t.wakeUpTime = dayjs().subtract(10, 's').valueOf());
 		await saveTabs(allTabs);
 	}
+	// with sync on: say this device is in use, and catch up with what changed while the browser was closed
+	var sync = await getSyncConfig();
+	await scheduleSyncTick(sync.on);
+	if (sync.on) {
+		await syncHeartbeat(true);
+		await runSync();
+	}
 	await wakeUpTask();
 	await setUpContextMenus();
 	await scheduleBackups();
+}
+
+/*	SYNC (scripts/sync.js does the work) 	*/
+var SYNC_ME = null;
+getSyncConfig().then(c => SYNC_ME = c.device, _ => {});
+// Another device changed the sync area. This browser's own writes come back here too: they change nothing.
+function onSyncAreaChanged(changes) {
+	if (Object.values(changes).every(c => c.newValue && SYNC_ME && c.newValue.d === SYNC_ME)) return;
+	scheduleSync(500);
+}
+// Every few minutes: catch anything missed while the service worker was stopped, and note this device is in use
+async function scheduleSyncTick(on) {
+	if (!on) return chrome.alarms.clear('syncTick');
+	if (!await chrome.alarms.get('syncTick')) await chrome.alarms.create('syncTick', {delayInMinutes: 5, periodInMinutes: 5});
 }
 
 // Automatic backups (Settings > Automatic backups): an hourly check, so a backup that was due while the browser was closed
@@ -309,8 +342,12 @@ chrome.alarms.onAlarm.addListener(async a => {
 	if (a.name === 'wakeUpTabs') await wakeUpTask();
 	if (a.name === 'wakeUpWhenOnline') await wakeUpWhenOnline();
 	if (a.name === 'autoBackup') await runBackup();
+	if (a.name === 'syncTick') { await syncHeartbeat(); await runSync(); await wakeUpTask() }
+	if (a.name === 'syncRetry') await runSync();
 });
 if (chrome.idle) chrome.idle.onStateChanged.addListener(async s => {
+	// back at the computer: with sync, this is now the device in use, so due tabs come back here
+	if (s === 'active') await syncHeartbeat(true);
 	if (s === 'active' || getBrowser() === 'firefox') await wakeUpWhenOnline();
 });
 // Tabs woken while offline would fail to load, so wait for a connection. A service worker gets no 'online' event, so check again every minute.

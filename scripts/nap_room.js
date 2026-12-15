@@ -9,6 +9,7 @@ var TAIL_OPEN = false;          // "Later" listed in full instead of as a calend
 var DENSITY = null;             // 'compact' | 'comfortable' | null (automatic: compact above 25 sleeping entries)
 var LAST_MINUTE = 0, LAST_DAY = '';
 var COMPACT_ABOVE = 25, BLOCK_SHOWN = 3, TAIL_FROM = 4;
+var SYNC_VIEW = {on: false, names: {}, unsynced: []};	// Settings › Sync: which device each snooze came from
 
 var GROUP_NAMES = {due: 'Due now', next_startup: 'Next startup', today: 'Today', tomorrow: 'Tomorrow', this_week: 'This week', next_week: 'Next week', later: 'Later', recurring: 'Repeating', history: 'History'};
 var MAIN_ORDER = ['due', 'next_startup', 'today', 'tomorrow', 'this_week', 'next_week', 'later'];
@@ -28,9 +29,14 @@ async function init() {
 		img.src = '../icons/unknown.svg';
 	}, true);
 
-	chrome.storage.onChanged.addListener(changes => {
+	chrome.storage.onChanged.addListener(async (changes, area) => {
 		if (changes.snoozed) {
 			CACHED_TABS = changes.snoozed.newValue || [];
+			updateTabs();
+		}
+		// a device renamed, sync turned on or off, a snooze that didn't fit
+		if (changes.syncConfig || changes.syncState || (area === 'sync' && Object.keys(changes).some(k => k.startsWith('d:')))) {
+			SYNC_VIEW = await getSyncView();
 			updateTabs();
 		}
 	});
@@ -55,6 +61,7 @@ async function init() {
 	setUpActions();
 
 	CACHED_TABS = await getSnoozedTabs();
+	try { SYNC_VIEW = await getSyncView() } catch (e) {}
 	HISTORY = await getOptions('history');
 	COLLAPSED = await getOptions('napCollapsed') || [];
 	if (!Array.isArray(COLLAPSED)) COLLAPSED = [];
@@ -182,12 +189,18 @@ function siteCount(tabs) {
 	return new Set(tabs.map(lt => getSite(lt.url)).filter(Boolean)).size;
 }
 function metaText(t) {
-	var snoozed = `${t.modifiedTime ? 'edited' : 'snoozed'} ${whenText(t.modifiedTime || t.timeCreated)}`;
+	var snoozed = `${t.modifiedTime ? 'edited' : 'snoozed'} ${whenText(t.modifiedTime || t.timeCreated)}${syncText(t)}`;
 	if (t.tabs) {
 		var n = siteCount(t.tabs);
 		return `${t.selection ? 'Selection' : 'Window'} · ${t.tabs.length} tabs from ${n} site${n === 1 ? '' : 's'} · ${snoozed}`;
 	}
 	return `${getSite(t.url) || getBetterUrl(t.url || '')} · ${snoozed}`;
+}
+// With sync on: " · from Firefox on Mac" for a snooze made on another device, " · not synced" for one that didn't fit
+function syncText(t) {
+	if (!SYNC_VIEW.on || t.opened) return '';
+	if (SYNC_VIEW.unsynced.includes(t.id)) return ' · not synced';
+	return t.device && t.device !== SYNC_VIEW.me && SYNC_VIEW.names[t.device] ? ` · from ${SYNC_VIEW.names[t.device]}` : '';
 }
 
 /*	GROUPS 	*/
@@ -430,7 +443,7 @@ function buildCard(t, {variant = 'row', words = [], showRel = true, fold = null}
 	} else if (variant === 'mini' && t.opened) {
 		meta = `${t.deleted ? 'Removed' : t.opened < t.wakeUpTime ? 'Opened early' : 'Back'} ${whenText(t.opened)}`;
 	} else if (t.repeat) {
-		meta = `${repeatLabel(t)} · ${t.paused ? 'paused' : t.startUp ? 'next startup' : `next ${dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? timeText(t.wakeUpTime) : dayLabel(t.wakeUpTime, false)}`}`;
+		meta = `${repeatLabel(t)} · ${t.paused ? 'paused' : t.startUp ? 'next startup' : `next ${dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? timeText(t.wakeUpTime) : dayLabel(t.wakeUpTime, false)}`}${syncText(t)}`;
 	} else meta = metaText(t);
 	var ti = el('div', {class: 'ti'}, title, el('span', {class: 'meta', text: meta}));
 	if (t.repeat && variant === 'mini') ti.querySelector('.meta').innerHTML = `<span class="rp">${esc(repeatLabel(t))}</span> · ${t.paused ? 'paused' : t.startUp ? 'next startup' : 'next ' + esc(dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? timeText(t.wakeUpTime) : dayLabel(t.wakeUpTime, false))}`;
