@@ -39,6 +39,7 @@
 	"minimum_chrome_version": "116",
 
 	"permissions": ["alarms", "contextMenus", "favicon", "idle", "notifications", "offscreen", "storage", "tabs"],
+	"optional_permissions": ["downloads"],
 
 	"web_accessible_resources": [{
 		"resources": ["html/settings.html"],

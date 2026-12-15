@@ -58,7 +58,7 @@ function updateFormValues(storage) {
 	['weekend', 'monday', 'week', 'month'].forEach(po => {
 		document.querySelector(`#popup_${po}`).value = storage.popup && storage.popup[po] ? storage.popup[po] : (storage.timeOfDay || 'morning');
 	});
-	['history', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart'].forEach(o => {
+	['history', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart', 'backup'].forEach(o => {
 		if (storage[o] !== undefined && document.querySelector(`#${o} option[value="${storage[o]}"]`)) {
 			document.getElementById(o).value = storage[o].toString()
 			document.getElementById(o).setAttribute('data-orig-value', storage[o]);
@@ -86,7 +86,8 @@ function setUpSegments() {
 }
 
 function addListeners() {
-	document.querySelectorAll('select').forEach(s => s.addEventListener('change', save));
+	// the dialogs have their own lists, which aren't settings
+	document.querySelectorAll('.settings-container select').forEach(s => s.addEventListener('change', save));
 	document.querySelectorAll('#contextMenu input').forEach(c => c.addEventListener('change', save));
 	setUpSegments();
 
@@ -95,8 +96,17 @@ function addListeners() {
 	document.querySelectorAll('a[data-highlight="history"]').forEach(a => a.addEventListener('click', e => highlightSetting('history')))
 
 	document.getElementById('import').addEventListener('click', _ => document.getElementById('import_hidden').click());
-	document.getElementById('import_hidden').addEventListener('change', importData);
-	document.getElementById('export').addEventListener('click', exportData);
+	document.getElementById('import_hidden').addEventListener('change', e => {
+		if (e.target.files[0]) importFile(e.target.files[0]);
+		// otherwise picking the same file again doesn't fire 'change'
+		e.target.value = '';
+	});
+	document.getElementById('export').addEventListener('click', openExportDialog);
+	document.getElementById('paste-addresses').addEventListener('click', _ => openAddressesDialog());
+	addDataDialogListeners();
+	addDropListeners();
+	chrome.storage.onChanged.addListener(changes => { if (changes.backups || changes.snoozedOptions) showBackupStatus() });
+	showBackupStatus();
 	document.getElementById('reset').addEventListener('click', _ => resetSettings());
 	document.getElementById('play-chime').addEventListener('click', _ => playSound('sounds/chime.mp3'));
 
@@ -124,6 +134,21 @@ function showToast(selector, text) {
 
 async function save(e) {
 	if (e && e.stopPropagation) e.stopPropagation();
+	// resizeDropdowns() also sends 'change' to every list after settings are filled in: only a real change asks for permission
+	if (e && e.target.id === 'backup' && e.target.value !== (e.target.getAttribute('data-orig-value') || 'off')) {
+		// Downloads is an optional permission, asked for only when backups are turned on. The request has to come
+		// straight from the person's change, before anything else is awaited, or Firefox refuses it.
+		if (e.target.value !== 'off') {
+			var granted = false;
+			try { granted = await chrome.permissions.request({permissions: ['downloads']}) } catch (err) {}
+			if (!granted) {
+				e.target.value = e.target.getAttribute('data-orig-value') || 'off';
+				return syncSegments();
+			}
+		} else {
+			try { await chrome.permissions.remove({permissions: ['downloads']}) } catch (err) {}
+		}
+	}
 	if (e && e.target.id === 'history') {
 		var tabs = await getSnoozedTabs();
 		var count = tabs.filter(t => t.opened && dayjs().isAfter(dayjs(t.opened).add(e.target.value, 'd'))).length;
@@ -314,58 +339,384 @@ async function updateSettings(options) {
 	await updateMenuTimes();
 }
 
-async function exportData() {
-	var tabs = await getSnoozedTabs();
-	var options = await getOptions();
-	var exportData = { "tabs": tabs, "options": options };
-	var now = dayjs();
-	var element = document.createElement('a');
-	element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportData)));
-	element.setAttribute('download', `BackAt9_export_${now.format('YYYY')}_${now.format('MM')}_${now.format('DD')}.txt`);
-	element.style.display = 'none';
-	document.body.appendChild(element);
-	element.click();
-	document.body.removeChild(element);
+/*	EXPORT, IMPORT AND BACKUPS	*/
+var plural = (n, word, many = word + 's') => `${n} ${n === 1 ? word : many}`;
+var dateStamp = _ => dayjs().format('YYYY_MM_DD');
+
+function downloadFile(text, type, filename) {
+	var url = fileUrl(text, type);
+	var a = Object.assign(document.createElement('a'), {href: url, download: filename, style: 'display:none'});
+	document.body.append(a);
+	a.click();
+	a.remove();
+	if (url.startsWith('blob:')) setTimeout(_ => URL.revokeObjectURL(url), 60000);
 }
 
-async function importData(e) {
-	try {
-		var text = await e.target.files[0].text();
-		var importData = JSON.parse(text);
-		if (!importData) throw false;
-		// older Snoozz versions exported only the array of tabs, without settings
-		var tabsArray = Array.isArray(importData) ? importData : importData.tabs;
-		var options = Array.isArray(importData) ? undefined : importData.options;
-		if (!Array.isArray(tabsArray) || (!options && !Array.isArray(importData))) throw false;
+function addDataDialogListeners() {
+	document.querySelectorAll('dialog .cancel').forEach(b => b.addEventListener('click', e => e.target.closest('dialog').close()));
+	// a click on the dimmed area outside the dialog closes it
+	document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+		if (e.target !== d) return;
+		var r = d.getBoundingClientRect();
+		if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+	}));
 
-		if (tabsArray.length > 0) {
-			var allTabs = await getSnoozedTabs();
-			var existing_ids = allTabs.map(at => at.id), needs_update = [];
+	['export-sleeping', 'export-history', 'export-settings'].forEach(id => document.getElementById(id).addEventListener('change', updateExportDialog));
+	['export-json', 'export-html'].forEach(id => document.getElementById(id).addEventListener('click', e => {
+		document.querySelectorAll('#export-dialog [role="radio"]').forEach(b => b.setAttribute('aria-checked', b === e.currentTarget));
+		updateExportDialog();
+	}));
+	document.getElementById('export-go').addEventListener('click', doExport);
 
-			// remove tabs that already exist in the system, or are more recently updated
-			tabsArray = tabsArray.filter(t => {
-				if (!verifyTab(t)) return false;
-				if (!existing_ids.includes(t.id)) return true;
-				var existing = allTabs.find(at => at.id === t.id);
-				if (!existing.opened && (t.opened || (t.modifiedTime && !existing.modifiedTime) || (existing.modifiedTime && t.modifiedTime && dayjs(t.modifiedTime) > dayjs(existing.modifiedTime)))) {
-					needs_update.push(existing.id);
-					return true;
-				}
-				return false;
-			});
+	document.getElementById('import-settings').addEventListener('change', updateImportSummary);
+	document.getElementById('import-go').addEventListener('click', doImport);
+	document.getElementById('import-dialog').addEventListener('close', _ => PENDING_IMPORT = null);
 
-			await saveTabs(allTabs.filter(at => !needs_update.includes(at.id)).concat(tabsArray));
-		}
-		// fill in settings the exported version didn't have, and convert old formats
-		if (options) await updateSettings(upgradeSettings(Object.assign({}, DEFAULT_OPTIONS, options)));
+	document.getElementById('addresses-text').addEventListener('input', updateAddressesDialog);
+	document.getElementById('addresses-when').addEventListener('change', updateAddressesDialog);
+	document.getElementById('addresses-go').addEventListener('click', doSnoozeAddresses);
+}
 
-		var count = tabsArray.length;
-		showToast('.import-success', `${options ? 'Settings and ' : ''}${count} tab${count === 1 ? ' was' : 's were'} imported from ${e.target.files[0].name}`);
-	} catch {
-		showToast('.import-fail');
+/*	EXPORT	*/
+async function openExportDialog() {
+	var tabs = await getSnoozedTabs();
+	var d = document.getElementById('export-dialog');
+	d.querySelector('label[for="export-sleeping"] .count').innerText = sleeping(tabs).length;
+	d.querySelector('label[for="export-history"] .count').innerText = tabs.length - sleeping(tabs).length;
+	updateExportDialog();
+	d.showModal();
+}
+var exportAsList = _ => document.getElementById('export-html').getAttribute('aria-checked') === 'true';
+function updateExportDialog() {
+	var html = exportAsList();
+	document.querySelector('#export-dialog .export-hint').innerText = html
+		? 'A page of links that opens in any browser, and can be imported back as a list of links. Settings aren’t included.'
+		: 'A .json file you can import again, here or in another browser.';
+	// a readable list is for tabs only
+	document.getElementById('export-settings').disabled = html;
+	var any = ['export-sleeping', 'export-history'].some(id => document.getElementById(id).checked) || (!html && document.getElementById('export-settings').checked);
+	document.getElementById('export-go').disabled = !any;
+}
+async function doExport() {
+	var what = {
+		sleeping: document.getElementById('export-sleeping').checked,
+		history: document.getElementById('export-history').checked,
+		settings: document.getElementById('export-settings').checked,
 	}
-	// otherwise picking the same file again doesn't fire 'change'
-	e.target.value = '';
+	if (exportAsList()) {
+		var data = await buildExport(Object.assign(what, {settings: false}));
+		downloadFile(buildReadableExport(data.tabs), 'text/html', `BackAt9_tabs_${dateStamp()}.html`);
+	} else {
+		var data = await buildExport(what);
+		downloadFile(JSON.stringify(data), 'application/json', `BackAt9_export_${dateStamp()}.json`);
+	}
+	document.getElementById('export-dialog').close();
+}
+
+var escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+function buildReadableExport(tabs) {
+	var format = `dddd, D MMMM YYYY [at] ${getHourFormat(true)}`;
+	var link = t => isValid(t) ? `<a href="${escapeHtml(t.url)}">${escapeHtml(t.title || t.url)}</a>` : escapeHtml(t.title || t.url);
+	var when = t => {
+		if (t.opened) return `came back ${dayjs(t.opened).format(format)}`;
+		var repeat = t.repeat ? ', repeats' : '';
+		if (t.startUp || (t.repeat && t.repeat.type === 'startup')) return `back when ${getBrowserName()} starts${repeat}`;
+		return `back ${dayjs(t.wakeUpTime).format(format)}${repeat}${t.paused ? ' (paused)' : ''}`;
+	}
+	var item = t => t.tabs
+		? `<li>${escapeHtml(t.title)} <span class="when">${when(t)}</span><ul>${t.tabs.map(tab => `<li>${link(tab)}</li>`).join('')}</ul></li>`
+		: `<li>${link(t)} <span class="when">${when(t)}</span></li>`;
+	var section = (title, list) => list.length ? `<h2>${title} <span>${list.length}</span></h2><ul>${list.map(item).join('')}</ul>` : '';
+	var snoozed = sleeping(tabs).sort((a, b) => a.wakeUpTime - b.wakeUpTime);
+	var history = tabs.filter(t => t.opened).sort((a, b) => b.opened - a.opened);
+	// Back at 9's colours; the page stands alone, so it uses the system's fonts
+	return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Back at 9 tabs, ${dayjs().format('D MMMM YYYY')}</title>
+<style>
+body{--ink:#14228A;--ink2:#4F5A8C;--rule:#E1E5F4;--rail:#3352F2;--paper:#fff;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:46em;margin:40px auto;padding:0 20px;color:var(--ink);background:var(--paper)}
+h1{font-size:22px;letter-spacing:-.02em;margin:0}h1+p{color:var(--ink2);font-size:13.5px;margin:2px 0 0}
+h2{font-size:17px;margin:32px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}h2 span{color:var(--ink2);font-weight:400}
+ul{padding-left:1.2em;margin:0}li{margin:6px 0}ul ul li{margin:2px 0}a{color:var(--rail);text-underline-offset:.18em}
+.when{display:block;color:var(--ink2);font-size:12.5px}ul ul .when{display:inline}
+@media (prefers-color-scheme:dark){body{--ink:#E6EAFF;--ink2:#A3ACD9;--rule:#20285A;--rail:#7F95FF;--paper:#0B0F26}}
+</style></head><body>
+<h1>Back at 9</h1><p>Exported ${dayjs().format(format)}</p>
+${section('Snoozed', snoozed)}${section('History', history)}${!snoozed.length && !history.length ? '<p>No tabs.</p>' : ''}
+</body></html>`;
+}
+
+/*	IMPORT	*/
+var PENDING_IMPORT = null;
+
+async function importFile(file) {
+	var text;
+	try { text = await file.text() } catch (e) { return showToast('.import-fail', `Back at 9 couldn't read ${file.name}.`) }
+	var data;
+	try { data = JSON.parse(text) } catch (e) {}
+	if (data !== undefined) {
+		var backup = readBackup(data);
+		if (backup.error) return showToast('.import-fail', `${file.name}: ${backup.error}`);
+		return openImportDialog(backup, file.name);
+	}
+	// not a backup: look for addresses, in a list or a page of links
+	var addresses = extractAddresses(text);
+	if (addresses.length === 0) return showToast('.import-fail', `${file.name} has no snoozed tabs or web addresses in it.`);
+	openAddressesDialog(addresses.map(a => a.url).join('\n'), addresses);
+}
+
+// Back at 9's exports, the {tabs, options} files from before (Pillowtab and Snoozz), and Snoozz's oldest files: an array of tabs
+function readBackup(data) {
+	if (Array.isArray(data)) return {tabs: data};
+	if (!data || typeof data !== 'object') return {error: "this isn't a Back at 9 export."};
+	var hasTabs = Array.isArray(data.tabs), hasOptions = data.options && typeof data.options === 'object' && !Array.isArray(data.options);
+	if (data.format !== EXPORT_FORMAT && !(hasTabs && hasOptions)) return {error: "this isn't a Back at 9 export."};
+	if (data.version > EXPORT_VERSION) return {error: 'this file is from a newer version of Back at 9. Update Back at 9, then try again.'};
+	if (!hasTabs && !hasOptions) return {error: 'the file is empty.'};
+	return {tabs: hasTabs ? data.tabs : [], options: hasOptions ? data.options : undefined, app: data.app, exported: data.exported};
+}
+
+// A copy of an imported entry if it can be used here, or undefined.
+// Tabs this browser can't open (a local file exported from Chrome, imported into Firefox) are left out.
+function cleanEntry(t) {
+	if (!verifyTab(t) || typeof t.id !== 'string' || isNaN(dayjs(t.wakeUpTime).valueOf()) || isNaN(dayjs(t.timeCreated).valueOf())) return;
+	var entry = Object.assign({}, t, {title: String(t.title)});
+	if (t.tabs) {
+		if (!Array.isArray(t.tabs)) return;
+		entry.tabs = t.tabs.filter(tab => tab && typeof tab.url === 'string' && isValid(tab)).map(tab => Object.assign({}, tab, {title: String(tab.title || getBetterUrl(tab.url))}));
+		if (entry.tabs.length === 0) return;
+		delete entry.url;
+	} else if (typeof t.url !== 'string' || !isValid(t)) {
+		return;
+	}
+	return entry;
+}
+
+// Sorts the file's entries against what's here already. An entry that exists here is replaced only if the one here is
+// still sleeping and the imported one is newer: it has woken, or it was changed later.
+async function planImport(backup, withSettings) {
+	var current = await getSnoozedTabs();
+	var here = new Map(current.map(t => [t.id, t]));
+	var historyDays = (withSettings && backup.options && backup.options.history) || await getOptions('history') || DEFAULT_OPTIONS.history;
+	var plan = {add: [], update: [], same: 0, invalid: 0, expired: 0, historyDays};
+
+	// the same id twice in one file: the later one wins
+	var entries = new Map();
+	for (var t of backup.tabs) {
+		var entry = cleanEntry(t);
+		entry ? entries.set(entry.id, entry) : plan.invalid++;
+	}
+	for (var t of entries.values()) {
+		var existing = here.get(t.id);
+		var newer = existing && !existing.opened && (t.opened || (t.modifiedTime && !existing.modifiedTime) || (existing.modifiedTime && t.modifiedTime && dayjs(t.modifiedTime) > dayjs(existing.modifiedTime)));
+		if (existing && !newer) { plan.same++; continue }
+		// history older than the history setting would be cleared again straight away
+		if (t.opened && dayjs().isAfter(dayjs(t.opened).add(historyDays, 'd'))) { plan.expired++; continue }
+		(existing ? plan.update : plan.add).push(t);
+	}
+	var now = dayjs().valueOf();
+	// repeating and "next startup" entries simply carry on from their next time; the rest is up to the person
+	plan.overdue = plan.add.concat(plan.update).filter(t => !t.opened && !t.paused && !t.repeat && !t.startUp && t.wakeUpTime <= now);
+	return plan;
+}
+
+async function openImportDialog(backup, fileName) {
+	PENDING_IMPORT = {backup, fileName};
+	var d = document.getElementById('import-dialog');
+	d.querySelector('.file-name').innerText = fileName;
+	var source = [];
+	if (backup.exported && !isNaN(dayjs(backup.exported).valueOf())) source.push(`Exported ${dayjs(backup.exported).format('D MMMM YYYY')}`);
+	if (backup.app) source.push(`Back at 9 ${backup.app}`);
+	d.querySelector('.source').innerText = source.join(' · ');
+	d.querySelector('.source').hidden = source.length === 0;
+	d.querySelector('.settings-choice').hidden = !backup.options;
+	document.getElementById('import-settings').checked = false;
+	document.getElementById('overdue-hour').checked = true;
+	await updateImportSummary();
+	d.showModal();
+}
+
+async function updateImportSummary() {
+	if (!PENDING_IMPORT) return;
+	var withSettings = document.getElementById('import-settings').checked;
+	var plan = PENDING_IMPORT.plan = await planImport(PENDING_IMPORT.backup, withSettings);
+	var d = document.getElementById('import-dialog');
+	var countKinds = list => {
+		var asleep = list.filter(t => !t.opened).length, woke = list.length - asleep;
+		return [asleep && plural(asleep, 'snoozed tab'), woke && plural(woke, 'tab', 'tabs') + ' for history'].filter(Boolean).join(' and ');
+	}
+	var lines = [];
+	if (plan.add.length) lines.push(`${countKinds(plan.add)} to add`);
+	if (plan.update.length) lines.push(`${plural(plan.update.length, 'tab')} newer than the copy here, to update`);
+	if (plan.same) lines.push(`${plural(plan.same, 'tab')} already here`);
+	if (plan.expired) {
+		var keep = document.querySelector(`#history option[value="${plan.historyDays}"]`);
+		lines.push(`${plural(plan.expired, 'history tab')} older than ${keep ? keep.innerText.replace(/^after\s+/i, '').toLowerCase() : plan.historyDays + ' days'}, which your history setting would remove, so ${plan.expired === 1 ? "it won't" : "they won't"} be added`);
+	}
+	if (plan.invalid) lines.push(`${plural(plan.invalid, 'entry', 'entries')} that can't be used in this browser, to skip`);
+	if (!lines.length) lines.push('No tabs');
+	var ul = d.querySelector('.summary');
+	ul.innerText = '';
+	lines.forEach(l => ul.append(Object.assign(document.createElement('li'), {innerText: l})));
+
+	d.querySelector('.overdue').hidden = plan.overdue.length === 0;
+	d.querySelector('.overdue-text').innerText = plan.overdue.length === 1
+		? '1 snoozed tab should have come back already.'
+		: `${plan.overdue.length} snoozed tabs should have come back already.`;
+	document.getElementById('import-go').disabled = !plan.add.length && !plan.update.length && !withSettings;
+}
+
+async function doImport() {
+	if (!PENDING_IMPORT || !PENDING_IMPORT.plan) return;
+	var {backup, fileName, plan} = PENDING_IMPORT;
+	var withSettings = document.getElementById('import-settings').checked && !!backup.options;
+	var overdueChoice = document.querySelector('input[name="import-overdue"]:checked').value;
+	document.getElementById('import-dialog').close();
+
+	var now = dayjs(), entries = plan.add.concat(plan.update), overdueIds = plan.overdue.map(t => t.id), step = 0;
+	for (var t of entries) {
+		if (t.opened || t.paused || t.wakeUpTime > now.valueOf()) continue;
+		if (t.repeat) t.wakeUpTime = await calculateNextSnoozeTime(t.repeat) || now.add(1, 'h').valueOf();
+		else if (t.startUp) t.wakeUpTime = now.add(20, 'y').valueOf();
+		else if (overdueIds.includes(t.id) && overdueChoice === 'hour') t.wakeUpTime = now.add(1, 'h').valueOf();
+		else if (overdueIds.includes(t.id) && overdueChoice === 'spread') t.wakeUpTime = now.add(10 * ++step, 'm').valueOf();
+	}
+	try {
+		if (withSettings) {
+			// settings for this device (like backups) stay as they are
+			var mine = await getOptions(DEVICE_SETTINGS);
+			await updateSettings(Object.assign(upgradeSettings(Object.assign({}, DEFAULT_OPTIONS, backup.options)), mine));
+		}
+		if (entries.length) {
+			var replaced = plan.update.map(t => t.id);
+			var current = await getSnoozedTabs();
+			await saveTabs(current.filter(t => !replaced.includes(t.id)).concat(entries));
+		}
+	} catch (e) {
+		return showToast('.import-fail', `Something went wrong importing ${fileName}. Nothing may have been imported.`);
+	}
+	var parts = [];
+	if (plan.add.length) parts.push(`added ${plural(plan.add.length, 'tab')}`);
+	if (plan.update.length) parts.push(`updated ${plan.update.length}`);
+	if (withSettings) parts.push('replaced your settings');
+	var text = parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'nothing new to import';
+	showToast('.import-success', `${fileName}: ${text.charAt(0).toUpperCase() + text.slice(1)}.`);
+}
+
+/*	A LIST OF ADDRESSES	*/
+// Addresses from a page of links (a bookmarks export, Back at 9's readable list) or from plain text, in order and without repeats.
+// Returns [{url, title}] with the link's text as the title where there is one.
+function extractAddresses(text) {
+	var found = [];
+	if (/<a\s[^>]*href=/i.test(text)) {
+		var doc = new DOMParser().parseFromString(text, 'text/html');
+		doc.querySelectorAll('a[href]').forEach(a => found.push({url: a.getAttribute('href').trim(), title: a.textContent.trim()}));
+	} else {
+		(text.match(/\b(?:https?|ftp|file):\/\/[^\s<>"'`]+/gi) || []).forEach(url => found.push({url: url.replace(/[.,;:!?)\]]+$/, '')}));
+	}
+	var seen = new Set();
+	return found.filter(a => {
+		if (!isValid(a) || seen.has(a.url)) return false;
+		seen.add(a.url);
+		return true;
+	});
+}
+
+var ADDRESS_TITLES = new Map();
+
+async function openAddressesDialog(text = '', addresses = []) {
+	ADDRESS_TITLES = new Map(addresses.filter(a => a.title).map(a => [a.url, a.title]));
+	var choices = await getChoices();
+	var select = document.getElementById('addresses-when');
+	var previous = select.value;
+	select.innerText = '';
+	// the popup's options, in the person's order, with their own options and without hidden ones or times already past
+	Object.entries(choices).filter(([id, c]) => !c.hidden && !c.disabled).forEach(([id, c]) => select.append(Object.assign(document.createElement('option'), {value: id, innerText: c.name || c.label})));
+	if (previous && select.querySelector(`option[value="${previous}"]`)) select.value = previous;
+	else if (select.querySelector('option[value="tom-morning"]')) select.value = 'tom-morning';
+	document.getElementById('addresses-text').value = text;
+	document.getElementById('addresses-together').checked = false;
+	document.getElementById('addresses-dialog').showModal();
+	await updateAddressesDialog();
+	if (!text) document.getElementById('addresses-text').focus();
+}
+
+async function addressesWakeTime(choice) {
+	if (choice === 'startup') return dayjs().add(20, 'y');
+	if (['weekend', 'monday', 'week', 'month'].includes(choice)) return getTimeWithModifier(choice);
+	// an option deleted since the dialog was filled in (importing settings replaces the snooze options)
+	var c = await getChoices(choice);
+	return c ? dayjs(c.time) : undefined;
+}
+
+var addressesUpdate = 0;
+async function updateAddressesDialog() {
+	// resizeDropdowns() sends 'change' to this list too, even while the dialog is closed
+	if (!document.getElementById('addresses-dialog').open) return;
+	var mine = ++addressesUpdate;
+	var addresses = extractAddresses(document.getElementById('addresses-text').value);
+	var choice = document.getElementById('addresses-when').value;
+	var time = await addressesWakeTime(choice);
+	// a later update (more typing, another choice) has already started
+	if (mine !== addressesUpdate) return;
+	var when = choice === 'startup' ? `when ${getBrowserName()} next starts` : time && time.format(`dddd, D MMMM [at] ${getHourFormat(true)}`);
+	document.querySelector('#addresses-dialog .addresses-count').innerText = !addresses.length ? 'No web addresses yet.'
+		: when ? `${plural(addresses.length, 'address', 'addresses')}, back ${when}.`
+		: 'Choose when they come back.';
+	document.querySelector('#addresses-dialog .together').hidden = addresses.length < 2;
+	document.getElementById('addresses-go').disabled = addresses.length === 0 || !when;
+}
+
+async function doSnoozeAddresses() {
+	var addresses = extractAddresses(document.getElementById('addresses-text').value);
+	if (!addresses.length) return;
+	var choice = document.getElementById('addresses-when').value;
+	var time = await addressesWakeTime(choice);
+	if (!time) return;
+	var wakeUpTime = time.valueOf();
+	var now = dayjs().valueOf();
+	var tabs = addresses.map(a => ({url: a.url, title: a.title || ADDRESS_TITLES.get(a.url) || getBetterUrl(a.url)}));
+	var base = Object.assign({wakeUpTime, timeCreated: now}, choice === 'startup' ? {startUp: true} : {});
+	var entries = document.getElementById('addresses-together').checked && tabs.length > 1
+		? [Object.assign({id: getRandomId(), title: `${getTabCountLabel(tabs)} from ${getSiteCountLabel(tabs)}`, tabs}, base)]
+		: tabs.map(t => Object.assign({id: getRandomId()}, t, base));
+	await saveTabs((await getSnoozedTabs()).concat(entries));
+	document.getElementById('addresses-dialog').close();
+	showToast('.import-success', `Snoozed ${plural(tabs.length, 'address', 'addresses')}${entries.length === 1 && tabs.length > 1 ? ' as one window' : ''}.`);
+}
+
+/*	DRAG AND DROP	*/
+function addDropListeners() {
+	var hasFile = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+	var depth = 0;
+	var show = on => document.body.classList.toggle('dropping', on);
+	document.addEventListener('dragenter', e => { if (hasFile(e)) { depth++; show(true) } });
+	document.addEventListener('dragleave', e => { if (hasFile(e) && --depth <= 0) { depth = 0; show(false) } });
+	document.addEventListener('dragover', e => { if (hasFile(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy' } });
+	document.addEventListener('drop', e => {
+		if (!hasFile(e)) return;
+		e.preventDefault();
+		depth = 0;
+		show(false);
+		if (document.querySelector('dialog[open]')) return;
+		if (e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0]);
+	});
+}
+
+/*	AUTOMATIC BACKUPS	*/
+async function showBackupStatus() {
+	var el = document.getElementById('backup-status');
+	var state = await getBackupState();
+	el.innerText = '';
+	if (state.last) el.append(`Last backup ${dayjs(state.last).format(`D MMMM YYYY [at] ${getHourFormat(true)}`)}. `);
+	if (await hasDownloadsPermission()) {
+		var now = Object.assign(document.createElement('button'), {type: 'button', className: 'link', innerText: 'Back up now'});
+		now.onclick = async _ => {
+			var done = await runBackup(true);
+			showToast(done ? '.import-success' : '.import-fail', done ? `Saved a backup to Downloads › ${BACKUP_FOLDER}.` : "Back at 9 couldn't save a backup.");
+		};
+		el.append(now);
+	}
+	el.hidden = !el.childNodes.length;
 }
 
 function fillAbout() {

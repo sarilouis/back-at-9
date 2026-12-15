@@ -16,6 +16,14 @@
 - Clearer notifications: "Back: <title>" and "Window back: 5 tabs from 3 different websites", with when it was snoozed; "Snoozed until tomorrow at 9:00 am"; and plain messages for pages, links and times that can't be snoozed
 - Removed the old gradient script, the keys images, checkbox.css and clock.css
 
+**Import, export and backups**
+- Import shows what a file holds before anything changes: tabs to add, update or skip, a choice for snoozed tabs that should have come back already (in an hour, one at a time, or now), and settings are replaced only if you tick the box
+- Export lets you choose snoozed tabs, history and settings, as a backup file (`.json`) or a readable page of links
+- Snooze a list of links: paste them, or import a text file or a bookmarks export
+- Automatic daily or weekly backups to Downloads › Back at 9 backups, keeping the 5 newest (asks for the downloads permission when turned on)
+- Drop a file on the settings page to import it
+- Imported addresses are checked like snoozed ones, history older than the history setting isn't imported only to be removed, and notices say what was wrong with a file
+
 **Also in 3.0.0**
 - Renamed to Back at 9
 - Chrome and Edge show site icons from the browser's own cache instead of Google's favicon service

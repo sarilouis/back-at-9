@@ -286,13 +286,30 @@
 						<option value="99999">Never</option>
 					</select>
 				</div>
-				<div class="f">
-					<label>Your snoozed tabs and settings<span>Export a file you can keep, or import one into another browser. Importing deletes nothing and combines duplicates.</span></label>
+				<div class="f" id="manage-data">
+					<label>Your snoozed tabs and settings<span>Export a file you can keep, or import one into another browser. You’ll see what a file holds before anything changes, and importing never deletes anything. You can also drop a file anywhere on this page.</span></label>
 					<div class="f-controls">
-						<input type="file" accept="text/plain,.txt,application/json" id="import_hidden" hidden>
+						<input type="file" accept=".json,.txt,.html,.htm,application/json,text/plain,text/html" id="import_hidden" hidden>
 						<button type="button" id="import" class="btn ghost"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
 						<button type="button" id="export" class="btn ghost"><i class="ic" style="--i:url(../icons/export.svg)" aria-hidden="true"></i>Export</button>
 					</div>
+				</div>
+				<div class="f">
+					<label>Snooze a list of links<span>Paste addresses, or a page of links such as a bookmarks export, and choose when they come back.</span></label>
+					<button type="button" id="paste-addresses" class="btn ghost"><i class="ic" style="--i:url(../icons/url.svg)" aria-hidden="true"></i>Paste links</button>
+				</div>
+				<div class="f">
+					<label id="l-backup">Automatic backups<span>Saves your snoozed tabs, history and settings to <strong>Downloads › Back at 9 backups</strong>, and keeps the 5 newest. Turning this on asks your browser for permission to save downloads.</span><span id="backup-status"></span></label>
+					<div class="seg" role="group" aria-labelledby="l-backup" data-for="backup">
+						<button type="button" data-value="off">Off</button>
+						<button type="button" data-value="daily">Daily</button>
+						<button type="button" data-value="weekly">Weekly</button>
+					</div>
+					<select class="direct" id="backup" hidden>
+						<option value="off" selected>Off</option>
+						<option value="daily">Daily</option>
+						<option value="weekly">Weekly</option>
+					</select>
 				</div>
 				<div class="f">
 					<label>Privacy<span>Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).</span></label>
@@ -322,6 +339,62 @@
 		<div class="import-success"></div>
 		<div class="import-fail">That file couldn’t be imported. Choose a Back at 9 export file.</div>
 	</div>
+	<div class="drop-hint" aria-hidden="true"><div><i class="ic" style="--i:url(../icons/import.svg)"></i>Drop the file to import it</div></div>
+
+	<dialog id="export-dialog" aria-labelledby="export-title">
+		<h3 id="export-title">Export</h3>
+		<p class="sh2">Choose what goes in the file.</p>
+		<div class="dialog-checks">
+			<div class="ck"><input type="checkbox" id="export-sleeping" checked><label for="export-sleeping"><span>Snoozed tabs</span><span class="count"></span></label></div>
+			<div class="ck"><input type="checkbox" id="export-history"><label for="export-history"><span>History</span><span class="count"></span></label></div>
+			<div class="ck"><input type="checkbox" id="export-settings" checked><label for="export-settings"><span>Settings</span></label></div>
+		</div>
+		<div class="dialog-row">
+			<div class="seg" role="radiogroup" aria-label="File type">
+				<button type="button" role="radio" data-value="json" id="export-json" aria-checked="true">Backup file</button>
+				<button type="button" role="radio" data-value="html" id="export-html" aria-checked="false">Readable list</button>
+			</div>
+			<p class="hint export-hint"></p>
+		</div>
+		<div class="dialog-buttons">
+			<button type="button" class="btn cancel">Cancel</button>
+			<button type="button" class="btn primary" id="export-go"><i class="ic" style="--i:url(../icons/export.svg)" aria-hidden="true"></i>Export</button>
+		</div>
+	</dialog>
+
+	<dialog id="import-dialog" aria-labelledby="import-title">
+		<h3 id="import-title">Import <span class="file-name"></span></h3>
+		<p class="sh2 source"></p>
+		<ul class="summary"></ul>
+		<div class="dialog-group overdue">
+			<p class="overdue-text"></p>
+			<div class="ck"><input type="radio" name="import-overdue" id="overdue-hour" value="hour" checked><label for="overdue-hour"><span>Bring them back in an hour</span></label></div>
+			<div class="ck"><input type="radio" name="import-overdue" id="overdue-spread" value="spread"><label for="overdue-spread"><span>Bring them back one at a time, every 10 minutes</span></label></div>
+			<div class="ck"><input type="radio" name="import-overdue" id="overdue-now" value="now"><label for="overdue-now"><span>Open them now</span></label></div>
+		</div>
+		<div class="dialog-group settings-choice">
+			<div class="ck"><input type="checkbox" id="import-settings"><label for="import-settings"><span>Replace my settings with the ones in this file</span></label></div>
+		</div>
+		<div class="dialog-buttons">
+			<button type="button" class="btn cancel">Cancel</button>
+			<button type="button" class="btn primary" id="import-go"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
+		</div>
+	</dialog>
+
+	<dialog id="addresses-dialog" aria-labelledby="addresses-title">
+		<h3 id="addresses-title">Snooze a list of links</h3>
+		<p class="sh2">Paste addresses, one per line, or a page of links such as a bookmarks export.</p>
+		<textarea id="addresses-text" rows="7" spellcheck="false" placeholder="https://example.com/article" aria-label="Addresses"></textarea>
+		<p class="hint addresses-count"></p>
+		<div class="dialog-group">
+			<div class="dialog-row"><label for="addresses-when">Back</label><select id="addresses-when"></select></div>
+			<div class="ck together"><input type="checkbox" id="addresses-together"><label for="addresses-together"><span>Keep them together and bring them back as one window</span></label></div>
+		</div>
+		<div class="dialog-buttons">
+			<button type="button" class="btn cancel">Cancel</button>
+			<button type="button" class="btn primary" id="addresses-go">Snooze</button>
+		</div>
+	</dialog>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/common.js"></script>
 	<script type="text/javascript" src="../scripts/settings.js"></script>

@@ -424,13 +424,15 @@ Open Settings from the popup's gear icon, the gear icon on Snoozed tabs, or the 
 | Right-click menu | – | Checkboxes for the 10 built-in options and any custom ones, plus the Morning / Evening / Current time choice for Saturday, Next Monday, Next week, Next month | Next startup, in one hour, this evening, tomorrow morning, Saturday; all modifiers Morning | See [Right-click menu](#right-click-menu). Timed options show their time ("9:00 am", or "Tue 9:00 am"). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description also mentions tabs. |
 | Keyboard shortcuts | – | – | – | Per-browser instructions (in Firefox, click `about:addons` to copy it) and a table of every command with its keys, set ones first |
 | History and data | Remove tabs from history | After 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | After 1 month (30 days) | History retention, counted from when tabs come back. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
-| History and data | Your snoozed tabs and settings | Import, Export | – | See [Import and export](#import-and-export) |
+| History and data | Your snoozed tabs and settings | Import, Export | – | See [Import and export](#import-and-export). A file can also be dropped anywhere on the page. |
+| History and data | Snooze a list of links | Paste links | – | See [A list of links](#a-list-of-links) |
+| History and data | Automatic backups | Off, Daily, Weekly | Off | See [Automatic backups](#automatic-backups) |
 | History and data | Privacy | – | – | Explains where site icons come from |
 | History and data | Reset settings | Reset | – | Asks for confirmation, then restores all settings (including collapsed Snoozed tabs groups, and the snooze options, which deletes custom ones). Snoozed tabs aren't touched. |
 
 **Your day** also draws the day as a 24-hour ruler with the morning and evening times on it. Drag either handle to change its time, in 5-minute steps; morning stays before noon and evening after it, as the menus allow. The menus under the ruler stay the real inputs.
 
-Messages appear as short notices at the bottom of the page for 4 seconds: "Copied to clipboard", the import result, or "That file couldn't be imported. Choose a Back at 9 export file."
+Messages appear as short notices at the bottom of the page for 4 seconds: "Copied to clipboard", the result of an import, a list of links or a backup, or what was wrong with a file.
 
 The **About** footer shows the version and links to GitHub, the changelog, bug reports, the privacy policy and the licence, and credits Snoozz.
 
@@ -438,16 +440,52 @@ Data is always kept in local storage. The old Storage section (local vs synced s
 
 ## Import and export
 
-**Export** downloads `BackAt9_export_YYYY_MM_DD.txt`, a JSON file with all entries (snoozed and history) and all settings.
+### Export
 
-**Import** reads such a file, or an export from older Snoozz versions, which is just a list of entries without settings.
+**Export** opens a dialog to choose what goes in the file:
 
-- Entries missing an id, title, address(es), wake time or creation time are ignored.
-- New entries (unknown id) are added.
-- An entry that already exists is replaced only if the existing one is still snoozed and the imported one is newer: it has come back, or it has a later "last modified" time (or one where the existing has none). Otherwise the existing one is kept.
-- If the file has settings, they **replace** the current settings; any setting the file doesn't have gets its default, and old formats are converted. A file without settings leaves them unchanged.
-- Nothing is deleted. A notice says "Settings and N tabs were imported from *file*" (without "Settings and" for a file without settings), or that the file couldn't be imported.
-- You can import the same file again straight away.
+- **Snoozed tabs** (ticked), **History** (unticked) and **Settings** (ticked), each with its count.
+- **Backup file**: `BackAt9_export_YYYY_MM_DD.json`, which can be imported again. It holds `format: "backat9-export"`, a format `version` (1), the Back at 9 version, the export time, the chosen entries and, if ticked, the settings.
+- **Readable list**: `BackAt9_tabs_YYYY_MM_DD.html`, a page of links in Back at 9's colours (light or dark, following the system) with when each entry comes back (or when it came back): snoozed entries soonest first, then history newest first. Settings aren't included. It opens in any browser and can be imported back as a list of links.
+
+### Import
+
+**Import** (or dropping a file anywhere on the settings page, which shows "Drop the file to import it") reads:
+
+- A Back at 9 backup file, the `{tabs, options}` `.txt` files from earlier versions (Pillowtab, `BackAt9_export_*.txt`, Snoozz), or an export from older Snoozz versions, which is just a list of entries.
+- Anything else is searched for links (see [A list of links](#a-list-of-links)).
+
+A file that is JSON but not one of these, a backup from a newer format version, or a file with no tabs or links gets a notice saying so; nothing changes.
+
+For a backup, a dialog shows where it's from (export date and Back at 9 version, when the file has them) and what will happen, before anything changes:
+
+- **To add**: entries with an id that isn't here.
+- **To update**: an entry that exists here is replaced only if the one here is still snoozed and the imported one is newer: it has come back, or it has a later "last modified" time (or one where the existing has none).
+- **Already here**: everything else that exists here; it's left as it is.
+- **History older than the history setting** isn't added, as it would be removed again straight away. With "Replace my settings" ticked, the file's history setting is used.
+- **Skipped**: entries missing an id, title, address(es), time to come back or creation time, and addresses this browser can't open (for example a local file exported from Chrome, imported into Firefox). Tabs of a window that can't be opened are dropped; a window with none left is skipped. If an id appears twice in the file, the later one is used.
+- **Overdue** snoozed entries (their time has passed; not paused) get a choice: **Bring them back in an hour** (default), **Bring them back one at a time, every 10 minutes**, or **Open them now**. Overdue repeating entries move to their next time, and "next startup" entries wait for the next startup, without asking.
+- **Replace my settings with the ones in this file** (unticked; shown only when the file has settings). This includes the snooze options. Settings the file doesn't have get their default and old formats are converted. Automatic backups stay as they are on this device.
+
+Nothing is deleted. A notice then says what happened, for example "*file*: Added 5 tabs, updated 1 and replaced your settings." You can import the same file again straight away.
+
+### A list of links
+
+**Paste links** (Settings › History and data › Snooze a list of links), or importing a file that isn't a backup, opens a dialog with a text box:
+
+- Addresses are found in plain text (`http`, `https`, `ftp` and `file` addresses, anywhere in the text) or, for a page of links such as a browser's bookmarks export or Back at 9's readable list, in its links, using each link's text as the title. Other entries get the address as their title. Repeats and addresses this browser can't open are left out.
+- **Back**: the popup's options, in the order set in [Settings › Snooze options](#your-own-snooze-options), including custom ones and leaving out hidden ones and times that have passed today; Tomorrow morning is chosen first (or the first option, if it's hidden). Saturday, Next Monday, Next week and Next month use the right-click menu's Morning / Evening / Current time choice. The dialog shows the resulting time.
+- **Keep them together and bring them back as one window** (for two or more addresses): one window entry instead of one entry per address.
+
+### Automatic backups
+
+**Automatic backups** (Off, Daily, Weekly) saves a full backup file (snoozed tabs, history and settings) to `Downloads/Back at 9 backups/BackAt9_backup_YYYY_MM_DD_HHmm.json`, without asking where.
+
+- Turning it on asks for the `downloads` permission (an optional permission, so installing or updating Back at 9 doesn't ask for it). Saying no leaves backups off. Turning backups off gives the permission back.
+- The background checks every hour and makes a backup when the last one is a day or a week old, so a backup that was due while the browser was closed is made soon after it opens. The first one is made about a minute after turning it on.
+- Back at 9 keeps its 5 newest backups: it deletes older files it saved itself (and their entries in the browser's download list). Files that were moved or renamed are left alone.
+- Under the setting: the time of the last backup and a **Back up now** link.
+- The setting belongs to the device: importing settings doesn't change it.
 
 ## Look and display
 
@@ -471,6 +509,7 @@ Data is always kept in local storage. The old Storage section (local vs synced s
 | `idle` | all | Check for missed times when the computer is used again |
 | `favicon` | Chrome, Edge | Site icons from the browser's cache |
 | `offscreen` | Chrome, Edge | Play the chime |
+| `downloads` (optional) | all | Save [automatic backups](#automatic-backups); asked for only when they're turned on |
 
 `build.py` removes `favicon` and `offscreen` from the Firefox package. There are no host permissions and no content scripts: Back at 9 never reads page contents. `html/settings.html` is listed as web-accessible.
 

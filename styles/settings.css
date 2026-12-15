@@ -677,3 +677,171 @@ code:hover {
 		margin-left: auto;
 	}
 }
+
+/* ---------------------------------------------------------------- import, export and the list of links: dialogs */
+dialog {
+	width: min(30rem, calc(100vw - 32px));
+	padding: 22px 24px 20px;
+	border: 1px solid var(--rule);
+	border-radius: var(--r-lg);
+	background: var(--paper);
+	color: var(--ink);
+	box-shadow: var(--shadow);
+}
+dialog[open] {
+	animation: toast-in .2s var(--ease);
+}
+dialog::backdrop {
+	background: rgba(11, 15, 38, .32);
+}
+body.dark dialog::backdrop {
+	background: rgba(0, 0, 0, .55);
+}
+dialog h3 {
+	font-size: 17px;
+	letter-spacing: -.015em;
+	margin: 0 0 2px;
+	overflow-wrap: anywhere;
+}
+dialog h3 .file-name {
+	font-weight: 400;
+	color: var(--ink2);
+}
+dialog .sh2 {
+	margin-bottom: 12px;
+}
+dialog .sh2:empty {
+	display: none;
+}
+dialog [hidden] {
+	display: none !important;
+}
+dialog .hint {
+	font-size: 12.5px;
+	color: var(--ink2);
+	margin: 8px 0 0;
+}
+dialog .summary {
+	margin: 0;
+	padding: 10px 14px 10px 30px;
+	border-radius: var(--r-md);
+	background: var(--wash);
+	font-size: 13.5px;
+}
+dialog .summary li + li {
+	margin-top: 4px;
+}
+.dialog-checks .ck:last-child {
+	border-bottom: 0;
+}
+.dialog-checks .count {
+	margin-left: auto;
+	font-size: 12px;
+	color: var(--ink2);
+	font-variant-numeric: tabular-nums;
+}
+.dialog-row {
+	margin-top: 14px;
+}
+/* the file type is a choice of one (radio buttons), shown like the other segmented buttons */
+.seg > [aria-checked="true"] {
+	background: var(--paper);
+	color: var(--ink);
+	box-shadow: var(--shadow2);
+}
+.dialog-row > label {
+	display: inline-block;
+	font-weight: 500;
+	margin-right: 12px;
+}
+.dialog-group {
+	margin-top: 16px;
+}
+.dialog-group > p {
+	font-size: 13.5px;
+	font-weight: 500;
+	margin-bottom: 4px;
+}
+.dialog-group .ck:last-child {
+	border-bottom: 0;
+}
+.ck input[type="radio"] {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1.5px var(--rule2);
+	background: var(--paper);
+	cursor: pointer;
+	transition: box-shadow .15s;
+}
+.ck input[type="radio"]:hover {
+	box-shadow: inset 0 0 0 1.5px var(--rail);
+}
+.ck input[type="radio"]:checked {
+	box-shadow: inset 0 0 0 5px var(--rail);
+}
+#addresses-text {
+	display: block;
+	width: 100%;
+	resize: vertical;
+	font: 12.5px/1.6 var(--mono);
+}
+#addresses-dialog select {
+	min-width: 200px;
+}
+.dialog-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 22px;
+}
+.dialog-buttons .btn .ic {
+	width: 16px;
+	height: 16px;
+}
+#backup-status:empty {
+	display: none;
+}
+#backup-status button.link {
+	font-size: inherit;
+}
+
+/* ---------------------------------------------------------------- dropping a file on the page */
+.drop-hint {
+	position: fixed;
+	inset: 12px;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px dashed var(--rail);
+	border-radius: var(--r-lg);
+	background: color-mix(in srgb, var(--paper) 88%, transparent);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity .15s;
+}
+.drop-hint > div {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	border-radius: var(--r-md);
+	background: var(--paper);
+	box-shadow: var(--shadow2);
+	font-size: 16px;
+	font-weight: 500;
+	color: var(--rail);
+}
+.drop-hint .ic {
+	width: 20px;
+	height: 20px;
+}
+body.dropping .drop-hint {
+	opacity: 1;
+}

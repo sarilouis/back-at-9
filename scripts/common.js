@@ -736,7 +736,63 @@ const DEFAULT_OPTIONS = {
 	napCollapsed: [],
 	weekStart: 0,
 	popup: {weekend: 'morning', monday: 'morning', week: 'morning', month: 'morning'},
-	contextMenu: ['startup', 'in-an-hour', 'today-evening', 'tom-morning', 'weekend']
+	contextMenu: ['startup', 'in-an-hour', 'today-evening', 'tom-morning', 'weekend'],
+	backup: 'off'
+}
+
+/*	EXPORT AND BACKUPS	*/
+// Exports are an object marked with this format and a version. Older ones (Pillowtab, Snoozz) are {tabs, options}, and Snoozz's oldest are just the array of tabs.
+const EXPORT_FORMAT = 'backat9-export';
+const EXPORT_VERSION = 1;
+// Settings that belong to this device rather than to the data, so an import never changes them
+const DEVICE_SETTINGS = ['backup'];
+
+async function buildExport({sleeping: withSleeping = true, history: withHistory = true, settings: withSettings = true} = {}) {
+	var tabs = (await getSnoozedTabs()).filter(t => t.opened ? withHistory : withSleeping);
+	var data = {format: EXPORT_FORMAT, version: EXPORT_VERSION, app: chrome.runtime.getManifest().version, exported: dayjs().valueOf(), tabs};
+	if (withSettings) data.options = await getOptions();
+	return data;
+}
+
+// A blob address where the page can make one; a Manifest V3 service worker can't, so it gets a data address
+var fileUrl = (text, type) => typeof URL.createObjectURL === 'function'
+	? URL.createObjectURL(new Blob([text], {type}))
+	: `data:${type};charset=utf-8,` + encodeURIComponent(text);
+
+var BACKUP_EVERY = {daily: 1, weekly: 7};
+var BACKUPS_KEPT = 5;
+var BACKUP_FOLDER = 'Back at 9 backups';
+
+async function hasDownloadsPermission() {
+	try { return await chrome.permissions.contains({permissions: ['downloads']}) } catch (e) { return false }
+}
+async function getBackupState() {
+	var p = await new Promise(r => chrome.storage.local.get('backups', r));
+	return Object.assign({last: 0, ids: []}, p.backups);
+}
+// Saves a full export to Downloads/Back at 9 backups and removes the oldest of its own backups beyond BACKUPS_KEPT.
+// force: back up now even if the last backup is recent. Returns the time of the backup, or undefined if none was made.
+async function runBackup(force = false) {
+	var every = BACKUP_EVERY[await getOptions('backup')];
+	if (!force && !every) return;
+	if (!chrome.downloads || !await hasDownloadsPermission()) return;
+	var state = await getBackupState();
+	if (!force && state.last && dayjs().isBefore(dayjs(state.last).add(every, 'd'))) return;
+
+	var data = await buildExport();
+	var url = fileUrl(JSON.stringify(data), 'application/json');
+	var now = dayjs();
+	var id = await chrome.downloads.download({url, filename: `${BACKUP_FOLDER}/BackAt9_backup_${now.format('YYYY_MM_DD_HHmm')}.json`, conflictAction: 'uniquify', saveAs: false});
+	if (url.startsWith('blob:')) setTimeout(_ => URL.revokeObjectURL(url), 60000);
+
+	var ids = state.ids.concat(id);
+	for (var old of ids.slice(0, Math.max(0, ids.length - BACKUPS_KEPT))) {
+		// the file may have been moved or deleted already
+		try { await chrome.downloads.removeFile(old) } catch (e) {}
+		try { await chrome.downloads.erase({id: old}) } catch (e) {}
+	}
+	await new Promise(r => chrome.storage.local.set({backups: {last: now.valueOf(), ids: ids.slice(-BACKUPS_KEPT)}}, r));
+	return now.valueOf();
 }
 
 var calcObjectSize = obj => SIZES[typeof obj](obj);
@@ -781,6 +837,8 @@ var getOrdinal = num => {
 var resizeDropdowns = _ => {
 	document.querySelectorAll('select').forEach(s => {
 		s.addEventListener('change', e => {
+			// a list that has no options yet (filled in when its dialog opens)
+			if (e.target.selectedIndex < 0) return;
 			var d = Object.assign(document.createElement('select'), {style: {visibility: 'hidden', position: 'fixed'}});
 			var o = Object.assign(document.createElement('option'), {innerText: e.target.options[e.target.selectedIndex].text});
 			d.append(o);

@@ -45,7 +45,7 @@ AMO has its own summary field, limited to 250 characters (this is 249):
 > • Notifications when tabs are back, with an optional chime
 > • A badge showing how many tabs are back today
 > • Light, dark and system themes; 12- or 24-hour clock
-> • Export and import your tabs and settings
+> • Export and import your tabs and settings, with automatic backups
 > • Works with private windows and Firefox reader view; snooze local files in Chrome and Edge
 >
 > Back at 9 is free and open source (GPLv3), based on Snoozz by Rohan Bhansali. Source code, changelog and bug reports: https://github.com/sarilouis/back-at-9
@@ -86,6 +86,7 @@ The screenshots and the promo tile come from `tools/store-screenshots/shoot-stor
 | idle | Checks for tabs that should have come back while the computer was asleep, as soon as it's in use again. |
 | offscreen | Plays the optional notification chime, which a service worker can't do. |
 | favicon | Shows each snoozed site's icon from the browser's own icon cache. |
+| downloads (optional) | Saves the user's automatic backups to their Downloads folder. Requested only when the user turns on automatic backups in settings. |
 
 **Remote code:** No, I am not using remote code.
 
