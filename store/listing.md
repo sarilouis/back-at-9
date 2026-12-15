@@ -106,7 +106,14 @@ Edge asks for the same privacy policy URL. Use the same description, the screens
 
 **License:** GNU General Public License v3.0
 
-**Source code:** not needed. The package isn't minified or transpiled; it's the repository's files as they are. The `.min.js` files are third-party libraries (Day.js, Flatpickr, lozad, and a small helper, `BSF.min.js`, that came with Snoozz). All are unmodified except `dayjs.min.js`, whose plugin registration lines were changed from `window.` to `globalThis.` so it also runs in a service worker. The fonts in `fonts/` (Instrument Sans and Martian Mono, SIL Open Font License) are loaded from the package; nothing is fetched from a font service.
+**Source code:** not needed. The package isn't minified or transpiled; it's the repository's files as they are. The `.min.js` files are third-party libraries. All four were changed here or in Snoozz, so none will match its published file byte for byte:
+
+- `dayjs.min.js`: Day.js with its dayOfYear, relativeTime, weekOfYear and weekday plugins in one file. It's registered on `globalThis` instead of `window`, so it also runs in a service worker.
+- `flatpickr.min.js`: flatpickr 4.6.9, trimmed and patched in Snoozz (smaller size, the week's first day, 24-hour time). It's registered on `globalThis`.
+- `lozad.min.js`: lozad, with a fallback icon when an image fails to load.
+- `BSF.min.js`: body-scroll-freezer, lightly adapted.
+
+The fonts in `fonts/` (Instrument Sans and Martian Mono, SIL Open Font License) are loaded from the package; nothing is fetched from a font service.
 
 **Data collection:** declared in the manifest as required "browsingActivity": site icons are loaded from Google's favicon service, which receives each snoozed site's domain name. Firefox shows this at install.
 
