@@ -154,8 +154,18 @@ async function setTheme() {
 	var t = await getOptions('theme');
 	if (t === 'system') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 	document.body.classList.toggle('dark', t === 'dark');
+	try { localStorage.setItem('lastTheme', t) } catch (e) {}
 }
-if (typeof document !== 'undefined') setTheme();
+if (typeof document !== 'undefined') {
+	// the theme last used, at once: reading the setting takes a moment, and a dark page shouldn't show a light frame first
+	try { if (document.body && localStorage.getItem('lastTheme') === 'dark') document.body.classList.add('dark') } catch (e) {}
+	setTheme();
+}
+
+// the page's first drawing is done: show its content (body.drawing in common.css)
+function showDrawnPage() {
+	document.body.classList.replace('drawing', 'drawn');
+}
 
 var HOUR_FORMAT = 12;
 async function fetchHourFormat() {

@@ -12,32 +12,28 @@ body {
 	background: var(--paper);
 }
 
-/* ---------------------------------------------------------------- top bar */
-.top {
-	position: sticky;
-	top: 0;
-	z-index: 10;
-	display: flex;
-	align-items: center;
-	gap: 20px;
-	padding: 14px 28px;
-	border-bottom: 1px solid var(--rule);
-	background: var(--paper);
+/* ---------------------------------------------------------------- search (the bar itself, .app-top, is in common.css):
+   rows that don't match are hidden, the words highlighted */
+.search-miss {
+	display: none !important;
 }
-.top .grow {
-	flex: 1;
+.searching .f:not(.search-miss, [hidden]) ~ .f:not(.search-miss, [hidden]) {
+	border-top: 1px solid var(--rule);
 }
-.brand {
-	font-stretch: 90%;
+.searching .f + .f {
+	border-top: 0;
 }
-.brand small {
+.side a.search-miss {
+	display: none;
+}
+.no-results {
+	padding: 40px 0;
+	color: var(--ink2);
 	font-size: 15px;
-	font-weight: 400;
-	letter-spacing: 0;
-	font-stretch: 100%;
-	padding-left: 10px;
-	margin-left: 0;
-	border-left: 1px solid var(--rule2);
+}
+::highlight(settings-search) {
+	background: color-mix(in srgb, var(--now) 28%, transparent);
+	color: inherit;
 }
 .btn.ghost {
 	background: none;
@@ -69,7 +65,7 @@ body {
 .layout {
 	display: grid;
 	grid-template-columns: 220px minmax(0, 1fr);
-	max-width: 1040px;
+	max-width: 1180px;
 	margin: 0 auto;
 }
 .side {
@@ -79,7 +75,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
-	padding: 26px 0 26px 20px;
+	padding: 26px 0 26px 12px;	/* the menu's words line up with the name in the bar */
 	max-height: calc(100vh - 63px);
 	overflow-y: auto;
 }
@@ -674,9 +670,6 @@ code:hover {
 	.settings-container {
 		border-left: 0;
 		padding: 4px 20px 40px;
-	}
-	.top {
-		padding: 12px 20px;
 	}
 	.checks {
 		grid-template-columns: 1fr;

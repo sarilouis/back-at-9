@@ -16,7 +16,6 @@ var MAIN_ORDER = ['due', 'next_startup', 'today', 'tomorrow', 'this_week', 'next
 
 async function init() {
 	await WEEK_START_READY;	// "Week starts on" decides where weeks begin
-	document.querySelector('.settings').addEventListener('click', _ => openExtensionTab('/html/settings.html'));
 	document.getElementById('brand').addEventListener('click', e => {e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'})});
 	try {DENSITY = localStorage.getItem('napDensity')} catch (e) {}
 
@@ -72,6 +71,7 @@ async function init() {
 		SEARCH_QUERY = search.value.trim();
 	}
 	render();
+	showDrawnPage();
 	window.addEventListener('resize', debounce(_ => renderOverview(), 120));
 	// the now line, relative times and Due now follow the clock
 	setInterval(tick, 15000);

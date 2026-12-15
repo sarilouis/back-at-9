@@ -8,16 +8,19 @@
 	<link rel="stylesheet" href="../styles/common.css" />
 	<link rel="stylesheet" href="../styles/nap-room.css" />
 </head>
-<body>
-	<header class="nap-top">
-		<div class="nap-top-in">
-			<a class="brand" href="#" id="brand"><span class="glyph" aria-hidden="true"></span>Back at 9<small>Snoozed tabs</small></a>
+<body class="drawing">
+	<header class="app-top">
+		<div class="app-top-in">
+			<a class="brand" href="#" id="brand"><span class="glyph" aria-hidden="true"></span><span class="name">Back at 9</span></a>
 			<label class="search" id="search-box">
 				<i class="ic" style="--i:url(../icons/search.svg)" aria-hidden="true"></i>
 				<input id="search" autocomplete="off" type="search" placeholder="Search snoozed tabs" aria-label="Search snoozed tabs">
 				<span class="kbd" aria-hidden="true">/</span>
 			</label>
-			<button class="ibtn settings" type="button" aria-label="Settings" title="Settings"><i class="ic" style="--i:url(../icons/settings.svg)"></i></button>
+			<nav class="pages" aria-label="Pages">
+				<a href="nap-room.html" title="Snoozed tabs" aria-current="page"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span>Snoozed tabs</span></a>
+				<a href="settings.html" title="Settings"><i class="ic" style="--i:url(../icons/settings.svg)" aria-hidden="true"></i><span>Settings</span></a>
+			</nav>
 		</div>
 	</header>
 
