@@ -41,6 +41,7 @@ jobs:
       - name: Syntax
         run: |
           for f in scripts/*.js tools/tests/*.mjs tools/tests/unit/*.mjs; do node --check "$f" || exit 1; done
+          for f in tools/release/*.sh; do bash -n "$f" || exit 1; done
           python -c "import json; json.load(open('manifest.json', encoding='utf-8'))"
 
       - name: Unit tests

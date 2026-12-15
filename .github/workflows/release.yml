@@ -1,22 +1,46 @@
-# Makes a GitHub release from a version tag:
+# Makes a GitHub release from a version tag, then sends it to the browser stores that are set up:
 #
 #   git tag v3.0.0 && git push origin v3.0.0
 #
-# Checks that the tag matches manifest.json and that docs/changelog.md has a "### 3.0.0" section no longer marked
-# "(unreleased)", runs the unit and build tests, builds the packages and attaches them to the release, with that
-# changelog section as its notes. The zips are the ones to upload to the Chrome Web Store, Edge Add-ons and
-# addons.mozilla.org. A tag with a hyphen (v3.1.0-beta.1) makes a pre-release.
+# release: checks that the tag matches manifest.json and that docs/changelog.md has a "### 3.0.0" section no longer
+# marked "(unreleased)", runs the unit and build tests, builds the packages and attaches them to a GitHub release,
+# with that changelog section as its notes. A tag with a hyphen (v3.1.0-beta.1) makes a pre-release.
+#
+# chrome-web-store, edge-add-ons, firefox-add-ons: upload the release's packages and submit them for review. Each
+# runs only once its store is set up (docs/releasing.md), never for a pre-release, and in the "stores" environment,
+# which can require your approval first. "Run workflow" (Actions › Release) sends an existing release to one store or
+# all of them, for example after setting a store up or when a submission failed.
 name: Release
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release to send to the stores, like v3.0.0
+        required: true
+      store:
+        description: Which store
+        type: choice
+        options: [all, chrome, edge, firefox]
+        default: all
+      upload_only:
+        description: Upload as a draft without submitting for review (Chrome and Edge; Firefox has no drafts and is skipped)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+  # drafts only: when asked to, or always while the STORE_UPLOAD_ONLY variable is true
+  UPLOAD_ONLY: ${{ (inputs.upload_only && 'true') || vars.STORE_UPLOAD_ONLY || 'false' }}
+
 jobs:
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -71,3 +95,103 @@ jobs:
           [ "${{ steps.version.outputs.prerelease }}" = true ] && flags+=(--prerelease)
           gh release create "$GITHUB_REF_NAME" build/*.zip \
             --title "Back at 9 ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag "${flags[@]}"
+
+  # The store jobs run after the release is made (or, from "Run workflow", without making one), only for a release
+  # that isn't a pre-release, and only for the stores asked for.
+  chrome-web-store:
+    name: Chrome Web Store
+    needs: release
+    if: >-
+      always() && (needs.release.result == 'success' || needs.release.result == 'skipped')
+      && !contains(inputs.tag || github.ref_name, '-')
+      && vars.CWS_EXTENSION_ID != '' && vars.CWS_PUBLISHER_ID != ''
+      && (github.event_name == 'push' || inputs.store == 'all' || inputs.store == 'chrome')
+    runs-on: ubuntu-latest
+    environment: stores
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the package from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --pattern '*-chrome.zip' --dir packages
+      - name: Upload and submit
+        env:
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+          CWS_UPLOAD_ONLY: ${{ env.UPLOAD_ONLY }}
+        run: bash tools/release/chrome-web-store.sh packages/*-chrome.zip
+
+  edge-add-ons:
+    name: Edge Add-ons
+    needs: release
+    if: >-
+      always() && (needs.release.result == 'success' || needs.release.result == 'skipped')
+      && !contains(inputs.tag || github.ref_name, '-')
+      && vars.EDGE_PRODUCT_ID != ''
+      && (github.event_name == 'push' || inputs.store == 'all' || inputs.store == 'edge')
+    runs-on: ubuntu-latest
+    environment: stores
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the package from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --pattern '*-chrome.zip' --dir packages
+      - name: Upload and submit
+        env:
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+          EDGE_PRODUCT_ID: ${{ vars.EDGE_PRODUCT_ID }}
+          EDGE_UPLOAD_ONLY: ${{ env.UPLOAD_ONLY }}
+        run: |
+          bash tools/release/edge-add-ons.sh packages/*-chrome.zip \
+            "Back at 9 ${TAG#v}. What's new: https://github.com/${{ github.repository }}/releases/tag/$TAG"
+
+  firefox-add-ons:
+    name: Firefox Add-ons
+    needs: release
+    if: >-
+      always() && (needs.release.result == 'success' || needs.release.result == 'skipped')
+      && !contains(inputs.tag || github.ref_name, '-')
+      && vars.AMO_SUBMIT == 'true'
+      && (github.event_name == 'push' || inputs.store == 'all' || inputs.store == 'firefox')
+    runs-on: ubuntu-latest
+    environment: stores
+    steps:
+      - name: Drafts only
+        if: env.UPLOAD_ONLY == 'true'
+        run: echo "::notice::addons.mozilla.org has no drafts, so nothing was sent. Run this again without drafts only to submit."
+      - uses: actions/setup-node@v5
+        if: env.UPLOAD_ONLY != 'true'
+        with:
+          node-version: 22
+      - name: Get the package from the release
+        if: env.UPLOAD_ONLY != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern '*-firefox.zip' --dir packages
+          unzip -q packages/*-firefox.zip -d firefox
+      # Only adds a version to the listing: the first version is submitted by hand (docs/releasing.md). Without
+      # a summary and categories in the metadata, AMO refuses to create a new listing, so this never makes one.
+      - name: Submit for review
+        if: env.UPLOAD_ONLY != 'true'
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          notes = ("Back at 9's own code is not minified or bundled: the package is the repository at tag {tag}, "
+                   'https://github.com/{repo}/tree/{tag}, with the manifest adjusted for Firefox by build.py. '
+                   'The *.min.js files in scripts/ are minified third-party libraries: Day.js with plugins, flatpickr 4.6.9, '
+                   'lozad and body-scroll-freezer (BSF.min.js), lightly adapted (set on globalThis; lozad shows a fallback icon).')
+          json.dump({'version': {'approval_notes': notes.format(tag=os.environ['TAG'], repo=os.environ['GITHUB_REPOSITORY'])}},
+                    open('amo-metadata.json', 'w'))
+          PY
+          npx --yes web-ext@8 sign --channel listed --source-dir firefox --artifacts-dir signed \
+            --amo-metadata amo-metadata.json --approval-timeout 0
+          echo "::notice::Submitted to addons.mozilla.org for review. It's published when the review passes."
