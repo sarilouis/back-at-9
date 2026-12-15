@@ -2,8 +2,8 @@
    as an iframe (popup.html?type=edit|clone), where body.embedded fills the frame. Tokens come from common.css. */
 
 body {
-	width: 400px;
-	font-size: 14px;
+	width: 460px;
+	font-size: 15px;
 	line-height: 1.4;
 	overflow-x: hidden;
 }
@@ -25,38 +25,46 @@ button {
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	padding: 8px 12px 0 16px;
+	padding: 8px 12px 0 18px;
 }
 .pop-h .q {
-	font-size: 14px;
+	font-size: 16px;
 	font-weight: 600;
 	white-space: nowrap;
 }
+.pop-h .seg {
+	padding: 3px;
+	border: 1px solid var(--rule2);
+	background: var(--paper);
+}
+/* selected: filled blue. Can pick: ink, with a hover. Can't: faded and struck through. */
 .pop-h .seg > button {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	height: 26px;
-	padding: 0 11px;
-	font-size: 13px;
+	height: 28px;
+	padding: 0 13px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--ink);
 	white-space: nowrap;
 }
 .pop-h .seg > button.active {
-	background: var(--paper);
-	color: var(--ink);
+	background: var(--rail);
+	color: var(--on-rail);
 	font-weight: 600;
-	box-shadow: 0 1px 2px rgba(20, 34, 138, .14);
-}
-body.dark .pop-h .seg > button.active {
-	background: var(--chip-hi);
+	box-shadow: 0 1px 2px rgba(20, 34, 138, .25);
 }
 .pop-h .seg > button.disabled {
 	color: var(--ink3);
-	opacity: 1;
-	cursor: default;
+	opacity: .7;
+	text-decoration: line-through;
+	text-decoration-thickness: 1px;
+	cursor: not-allowed;
 }
 .pop-h .seg > button:not(.disabled):not(.active):hover {
-	color: var(--ink);
+	background: var(--chip-hi);
+	color: var(--rail);
 }
 /* keyboard hints on the targets stay hidden: the shortcuts panel lists T, W and S */
 .sk {
@@ -71,8 +79,8 @@ body.dark .pop-h .seg > button.active {
 	display: flex;
 	align-items: flex-end;
 	gap: 10px;
-	margin-top: 8px;
-	padding: 7px 16px 0;
+	margin-top: 6px;
+	padding: 6px 16px 0;
 	background: var(--wash);
 	border-bottom: 1px solid var(--rule);
 	min-width: 0;
@@ -84,11 +92,11 @@ body.dark .pop-h .seg > button.active {
 	gap: 9px;
 	flex: 1 1 auto;
 	min-width: 0;
-	max-width: 290px;
+	max-width: 360px;
 	height: 36px;
 	margin-left: 8px;
 	padding: 0 12px;
-	font-size: 13.5px;
+	font-size: 14.5px;
 	color: var(--ink);
 }
 .chip img, .chip .ic-img {
@@ -111,44 +119,24 @@ body.dark .pop-h .seg > button.active {
 	text-overflow: ellipsis;
 	min-width: 0;
 }
-.ghosts {
-	display: flex;
-	flex: none;
-	align-items: flex-end;
-}
-.ghosttab {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 40px;
-	height: 26px;
-	margin-bottom: 5px;
-	border-left: 1px solid var(--rule2);
-	opacity: .55;
-}
-.ghosttab img {
-	width: 14px;
-	height: 14px;
-	border-radius: 3px;
-}
 body.unsnoozable .pop-strip .chip {
 	color: var(--ink2);
 }
 
 /* ---------------------------------------------------------------- the rail and its note */
 .pop-rail {
-	padding: 0 16px;
+	padding: 0 18px;
 	min-height: 54px;
 }
 .pop-rail .rail-chip {
 	cursor: default;
 }
 .pop-note {
-	min-height: 18px;
-	padding: 0 16px;
-	margin: 0 0 2px;
-	font-size: 12px;
-	line-height: 18px;
+	flex: 1;
+	min-width: 0;
+	text-align: right;
+	font-size: 13px;
+	line-height: 20px;
 	color: var(--ink2);
 	white-space: nowrap;
 	overflow: hidden;
@@ -160,7 +148,7 @@ body.unsnoozable .pop-strip .chip {
 }
 body.unsnoozable .pop-note {
 	white-space: normal;
-	padding-top: 2px;
+	text-align: left;
 	color: var(--ink);
 }
 
@@ -169,15 +157,12 @@ body.unsnoozable .pop-note {
 	display: flex;
 	justify-content: space-between;
 	align-items: baseline;
-	padding: 2px 16px 4px;
+	gap: 16px;
+	padding: 8px 18px 4px;
 }
 .pop-q2 h2 {
-	font-size: 14px;
+	font-size: 16px;
 	font-weight: 600;
-}
-.pop-q2 .hint {
-	font-size: 12px;
-	color: var(--ink2);
 }
 .section.choices {
 	position: relative;
@@ -188,34 +173,51 @@ body.custom-open .section.choices {
 }
 .choice {
 	display: grid;
-	grid-template-columns: 12px 18px minmax(0, 1fr) auto 70px;
+	grid-template-columns: 22px 20px minmax(0, 1fr) auto 64px;
 	align-items: center;
-	gap: 0 9px;
-	height: 31px;
-	padding: 0 8px;
+	gap: 0 10px;
+	height: 32px;
+	padding: 0 10px;
 	border-radius: 9px;
 	cursor: pointer;
 	outline: none;
 	user-select: none;
 }
 .choice.focused, .choice:focus-visible {
-	background: var(--chip);
+	background: var(--chip-hi);
+}
+.choice.focused .label, .choice:focus-visible .label {
+	color: var(--rail);
+}
+body.dark .choice.focused .label, body.dark .choice:focus-visible .label {
+	color: var(--ink);
 }
 .choice:focus-visible {
 	box-shadow: inset 0 0 0 2px var(--rail);
 }
+/* the number key, drawn as a key */
 .choice .k {
-	font: 400 10.5px/1 var(--mono);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border: 1px solid var(--rail-soft);
+	border-bottom-width: 2px;
+	border-radius: 6px;
+	background: var(--chip);
+	font: 600 12px/1 var(--mono);
 	font-stretch: 87.5%;
-	color: var(--ink3);
-	text-align: center;
-}
-.choice.focused .k, .choice:focus-visible .k, body.show-shortcuts .choice:not(.disabled) .k {
 	color: var(--rail);
 }
+.choice.focused .k, .choice:focus-visible .k {
+	border-color: var(--rail);
+	background: var(--rail);
+	color: var(--on-rail);
+}
 .choice .ic {
-	width: 18px;
-	height: 18px;
+	width: 20px;
+	height: 20px;
 	color: var(--rail);
 }
 .choice .label {
@@ -223,6 +225,8 @@ body.custom-open .section.choices {
 	align-items: baseline;
 	gap: 6px;
 	min-width: 0;
+	font-size: 15.5px;
+	font-weight: 500;
 	white-space: nowrap;
 }
 .choice .label .text {
@@ -234,18 +238,22 @@ body.custom-open .section.choices {
 	align-items: center;
 	justify-content: flex-end;
 	gap: 6px;
-	font-size: 12px;
+	font-size: 13.5px;
 	color: var(--ink2);
 	white-space: nowrap;
 }
 .choice .time {
-	font-size: 15px;
+	font-size: 13.5px;
 	text-align: right;
+	color: var(--ink2);
+}
+.choice.focused .time, .choice:focus-visible .time {
 	color: var(--ink);
 }
 .choice .time i {
 	display: inline-block;
-	width: 1.7em;
+	width: 1.9em;
+	font-size: .8em;
 	text-align: left;
 }
 /* how many tabs already wait at that exact time */
@@ -260,13 +268,23 @@ body.custom-open .section.choices {
 	font: 500 9.5px/1 var(--mono);
 	font-stretch: 80%;
 }
-/* passed, or can't repeat */
+/* passed, or can't repeat: faded, no key */
 .choice.disabled {
 	cursor: default;
 	pointer-events: none;
+	opacity: .5;
 }
 .choice.disabled .label, .choice.disabled .time, .choice.disabled .time i, .choice.disabled .when, .choice.disabled .ic {
 	color: var(--ink3);
+}
+.choice.disabled .k {
+	border-color: transparent;
+	background: none;
+	color: transparent;
+}
+.choice.disabled .label .text {
+	text-decoration: line-through;
+	text-decoration-thickness: 1px;
 }
 .choice.passed .date::after {
 	content: ' · passed';
@@ -278,15 +296,16 @@ body.custom-open .choice {
 /* Morning / Evening / Current time */
 .choice select.mod {
 	min-height: 0;
-	height: 20px;
-	padding: 0 14px 0 5px;
+	height: 22px;
+	padding: 0 15px 0 6px;
 	border: 0;
 	border-radius: 6px;
 	field-sizing: content;
-	max-width: 96px;
+	max-width: 110px;
 	background: transparent url("data:image/svg+xml;utf8,<svg viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'><path d='M2.5 3.8 5 6.3l2.5-2.5' fill='none' stroke='%234F5A8C' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 2px center / 10px;
 	color: var(--ink2);
-	font-size: 11.5px;
+	font-size: 12.5px;
+	font-weight: 400;
 	cursor: pointer;
 	appearance: none;
 	-webkit-appearance: none;
@@ -313,7 +332,7 @@ body.dark .choice select.mod {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 8px;
-	padding: 6px 16px 8px;
+	padding: 6px 18px 6px;
 	transition: grid-template-columns .2s var(--ease);
 }
 body.custom-open .section.special-choices {
@@ -327,22 +346,42 @@ body.custom-open .section.special-choices {
 	padding: 0 10px 0 12px;
 	border-radius: 10px;
 	background: var(--wash);
+	box-shadow: inset 0 0 0 1px var(--rule);
 	color: var(--ink);
-	font-size: 13.5px;
+	font-size: 15px;
+	font-weight: 500;
 	cursor: pointer;
 	user-select: none;
 	min-width: 0;
 }
-.custom-choice:hover, .custom-choice.really-focused, .repeat-choice:hover {
-	background: var(--chip);
+/* the same hover as the option rows: blue fill, blue label, and the key turns solid */
+.custom-choice:hover, .custom-choice.really-focused, .custom-choice:focus-visible, .repeat-choice:hover {
+	background: var(--chip-hi);
+	box-shadow: inset 0 0 0 1px var(--rail-soft);
+	color: var(--rail);
+}
+body.dark .custom-choice:hover, body.dark .custom-choice.really-focused, body.dark .custom-choice:focus-visible, body.dark .repeat-choice:hover {
+	color: var(--ink);
 }
 .custom-choice .ic, .repeat-choice .ic {
-	width: 18px;
-	height: 18px;
+	width: 20px;
+	height: 20px;
 	color: var(--rail);
 }
 .custom-choice .kbd {
 	margin-left: auto;
+	width: 22px;
+	height: 22px;
+	border-color: var(--rail-soft);
+	background: var(--chip);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--rail);
+}
+.custom-choice:hover .kbd, .custom-choice.really-focused .kbd, .custom-choice:focus-visible .kbd {
+	border-color: var(--rail);
+	background: var(--rail);
+	color: var(--on-rail);
 }
 .custom-choice .label {
 	white-space: nowrap;
@@ -376,7 +415,7 @@ body.custom-open .section.special-choices {
 }
 .date-display {
 	color: var(--ink2);
-	font-size: 12.5px;
+	font-size: 13.5px;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
@@ -399,6 +438,7 @@ body.custom-open .section.special-choices {
 .custom-choice.disabled, .repeat-choice.disabled {
 	pointer-events: none;
 	color: var(--ink3);
+	opacity: .6;
 }
 .custom-choice.disabled .ic, .repeat-choice.disabled .ic {
 	color: var(--ink3);
@@ -419,8 +459,8 @@ body.custom-open .section.special-choices {
 .sw-t {
 	position: relative;
 	flex: none;
-	width: 28px;
-	height: 16px;
+	width: 32px;
+	height: 18px;
 	margin-left: auto;
 	border-radius: 9px;
 	background: var(--rule2);
@@ -431,17 +471,18 @@ body.custom-open .section.special-choices {
 	position: absolute;
 	left: 2px;
 	top: 2px;
-	width: 12px;
-	height: 12px;
+	width: 14px;
+	height: 14px;
 	border-radius: 50%;
 	background: #fff;
+	box-shadow: 0 1px 2px rgba(20, 34, 138, .3);
 	transition: left .2s var(--ease);
 }
 .repeat-choice input:checked ~ .sw-t {
 	background: var(--rail);
 }
 .repeat-choice input:checked ~ .sw-t::after {
-	left: 14px;
+	left: 16px;
 }
 body.dark .repeat-choice input:checked ~ .sw-t::after {
 	background: var(--paper);
@@ -666,17 +707,13 @@ body.dark .repeat-interval-picker > button.active {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	padding: 6px 10px 6px 16px;
+	padding: 4px 10px 4px 18px;
 	border-top: 1px solid var(--rule);
-	font-size: 13px;
+	font-size: 14.5px;
 }
 .footer .glyph {
-	width: 18px;
-	height: 18px;
-	flex: none;
-	background: var(--rail);
-	-webkit-mask: url(../icons/toolbar-16.svg) center / contain no-repeat;
-	mask: url(../icons/toolbar-16.svg) center / contain no-repeat;
+	width: 20px;
+	height: 20px;
 }
 .nap-room-btn {
 	border: 0;
@@ -694,7 +731,7 @@ body.dark .repeat-interval-picker > button.active {
 	display: none;
 	align-items: center;
 	gap: 6px;
-	font-size: 12.5px;
+	font-size: 13.5px;
 	color: var(--ink2);
 }
 .upcoming:not([data-today='']) {
@@ -745,8 +782,8 @@ body.show-shortcuts .shortcut-overlay {
 	grid-template-columns: auto auto;
 	gap: 6px 12px;
 	align-items: center;
-	font-size: 12.5px;
-	color: var(--ink2);
+	font-size: 13.5px;
+	color: var(--ink);
 }
 .shortcuts > span:nth-child(odd) {
 	display: flex;
@@ -878,13 +915,10 @@ body.show-shortcuts .shortcut-overlay {
 body.embedded .pop-h {
 	padding-top: 14px;
 }
-body.embedded .pop-q2 .hint {
-	display: none;
-}
 body.repeating .custom-info .time-display {
 	display: none;
 }
-body.unsnoozable .pop-q2 {
+body.unsnoozable .pop-q2 h2 {
 	display: none;
 }
 .choice.disabled select.mod, .custom-choice.disabled .kbd {

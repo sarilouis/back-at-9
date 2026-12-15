@@ -55,7 +55,7 @@ Clicking the toolbar icon opens the popup (`html/popup.html`). From top to botto
 2. otherwise **This tab**, if the active tab can be snoozed;
 3. otherwise **Window**, if the window has something snoozable.
 
-**The tab strip** shows what will be snoozed: a tab-shaped chip with the tab's title and icon, or "N tabs from M different websites" (or "N selected tabs from …") with a window or selection icon. For This tab, up to three other tabs of the window sit beside it as small ghost tabs; for Selected, the tabs that aren't selected. If nothing can be snoozed, the chip shows the current page, every option is greyed out, and a note says "This page can't be snoozed. Browser pages like Settings stay open; try a normal website."
+**The tab strip** shows what will be snoozed: a tab-shaped chip with the tab's title and icon, or "N tabs from M different websites" (or "N selected tabs from …") with a window or selection icon. If nothing can be snoozed, the chip shows the current page, every option is greyed out, and a note says "This page can't be snoozed. Browser pages like Settings stay open; try a normal website."
 
 **The rail** shows your snoozed entries (see [The time rail](#the-time-rail)). Hovering or focusing an option moves the blue flag to where that option lands. A note under the rail says what's already there:
 
@@ -63,7 +63,7 @@ Clicking the toolbar icon opens the popup (`html/popup.html`). From top to botto
 - "3 others back that day, none at 9:00 am" when only the day is shared;
 - "Opens the next time Chrome starts, with **N others**" for On next startup.
 
-**When?** Up to ten options numbered 1 to 9 and 0 (the ten built-in ones below unless you've changed them in [Settings › Snooze options](#your-own-snooze-options)), then **Choose a time** (key C) and the **Repeat** switch (key R). Each option shows its number, icon and label, then the day ("Today", "Tue 15 Dec", with the year when it's six months or more away) and the time in mono figures. A small count before the day says how many snoozed entries already come back in that same minute. Options whose time has already passed today (This morning after the morning time, This evening after the evening time) are greyed out. Saturday, Next Monday, Next week and Next month each have a small Morning / Evening / Current time drop-down; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
+**When?** Up to ten options numbered 0 to 9 (the ten built-in ones below unless you've changed them in [Settings › Snooze options](#your-own-snooze-options)), then **Choose a time** (key C) and the **Repeat** switch (key R). Each option shows its number, icon and label, then the day ("Today", "Tue 15 Dec", with the year when it's six months or more away) and the time in mono figures. A small count before the day says how many snoozed entries already come back in that same minute. Options whose time has already passed today (This morning after the morning time, This evening after the evening time) are faded and struck through, with no number key. Saturday, Next Monday, Next week and Next month each have a small Morning / Evening / Current time drop-down; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
 
 **Footer.** The Back at 9 mark, a **Snoozed tabs** button that opens the [Snoozed tabs](#snoozed-tabs) page, "N back today" beside it (only when N > 0; startup entries aren't counted), a keyboard icon (hover or focus it to show the popup's keys) and a settings icon.
 
@@ -73,8 +73,7 @@ Clicking the toolbar icon opens the popup (`html/popup.html`). From top to botto
 
 | Key | Action |
 |---|---|
-| 1 to 9 | Focus option 1 to 9 |
-| 0 | Focus the tenth option (Next month unless you've changed them), if there are ten |
+| 0 to 9 | Focus the option with that number (0 is the top one) |
 | Enter or Space | Snooze with the focused option, or with the option under the mouse pointer |
 | Up / Down | On Saturday, Next Monday, Next week or Next month: change Morning / Evening / Current time |
 | C | Open "Choose your own time"; press again to close it |
@@ -111,7 +110,7 @@ Morning and evening are read when the option is chosen, and set as a clock time 
 
 **Settings › Snooze options** changes the list above. It's always open, and lists every option in popup order with its number key, its label and a short description ("Built-in", "In 3 hours", "Friday, at the morning time", or "Hidden from the popup"). Under the list: "N of 10 number keys used."
 
-- **Move** any option up or down with the arrows. The numbers follow the order of the options that are shown: 1 to 9, then 0 for the tenth.
+- **Move** any option up or down with the arrows. The numbers follow the order of the options that are shown: 0 for the first, up to 9 for the tenth.
 - **Hide** any option, built-in or custom, and **Show** it again. The popup has room for ten, so showing an eleventh says "The popup has room for ten options. Hide one first." A hidden option leaves the popup only: it can still be ticked for the right-click menu, and its keyboard shortcut still works.
 - **Add** a custom option, and **Edit** or **Delete** it later (deleting asks first). Built-in options can't be renamed or deleted. Custom options are tagged "Custom".
 - **Reset to the original ten** puts back the ten built-in options in their order and deletes the custom ones, after asking.
@@ -213,7 +212,7 @@ Anything snoozed from a private window reopens in a private window, and anything
 Right-clicking a **link** shows Back at 9's options for that link. Right-clicking anywhere else on a **page** (not on a link, selected text or an image) shows them for the page itself. In **Firefox**, right-clicking a **tab** on the tab strip shows them too.
 
 - With **one** option chosen in Settings, the menu shows a single item, for example "Snooze in one hour".
-- With **several**, it shows a **Snooze** submenu: "till next startup", "for an hour", "till this morning", "till this evening", "till tomorrow morning", "till tomorrow evening", "till the weekend", "till next Monday", "for a week", "for a month". Custom options can be ticked too, and show as "for 3 hours" (delay) or "till Friday afternoon" (day and time, with its label).
+- With **several**, it shows a **Snooze** submenu with the same names as the popup: "On next startup", "In one hour", "This morning", "This evening", "Tomorrow morning", "Tomorrow evening", "Saturday", "Next Monday", "Next week", "Next month". Custom options show their own names ("In 3 hours", "Friday afternoon").
 - Deleting a custom option takes it off the menu.
 - Default options: next startup, in an hour, this evening, tomorrow morning, the weekend.
 - Firefox shows each option's icon and greys out options whose time has passed. Chrome and Edge always show all options; choosing one that has passed shows a "That time has passed" notification ("This Morning was earlier today. Choose a later time.").
@@ -230,16 +229,16 @@ The manifest defines these commands. **None has a key assigned by default**; set
 |---|---|
 | `_execute_action` | Open the Back at 9 popup |
 | `nap-room` | Open Snoozed tabs |
-| `startup` | Snooze until the next time you launch your browser |
-| `in-an-hour` | Snooze for an hour |
-| `today-morning` | Snooze until this morning |
-| `today-evening` | Snooze until this evening |
-| `tom-morning` | Snooze until tomorrow morning |
-| `tom-evening` | Snooze until tomorrow evening |
-| `weekend` | Snooze until Saturday |
-| `monday` | Snooze until next Monday |
-| `week` | Snooze for a week |
-| `month` | Snooze for a month |
+| `startup` | Snooze on next startup |
+| `in-an-hour` | Snooze in one hour |
+| `today-morning` | Snooze this morning |
+| `today-evening` | Snooze this evening |
+| `tom-morning` | Snooze tomorrow morning |
+| `tom-evening` | Snooze tomorrow evening |
+| `weekend` | Snooze Saturday |
+| `monday` | Snooze next Monday |
+| `week` | Snooze next week |
+| `month` | Snooze next month |
 | `custom-1` to `custom-5` | Snooze with custom option 1 to 5 |
 
 `custom-1` is the first custom option in the order Settings › Snooze options lists them (hidden ones included), `custom-2` the second, and so on; moving custom options changes which shortcut snoozes with which. Settings › Keyboard shortcuts shows the option each one uses ("Snooze with custom option 1: In 3 hours", or "(none yet)"). With no such custom option, pressing the shortcut shows "There's no custom option N" instead.

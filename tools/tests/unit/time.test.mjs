@@ -75,21 +75,21 @@ test('getChoices: number keys follow the user\'s order, skipping hidden options'
 	const keys = Object.keys(c);
 	assert.deepEqual(keys.slice(0, 3), ['month', 'startup', 'week']);
 	assert.equal(keys.length, 10, 'built-in options missing from the list are added');
-	assert.equal(c.month.key, 1);
-	assert.equal(c.month.label, '1. Next Month');
+	assert.equal(c.month.key, 0);
+	assert.equal(c.month.label, '0. Next Month');
 	assert.equal(c.startup.hidden, true);
 	assert.equal(c.startup.key, undefined);
-	assert.equal(c.week.key, 2);
+	assert.equal(c.week.key, 1);
 	assert.equal(c.month.name, 'Next Month', 'name is the label without its number');
 });
 
-test('getChoices: at most ten options are shown, the tenth on key 0', async () => {
+test('getChoices: at most ten options are shown, the tenth on key 9', async () => {
 	const custom = [1, 2].map(i => ({id: `custom-${i}`, custom: {kind: 'delay', amount: i, unit: 'day'}}));
 	const ext = await at('2026-12-16T10:00', withOptions({snoozeOptions: custom}));
 	const c = Object.values(await ext.getChoices());
 	assert.equal(c.length, 12);
 	assert.equal(c.filter(o => !o.hidden).length, 10);
-	assert.equal(c[9].key, 0);
+	assert.equal(c[9].key, 9);
 	assert.ok(c[10].hidden && c[11].hidden);
 });
 
@@ -130,7 +130,11 @@ test('custom options: a delay, and a day at a time', async () => {
 	assert.equal(c['custom-1'].name, 'In 3 hours');
 	assert.equal(fmt(c['custom-1'].time), 'Wed 16 Dec 13:00');
 	assert.equal(c['custom-1'].timeString, 'Today');
-	assert.equal(c['custom-1'].menuLabel, 'for 3 hours');
+	assert.equal(ext.menuLabel(c['custom-1']), 'In 3 hours');
+	assert.equal(ext.menuLabel(c['custom-1'], true), 'in 3 hours');
+	assert.equal(ext.menuLabel(c.monday, true), 'next Monday');
+	assert.equal(ext.menuLabel(c.weekend, true), 'Saturday');
+	assert.equal(ext.menuLabel(c.startup), 'On next startup');
 	assert.equal(c['custom-2'].name, 'Friday afternoon');
 	assert.equal(fmt(c['custom-2'].time), 'Fri 18 Dec 14:00');
 	assert.equal(c['custom-3'].name, 'Standup', 'the user\'s own label');

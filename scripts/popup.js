@@ -45,19 +45,13 @@ async function init() {
 		// typing in the time picker's boxes isn't a shortcut
 		var inField = e.target && e.target.nodeName === 'INPUT' && e.target.type !== 'checkbox';
 		if (inField) return;
-		if (e.keyCode >= 49 && e.keyCode <= 58 && !isOverlayOpen) {
-			var choices = document.querySelectorAll('.choice');
-			var selectedChoice = choices && choices.length > 0 ? choices[e.keyCode - 48 - 1] : false;
+		// 0 to 9 pick the option with that number
+		if (e.keyCode >= 48 && e.keyCode <= 57 && !isOverlayOpen) {
+			var choices = Array.from(document.querySelectorAll('.choice'));
+			var selectedChoice = choices.find(c => c.dataset.key === String(e.keyCode - 48));
 			if (!selectedChoice || selectedChoice.classList.contains('disabled')) return;
 			choices.forEach(c => c.classList.remove('focused'));
 			selectedChoice.focus();
-		}
-		// 0 is the tenth option, when there are ten
-		if (e.keyCode === 48 && !isOverlayOpen) {
-			var tenth = document.querySelectorAll('.choice')[9];
-			if (!tenth || tenth.classList.contains('disabled')) return;
-			document.querySelectorAll('.choice').forEach(c => c.classList.remove('focused'))
-			tenth.focus();
 		}
 		if ((e.which === 13 || e.which === 32) && !isOverlayOpen) {
 			// a choice with keyboard focus snoozes through its own keyup handler; this is for the one under the mouse
@@ -254,7 +248,7 @@ async function buildTargets() {
 		document.querySelectorAll('.choice, .custom-choice, .repeat-choice, #repeat').forEach(c => {c.classList.add('disabled');c.setAttribute('tabindex','-1')});
 		document.getElementById('repeat').disabled = true;
 		document.body.classList.add('unsnoozable');
-		setPreview(activeTab && activeTab.title || 'This page', activeTab && activeTab.favIconUrl || '../icons/unknown.svg', false, allTabs.filter(t => t !== activeTab));
+		setPreview(activeTab && activeTab.title || 'This page', activeTab && activeTab.favIconUrl || '../icons/unknown.svg', false);
 		document.getElementById('pop-note').innerText = 'This page can’t be snoozed. Browser pages like Settings stay open; try a normal website.';
 		return buildPopupRail();
 	}
@@ -275,8 +269,8 @@ function setActiveTarget(id) {
 	});
 }
 
-// the tab chip in the strip: title and icon; other tabs in the window sit beside it as small ghost tabs
-function setPreview(text, icon, isGroup, others = []) {
+// the tab chip in the strip: title and icon
+function setPreview(text, icon, isGroup) {
 	previewIconUrl = icon;
 	previewIsGroup = isGroup;
 	var chip = document.getElementById('preview');
@@ -287,14 +281,6 @@ function setPreview(text, icon, isGroup, others = []) {
 	img.onerror = _ => {img.onerror = null; img.src = '../icons/unknown.svg'};
 	img.src = icon;
 	img.style.setProperty('--i', `url(${icon})`);
-	var ghosts = document.getElementById('ghosts');
-	ghosts.replaceChildren(...others.slice(0, 3).map(t => {
-		var g = Object.assign(document.createElement('span'), {className: 'ghosttab'});
-		var gi = Object.assign(document.createElement('img'), {alt: '', src: t.favIconUrl || (t.url ? getFaviconUrl(t.url) : '../icons/unknown.svg')});
-		gi.onerror = _ => {gi.onerror = null; gi.src = '../icons/unknown.svg'};
-		g.append(gi);
-		return g;
-	}));
 }
 
 async function generatePreview(type, allTabs) {
@@ -306,12 +292,12 @@ async function generatePreview(type, allTabs) {
 	if (type === 'tab') {
 		var a = allTabs.find(at => at.active);
 		var icon = a.favIconUrl ? a.favIconUrl : (getBrowser() === 'safari' || !a.url ? (a.url ? getFaviconUrl(a.url) : '../icons/unknown.svg') : getFaviconUrl(a.url));
-		setPreview(a.title || getBetterUrl(a.url), icon, false, allTabs.filter(t => t !== a));
+		setPreview(a.title || getBetterUrl(a.url), icon, false);
 	} else if (type === 'window') {
-		setPreview(`${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`, '../icons/choices/window.svg', true, []);
+		setPreview(`${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`, '../icons/choices/window.svg', true);
 	} else if (type === 'selection') {
 		var selected = validTabs.filter(t => t.highlighted);
-		setPreview(`${selected.length} selected tabs from ${getSiteCountLabel(selected)}`, '../icons/choices/selection.svg', true, allTabs.filter(t => !t.highlighted));
+		setPreview(`${selected.length} selected tabs from ${getSiteCountLabel(selected)}`, '../icons/choices/selection.svg', true);
 	} else {
 		setPreview('This page can’t be snoozed', '../icons/unknown.svg', false);
 	}
@@ -323,7 +309,7 @@ async function buildChoices() {
 	var choices = Object.fromEntries(Object.entries(await getChoices()).filter(([name, o]) => !o.hidden));
 	var config = await getOptions(['popup']);
 	var els = Object.entries(choices).map(([name, o], i) => {
-		var key = Object.assign(document.createElement('span'), {className: 'k', textContent: o.key !== undefined ? o.key : (i + 1) % 10});
+		var key = Object.assign(document.createElement('span'), {className: 'k', textContent: o.key !== undefined ? o.key : i});
 		var icon = Object.assign(document.createElement('i'), {className: 'ic'});
 		icon.style.setProperty('--i', `url(../icons/choices/${o.icon || name}.svg)`);
 
@@ -358,6 +344,7 @@ async function buildChoices() {
 		var c = document.createElement('div');
 		Object.assign(c, {id: name, className: `choice ${o.disabled ? 'disabled always-disabled passed' : ''}`, tabIndex: o.disabled ? -1 : 0});
 		c.setAttribute('role', 'button');
+		c.dataset.key = key.textContent;
 		c.append(key, icon, label, wrapInDiv('when', cnt, date), time);
 		c._o = o;
 		c.setAttribute('data-repeat-id', o.repeat_id);

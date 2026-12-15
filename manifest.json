@@ -57,34 +57,34 @@
 			"description": "Open Snoozed tabs"
 		},
 		"startup": {
-			"description": "Snooze until the next time you launch your browser"
+			"description": "Snooze on next startup"
 		},
 		"in-an-hour": {
-			"description": "Snooze for an hour"
+			"description": "Snooze in one hour"
 		},
 		"today-morning": {
-			"description": "Snooze until this morning"
+			"description": "Snooze this morning"
 		},
 		"today-evening": {
-			"description": "Snooze until this evening"
+			"description": "Snooze this evening"
 		},
 		"tom-morning": {
-			"description": "Snooze until tomorrow morning"
+			"description": "Snooze tomorrow morning"
 		},
 		"tom-evening": {
-			"description": "Snooze until tomorrow evening"
+			"description": "Snooze tomorrow evening"
 		},
 		"weekend": {
-			"description": "Snooze until Saturday"
+			"description": "Snooze Saturday"
 		},
 		"monday": {
-			"description": "Snooze until next Monday"
+			"description": "Snooze next Monday"
 		},
 		"week": {
-			"description": "Snooze for a week"
+			"description": "Snooze next week"
 		},
 		"month": {
-			"description": "Snooze for a month"
+			"description": "Snooze next month"
 		},
 		"custom-1": {
 			"description": "Snooze with custom option 1"
