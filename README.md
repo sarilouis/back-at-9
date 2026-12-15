@@ -120,7 +120,7 @@ git tag v3.0.0
 git push origin v3.0.0
 ```
 
-The [release workflow](.github/workflows/release.yml) checks the tag against the manifest and the changelog, runs the tests, builds, and makes a GitHub release with both packages and that version's changelog as its notes. Upload the packages to the stores from there. A tag with a hyphen, like `v3.1.0-beta.1`, makes a pre-release and may keep the "(unreleased)" heading.
+The [release workflow](.github/workflows/release.yml) checks the tag against the manifest and the changelog, runs the tests, builds, and makes a GitHub release with both packages and that version's changelog as its notes. Then it submits the packages to the Chrome Web Store, Edge Add-ons and Firefox Add-ons, for each store that's set up, after your approval. A tag with a hyphen, like `v3.1.0-beta.1`, makes a pre-release and may keep the "(unreleased)" heading. Pre-releases never go to the stores. [Releasing](docs/releasing.md) covers setting up each store and what to do when a submission fails.
 
 ### Icons, fonts and sound
 
@@ -148,7 +148,7 @@ The fonts in `fonts/`, Instrument Sans and Martian Mono, are bundled under the S
 | `docs/` | [Features](docs/features.md), [changelog](docs/changelog.md), [privacy](docs/PRIVACY.md), [browser compatibility](docs/compatibility.md) |
 | `store/` | Store listing text and images |
 | `tools/tests/` | Unit tests (`unit/`), build tests and end-to-end tests in headless Chrome |
-| `.github/workflows/` | CI and releases |
+| `.github/workflows/`, `tools/release/` | CI, releases and store submission ([Releasing](docs/releasing.md)) |
 
 See the [changelog](docs/changelog.md) for what's changed.
 
