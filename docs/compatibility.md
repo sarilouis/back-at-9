@@ -15,6 +15,7 @@ Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 | Snooze the browser's own pages (settings, history…) | ✓ | ✓ |  |  |
 | Snooze reader view pages |  | ✓ (`read://`, see note) | ✓ (`about:reader`) |  |
 | Snooze in private windows | ✓ | ✓ | ✓ |  |
+| Tabs come back to the window they came from | ✓ | ✓ | ✓ |  |
 | **Right-click menu** |  |  |  |  |
 | Snooze links | ✓ | ✓ | ✓ | ✓ |
 | Snooze the current page | ✓ | ✓ | ✓ |  |

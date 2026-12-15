@@ -84,7 +84,9 @@ async function wakeMeUp(tabs) {
 	}
 	await saveTabs(tabs);
 
-	for (var s of tabsToWakeUp) s.tabs ? (s.selection ? await openSelection(s, true) : await openWindow(s, true)) : await openTab(s, null, true);
+	// with Settings › Coming back set to a new window, everything coming back now shares one (one per private or not)
+	var batch = {};
+	for (var s of tabsToWakeUp) s.tabs ? (s.selection ? await openSelection(s, true, batch) : await openWindow(s, true)) : await openTab(s, null, true, batch);
 }
 
 // Start-up and quick changes in settings can rebuild the menu several times at once. One rebuild's removeAll()
@@ -223,7 +225,9 @@ async function snoozeInBackground(item, tab) {
 	var pinned = !isHref && tab.pinned ? tab.pinned : undefined;
 	// a page or link snoozed from a private window wakes up in a private window again
 	var incognito = tab && tab.incognito ? true : undefined;
-	var assembledTab = Object.assign(item, {url, title, pinned, incognito, startUp, wakeUpTime})
+	// it comes back to the window it was snoozed from (Settings › Coming back)
+	var windowId = tab && tab.windowId;
+	var assembledTab = Object.assign(item, {url, title, pinned, incognito, startUp, wakeUpTime, windowId})
 
 	var snoozed = await snoozeTab(item.menuItemId === 'startup' ? 'startup' : snoozeTime.valueOf(), assembledTab);
 	
@@ -299,6 +303,8 @@ chrome.runtime.onInstalled.addListener(async details => {
 	}
 });
 chrome.runtime.onStartup.addListener(_ => init(true));
+// name this browser session early, before a popup can, so every snooze in it records the same one
+getBrowserSession();
 chrome.alarms.onAlarm.addListener(async a => {
 	if (a.name === 'wakeUpTabs') await wakeUpTask();
 	if (a.name === 'wakeUpWhenOnline') await wakeUpWhenOnline();

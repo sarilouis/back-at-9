@@ -5,6 +5,7 @@ var MODIFIED = ['weekend', 'monday', 'week', 'month'];
 var reducedMotion = _ => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 async function init() {
+	await WEEK_START_READY;	// "Week starts on" decides where weeks begin
 	isInEditMode = getUrlParam('type') && getUrlParam('type') === 'edit';
 	isInDupeMode = getUrlParam('type') && getUrlParam('type') === 'clone';
 	document.body.classList.toggle('embedded', !!(isInEditMode || isInDupeMode));

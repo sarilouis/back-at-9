@@ -1,6 +1,7 @@
 // The back on time page (html/rise-and-shine.html): the first tab of a window that has come back.
 // It says when the window was snoozed and when it came back, and lists its tabs; clicking one goes to it.
 async function init() {
+	await WEEK_START_READY;	// "Week starts on" decides where weeks begin
 	await fetchHourFormat();
 	document.querySelector('.nap-room').addEventListener('click', _ => openExtensionTab('/html/nap-room.html'));
 	document.getElementById('close-page').addEventListener('click', closeThisPage);

@@ -137,6 +137,19 @@ async function createWindowWithTabs(tabs, incognito = false) {
 
 /*	CONFIGURE	*/
 
+// "Week starts on" (Settings): Day.js weeks (startOf('week'), isSame(…, 'week')) follow it, so "This week", "Next week",
+// the Snoozed tabs groups and the rail's segments all start on that day. Pages await WEEK_START_READY before drawing.
+function applyWeekStart(n) {
+	n = parseInt(n);
+	dayjs.Ls.en.weekStart = n >= 0 && n <= 6 ? n : 0;
+}
+var WEEK_START_READY = getOptions('weekStart').then(applyWeekStart, _ => applyWeekStart(0));
+chrome.storage.onChanged.addListener(changes => {
+	if (changes.snoozedOptions && changes.snoozedOptions.newValue) applyWeekStart(changes.snoozedOptions.newValue.weekStart);
+});
+// The next given weekday (0 = Sunday) after today: a week away when today is that day. Doesn't depend on the week start.
+var nextWeekday = (now, day) => now.startOf('d').add((day - now.day() + 7) % 7 || 7, 'd');
+
 async function setTheme() {
 	var t = await getOptions('theme');
 	if (t === 'system') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -208,27 +221,61 @@ async function notifyBack(t, title) {
 	createNotification(t.id, title, 'icons/ext-icon-128.png', `Snoozed ${formatWhen(t.timeCreated)}${site ? ` on ${site}` : ''}`);
 }
 
-// Opens in windowId if given; otherwise in a private window if it was snoozed from one (and Back at 9 is still
-// allowed in private windows), else in a normal window. With no such window open, in a new one.
-async function openTab(tab, windowId, automatic = false) {
+/*	WHERE TABS COME BACK (Settings › Coming back)	*/
+// Window ids only mean something until the browser closes: after a restart, the same id can belong to another window.
+// So a snooze also records which browser session it came from, and its window only counts in that same session.
+async function getBrowserSession() {
+	if (!chrome.storage.session) return null;
+	try {
+		var s = await chrome.storage.session.get('browserSession');
+		if (s.browserSession) return s.browserSession;
+		var id = getRandomId();
+		await chrome.storage.session.set({browserSession: id});
+		return id;
+	} catch (e) { return null }
+}
+// What a snoozed tab or selection remembers about the window it came from
+async function getSourceWindow(windowId) {
+	var browserSession = windowId !== undefined && windowId >= 0 && await getBrowserSession();
+	return browserSession ? {windowId, browserSession} : {};
+}
+// The window an entry comes back in, or undefined for a new window. A private entry only ever goes to a private window.
+// Coming back by itself follows the setting: 'same', the window it was snoozed from if that's still open, otherwise
+// the window you're using; 'current', the window you're using; 'new', a new window, which everything coming back
+// at the same moment shares (batch). Opened by hand (Snoozed tabs), it goes to the window you're using.
+async function getReturnWindow(t, automatic = false, batch = null) {
+	var incognito = !!t.incognito && await isIncognitoAllowed();
+	var where = automatic ? (await getOptions('comeBack') || DEFAULT_OPTIONS.comeBack) : 'current';
+	if (where === 'new') return batch ? batch[incognito ? 'private' : 'normal'] : undefined;
+	if (where === 'same' && t.windowId !== undefined && t.browserSession && t.browserSession === await getBrowserSession()) {
+		try {
+			var w = await chrome.windows.get(t.windowId);
+			if (w && w.type === 'normal' && !!w.incognito === incognito) return w.id;
+		} catch (e) {}	// closed since
+	}
+	var target = await getTargetWindow(incognito);
+	return target ? target.id : undefined;
+}
+var rememberNewWindow = (batch, w) => { if (batch && w) batch[w.incognito ? 'private' : 'normal'] = w.id };
+
+// Opens in windowId if given; otherwise where getReturnWindow() says, in a new window if that's none.
+// A tab snoozed from a private window opens in a private window (while Back at 9 is still allowed in them).
+async function openTab(tab, windowId, automatic = false, batch = null) {
 	tab.url = getOpenableUrl(tab.url);
 	if (!windowId) {
-		var incognito = !!tab.incognito && await isIncognitoAllowed();
-		var target = await getTargetWindow(incognito);
-		if (target) windowId = target.id;
-		else await createWindowWithTabs([tab], incognito);
+		windowId = await getReturnWindow(tab, automatic, batch);
+		if (!windowId) rememberNewWindow(batch, await createWindowWithTabs([tab], !!tab.incognito && await isIncognitoAllowed()));
 	}
 	if (windowId) await chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId});
 	if (!automatic) return;
 	await notifyBack(tab, `Back: ${tab.title || getBetterUrl(tab.url)}`);
 }
 
-async function openSelection(t, automatic = false) {
+async function openSelection(t, automatic = false, batch = null) {
 	// selected tabs from a private window go back to a private window
-	var incognito = !!t.incognito && await isIncognitoAllowed();
-	var target = !t.newWindow && await getTargetWindow(incognito);
-	if (target) for (var s of t.tabs) await openTab(s, target.id);
-	else await createWindowWithTabs(t.tabs, incognito);
+	var targetId = !t.newWindow && await getReturnWindow(t, automatic, batch);
+	if (targetId) for (var s of t.tabs) await openTab(s, targetId);
+	else rememberNewWindow(batch, await createWindowWithTabs(t.tabs, !!t.incognito && await isIncognitoAllowed()));
 	if (!automatic) return;
 	await notifyBack(t, `Back: ${getGroupLabel(t)}`);
 }
@@ -315,6 +362,7 @@ async function snoozeTab(snoozeTime, overrideTab) {
 		url: activeTab.url,
 		...activeTab.pinned ? {pinned: true} : {},
 		...activeTab.incognito ? {incognito: true} : {},
+		...await getSourceWindow(activeTab.windowId),
 		wakeUpTime: snoozeTime === 'startup' ? dayjs().add(20, 'y').valueOf() : dayjs(snoozeTime).valueOf(),
 		timeCreated: dayjs().valueOf(),
 	}
@@ -340,6 +388,8 @@ async function snoozeWindow(snoozeTime, isASelection) {
 		timeCreated: dayjs().valueOf(),
 		title: `${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`,
 		...(validTabs.some(v => v.incognito)) ? {incognito: true} : {},
+		// a selection comes back to this window (Settings › Coming back); a whole window comes back as a window
+		...isASelection ? await getSourceWindow(validTabs[0].windowId) : {},
 	}
 	if (isASelection) {
 		sleepyGroup.title = sleepyGroup.title.replace(' tab', ' selected tab');
@@ -394,6 +444,7 @@ async function snoozeRecurring(target, data) {
 			url: activeTab.url,
 			...activeTab.pinned ? {pinned: true} : {},
 			...activeTab.incognito ? {incognito: true} : {},
+			...await getSourceWindow(activeTab.windowId),
 		});
 	} else {
 		Object.assign(sleepyObj, {
@@ -404,6 +455,7 @@ async function snoozeRecurring(target, data) {
 				...t.pinned ? {pinned: true} : {}
 			})),
 			...(validTabs.some(v => v.incognito)) ? {incognito: true} : {},
+			...target === 'selection' ? await getSourceWindow(validTabs[0].windowId) : {},
 		})
 	}
 	console.log(sleepyObj);
@@ -496,21 +548,22 @@ async function getChoices(which) {
 		'weekend': {
 			label: 'Saturday',
 			repeatLabel: 'Every Saturday',
-			// on a Saturday, this means next Saturday rather than today
-			time: NOW.startOf('d').weekday(NOW.day() === 6 ? 13 : 6),
-			timeString: NOW.weekday(NOW.day() === 6 ? 13 : 6).format('ddd, D MMM'),
+			// the coming Saturday, whatever day the week starts on; on a Saturday, next Saturday rather than today
+			time: nextWeekday(NOW, 6),
+			timeString: nextWeekday(NOW, 6).format('ddd, D MMM'),
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
-			repeatTimeString: `${NOW.weekday(6).format('dddd')}s at`,
+			repeatTimeString: `Saturdays at`,
 			repeat_id: 'weekends',
 			menuLabel: 'till the weekend',
 		},
 		'monday': {
 			label: 'Next Monday',
 			repeatLabel: 'Every Monday',
-			time: NOW.startOf('d').weekday(NOW.startOf('d') < dayjs().startOf('d').weekday(1) ? 1 : 8),
-			timeString: NOW.weekday(NOW.startOf('d') < dayjs().startOf('d').weekday(1) ? 1 : 8).format('ddd, D MMM'),
+			// tomorrow on a Sunday, otherwise the Monday after today (a week away on a Monday)
+			time: nextWeekday(NOW, 1),
+			timeString: nextWeekday(NOW, 1).format('ddd, D MMM'),
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
-			repeatTimeString: `${NOW.weekday(1).format('dddd')}s at`,
+			repeatTimeString: `Mondays at`,
 			repeat_id: 'mondays',
 			menuLabel: 'till next Monday'
 		},
@@ -630,8 +683,9 @@ async function calculateNextSnoozeTime(data) {
 	} else if (['weekends', 'mondays', 'weekly', 'monthly', 'custom'].includes(TYPE)) {
 		var days = [];
 		if (data.weekly) {
-			var thisWeek = data.weekly, nextWeek = data.weekly.map(day => day + 7);
-			days = nextWeek.concat(thisWeek).map(day => dayjs().startOf('w').add(day, 'd').hour(HOUR).minute(MINUTE));
+			// weekdays are 0 (Sunday) to 6: this week's and next week's of each, counted from today, not from the week start
+			var thisWeek = data.weekly.map(day => NOW.startOf('d').day(day).hour(HOUR).minute(MINUTE));
+			days = thisWeek.concat(thisWeek.map(d => d.add(7, 'd')));
 		} else if (data.monthly) {
 			// a date the month doesn't have (the 29th to 31st) means that month's last day
 			var inMonth = month => data.monthly.map(d => month.date(Math.min(d, month.daysInMonth())).hour(HOUR).minute(MINUTE));
@@ -733,6 +787,7 @@ const DEFAULT_OPTIONS = {
 	history: 30,
 	badge: 'today',
 	closeDelay: 1000,
+	comeBack: 'same',
 	napCollapsed: [],
 	weekStart: 0,
 	popup: {weekend: 'morning', monday: 'morning', week: 'morning', month: 'morning'},
@@ -894,13 +949,16 @@ function getSearchIndex(t) {
 	if (SEARCH_INDEX.has(t)) return SEARCH_INDEX.get(t);
 	var words = new Set();
 	var add = list => list.forEach(w => words.add(w));
+	// the words the pages use ("Snoozed", "Due now", "Back on time", "Back early"), then the old ones, so they still work
 	if (!t.opened) add(['snoozed', 'sleeping', 'asleep', 'napping']);
+	if (!t.opened && !t.paused && !t.startUp && t.wakeUpTime && t.wakeUpTime <= Date.now()) add(['due']);
 	if (!t.opened && t.repeat) add(['recurring', 'repeating', 'repeat', 'every']);
 	if (!t.opened && t.paused) add(['paused']);
 	if (!t.opened && t.startUp) add(['startup', 'start', 'launch']);
 	if (t.opened) add(['history', 'back', 'woke', 'awake']);
-	if (t.opened && t.deleted) add(['deleted', 'removed']);
-	if (t.opened && !t.deleted && t.opened < t.wakeUpTime) add(['manually', 'early']);
+	if (t.opened && t.deleted) add(['removed', 'deleted']);
+	if (t.opened && !t.deleted && t.opened < t.wakeUpTime) add(['early', 'manually']);
+	if (t.opened && !t.deleted && t.opened >= t.wakeUpTime) add(['on_time']);
 	if (t.tabs) add([t.selection ? 'selection' : 'window']);
 	['wakeUpTime', 'timeCreated', 'modifiedTime'].forEach(type => add(getTimeGroup(t, type, true)));
 	[t.opened || t.wakeUpTime, t.timeCreated].filter(Boolean).forEach(d => add([dayjs(d).format('dddd').toLowerCase(), dayjs(d).format('MMMM').toLowerCase()]));
@@ -918,6 +976,8 @@ function getSearchWords(query) {
 	return query.toLowerCase()
 		.replace(/\b(this|next|last) week\b/g, '$1_week')
 		.replace(/\bnext (startup|launch)\b/g, 'startup')
+		.replace(/\bon time\b/g, 'on_time')
+		.replace(/\bdue now\b/g, 'due')
 		.split(/\s+/).filter(Boolean);
 }
 // Every word has to be found somewhere: the title or address, a tab inside a window, or the whole-word list above

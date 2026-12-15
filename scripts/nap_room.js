@@ -14,6 +14,7 @@ var GROUP_NAMES = {due: 'Due now', next_startup: 'Next startup', today: 'Today',
 var MAIN_ORDER = ['due', 'next_startup', 'today', 'tomorrow', 'this_week', 'next_week', 'later'];
 
 async function init() {
+	await WEEK_START_READY;	// "Week starts on" decides where weeks begin
 	document.querySelector('.settings').addEventListener('click', _ => openExtensionTab('/html/settings.html'));
 	document.getElementById('brand').addEventListener('click', e => {e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'})});
 	try {DENSITY = localStorage.getItem('napDensity')} catch (e) {}
@@ -128,8 +129,10 @@ function repeatLabel(t) {
 	if (r.type === 'daily_morning') return `Every morning ${at}`;
 	if (r.type === 'daily_evening') return `Every evening ${at}`;
 	if (r.weekly && r.weekly.length) {
-		var days = r.weekly.slice().sort(asc);
-		var label = days.join() === '1,2,3,4,5' ? 'Weekdays' : days.join() === '0,6' ? 'Weekends' : days.length === 7 ? 'Every day' : days.map(d => DAY_PLURAL[d]).join(', ');
+		// in week order, from the "Week starts on" day
+		var ws = dayjs.Ls.en.weekStart || 0, days = r.weekly.slice().sort((a, b) => (a - ws + 7) % 7 - (b - ws + 7) % 7);
+		var sorted = days.slice().sort(asc).join();
+		var label = sorted === '1,2,3,4,5' ? 'Weekdays' : sorted === '0,6' ? 'Weekends' : days.length === 7 ? 'Every day' : days.map(d => DAY_PLURAL[d]).join(', ');
 		return `${label} ${at}`;
 	}
 	if (r.monthly && r.monthly.length) return `Monthly on the ${r.monthly.slice().sort(asc).map(getOrdinal).join(', ')} ${at}`;

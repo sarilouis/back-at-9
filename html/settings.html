@@ -19,7 +19,7 @@
 		<nav class="side" aria-label="Settings sections">
 			<a href="#your-day" class="on">Your day</a>
 			<a href="#appearance">Appearance</a>
-			<a href="#notifications-section">Notifications</a>
+			<a href="#notifications-section">Coming back</a>
 			<a href="#popup-section">The popup</a>
 			<a href="#snooze-options">Snooze options</a>
 			<a href="#right-click">Right-click menu</a>
@@ -138,7 +138,7 @@
 					</select>
 				</div>
 				<div class="f">
-					<label for="weekStart">Week starts on<span>Used by the date picker and the repeat form. “Saturday” always means the coming Saturday.</span></label>
+					<label for="weekStart">Week starts on<span>Where “This week” and “Next week” begin. “Saturday” and “Next Monday” always mean the coming one.</span></label>
 					<select class="direct" id="weekStart">
 						<option value="0">Sunday</option>
 						<option value="1">Monday</option>
@@ -152,7 +152,20 @@
 			</section>
 
 			<section id="notifications-section" aria-labelledby="h-notifications">
-				<h2 id="h-notifications">Notifications</h2>
+				<h2 id="h-notifications">Coming back</h2>
+				<div class="f">
+					<label id="l-comeBack">Where tabs come back<span>When they come back by themselves. If the window they came from has closed, or the browser has restarted, they open in the window you’re using.</span></label>
+					<div class="seg" role="group" aria-labelledby="l-comeBack" data-for="comeBack">
+						<button type="button" data-value="same">Where they came from</button>
+						<button type="button" data-value="current">The window you’re using</button>
+						<button type="button" data-value="new">A new window</button>
+					</div>
+					<select class="direct" id="comeBack" hidden>
+						<option value="same" selected>Where they came from</option>
+						<option value="current">The window you’re using</option>
+						<option value="new">A new window</option>
+					</select>
+				</div>
 				<div class="f">
 					<label id="l-notifications">When a tab comes back<span>A notification names the tab and when you snoozed it.</span></label>
 					<div class="f-controls">

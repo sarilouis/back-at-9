@@ -1,16 +1,17 @@
-Requirements:
--	MacOS 10.14.6+
--	Xcode 12+ (and Command Line Tools for Xcode)
--	Safari 14+
+Back at 9 for Safari: build it yourself
+
+Back at 9 isn't released for Safari, and the Safari build hasn't been tested since the move to Manifest V3.
+Expect things to be missing or broken. docs/safari.md says what's known.
+
+Requirements
+-	A Mac with Xcode and its Command Line Tools
+-	Safari 17 or later
 
 Steps
-1. Open terminal and navigate to the folder than contains this file
+1. Open Terminal in the folder that contains this file
 2. Run ./safari.sh
 
 Troubleshooting
--	If youre seeing a "Permission Denied" error, please run 
-		chmod +x ./safari.sh
-
--	More details can be found in ./docs/safari.md
-
--	Please email the developer: rohanb10 at gmail.com
+-	"Permission denied": run  chmod +x ./safari.sh  and try again
+-	More details: docs/safari.md
+-	Bug reports: https://github.com/sarilouis/back-at-9/issues

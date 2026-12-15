@@ -1,16 +1,18 @@
 #!/bin/bash
+# Build Back at 9 for Safari on your own Mac. See docs/safari.md: the Safari build isn't released or tested.
 
-# https://developer.apple.com/documentation/safariservices/safari_web_extensions/converting_a_web_extension_for_safari
-xcrun safari-web-extension-converter . --app-name "snoozz_for_safari"  --bundle-identifier com.snoozeman.snoozz --swift --force --no-open;
+set -e
 
-cd snoozz_for_safari
+# https://developer.apple.com/documentation/safariservices/converting-a-web-extension-for-safari
+xcrun safari-web-extension-converter . --app-name "Back at 9" --bundle-identifier com.sarilouis.backat9 --swift --macos-only --force --no-open
 
-# https://developer.apple.com/documentation/safariservices/safari_web_extensions/updating_a_safari_web_extension/#3744531
-xcodebuild -scheme snoozz_for_safari build
+cd "Back at 9"
 
-echo Succesfully built Snoozz for Safari
-echo Next Steps:
-echo "1. Enable the Develop menu in Safari > Preferences > Advanced"
-echo "2. In the Develop menu, click Allow Unsigned Extensions"
-echo "3. In Safari > Preferences > Extensions, enable Snoozz"
-echo ""
+# https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension
+xcodebuild -scheme "Back at 9" build
+
+echo "Built Back at 9 for Safari."
+echo "Next steps:"
+echo "1. In Safari, turn on Settings > Advanced > Show features for web developers"
+echo "2. In the Develop menu, choose Allow Unsigned Extensions"
+echo "3. In Safari > Settings > Extensions, turn on Back at 9"
