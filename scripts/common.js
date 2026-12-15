@@ -860,17 +860,6 @@ var clipboard = text => {
 	document.execCommand('copy'); el.remove();
 }
 
-var formatSnoozedUntil = t => {
-	if (t.startUp || (t.repeat && t.repeat.type === 'startup')) return `Next ${getBrowserName()} Launch`;
-	var ts = t.wakeUpTime;
-	var date = dayjs(ts), now = dayjs();
-	if (date.isSame(now, 'd')) return (date.hour() > 17 ? 'Tonight' : 'Today') + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.isSame(now.add(1, 'd'), 'd')) return 'Tomorrow' + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.isSame(now, 'week')) return date.format(`dddd [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.year() !== now.year()) return date.format(`ddd, MMM D, YYYY`);
-	return date.format(`ddd, MMM D [@] ${getHourFormat(date.minute() !== 0)}`);
-}
-
 var getHourFormat = showZeros => (HOUR_FORMAT && HOUR_FORMAT === 24) ? 'HH:mm' : `h${showZeros ? ':mm' : ''} A`;
 
 var getEveningLabel = (hour, type) => {

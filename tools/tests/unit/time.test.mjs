@@ -209,17 +209,3 @@ test('getTimeGroup: the nap room groups, across a week start and New Year', asyn
 	ext.applyWeekStart(0);
 	assert.equal(g(w('2027-01-03T09:00')), 'next_week', 'with weeks starting on Sunday, it is next week');
 });
-
-test('formatSnoozedUntil', async () => {
-	const ext = await at('2026-12-16T10:00');
-	ext.applyWeekStart(0);
-	const f = s => ext.formatSnoozedUntil({wakeUpTime: ext.dayjs(s).valueOf()});
-	assert.equal(f('2026-12-16T15:00'), 'Today @ 3 PM');
-	assert.equal(f('2026-12-16T19:30'), 'Tonight @ 7:30 PM');
-	assert.equal(f('2026-12-17T09:00'), 'Tomorrow @ 9 AM');
-	assert.equal(f('2026-12-19T09:00'), 'Saturday @ 9 AM');
-	assert.equal(f('2027-01-05T09:00'), 'Tue, Jan 5, 2027');
-	assert.equal(ext.formatSnoozedUntil({startUp: true}), 'Next Chrome Launch');
-	ext.HOUR_FORMAT = 24;
-	assert.equal(f('2026-12-16T15:00'), 'Today @ 15:00');
-});
