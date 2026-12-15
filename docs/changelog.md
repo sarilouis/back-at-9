@@ -2,7 +2,7 @@
 
 ## Back at 9
 
-### 3.0.0 (unreleased)
+### 3.0.0
 
 **The redesign**
 - A new look: blue ink on white with one orange for "now", in light and dark themes. New line icons, a new logo (the @ of B@9 drawn as a clock at nine), with a lighter toolbar icon on dark browser themes, and an orange toolbar badge. Times are written with an @, like the name: "back tomorrow @ 9:00 am"
