@@ -568,7 +568,7 @@ None known.
 - The popup's hidden "Group" target and the unused Storage code in `settings.js` are dead code.
 - The Snoozed tabs density choice is kept outside the settings, so Reset settings and export don't include it.
 - The page and file names `nap-room.html`, `rise-and-shine.html` and the `nap-room` command still use the old names (renaming the command would drop shortcuts people have set).
-- No automated tests.
+- Automated tests (`tools/tests/chrome-tests.mjs`) cover only the week start, search words and where tabs come back, and only in Chrome.
 
 ### Missing features common in other tab snoozers
 
