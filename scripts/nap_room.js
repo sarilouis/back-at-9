@@ -39,11 +39,13 @@ async function init() {
 			updateTabs();
 		}
 	});
-	chrome.runtime.onMessage.addListener(async msg => {
-		if (msg.updateDash) {
+	// not an async listener: Chrome takes the promise an async listener returns as its reply, which would answer
+	// messages meant for others (the offscreen document's colour scheme) with nothing
+	chrome.runtime.onMessage.addListener(msg => {
+		if (msg.updateDash) (async _ => {
 			CACHED_TABS = await getSnoozedTabs();
 			updateTabs();
-		}
+		})();
 	});
 	document.addEventListener('visibilitychange', _ => {if (!document.hidden) {SEARCH_INDEX = new WeakMap(); updateTabs()}});
 	await fetchHourFormat();

@@ -117,12 +117,16 @@ async function setToolbarIcon(dark) {
 // From the background (a service worker can't read the colour scheme): ask an offscreen document, which closes itself
 async function checkToolbarTheme() {
 	if (!chrome.offscreen || getBrowser() === 'firefox') return;
-	try {
-		var existing = await chrome.runtime.getContexts({contextTypes: ['OFFSCREEN_DOCUMENT']});
-		if (!existing.length) await chrome.offscreen.createDocument({url: 'html/offscreen.html', reasons: ['MATCH_MEDIA'], justification: 'Pick the toolbar icon for a light or dark browser theme'});
-		var dark = await sendMessage({colorScheme: true});
-		if (typeof dark === 'boolean') await setToolbarIcon(dark);
-	} catch (e) {}
+	// a few tries: the document may be closing just as the question is sent (after playing the chime)
+	for (var i = 0; i < 3; i++) {
+		try {
+			var existing = await chrome.runtime.getContexts({contextTypes: ['OFFSCREEN_DOCUMENT']});
+			if (!existing.length) await chrome.offscreen.createDocument({url: 'html/offscreen.html', reasons: ['MATCH_MEDIA'], justification: 'Pick the toolbar icon for a light or dark browser theme'});
+			var dark = await sendMessage({colorScheme: true});
+			if (typeof dark === 'boolean') return await setToolbarIcon(dark);
+		} catch (e) {}
+		await new Promise(r => setTimeout(r, 300));
+	}
 }
 // A Manifest V3 service worker (Chrome, Edge) can't play audio, so it plays the sound in an offscreen document instead
 async function playSound(path) {
