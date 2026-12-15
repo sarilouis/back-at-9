@@ -13,84 +13,6 @@ body.dark {
 	margin: 0 auto;
 }
 
-/* ---------------------------------------------------------------- top bar */
-.nap-top {
-	position: sticky;
-	top: 0;
-	z-index: 10;
-	background: var(--paper);
-	border-bottom: 1px solid var(--rule);
-}
-.nap-top-in {
-	max-width: 1180px;
-	margin: 0 auto;
-	display: flex;
-	align-items: center;
-	gap: 18px;
-	padding: 12px 24px;
-}
-.nap-top .brand {
-	font-size: 18px;
-	white-space: nowrap;
-}
-.nap-top .brand small {
-	margin-left: 0;
-	padding-left: 10px;
-	border-left: 1px solid var(--rule2);
-	font-size: 14.5px;
-	font-weight: 400;
-	letter-spacing: 0;
-}
-.search {
-	flex: 1;
-	max-width: 480px;
-	margin: 0 auto;
-	height: 38px;
-	border-radius: 12px;
-	background: var(--wash);
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 0 12px;
-	color: var(--ink3);
-	cursor: text;
-}
-.search .ic {
-	width: 18px;
-	height: 18px;
-	color: var(--ink2);
-}
-.search input[type="search"] {
-	flex: 1;
-	min-width: 0;
-	min-height: 0;
-	height: 100%;
-	padding: 0;
-	border: 0;
-	border-radius: 0;
-	background: none;
-	color: var(--ink);
-	font-size: 15px;
-	outline: none;
-}
-.search input::placeholder {
-	color: var(--ink3);
-}
-.search:focus-within {
-	box-shadow: inset 0 0 0 1.5px var(--rail);
-}
-.search:focus-within .kbd {
-	visibility: hidden;
-}
-.search.disabled {
-	opacity: .5;
-	cursor: default;
-}
-.nap-top .settings .ic {
-	width: 20px;
-	height: 20px;
-}
-
 /* ---------------------------------------------------------------- "updated" banner */
 .updated {
 	background: var(--wash);
@@ -1231,11 +1153,7 @@ button.tab-name {
 	}
 }
 @media (max-width: 600px) {
-	.nap-top-in {
-		gap: 10px;
-		padding: 10px 14px;
-	}
-	.nap-top .brand small, .search .kbd, .nap-foot .keys {
+	.nap-foot .keys {
 		display: none;
 	}
 	.nap-head, .filters, .nap-foot {

@@ -8,11 +8,20 @@
 	<link rel="stylesheet" href="../styles/common.css" />
 	<link rel="stylesheet" href="../styles/settings.css" />
 </head>
-<body>
-	<header class="top">
-		<div class="brand"><span class="glyph" aria-hidden="true"></span>Back at 9<small>Settings</small></div>
-		<span class="grow"></span>
-		<button type="button" class="btn ghost nap-room" data-href="/html/nap-room.html"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i>Snoozed tabs</button>
+<body class="drawing">
+	<header class="app-top">
+		<div class="app-top-in">
+			<a class="brand" href="#" id="brand"><span class="glyph" aria-hidden="true"></span><span class="name">Back at 9</span></a>
+			<label class="search" id="search-box">
+				<i class="ic" style="--i:url(../icons/search.svg)" aria-hidden="true"></i>
+				<input id="search" autocomplete="off" type="search" placeholder="Search settings" aria-label="Search settings" aria-controls="settings-main">
+				<span class="kbd" aria-hidden="true">/</span>
+			</label>
+			<nav class="pages" aria-label="Pages">
+				<a href="nap-room.html" title="Snoozed tabs"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span>Snoozed tabs</span></a>
+				<a href="settings.html" title="Settings" aria-current="page"><i class="ic" style="--i:url(../icons/settings.svg)" aria-hidden="true"></i><span>Settings</span></a>
+			</nav>
+		</div>
 	</header>
 
 	<div class="layout">
@@ -29,8 +38,9 @@
 			<a href="#about">About</a>
 		</nav>
 
-		<main class="settings-container">
-			<section id="your-day" aria-labelledby="h-day">
+		<main class="settings-container" id="settings-main">
+			<p class="no-results" hidden role="status"></p>
+			<section id="your-day" aria-labelledby="h-day" data-keywords="time hours wake">
 				<h2 id="h-day">Your day</h2>
 				<p class="sh2">“Morning” and “evening” in every snooze option mean these two times. Drag them along the day, or pick them below.</p>
 				<div class="day" aria-hidden="true">
@@ -115,7 +125,7 @@
 			<section id="appearance" aria-labelledby="h-appearance">
 				<h2 id="h-appearance">Appearance</h2>
 				<div class="f">
-					<label id="l-theme">Theme<span>System follows your computer’s dark mode when a page opens.</span></label>
+					<label id="l-theme" data-keywords="dark mode light colour color">Theme<span>System follows your computer’s dark mode when a page opens.</span></label>
 					<div class="seg" role="group" aria-labelledby="l-theme" data-for="theme">
 						<button type="button" data-value="light">Light</button>
 						<button type="button" data-value="dark">Dark</button>
@@ -128,7 +138,7 @@
 					</select>
 				</div>
 				<div class="f">
-					<label id="l-hourFormat">Time format</label>
+					<label id="l-hourFormat" data-keywords="clock am pm 24h 12h">Time format</label>
 					<div class="seg" role="group" aria-labelledby="l-hourFormat" data-for="hourFormat">
 						<button type="button" data-value="12">12-hour</button>
 						<button type="button" data-value="24">24-hour</button>
@@ -168,7 +178,7 @@
 					</select>
 				</div>
 				<div class="f">
-					<label id="l-notifications">When a tab comes back<span>A notification names the tab and when you snoozed it.</span></label>
+					<label id="l-notifications" data-keywords="notifications sound alert chime">When a tab comes back<span>A notification names the tab and when you snoozed it.</span></label>
 					<div class="f-controls">
 						<button type="button" class="btn ghost" id="play-chime"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>Play chime</button>
 						<div class="seg" role="group" aria-labelledby="l-notifications" data-for="notifications">
@@ -184,7 +194,7 @@
 					</select>
 				</div>
 				<div class="f">
-					<label id="l-badge">Number on the toolbar icon</label>
+					<label id="l-badge" data-keywords="badge count">Number on the toolbar icon</label>
 					<div class="seg" role="group" aria-labelledby="l-badge" data-for="badge">
 						<button type="button" data-value="disabled">None</button>
 						<button type="button" data-value="today">Back today</button>
@@ -225,7 +235,7 @@
 				</div>
 			</section>
 
-			<section id="right-click" aria-labelledby="h-right-click">
+			<section id="right-click" aria-labelledby="h-right-click" data-keywords="context menu">
 				<h2 id="h-right-click">Right-click menu</h2>
 				<p class="sh2">Choose which times appear when you right-click a link, or anywhere else on a page<span class="ff-tab"></span>.</p>
 				<div id="contextMenu" class="checks">
@@ -266,7 +276,7 @@
 				</div>
 			</section>
 
-			<section id="shortcut" aria-labelledby="h-shortcut">
+			<section id="shortcut" aria-labelledby="h-shortcut" data-keywords="hotkeys keybindings">
 				<h2 id="h-shortcut">Keyboard shortcuts</h2>
 				<div class="firefox-info hidden">
 					<p class="sh2">Firefox sets extension shortcuts on its own page:</p>
@@ -283,7 +293,7 @@
 				</div>
 			</section>
 
-			<section id="sync" aria-labelledby="h-sync">
+			<section id="sync" aria-labelledby="h-sync" data-keywords="devices account cloud">
 				<h2 id="h-sync">Sync</h2>
 				<p class="sh2 sync-unavailable" hidden>Safari doesn’t sync extensions’ data between devices, so Back at 9 can’t sync here. Export and import move your snoozed tabs instead.</p>
 				<div class="f sync-switch">
@@ -324,7 +334,7 @@
 			<section id="data" aria-labelledby="h-data">
 				<h2 id="h-data">History and data</h2>
 				<div class="f">
-					<label for="history">Remove tabs from history<span>Counted from when they come back. This is Back at 9’s own history; your browser history isn’t touched.</span></label>
+					<label for="history" data-keywords="delete clear forget">Remove tabs from history<span>Counted from when they come back. This is Back at 9’s own history; your browser history isn’t touched.</span></label>
 					<select class="direct" id="history">
 						<option value="1">After 24 hours</option>
 						<option value="2">After 48 hours</option>
@@ -351,7 +361,7 @@
 					<button type="button" id="paste-addresses" class="btn ghost"><i class="ic" style="--i:url(../icons/url.svg)" aria-hidden="true"></i>Paste links</button>
 				</div>
 				<div class="f">
-					<label id="l-backup">Automatic backups<span>Saves your snoozed tabs, history and settings to <strong>Downloads › Back at 9 backups</strong>, and keeps the 5 newest. Turning this on asks your browser for permission to save downloads.</span><span id="backup-status"></span></label>
+					<label id="l-backup" data-keywords="download save">Automatic backups<span>Saves your snoozed tabs, history and settings to <strong>Downloads › Back at 9 backups</strong>, and keeps the 5 newest. Turning this on asks your browser for permission to save downloads.</span><span id="backup-status"></span></label>
 					<div class="seg" role="group" aria-labelledby="l-backup" data-for="backup">
 						<button type="button" data-value="off">Off</button>
 						<button type="button" data-value="daily">Daily</button>
@@ -367,7 +377,7 @@
 					<label>Privacy<span>Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser, unless you turn on Sync, which shares them through your browser account’s own sync. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).</span></label>
 				</div>
 				<div class="f">
-					<label>Reset settings<span>Puts every setting back to its default, and the snooze options back to the original ten. Snoozed tabs stay.</span></label>
+					<label data-keywords="defaults restore">Reset settings<span>Puts every setting back to its default, and the snooze options back to the original ten. Snoozed tabs stay.</span></label>
 					<button type="button" class="btn ghost danger" id="reset">Reset</button>
 				</div>
 			</section>

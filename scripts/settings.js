@@ -1,9 +1,11 @@
 async function initialize() {
 	await WEEK_START_READY;	// "Week starts on" decides where weeks begin
-	document.querySelector('.nap-room').addEventListener('click', _ => openExtensionTab('/html/nap-room.html'));
+	// the name in the bar goes back to the top, as on the snoozed tabs page (without a # in the address, which names a setting)
+	document.getElementById('brand').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) });
 	fillAbout();
 	showBrowserNotes();
 	setUpNav();
+	setUpSearch();
 
 	var options = await getOptions();
 	options = upgradeSettings(options);
@@ -16,6 +18,7 @@ async function initialize() {
 	setUpDay();
 	await setUpSnoozeOptions();
 	await updateMenuTimes();
+	showDrawnPage();
 
 	if (window.location.hash) {
 		var target = window.location.hash.slice(1);
@@ -362,7 +365,9 @@ function setUpNav() {
 		// the last section whose top has passed a third of the way down the window (or the last one, at the bottom)
 		var line = window.innerHeight / 3;
 		var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-		var i = atBottom ? sections.length - 1 : Math.max(0, sections.findLastIndex(s => s && s.getBoundingClientRect().top <= line));
+		// sections a search has hidden don't count
+		var shown = sections.map((s, j) => s && !s.classList.contains('search-miss') ? j : -1).filter(j => j > -1);
+		var i = atBottom ? shown.at(-1) : (shown.findLast(j => sections[j].getBoundingClientRect().top <= line) ?? shown[0]);
 		links.forEach((a, j) => {
 			a.classList.toggle('on', j === i);
 			if (j === i) a.setAttribute('aria-current', 'true');
@@ -372,6 +377,111 @@ function setUpNav() {
 	document.addEventListener('scroll', mark, { passive: true });
 	window.addEventListener('resize', mark);
 	mark();
+}
+
+// Search: keep the rows and sections that have every word (in the row or its section's heading), and highlight the words
+function setUpSearch() {
+	var input = document.getElementById('search');
+	var main = document.getElementById('settings-main');
+	var none = main.querySelector('.no-results');
+	var sections = [...main.querySelectorAll(':scope > section, :scope > footer')];
+	var navFor = id => document.querySelector(`.side a[href="#${id}"]`);
+	var fold = t => t.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+	var norm = t => fold(t).normalize('NFD').replace(/[̀-ͯ]/g, '');
+	var keywords = el => [el, ...el.querySelectorAll('[data-keywords]')].map(k => k.dataset.keywords || '').join(' ');
+	var shown = el => !el.closest('[hidden], .hidden');
+	var lastQuery = '';
+
+	var run = _ => {
+		var words = norm(input.value).split(/\s+/).filter(Boolean);
+		var searching = words.length > 0;
+		document.body.classList.toggle('searching', searching);
+		var any = false;
+		sections.forEach(section => {
+			var head = norm([...section.querySelectorAll(':scope > h2, :scope > .sh2')].map(e => e.textContent).join(' ') + ' ' + (section.dataset.keywords || ''));
+			var rows = [...section.querySelectorAll(':scope > .f, .checks > .ck, .option-row, .bindings > tr')];
+			var whole = words.every(w => head.includes(w));
+			var hits = 0;
+			rows.forEach(row => {
+				var text = head + ' ' + norm(row.textContent + ' ' + keywords(row));
+				var hit = !searching || whole || words.every(w => text.includes(w));
+				row.classList.toggle('search-miss', !hit);
+				if (hit && shown(row)) hits++;
+			});
+			// a section with no rows of its own (the About footer) is matched on all its text
+			var visible = !searching || whole || hits > 0 || (!rows.length && words.every(w => norm(section.textContent).includes(w)));
+			section.classList.toggle('search-miss', !visible);
+			var link = navFor(section.id);
+			if (link) link.classList.toggle('search-miss', !visible);
+			any ||= visible;
+		});
+		none.hidden = any;
+		var message = any ? '' : `No settings match “${input.value.trim()}”.`;
+		if (none.textContent !== message) none.textContent = message;	// only on a change: the observer below watches this
+		highlight(searching ? words : []);
+		if (input.value !== lastQuery) window.scrollTo({ top: 0, behavior: 'instant' });
+		lastQuery = input.value;
+		window.dispatchEvent(new Event('resize'));	// setUpNav marks the section now in view
+	};
+
+	var highlight = words => {
+		if (!window.CSS || !CSS.highlights || typeof Highlight === 'undefined') return;
+		if (!words.length) return CSS.highlights.delete('settings-search');
+		var ranges = [];
+		var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+			acceptNode: n => {
+				var el = n.parentElement;
+				if (!el || el.closest('select, script, .search-miss, [hidden], .hidden')) return NodeFilter.FILTER_REJECT;
+				return NodeFilter.FILTER_ACCEPT;
+			}
+		});
+		for (var n; n = walker.nextNode();) {
+			var text = fold(n.data);
+			words.forEach(w => {
+				for (var i = text.indexOf(w); i > -1; i = text.indexOf(w, i + w.length)) {
+					var r = new Range();
+					r.setStart(n, i);
+					r.setEnd(n, i + w.length);
+					ranges.push(r);
+				}
+			});
+		}
+		CSS.highlights.set('settings-search', new Highlight(...ranges));
+	};
+
+	input.addEventListener('input', run);
+	input.addEventListener('keydown', e => {
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			if (input.value) { input.value = ''; run() }
+			else input.blur();
+		}
+		// Enter: go to the first setting found
+		if (e.key === 'Enter' && input.value.trim()) {
+			e.preventDefault();
+			var first = [...main.querySelectorAll('.f, .ck, .option-row, .bindings > tr')].find(r => r.checkVisibility ? r.checkVisibility() : r.offsetParent);
+			var control = first && first.querySelector('button:not([disabled]), select:not([hidden]), input:not([type="file"]):not([hidden]), a[href], code[tabindex]');
+			if (control) { control.focus(); first.scrollIntoView({ block: 'center' }) }
+		}
+	});
+	// "/" or Ctrl+F (⌘F) searches, as on the snoozed tabs page
+	document.addEventListener('keydown', e => {
+		var active = document.activeElement;
+		var typing = active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable);
+		if (document.querySelector('dialog[open]')) return;
+		if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f')) {
+			e.preventDefault();
+			input.focus();
+			input.select();
+		}
+	});
+	// rows drawn later (snooze options, shortcuts) follow the search too
+	var again;
+	new MutationObserver(_ => {
+		if (!input.value.trim()) return;
+		clearTimeout(again);
+		again = setTimeout(run, 50);
+	}).observe(main, { childList: true, subtree: true });
 }
 
 async function updateKeyBindings() {
