@@ -352,7 +352,7 @@ Back at 9 keeps one browser alarm (`wakeUpTabs`). Whenever the list of entries c
 - otherwise the alarm is set for one hour from now, to check again;
 - if it's already due, it opens **3 seconds** later (debounced, so several changes in a row open things once). The list is read again at that moment, so changes made in those 3 seconds aren't lost.
 
-When the alarm fires, every due entry opens at once: one-off entries move to History, repeating entries get their next time. If nothing is snoozed, the alarm is cleared. While the browser is open, tabs normally come back within a few seconds of their time.
+When the alarm fires, every due entry opens at once: one-off entries move to History, repeating entries get their next time. If nothing is snoozed, the alarm is cleared. While the browser is open, tabs normally come back within a few seconds of their time. While an entry is due but hasn't opened (with [Sync](#sync), it may be waiting for another device), the alarm checks again every minute.
 
 ### Startup snoozes
 
@@ -440,7 +440,12 @@ Open Settings from the popup's gear icon, the gear icon on Snoozed tabs, or the 
 | History and data | Your snoozed tabs and settings | Import, Export | – | See [Import and export](#import-and-export). A file can also be dropped anywhere on the page. |
 | History and data | Snooze a list of links | Paste links | – | See [A list of links](#a-list-of-links) |
 | History and data | Automatic backups | Off, Daily, Weekly | Off | See [Automatic backups](#automatic-backups) |
-| History and data | Privacy | – | – | Explains where site icons come from |
+| Sync | Sync snoozed tabs across devices | Off, On | Off | See [Sync](#sync). Belongs to this browser: it isn't itself synced, exported or reset. Hidden in Safari. |
+| Sync | Bring tabs back on | The device I'm using, All my devices | The device I'm using | Shown while sync is on. See [Which device](#which-device) |
+| Sync | This device's name | Text | "Chrome on Windows" and so on | Shown next to this device's snoozes on the others. Belongs to this browser. |
+| Sync | Synced | – | – | When it last synced, the space used out of 100 KB (with a bar), snoozes that don't fit, the last error, and the other devices with the day each was last used |
+| Sync | Remove synced data | Turn off and remove | – | Asks for confirmation, turns sync off here and empties the sync area. Snoozes here stay. Devices that still have sync on upload theirs again. |
+| History and data | Privacy | – | – | Explains where site icons come from, and that Sync goes through the browser account |
 | History and data | Reset settings | Reset | – | Asks for confirmation, then restores all settings (including collapsed Snoozed tabs groups, and the snooze options, which deletes custom ones). Automatic backups go back to Off and the downloads permission is given back. Snoozed tabs aren't touched. |
 
 **Your day** also draws the day as a 24-hour ruler with the morning and evening times on it. Drag either handle to change its time, in 5-minute steps; morning stays before noon and evening after it, as the menus allow. The menus under the ruler stay the real inputs.
@@ -449,7 +454,28 @@ Messages appear as short notices at the bottom of the page for 4 seconds: "Copie
 
 The **About** footer shows the version and links to GitHub, the changelog, bug reports, the privacy policy and the licence, and credits Snoozz.
 
-Data is always kept in local storage. The old Storage section (local vs synced storage, with a usage bar) is gone from the page; its code (`calculateStorage`) is still in `settings.js` but never runs.
+Data is always kept in local storage; [Sync](#sync) copies it to sync storage as well. The old Storage section (local vs synced storage, with a usage bar) is gone from the page; its code (`calculateStorage`) is still in `settings.js` but never runs.
+
+## Sync
+
+Settings › Sync shares snoozed tabs and settings between your browsers through the browser's own sync (`storage.sync`): your Google account in Chrome, your Microsoft account in Edge, your Mozilla account in Firefox. There's no Back at 9 server. It's off until you turn it on, in each browser. It only syncs between browsers of the same kind (Chrome with Chrome, Firefox with Firefox), and only if the browser's own sync is on with Extensions (Firefox: Add-ons) ticked; otherwise the data just stays in that browser. Safari doesn't sync extension data, so the setting is hidden there. The code is in `scripts/sync.js`.
+
+**What syncs**: every snooze that's still waiting, and every setting except Automatic backups (it needs each browser's own downloads permission). History stays on each device. Snoozes from private windows never leave the device. A snooze's window (for [Which window](#which-window)) and a startup snooze's time belong to the browser and aren't synced.
+
+**How**: pages keep reading and writing local storage. The background compares three things a moment after anything changes, and every 5 minutes: the local data, the sync area, and what the two last agreed on (`syncState`). What changed since then wins; when both sides changed, this browser's change wins. Each snooze is one item in the sync area (`s:<id>`), a big window is split over several (`s:<id>:2`, …) so it fits the 8 KB per item limit, and each setting is one item (`o:<key>`). A snooze that comes back, is opened or is removed leaves an end marker for 30 days, so devices that were off hear about it. Turning sync on joins this browser's snoozes to the synced ones (nothing is replaced) and takes the synced settings.
+
+**Space**: browsers give an extension 100 KB of sync storage: about 250 to 350 waiting tabs, counting the tabs in windows. If a snooze doesn't fit, it still works but stays on this device, says "not synced" on Snoozed tabs, and Settings says how many don't fit. The snoozes coming back soonest get the room first.
+
+**On Snoozed tabs** a snooze made on another device says where it came from: "snoozed today, 9:00 am · from Firefox on Mac".
+
+### Which device
+
+**Bring tabs back on** decides where a due tab opens:
+
+- **The device I'm using** (default): each device notes in the sync area when it was last in use (the computer active, not idle or locked; at most every 4 minutes, and when you come back to it). When a tab is due, the device used most recently brings it back; the others just move it to History when they hear it's back. A device nobody is using waits, so a tab due while you're away comes back on the first device you use. If the device in use doesn't bring it back within 3 minutes (closed just then), any device in use takes over. Startup snoozes come back in the first browser that starts. Sync can take seconds to minutes to reach the other devices, so with two computers in use at the same moment a tab can now and then open on both.
+- **All my devices**: each device brings the tab back itself, with its own notification, and keeps its own History. A tab opened early or removed on one device ends on all of them. Startup snoozes open when each browser starts.
+
+With only one device using sync, tabs come back as they do without it.
 
 ## Import and export
 
@@ -516,7 +542,7 @@ Nothing is deleted. A notice then says what happened, for example "*file*: Added
 |---|---|---|
 | `tabs` | all | Read the title and address of tabs to snooze, close them, reopen them |
 | `alarms` | all | Bring entries back on time; retry while offline |
-| `storage` | all | Save entries and settings (local storage) |
+| `storage` | all | Save entries and settings (local storage; also sync storage when [Sync](#sync) is on) |
 | `notifications` | all | Back, snoozed, error and update notifications |
 | `contextMenus` | all | The right-click menu |
 | `idle` | all | Check for missed times when the computer is used again |
@@ -528,8 +554,8 @@ Nothing is deleted. A notice then says what happened, for example "*file*: Added
 
 ## Data and privacy
 
-- Entries are stored under `snoozed` and settings under `snoozedOptions` in `storage.local`. Nothing is synced between devices.
-- No analytics, accounts or servers. The only network request Back at 9 makes itself is for site icons in Firefox: Google's favicon service receives the host name of each snoozed page when it's shown in the popup's rail, on Snoozed tabs or on the Back on time page. For a snoozed extension page this host name is that extension's internal ID. Fonts and icons are bundled, so nothing else is loaded from the network.
+- Entries are stored under `snoozed` and settings under `snoozedOptions` in `storage.local`. With [Sync](#sync) on, waiting entries and settings are also copied to `storage.sync`, which the browser syncs through your browser account. Sync settings are in `syncConfig`, sync bookkeeping in `syncState`.
+- No analytics, accounts or servers of Back at 9's own. The only network request Back at 9 makes itself is for site icons in Firefox: Google's favicon service receives the host name of each snoozed page when it's shown in the popup's rail, on Snoozed tabs or on the Back on time page. For a snoozed extension page this host name is that extension's internal ID. Fonts and icons are bundled, so nothing else is loaded from the network.
 - See [PRIVACY.md](PRIVACY.md).
 
 ## Browser differences
@@ -568,11 +594,10 @@ None known.
 - The popup's hidden "Group" target and the unused Storage code in `settings.js` are dead code.
 - The Snoozed tabs density choice is kept outside the settings, so Reset settings and export don't include it.
 - The page and file names `nap-room.html`, `rise-and-shine.html` and the `nap-room` command still use the old names (renaming the command would drop shortcuts people have set).
-- Automated tests (`tools/tests/chrome-tests.mjs`) cover only the week start, search words and where tabs come back, and only in Chrome.
+- Automated tests (`tools/tests/chrome-tests.mjs`) cover only the week start, search words, where tabs come back and sync, and only in Chrome. Sync is tested with a second device simulated in the sync area, not with two real browsers.
 
 ### Missing features common in other tab snoozers
 
-- **Sync** between devices (`storage.sync` or an export to a cloud drive). The old Storage setting shows it was once planned.
 - **More snooze options**: custom options (delays, and a weekday at a time) came in 3.0.0. Still missing: renaming built-in options, "someday" at a random time, "later today", the order of right-click options, and custom options that repeat other than weekly (such as monthly on a date).
 - **Edit a snoozed window's tabs**: remove tabs from a window or selection on Snoozed tabs, add the current tab to an existing entry from the popup ("Add to…"), and edit titles and addresses. Today you open the window, change it, snooze it again and remove the old entry. (Snoozz's unfinished Edit details dialog was removed in 3.0.0; it could only rename entries.)
 - **Undo** right after snoozing: bring back what was closed and delete the entry. Considered and deferred (December 2026): a mistaken snooze is recovered in a few clicks from Snoozed tabs. If it's ever needed, the cheapest useful version is a "Snoozed X · Undo" line in the popup for a few minutes after a snooze.

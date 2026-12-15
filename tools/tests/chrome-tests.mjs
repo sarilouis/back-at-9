@@ -1,6 +1,6 @@
 // End-to-end tests in headless Chrome: builds the Chrome package, loads it into a fresh profile, and checks
-// "Week starts on", search words, "Where tabs come back" and that the pages open without errors.
-// Needs Node 22 or later, Python 3 (for build.py) and Chrome. Takes about a minute.
+// "Week starts on", search words, "Where tabs come back", sync, and that the pages open without errors.
+// Needs Node 22 or later, Python 3 (for build.py) and Chrome. Takes about two minutes.
 //
 //   node tools/tests/chrome-tests.mjs [path to chrome.exe]
 //
@@ -53,7 +53,7 @@ async function finish(code) {
 	try { fs.rmSync(WORK, {recursive: true, force: true}) } catch {}	// Chrome may still hold the profile on Windows
 	process.exit(code);
 }
-setTimeout(() => { console.error('Timed out after 4 minutes'); finish(2); }, 4 * 60 * 1000).unref();
+setTimeout(() => { console.error('Timed out after 6 minutes'); finish(2); }, 6 * 60 * 1000).unref();
 
 let ver, ws;
 for (let i = 0; i < 75 && !ver; i++) { try { ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); } catch { await sleep(200); } }
@@ -208,6 +208,154 @@ try {
 		return (await chrome.tabs.query({})).find(t => (t.pendingUrl || t.url).includes('by-hand'))?.windowId;`);
 	check('opened by hand (Snoozed tabs): the window you\'re using, whatever the setting', byHand && byHand !== setup.A, {byHand, setup});
 
+	/* ---------- Sync ---------- */
+	// Headless Chrome isn't signed in, so its sync area stays on this machine. Another device is played by writing
+	// its records into the sync area directly, as its browser would. settle: wait for the background's own runs, then run again.
+	const OTHER = 'otherDevice00001';
+	const settle = `await new Promise(r => setTimeout(r, 1800)); await runSync(); await new Promise(r => setTimeout(r, 1800)); await runSync();`;
+	const fromOther = (id, fields = {}, m = 'Date.now()') => `{m: ${m}, d: '${OTHER}', n: 1, p: JSON.stringify(Object.assign({id: '${id}', title: '${id}', url: 'https://example.com/${id}', wakeUpTime: Date.now() + 864e5, timeCreated: Date.now() - 1000, device: '${OTHER}'}, ${JSON.stringify(fields)}))}`;
+	const on = await bg(`
+		var all = await getSnoozedTabs();
+		all.push({id: 'privateOne', title: 'private', url: 'https://example.com/private', incognito: true, wakeUpTime: Date.now() + 864e5, timeCreated: Date.now()});
+		all.push({id: 'startupOne', title: 'startup', url: 'https://example.com/startup', startUp: true, wakeUpTime: dayjs().add(20, 'y').valueOf(), timeCreated: Date.now()});
+		await saveTabs(all);
+		await setSyncConfig({on: true, name: 'Test laptop'});
+		${settle}
+		var area = await chrome.storage.sync.get(null), tabs = await getSnoozedTabs(), config = await getSyncConfig(), remote = readSyncArea(area);
+		var waiting = tabs.filter(t => !t.opened && !t.incognito);
+		var byHand = tabs.find(t => t.url === 'https://example.com/by-hand');
+		return {
+			waiting: waiting.map(t => t.id), synced: Object.keys(remote.entries), history: tabs.filter(t => t.opened).map(t => t.id),
+			settings: Object.keys(remote.options), device: area['d:' + config.device], stamped: waiting.every(t => t.device === config.device),
+			byHandLocal: {windowId: byHand.windowId, browserSession: !!byHand.browserSession}, byHandSynced: remote.entries[byHand.id] && remote.entries[byHand.id].content,
+			startupSynced: remote.entries.startupOne && remote.entries.startupOne.content,
+		};`);
+	check('sync: turning it on puts every waiting snooze in the sync area', on.waiting.length > 1 && on.waiting.every(id => on.synced.includes(id)), on);
+	check('sync: history and private snoozes stay on this device', !on.synced.includes('privateOne') && on.history.every(id => !on.synced.includes(id)), on);
+	check('sync: snoozes made here are marked with this device', on.stamped, on);
+	check('sync: settings sync, automatic backups don\'t', ['weekStart', 'comeBack', 'syncWake', 'morning'].every(k => on.settings.includes(k)) && !on.settings.includes('backup'), on.settings);
+	check('sync: this device is listed with its name', on.device && on.device.n === 'Test laptop' && on.device.a > 0, on.device);
+	check('sync: window ids stay on this device', on.byHandLocal.windowId !== undefined && on.byHandSynced && on.byHandSynced.windowId === undefined && on.byHandSynced.browserSession === undefined, on);
+	check('sync: a startup snooze\'s time stays on this device', on.startupSynced && on.startupSynced.wakeUpTime === undefined && on.startupSynced.startUp === true, on.startupSynced);
+
+	const remoteChanges = await bg(`
+		await chrome.storage.sync.set({'d:${OTHER}': {n: 'Firefox on Mac', a: Date.now() - 36e5}, 's:fromOther1': ${fromOther('fromOther1')}, 's:fromOther2': ${fromOther('fromOther2')}});
+		${settle}
+		var t = await getSnoozedTabs('fromOther1');
+		var arrived = {title: t.title, device: t.device};
+		// this browser remembers which window it would come back to; the other device then renames it
+		t.windowId = 4242; t.browserSession = 'here'; await saveTab(t);
+		${settle}
+		var quiet = readSyncArea(await chrome.storage.sync.get(null)).entries.fromOther1.d === '${OTHER}';
+		await chrome.storage.sync.set({'s:fromOther1': ${fromOther('fromOther1', {title: 'Renamed there'}, 'Date.now() + 5')}});
+		${settle}
+		t = await getSnoozedTabs('fromOther1');
+		var renamed = {title: t.title, windowId: t.windowId, browserSession: t.browserSession};
+		t.title = 'Renamed here'; await saveTab(t);
+		${settle}
+		var head = readSyncArea(await chrome.storage.sync.get(null)).entries.fromOther1;
+		return {arrived, quiet, renamed, pushed: {title: head.content.title, d: head.d, me: (await getSyncConfig()).device}};`);
+	check('sync: a snooze from another device arrives, marked with that device', remoteChanges.arrived.title === 'fromOther1' && remoteChanges.arrived.device === OTHER, remoteChanges);
+	check('sync: a change to this browser\'s own window id isn\'t synced', remoteChanges.quiet, remoteChanges);
+	check('sync: a change on another device arrives, keeping this browser\'s window', remoteChanges.renamed.title === 'Renamed there' && remoteChanges.renamed.windowId === 4242 && remoteChanges.renamed.browserSession === 'here', remoteChanges);
+	check('sync: a change here goes to the sync area', remoteChanges.pushed.title === 'Renamed here' && remoteChanges.pushed.d === remoteChanges.pushed.me, remoteChanges.pushed);
+
+	const endings = await bg(`
+		var out = {};
+		// came back on the other device, with "The device I'm using": it's back, so it's history here too
+		await chrome.storage.sync.set({'s:fromOther1': {m: Date.now() + 10, d: '${OTHER}', end: {opened: Date.now()}}});
+		${settle}
+		out.activeEnded = !!(await getSnoozedTabs('fromOther1')).opened;
+		// "All my devices": back by itself there, it still comes back here; opened early there, it ends here too
+		var o = await getOptions(); o.syncWake = 'all'; await saveOptions(o);
+		await chrome.storage.sync.set({'s:allMode1': ${fromOther('allMode1')}, 's:allMode2': ${fromOther('allMode2')}});
+		${settle}
+		await chrome.storage.sync.set({'s:allMode1': {m: Date.now() + 10, d: '${OTHER}', end: {opened: Date.now()}}, 's:allMode2': {m: Date.now() + 10, d: '${OTHER}', end: {opened: Date.now(), early: true}}});
+		${settle}
+		out.allStillWaiting = !(await getSnoozedTabs('allMode1')).opened;
+		out.allEarlyEnded = !!(await getSnoozedTabs('allMode2')).opened;
+		o = await getOptions(); o.syncWake = 'active'; await saveOptions(o);
+		// removed here (moved to history), and removed outright
+		var tabs = await getSnoozedTabs(), byHand = tabs.find(t => t.url === 'https://example.com/by-hand');
+		byHand.opened = Date.now(); byHand.deleted = true;
+		var goneId = 'fromOther2';
+		await saveTabs(tabs.filter(t => t.id !== goneId));
+		${settle}
+		var remote = readSyncArea(await chrome.storage.sync.get(null)).entries;
+		out.removedEnd = remote[byHand.id] && remote[byHand.id].end;
+		out.goneEnd = remote[goneId] && remote[goneId].end;
+		return out;`);
+	check('sync: a tab back on another device is history here ("The device I\'m using")', endings.activeEnded, endings);
+	check('sync: "All my devices": a tab back by itself elsewhere still comes back here', endings.allStillWaiting, endings);
+	check('sync: "All my devices": a tab opened early elsewhere ends here too', endings.allEarlyEnded, endings);
+	check('sync: removing a snooze here ends it everywhere', endings.removedEnd && endings.removedEnd.deleted === true, endings);
+	check('sync: deleting a snooze outright here removes it everywhere', endings.goneEnd && endings.goneEnd.gone === true, endings);
+
+	const big = await bg(`
+		var tabs = await getSnoozedTabs();
+		var many = [...Array(80)].map((_, i) => ({title: 'A long page title with an emoji 😴 number ' + i, url: 'https://example.com/a/rather/long/path/to/page/' + i + '?utm_source=newsletter&utm_medium=email&utm_campaign=something-long-' + 'x'.repeat(60)}));
+		tabs.push({id: 'bigWindow', title: '80 tabs from 1 website', tabs: many, wakeUpTime: Date.now() + 2 * 864e5, timeCreated: Date.now()});
+		await saveTabs(tabs);
+		${settle}
+		var area = await chrome.storage.sync.get(null);
+		var keys = Object.keys(area).filter(k => k === 's:bigWindow' || k.startsWith('s:bigWindow:'));
+		var largest = Math.max(...keys.map(k => itemBytes(k, area[k])));
+		var local = await getSnoozedTabs('bigWindow');
+		var roundTrip = canonicalJson(readSyncArea(area).entries.bigWindow.content) === canonicalJson(syncedContent(local));
+		// a device that has never seen it
+		var state = await getSyncState(); delete state.s.bigWindow; await chrome.storage.local.set({syncState: state});
+		await saveTabs((await getSnoozedTabs()).filter(t => t.id !== 'bigWindow'));
+		${settle}
+		var again = await getSnoozedTabs('bigWindow');
+		return {parts: keys.length, largest, limit: SYNC_LIMITS.item, roundTrip, arrived: !!(again && again.tabs && again.tabs.length === 80 && again.tabs[79].title === many[79].title)};`);
+	check('sync: a big window is split into items under the per-item limit', big.parts > 1 && big.largest <= big.limit, big);
+	check('sync: a big window comes back together whole', big.roundTrip && big.arrived, big);
+
+	const full = await bg(`
+		var state = await getSyncState(), limit = SYNC_LIMITS.total;
+		SYNC_LIMITS.total = state.bytes + SYNC_HEADROOM + 200;
+		var tabs = await getSnoozedTabs();
+		tabs.push({id: 'noRoom', title: 'x'.repeat(2000), url: 'https://example.com/no-room', wakeUpTime: Date.now() + 3 * 864e5, timeCreated: Date.now()});
+		await saveTabs(tabs);
+		${settle}
+		var out = {unsynced: (await getSyncState()).unsynced, synced: !!(await chrome.storage.sync.get('s:noRoom'))['s:noRoom'], kept: !!(await getSnoozedTabs('noRoom')).id};
+		SYNC_LIMITS.total = limit;
+		await runSync();
+		out.later = {unsynced: (await getSyncState()).unsynced, synced: !!(await chrome.storage.sync.get('s:noRoom'))['s:noRoom']};
+		return out;`);
+	check('sync: a snooze that doesn\'t fit stays here, marked not synced', full.unsynced.includes('noRoom') && !full.synced && full.kept, full);
+	check('sync: once there\'s room, it syncs', !full.later.unsynced.length && full.later.synced, full);
+
+	const settingsSync = await bg(`
+		await chrome.storage.sync.set({'o:weekStart': {m: Date.now() + 20, d: '${OTHER}', v: 3}});
+		${settle}
+		var out = {weekStart: await getOptions('weekStart'), dayjs: dayjs.Ls.en.weekStart};
+		await chrome.storage.sync.set({'o:weekStart': {m: Date.now() + 30, d: '${OTHER}', v: 1}});
+		${settle}
+		out.back = await getOptions('weekStart');
+		return out;`);
+	check('sync: a setting changed on another device arrives', settingsSync.weekStart === 3 && settingsSync.dayjs === 3 && settingsSync.back === 1, settingsSync);
+
+	const wake = await bg(`
+		var now = Date.now(), due = {id: 'w', wakeUpTime: now - 60e3};
+		var ctx = (here, there, extra = {}) => Object.assign({on: true, me: 'A', mode: 'active', idle: 'active', devices: {A: {a: here}, B: {a: there}}}, extra);
+		return {
+			alone: bringsBackHere(due, {on: true, me: 'A', mode: 'active', idle: 'idle', devices: {A: {a: now}}}, now),
+			usedLast: bringsBackHere(due, ctx(now - 1000, now - 5000), now),
+			otherUsedLast: bringsBackHere(due, ctx(now - 5000, now - 1000), now),
+			idleHere: bringsBackHere(due, ctx(now - 1000, now - 864e5, {idle: 'idle'}), now),
+			nobodyLately: bringsBackHere(due, ctx(now - 30 * 60e3, now - 20 * 60e3), now),
+			takeover: bringsBackHere({id: 'w', wakeUpTime: now - 4 * 60e3}, ctx(now - 5000, now - 1000), now),
+			all: bringsBackHere(due, ctx(now - 5000, now - 1000, {mode: 'all'}), now),
+			startup: bringsBackHere({id: 'w', startUp: true, wakeUpTime: now - 10e3}, ctx(now - 5000, now - 1000), now),
+		};`);
+	check('sync: the only device brings tabs back as before', wake.alone, wake);
+	check('sync: the device used most recently brings a tab back', wake.usedLast && !wake.otherUsedLast, wake);
+	check('sync: a device nobody is using waits', !wake.idleHere, wake);
+	check('sync: the device in use brings it back if the others haven\'t been used lately', wake.nobodyLately, wake);
+	check('sync: after a few minutes, any device in use takes over', wake.takeover, wake);
+	check('sync: "All my devices" and startup snoozes come back here regardless', wake.all && wake.startup, wake);
+
 	/* ---------- The pages, with the week starting on Monday ---------- */
 	for (const page of ['popup.html', 'nap-room.html', 'settings.html', 'rise-and-shine.html']) {
 		const {result: {targetId}} = await send('Target.createTarget', {url: `chrome-extension://${extId}/html/${page}`});
@@ -228,8 +376,24 @@ try {
 			check('Settings shows "Where tabs come back" and "Week starts on"', shown.comeBack === 'same' && shown.pressed === 'same' && shown.weekStart === '1', shown);
 			const saved = await evalIn(sessionId, `document.querySelector('.seg[data-for=comeBack] [data-value=new]').click(); await new Promise(r => setTimeout(r, 600)); return getOptions('comeBack')`);
 			check('clicking a "Where tabs come back" button saves it', saved === 'new', saved);
+			const syncShown = await evalIn(sessionId, `return {on: document.querySelector('.seg[data-for=syncOn] [aria-pressed=true]')?.dataset.value,
+				wake: document.querySelector('.seg[data-for=syncWake] [aria-pressed=true]')?.dataset.value, name: document.getElementById('deviceName').value,
+				fields: [...document.querySelectorAll('#sync .sync-on')].every(f => !f.hidden), status: document.getElementById('sync-status').innerText,
+				devices: document.getElementById('sync-devices').innerText}`);
+			check('Settings shows Sync: on, the device\'s name, what\'s used and the other device', syncShown.on === 'on' && syncShown.wake === 'active' && syncShown.name === 'Test laptop' && syncShown.fields && /KB of the 100 KB/.test(syncShown.status) && syncShown.devices.includes('Firefox on Mac'), syncShown);
+		}
+		if (page === 'nap-room.html') {
+			const label = await evalIn(sessionId, `return [...document.querySelectorAll('.card .meta')].map(m => m.innerText).filter(t => t.includes('from Firefox on Mac')).length`);
+			check('Snoozed tabs says which device a snooze came from', label > 0, label);
 		}
 	}
+
+	const off = await bg(`
+		var before = (await getSnoozedTabs()).length;
+		await turnSyncOff(true);
+		await new Promise(r => setTimeout(r, 1500));
+		return {area: Object.keys(await chrome.storage.sync.get(null)).length, kept: (await getSnoozedTabs()).length === before, on: (await getSyncConfig()).on, tick: !!(await chrome.alarms.get('syncTick'))};`);
+	check('sync: "Turn off and remove" empties the sync area and keeps the snoozes here', off.area === 0 && off.kept && !off.on && !off.tick, off);
 	await sleep(500);
 	check('no errors in the pages or the service worker', errors.length === 0, errors);
 } catch (e) {

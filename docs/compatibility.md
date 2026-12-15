@@ -40,6 +40,7 @@ Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 | Show currently set keyboard shortcuts | ✓ | ✓ | ✓ |  |
 | Light, dark and system themes | ✓ | ✓ | ✓ | ✓ |
 | Export and import data | ✓ | ✓ | ✓ | ✓ |
+| Sync snoozed tabs and settings between devices (same browser, through its own account) | ✓ | ✓ | ✓ |  |
 | **Sleeping** |  |  |  |  |
 | Save the title and address of each tab | ✓ | ✓ | ✓ | ✓ |
 | Save the pinned state of a tab | ✓ | ✓ | ✓ | ✓ |
@@ -56,6 +57,8 @@ Minimum versions: Firefox 140, Chrome and Edge 116 (both set in the manifest).
 | Notification chime | ✓ | ✓ | ✓ |  |
 
 Notes:
+
+- **Sync**: uses the browser's own sync storage, so it only works between browsers of the same kind (Chrome with Chrome, Edge with Edge, Firefox with Firefox), signed in with sync on and extensions included. Safari offers the same storage but doesn't sync it between devices, so the setting is hidden there. Only tested in Chrome, with a second device simulated.
 
 - **Reader view in Edge**: Edge's `read://` addresses are accepted for snoozing, but Back at 9 doesn't convert them back to the original page when they wake, so it's untested whether they reopen correctly. Firefox's `about:reader` pages reopen as the original page.
 - **Waking after sleep**: Chrome and Edge check again when the idle state becomes "active"; Firefox checks on every idle state change. In all three, alarms that were due during sleep also fire when the computer wakes.

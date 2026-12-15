@@ -197,6 +197,34 @@ select:hover {
 	outline-offset: 0;
 }
 
+/* ---------------------------------------------------------------- sync */
+#deviceName {
+	width: 230px;
+	font-size: 13.5px;
+}
+.f > label .sync-meter {
+	position: relative;
+	display: block;
+	width: min(320px, 100%);
+	height: 6px;
+	margin: 8px 0 6px;
+	border-radius: 3px;
+	background: var(--chip);
+	overflow: hidden;
+}
+.sync-meter > span {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var(--used, 0%);
+	min-width: 2px;
+	border-radius: 3px;
+	background: var(--rail);
+	margin: 0;
+}
+.sync-meter.full > span {
+	background: var(--now);
+}
+
 /* ---------------------------------------------------------------- your day */
 .time-pick {
 	display: flex;
