@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land of Nod · a Pillowtab design direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Nunito:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* ===================== Tokens ===================== */
+:root, [data-skin="light"] {
+  --paper:#FFF7EA; --sheet:#FFFFFF; --quilt:#F8EEDD; --sunk:#F3E7D2;
+  --ink:#2B2D5C; --ink-2:#5B5C84; --ink-3:#8A88A6; --line:#EADFCB; --stitch:#E0D2B8;
+  --gold:#F4A93B; --gold-ink:#9A5A0A; --gold-wash:#FDEDCC;
+  --blush:#F28C7A; --blush-ink:#B9473A; --blush-wash:#FCE3DC;
+  --peri:#A9B8F0; --peri-ink:#4652A8; --peri-wash:#E9EDFC;
+  --btn:#2B2D5C; --btn-ink:#FFF7EA;
+  --nod-body:#FFFDF8; --nod-line:#2B2D5C;
+  --sh-1: 0 1px 0 rgba(43,45,92,.05), 0 3px 10px -4px rgba(43,45,92,.16);
+  --sh-2: 0 1px 0 rgba(43,45,92,.05), 0 10px 26px -10px rgba(43,45,92,.26);
+  --sh-3: 0 2px 0 rgba(43,45,92,.04), 0 28px 60px -20px rgba(43,45,92,.36);
+  --img-dim: none;
+  color-scheme: light;
+}
+:root[data-theme="dark"], [data-skin="dark"] {
+  --paper:#1B1D3D; --sheet:#272A56; --quilt:#22244B; --sunk:#16182F;
+  --ink:#FFF3DF; --ink-2:#C9C6E4; --ink-3:#8F8DB6; --line:#363A6C; --stitch:#43477D;
+  --gold:#F7B955; --gold-ink:#F7B955; --gold-wash:#3B3456;
+  --blush:#F59A89; --blush-ink:#F7A595; --blush-wash:#3C2D4D;
+  --peri:#8FA1EA; --peri-ink:#B4C0F7; --peri-wash:#2F356F;
+  --btn:#F7B955; --btn-ink:#1B1D3D;
+  --nod-body:#FFFDF8; --nod-line:#2B2D5C;
+  --sh-1: 0 1px 0 rgba(0,0,0,.2), 0 3px 10px -4px rgba(0,0,0,.5);
+  --sh-2: 0 1px 0 rgba(0,0,0,.2), 0 12px 28px -10px rgba(0,0,0,.6);
+  --sh-3: 0 2px 0 rgba(0,0,0,.2), 0 30px 64px -20px rgba(0,0,0,.7);
+  --img-dim: brightness(.86) saturate(.92);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#1B1D3D; --sheet:#272A56; --quilt:#22244B; --sunk:#16182F;
+    --ink:#FFF3DF; --ink-2:#C9C6E4; --ink-3:#8F8DB6; --line:#363A6C; --stitch:#43477D;
+    --gold:#F7B955; --gold-ink:#F7B955; --gold-wash:#3B3456;
+    --blush:#F59A89; --blush-ink:#F7A595; --blush-wash:#3C2D4D;
+    --peri:#8FA1EA; --peri-ink:#B4C0F7; --peri-wash:#2F356F;
+    --btn:#F7B955; --btn-ink:#1B1D3D;
+    --sh-1: 0 1px 0 rgba(0,0,0,.2), 0 3px 10px -4px rgba(0,0,0,.5);
+    --sh-2: 0 1px 0 rgba(0,0,0,.2), 0 12px 28px -10px rgba(0,0,0,.6);
+    --sh-3: 0 2px 0 rgba(0,0,0,.2), 0 30px 64px -20px rgba(0,0,0,.7);
+    --img-dim: brightness(.86) saturate(.92);
+    color-scheme: dark;
+  }
+}
+[data-skin] { background: var(--paper); color: var(--ink); }
+
+/* ===================== Page ===================== */
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; font: 16px/1.55 "Nunito", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.display, h1, h2, h3.big { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 600; letter-spacing: -.01em; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+.back { display: inline-flex; gap: 6px; align-items: center; margin: 22px 0 0; font-weight: 700; font-size: 14px; text-decoration: none; color: var(--ink-2); padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--sheet); box-shadow: var(--sh-1); }
+.back:hover { color: var(--ink); }
+section { padding: 72px 0 8px; }
+h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.05; margin: 0 0 10px; }
+h2 + .lede { margin-top: 0; }
+.lede { font-size: 18px; color: var(--ink-2); max-width: 64ch; margin: 0 0 32px; }
+h3 { font: 800 18px/1.3 "Nunito", sans-serif; margin: 40px 0 6px; }
+h3 + p.note { margin-top: 0; }
+p.note { color: var(--ink-2); max-width: 70ch; margin: 0 0 18px; font-size: 15.5px; }
+.section-mark { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--ink-3); font-weight: 700; font-size: 14px; }
+.section-mark svg { width: 34px; height: 37px; }
+.stitch-rule { height: 0; border-top: 2px dashed var(--stitch); margin: 56px 0 0; }
+
+/* Plates: every illustration sits in a pasted-in picture-book plate */
+.plate { background: var(--sheet); padding: 8px; border-radius: 26px; box-shadow: var(--sh-2); }
+.plate img { display: block; width: 100%; height: auto; border-radius: 19px; filter: var(--img-dim); }
+
+/* Hero */
+.hero { padding: 36px 0 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; align-items: center; }
+.hero h1 { font-size: clamp(56px, 8vw, 104px); line-height: .92; margin: 0 0 22px; font-weight: 650; }
+.hero h1 em { font-style: italic; color: var(--gold-ink); font-weight: 500; }
+.hero p { font-size: 19px; color: var(--ink-2); margin: 0 0 14px; max-width: 34ch; }
+.hero p strong { color: var(--ink); }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--sheet); box-shadow: var(--sh-1); font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.pill i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hero-art { position: relative; }
+.hero-art .plate { transform: rotate(.8deg); }
+.hero-art .caption { position: absolute; left: 22px; bottom: -18px; background: var(--ink); color: var(--paper); padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; transform: rotate(-1.5deg); box-shadow: var(--sh-2); }
+
+/* Generic grids */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: var(--sheet); border-radius: 22px; padding: 22px; box-shadow: var(--sh-1); }
+.card h4 { margin: 0 0 4px; font: 800 16px/1.3 "Nunito"; }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+/* Character section */
+.meet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px; align-items: start; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rules li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 15px; color: var(--ink-2); }
+.rules li b { color: var(--ink); }
+.rules svg { width: 26px; height: 26px; }
+.nod-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: end; margin-top: 22px; }
+.nod-row figure { margin: 0; text-align: center; font-size: 13px; color: var(--ink-3); font-weight: 700; }
+.nod-row svg { display: block; margin: 0 auto 4px; }
+
+/* Colour */
+.palette { border-radius: 26px; padding: 24px; box-shadow: var(--sh-2); }
+.palette h4 { font: 600 24px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 0 0 4px; }
+.palette > p { margin: 0 0 18px; color: var(--ink-2); font-size: 14.5px; }
+.sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+.sw { background: var(--sheet); border-radius: 16px; overflow: hidden; box-shadow: var(--sh-1); font-size: 12.5px; }
+.sw .swc { height: 58px; border-bottom: 1px solid rgba(0,0,0,.05); }
+.sw div:last-child { padding: 7px 10px 9px; }
+.sw b { display: block; font-size: 13px; }
+.sw code { font: 600 11.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink-3); }
+.core3 { display: flex; gap: 14px; margin: 0 0 30px; flex-wrap: wrap; }
+.core3 > div { flex: 1 1 200px; border-radius: 22px; padding: 18px 20px 16px; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--sh-2); }
+.core3 b { font: 600 24px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.core3 span { font-size: 14px; opacity: .85; }
+
+/* Type */
+.type-spec { align-items: start; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
+.type-spec .card { padding: 26px 28px; }
+.ts-row { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1.5px dashed var(--line); }
+.ts-row:last-child { border-bottom: 0; }
+.ts-row small { color: var(--ink-3); font-weight: 700; font-size: 12px; line-height: 1.35; }
+.f-d1 { font: 600 52px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.015em; }
+.f-d2 { font: 600 34px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.f-d3 { font: 600 italic 24px/1.2 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.f-u1 { font: 800 17px/1.3 "Nunito"; }
+.f-u2 { font: 600 15px/1.45 "Nunito"; }
+.f-u3 { font: 700 12.5px/1.3 "Nunito"; color: var(--ink-2); }
+.f-num { font: 800 15px/1 "Nunito"; font-variant-numeric: tabular-nums; }
+.pair { font-size: 15px; color: var(--ink-2); }
+.pair .big-aa { font: 600 120px/.9 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--ink); display: block; margin: 6px 0 4px; }
+.pair .big-aa span { font-family: "Nunito"; font-weight: 800; font-size: 96px; color: var(--gold-ink); }
+
+/* Shape */
+.shape-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.shape-row .card { text-align: center; padding: 18px 12px; }
+.shape-row .demo { height: 78px; display: grid; place-items: center; }
+.shape-row small { display: block; color: var(--ink-3); font-weight: 700; font-size: 12.5px; }
+.space-bars { display: flex; align-items: end; gap: 10px; height: 78px; justify-content: center; }
+.space-bars i { display: block; background: var(--peri); border-radius: 4px; width: 12px; }
+.elev { display: flex; gap: 12px; justify-content: center; align-items: center; height: 78px; }
+.elev i { width: 44px; height: 44px; border-radius: 14px; background: var(--sheet); display: block; }
+
+/* Icons */
+.icon-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.icon-cell { background: var(--sheet); border-radius: 18px; padding: 16px 8px 12px; text-align: center; box-shadow: var(--sh-1); }
+.icon-cell svg { width: 40px; height: 40px; color: var(--ink); }
+.icon-cell span { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.25; }
+.icon-sizes { display: flex; gap: 18px; align-items: end; margin-top: 14px; color: var(--ink-3); font-size: 12.5px; font-weight: 700; }
+.icon-sizes svg { display: block; color: var(--ink); margin-bottom: 4px; }
+
+/* Logo */
+.logo-stage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
+.logo-sizes { display: flex; gap: 30px; align-items: end; flex-wrap: wrap; }
+.logo-sizes figure { margin: 0; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+.logo-sizes svg { display: block; margin: 0 auto 8px; }
+.logo-sizes .px16 { image-rendering: pixelated; }
+.wordmark { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.wordmark b { font: 650 44px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.02em; }
+.toolbar { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 14px; margin-top: 10px; }
+.toolbar .addr { flex: 1; height: 28px; border-radius: 999px; padding: 0 14px; display: flex; align-items: center; font-size: 12.5px; }
+.toolbar.l { background: #EEF0F4; } .toolbar.l .addr { background: #fff; color: #555; }
+.toolbar.d { background: #2B2C30; } .toolbar.d .addr { background: #1F2023; color: #bbb; }
+.tb-ico { position: relative; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.toolbar.l .tb-ico.puzzle { color: #555; } .toolbar.d .tb-ico.puzzle { color: #bbb; }
+.badge { position: absolute; right: -3px; bottom: 0; background: #F4A93B; color: #2B2D5C; font: 900 9.5px/1 "Nunito"; min-width: 14px; height: 13px; padding: 0 3px; border-radius: 5px; display: grid; place-items: center; box-shadow: 0 0 0 1.5px var(--tb-bg, #EEF0F4); }
+.toolbar.d .badge { --tb-bg: #2B2C30; }
+.zoom-badge { display: flex; gap: 24px; align-items: center; margin-top: 18px; }
+.zoom-badge .z { position: relative; width: 96px; height: 96px; }
+.zoom-badge .z .badge { transform: scale(3); transform-origin: bottom right; right: -6px; bottom: -6px; }
+
+/* ===================== Mockup frames ===================== */
+.frame { margin: 28px 0 0; }
+.frame-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.frame-head h3 { margin: 0; }
+.frame-head p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.toggle { display: inline-flex; background: var(--sheet); border-radius: 999px; padding: 4px; box-shadow: var(--sh-1); gap: 2px; }
+.toggle button { border: 0; background: transparent; color: var(--ink-2); font: 800 13px/1 "Nunito"; padding: 8px 13px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.toggle svg { width: 14px; height: 14px; }
+.btn-replay { border: 0; background: var(--btn); color: var(--btn-ink); font: 800 14px/1 "Nunito"; padding: 11px 18px 11px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; box-shadow: var(--sh-1); }
+.btn-replay svg { width: 16px; height: 16px; }
+.scroll { overflow-x: auto; overflow-y: hidden; padding: 6px 6px 18px; margin: -6px -6px 0; -webkit-overflow-scrolling: touch; }
+.fit { position: relative; }
+.fit > .fit-inner { transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+.side { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+.side > div { flex: 0 0 auto; }
+.side-label { font-size: 13px; font-weight: 800; color: var(--ink-3); margin: 0 0 8px 4px; display: flex; gap: 6px; align-items: center; }
+.side-label svg { width: 14px; height: 14px; }
+
+/* Browser chrome around full-page mockups */
+.browser { border-radius: 16px; overflow: hidden; box-shadow: var(--sh-3); background: var(--paper); }
+.browser .bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #E9EAEE; }
+.browser[data-skin="dark"] .bar { background: #2A2B2F; }
+.browser .dots { display: flex; gap: 6px; } .browser .dots i { width: 11px; height: 11px; border-radius: 50%; background: #CFD0D6; display: block; }
+.browser[data-skin="dark"] .dots i { background: #4A4B50; }
+.browser .url { flex: 1; max-width: 520px; margin-left: 10px; height: 26px; border-radius: 999px; background: #fff; color: #666; font: 600 12.5px/26px "Nunito"; padding: 0 14px; display: flex; gap: 8px; align-items: center; }
+.browser[data-skin="dark"] .url { background: #1E1F22; color: #aaa; }
+.browser .url svg { width: 14px; height: 14px; }
+
+/* ===================== Shared UI atoms (inside mockups) ===================== */
+.ui { font-family: "Nunito", sans-serif; color: var(--ink); }
+.ui button { font-family: inherit; color: inherit; }
+.ui kbd { font: 800 10.5px/1 "Nunito"; color: var(--ink-3); background: var(--quilt); border-radius: 5px; padding: 3px 5px 2px; box-shadow: inset 0 -1px 0 var(--line); }
+.fav { width: 24px; height: 24px; border-radius: 7px; display: inline-grid; place-items: center; flex: 0 0 auto; font: 800 12px/1 "Nunito"; color: #fff; position: relative; }
+.fav.wiki { background: #fff; color: #111; font: 700 15px/1 Georgia, serif; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.fav.gdoc { background: #4285F4; } .fav.gdoc::before { content: ""; width: 10px; height: 2px; background: #fff; box-shadow: 0 -4px 0 #fff, 0 4px 0 #fff; border-radius: 1px; }
+.fav.gh { background: #1F2328; border-radius: 50%; } .fav.gh::before { content: ""; width: 10px; height: 10px; border-radius: 50% 50% 45% 45%; background: #fff; }
+.fav.gf { background: #111; border-radius: 50%; font-size: 10.5px; }
+.fav.osm { background: #7EBC6F; } .fav.wv { background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.fav.wv::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(#36c 0 33%, #990000 0 66%, #339966 0); }
+.fav.bk { background: #003580; } .fav.to { background: #E41D2B; font-size: 9.5px; } .fav.duo { background: #58CC02; } .fav.yt { background: #FF0033; }
+.fav.yt::before { content: ""; border-left: 7px solid #fff; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; margin-left: 2px; }
+.ico { width: 20px; height: 20px; display: block; }
+.icon-btn { width: 34px; height: 34px; border: 0; border-radius: 11px; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--ink-2); }
+.icon-btn:hover { background: var(--quilt); color: var(--ink); }
+.icon-btn.sun { color: var(--gold-ink); }
+.icon-btn.sun:hover { background: var(--gold-wash); }
+.icon-btn .ico { width: 19px; height: 19px; }
+.seg { display: inline-flex; background: var(--quilt); padding: 3px; border-radius: 13px; gap: 2px; }
+.seg button { border: 0; background: transparent; font: 800 13px/1 "Nunito"; padding: 9px 12px; border-radius: 10px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; white-space: nowrap; }
+.seg button.on { background: var(--sheet); color: var(--ink); box-shadow: var(--sh-1); }
+.seg button:disabled { opacity: .4; cursor: default; }
+.seg button kbd { background: transparent; box-shadow: none; padding: 0; }
+.switch { width: 36px; height: 22px; border-radius: 999px; background: var(--line); position: relative; flex: 0 0 auto; display: inline-block; }
+.switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--sheet); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.switch.on { background: var(--ink); } .switch.on::after { left: 17px; background: var(--paper); }
+[data-skin="dark"] .switch.on { background: var(--gold); } [data-skin="dark"] .switch.on::after { background: #1B1D3D; }
+.select { display: inline-flex; align-items: center; gap: 8px; background: var(--sheet); border-radius: 11px; padding: 8px 10px 8px 12px; font: 800 14px/1 "Nunito"; box-shadow: inset 0 0 0 1.5px var(--line); }
+.select svg { width: 14px; height: 14px; color: var(--ink-3); }
+.btn { border: 0; border-radius: 12px; padding: 11px 16px; font: 800 14px/1 "Nunito"; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.btn.primary { background: var(--btn); color: var(--btn-ink); }
+.btn.soft { background: var(--quilt); color: var(--ink); }
+.btn.sun { background: var(--gold-wash); color: var(--gold-ink); }
+.btn .ico { width: 17px; height: 17px; }
+
+/* ===================== Popup ===================== */
+.popup { background: var(--paper); width: 400px; border-radius: 20px; overflow: hidden; box-shadow: var(--sh-3); position: relative; }
+.pp-head { padding: 16px 18px 8px; display: flex; align-items: center; gap: 10px; }
+.pp-head svg.nodhead { width: 30px; height: 33px; flex: 0 0 auto; }
+.pp-head h2 { font: 600 21px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 0; }
+.pp-what { padding: 4px 18px 0; display: grid; gap: 10px; }
+.pp-what .seg { width: 100%; } .pp-what .seg button { flex: 1; justify-content: center; }
+.pp-preview { display: flex; gap: 11px; align-items: center; padding: 10px 12px; background: var(--sheet); border-radius: 14px; box-shadow: var(--sh-1); outline: 1.5px dashed var(--stitch); outline-offset: -5px; }
+.pp-preview b { display: block; font-size: 14px; line-height: 1.25; }
+.pp-preview small { display: block; color: var(--ink-3); font-size: 12px; font-weight: 700; }
+.pp-preview .fav { width: 28px; height: 28px; }
+.pp-h { font: 600 17px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 16px 18px 8px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 12px; }
+.opt { position: relative; display: grid; grid-template-columns: 30px 1fr; column-gap: 9px; align-items: center; text-align: left; border: 0; background: var(--sheet); border-radius: 13px; padding: 9px 10px 9px 9px; cursor: pointer; box-shadow: var(--sh-1); min-height: 54px; }
+.opt svg.oi { grid-row: span 2; width: 30px; height: 30px; color: var(--ink); }
+.opt .lbl { font: 800 13.5px/1.2 "Nunito"; }
+.opt .when { font: 700 11.5px/1.3 "Nunito"; color: var(--ink-2); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.opt .n { position: absolute; top: 7px; right: 9px; font: 800 10.5px/1 "Nunito"; color: var(--ink-3); }
+.opt .mod { font: 800 10.5px/1 "Nunito"; color: var(--peri-ink); background: var(--peri-wash); padding: 3px 4px 3px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 1px; }
+.opt .mod svg { width: 10px; height: 10px; }
+.opt.focus { box-shadow: 0 0 0 2px var(--ink), var(--sh-2); }
+[data-skin="dark"] .opt.focus { box-shadow: 0 0 0 2px var(--gold), var(--sh-2); }
+.opt.off { opacity: .42; box-shadow: none; background: transparent; outline: 1.5px dashed var(--line); outline-offset: -1px; cursor: default; }
+.pp-more { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 12px 0; }
+.pp-more .opt { min-height: 46px; }
+.repeat { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 13px; background: var(--quilt); font: 800 13.5px/1.2 "Nunito"; }
+.repeat .ico { width: 22px; height: 22px; }
+.repeat .sp { flex: 1; }
+.pp-foot { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 16px; margin-top: 12px; border-top: 1.5px dashed var(--line); }
+.pp-foot a.pp-nap { font: 800 14px/1.2 "Nunito"; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.pp-foot a.pp-nap .ico { width: 18px; height: 18px; }
+.pp-foot .today { font: 700 12.5px/1.2 "Nunito"; color: var(--ink-2); display: flex; align-items: center; gap: 5px; }
+.pp-foot .today b { background: var(--gold); color: #2B2D5C; font-weight: 900; border-radius: 6px; padding: 2px 6px; font-size: 11.5px; }
+.pp-foot .sp { flex: 1; }
+
+/* Popup: tucking-in state */
+.tuck { position: absolute; inset: 52px 0 0 0; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 30px 40px; opacity: 0; pointer-events: none; }
+.popup.tucking .tuck { animation: tuckIn .35s ease-out .1s forwards; }
+.popup.tucking .pp-what, .popup.tucking .opts, .popup.tucking .pp-more, .popup.tucking .pp-h { animation: dim .3s ease-out forwards; }
+.popup.tucking .opt.chosen { animation: chosen .3s ease-out forwards; }
+@keyframes dim { to { opacity: .0; filter: blur(2px); } }
+@keyframes chosen { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(.9); opacity: 0; } }
+@keyframes tuckIn { to { opacity: 1; } }
+.tuck h3 { font: 600 26px/1.15 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 18px 0 6px; }
+.tuck p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.tuck p b { color: var(--ink); }
+.tuck .hint { margin-top: 18px; font-size: 12.5px; color: var(--ink-3); font-weight: 700; }
+
+/* Mini bed scene used in the popup and the motion demos */
+.bed { position: relative; width: 220px; height: 150px; }
+.bed .pillow { position: absolute; left: 58px; top: 46px; width: 104px; height: 40px; background: #FFFDF8; border-radius: 22px 22px 18px 18px / 20px 20px 18px 18px; box-shadow: inset 0 0 0 2.4px #2B2D5C; }
+.bed .frame-b { position: absolute; left: 14px; right: 14px; bottom: 8px; height: 58px; border-radius: 10px 10px 6px 6px; background: #C99566; box-shadow: inset 0 0 0 2.4px #2B2D5C; }
+.bed .post { position: absolute; bottom: 0; width: 14px; height: 108px; border-radius: 7px 7px 3px 3px; background: #C99566; box-shadow: inset 0 0 0 2.4px #2B2D5C; }
+.bed .post.l { left: 6px; } .bed .post.r { right: 6px; height: 70px; }
+.bed .quilt { position: absolute; left: 20px; right: 20px; top: 84px; height: 46px; border-radius: 14px 14px 8px 8px; box-shadow: inset 0 0 0 2.4px #2B2D5C;
+  background-color: #FDEDCC;
+  background-image: linear-gradient(45deg, rgba(169,184,240,.75) 25%, transparent 25%, transparent 75%, rgba(169,184,240,.75) 75%), linear-gradient(45deg, rgba(169,184,240,.75) 25%, transparent 25%, transparent 75%, rgba(169,184,240,.75) 75%);
+  background-size: 22px 22px; background-position: 0 0, 11px 11px; }
+.bed .quilt::after { content: ""; position: absolute; inset: 5px; border: 1.6px dashed rgba(43,45,92,.45); border-radius: 10px 10px 5px 5px; }
+.bed .quilt::before { content: ""; position: absolute; left: -2px; right: -2px; top: -2px; height: 13px; background: #FFFDF8; border-radius: 14px 14px 4px 4px; box-shadow: inset 0 0 0 2.4px #2B2D5C; z-index: 1; }
+.bed .sleeper { position: absolute; left: 75px; top: 18px; width: 70px; height: 77px; }
+.zz { position: absolute; font: 700 italic 22px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--peri-ink); opacity: 0; }
+.zz.a { left: 150px; top: 12px; } .zz.b { left: 166px; top: -4px; font-size: 17px; } .zz.c { left: 180px; top: -18px; font-size: 13px; }
+.zz.go { animation: zfloat 2.4s ease-in-out infinite; } .zz.b.go { animation-delay: .5s; } .zz.c.go { animation-delay: 1s; }
+@keyframes zfloat { 0% { opacity: 0; transform: translate(0, 8px) rotate(-8deg); } 25% { opacity: 1; } 80% { opacity: .9; } 100% { opacity: 0; transform: translate(10px, -18px) rotate(6deg); } }
+.popup.tucking .bed .sleeper { animation: dropIn .55s cubic-bezier(.3,1.5,.5,1) .3s both; }
+.popup.tucking .bed .quilt { animation: quiltUp .45s cubic-bezier(.2,.9,.3,1.1) .75s both; }
+@keyframes dropIn { 0% { transform: translateY(-70px) scale(.7); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes quiltUp { 0% { transform: translateY(46px); clip-path: inset(0 0 100% 0); } 100% { transform: none; clip-path: inset(0 0 0 0); } }
+
+/* ===================== Nap room ===================== */
+.nap { width: 1120px; min-height: 900px; padding: 0 0 48px; }
+.nap-top { display: flex; align-items: center; gap: 12px; padding: 20px 40px 0; }
+.nap-top .brand { font: 650 24px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.nap-top .sp { flex: 1; }
+.nap-hello { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: end; padding: 18px 40px 0; max-width: 960px; margin: 0 auto; }
+.nap-hello h1 { font-size: 44px; line-height: 1.02; margin: 0 0 6px; }
+.nap-hello p { margin: 0; color: var(--ink-2); font-size: 16px; }
+.nap-hello p b { color: var(--ink); }
+.nap-hello .bed { transform: scale(.82); transform-origin: bottom right; margin-left: auto; }
+.nap-body { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+.search { display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 18px; background: var(--sheet); padding: 0 12px 0 16px; box-shadow: var(--sh-2); margin-top: 18px; }
+.search .ico { color: var(--ink-3); }
+.search span.ph { flex: 1; color: var(--ink-3); font-weight: 700; font-size: 15.5px; }
+.filters { display: flex; gap: 8px; margin: 14px 0 6px; flex-wrap: wrap; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; font: 800 13px/1 "Nunito"; background: var(--quilt); color: var(--ink-2); }
+.chip .ico { width: 15px; height: 15px; }
+.chip.on { background: var(--ink); color: var(--paper); }
+.chip .ct { font-weight: 900; opacity: .6; }
+.chip.site { background: var(--peri-wash); color: var(--peri-ink); padding-right: 8px; }
+.chip.site .fav { width: 16px; height: 16px; border-radius: 5px; }
+.filters .count { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.group { margin-top: 26px; }
+.group-h { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.group-h h3 { font: 600 24px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 0; }
+.group-h .n { font: 800 12.5px/1 "Nunito"; color: var(--ink-3); background: var(--quilt); border-radius: 999px; padding: 4px 8px; }
+.group-h .collapse { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--ink-3); }
+.group-h .collapse svg { width: 14px; height: 14px; }
+.group-h .sp { flex: 1; }
+.wake-all { font: 800 13.5px/1 "Nunito"; color: var(--gold-ink); display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: var(--gold-wash); }
+.wake-all .ico { width: 16px; height: 16px; }
+.list { background: var(--sheet); border-radius: 20px; box-shadow: var(--sh-1); overflow: hidden; }
+.row { display: grid; grid-template-columns: 36px 1fr 190px 116px; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; }
+.row + .row, .row + .kids, .kids + .row { border-top: 1.5px dashed var(--line); }
+.row .fav { width: 28px; height: 28px; border-radius: 8px; }
+.row .t { min-width: 0; }
+.row .t b { display: block; font-size: 15.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .t small { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+.row .t mark { background: var(--gold-wash); color: inherit; border-radius: 4px; padding: 0 2px; }
+.wake { display: flex; align-items: center; gap: 9px; }
+.wake .ico { width: 22px; height: 22px; flex: 0 0 auto; }
+.wake span { font-size: 12px; font-weight: 700; color: var(--ink-3); line-height: 1.2; }
+.wake b { display: block; font-size: 14.5px; color: var(--ink); font-weight: 800; }
+.acts { display: flex; justify-content: flex-end; gap: 2px; }
+.row.hover { background: var(--quilt); }
+.row .stack { position: relative; width: 30px; height: 30px; }
+.row .stack .fav { position: absolute; width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 2px var(--sheet); }
+.row .stack .fav:nth-child(1) { left: 0; top: 0; } .row .stack .fav:nth-child(2) { left: 10px; top: 4px; } .row .stack .fav:nth-child(3) { left: 4px; top: 11px; }
+.row .t .tag { display: inline-flex; align-items: center; gap: 4px; font: 800 11px/1 "Nunito"; color: var(--peri-ink); background: var(--peri-wash); border-radius: 6px; padding: 3px 6px; margin-left: 6px; vertical-align: 2px; }
+.row .t .tag svg { width: 11px; height: 11px; }
+.row .t .tag.paused { color: var(--ink-3); background: var(--quilt); }
+.kids { padding: 4px 18px 12px 66px; position: relative; }
+.kids::before { content: ""; position: absolute; left: 35px; top: 0; bottom: 22px; border-left: 2px dashed var(--stitch); }
+.kid { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 11px; font-size: 14px; font-weight: 700; }
+.kid .fav { width: 20px; height: 20px; border-radius: 6px; }
+.kid small { color: var(--ink-3); font-weight: 700; margin-left: auto; font-size: 12.5px; }
+.kid:hover { background: var(--quilt); }
+.history-note { text-align: center; color: var(--ink-3); font-size: 13.5px; font-weight: 700; margin-top: 26px; }
+.history-note a { color: var(--ink-2); }
+.menu { position: absolute; width: 230px; background: var(--sheet); border-radius: 16px; padding: 6px; box-shadow: var(--sh-3); z-index: 3; }
+.menu div { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+.menu div:first-child { background: var(--quilt); }
+.menu .ico { width: 18px; height: 18px; color: var(--ink-2); }
+
+/* Empty state */
+.empty { width: 1120px; min-height: 760px; padding-bottom: 40px; }
+.empty-main { display: grid; grid-template-columns: 330px 1fr; gap: 48px; align-items: center; max-width: 920px; margin: 34px auto 0; }
+.empty-main .plate { transform: rotate(-1.5deg); }
+.empty-main h1 { font-size: 50px; line-height: 1; margin: 0 0 12px; }
+.empty-main > div > p { color: var(--ink-2); font-size: 17px; margin: 0 0 22px; max-width: 40ch; }
+.steps { display: grid; gap: 12px; margin: 0 0 24px; }
+.step { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; background: var(--sheet); border-radius: 16px; padding: 12px 14px; box-shadow: var(--sh-1); font-size: 14.5px; color: var(--ink-2); }
+.step b { color: var(--ink); }
+.step .si { width: 40px; height: 40px; border-radius: 12px; background: var(--gold-wash); display: grid; place-items: center; color: var(--gold-ink); }
+.step .si svg { width: 22px; height: 22px; }
+.pointer { position: absolute; right: 64px; top: 52px; display: flex; align-items: flex-start; gap: 8px; color: var(--ink-2); font: 600 italic 17px/1.2 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.pointer svg { width: 74px; height: 52px; color: var(--ink-3); }
+.nores { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; max-width: 620px; margin: 46px auto 0; padding: 18px 26px 18px 18px; background: var(--sheet); border-radius: 22px; box-shadow: var(--sh-1); outline: 1.5px dashed var(--stitch); outline-offset: -7px; }
+.nores img { width: 150px; border-radius: 16px; display: block; filter: var(--img-dim); }
+.nores h4 { margin: 0 0 4px; font: 600 22px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.nores p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+/* ===================== Settings ===================== */
+.settings { width: 1120px; display: grid; grid-template-columns: 250px 1fr; min-height: 980px; }
+.set-nav { padding: 26px 18px; border-right: 1.5px dashed var(--line); }
+.set-nav .brand { display: flex; align-items: center; gap: 10px; font: 650 22px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 0 0 26px 6px; }
+.set-nav a { display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 10px 12px; border-radius: 12px; font-weight: 800; font-size: 14.5px; color: var(--ink-2); }
+.set-nav a.on { background: var(--sheet); color: var(--ink); box-shadow: var(--sh-1); }
+.set-nav a .ico { width: 18px; height: 18px; }
+.set-nav .back-nap { margin-top: 30px; }
+.set-main { padding: 30px 44px 50px; max-width: 800px; }
+.set-main h1 { font-size: 40px; margin: 0 0 4px; }
+.set-main > p { color: var(--ink-2); margin: 0 0 22px; }
+.set-card { background: var(--sheet); border-radius: 20px; box-shadow: var(--sh-1); padding: 6px 22px; margin-bottom: 18px; }
+.set-card h2 { font: 600 21px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 16px 0 4px; }
+.set-row { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; padding: 14px 0; border-top: 1.5px dashed var(--line); }
+.set-card h2 + .set-row { border-top: 0; }
+.set-row b { display: block; font-size: 15px; font-weight: 800; }
+.set-row small { display: block; color: var(--ink-3); font-size: 13px; font-weight: 700; }
+.set-row .ctl { display: flex; gap: 8px; align-items: center; }
+.day-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 0 18px; }
+.day-pair > div { border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+.day-pair .am { background: var(--gold-wash); } .day-pair .pm { background: var(--peri-wash); }
+.day-pair svg.big { width: 40px; height: 40px; flex: 0 0 auto; }
+.day-pair b { display: block; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+.day-pair .tm { font: 600 30px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; display: flex; align-items: center; gap: 6px; color: var(--ink); }
+.day-pair .tm svg { width: 16px; height: 16px; color: var(--ink-3); }
+.ctx-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 6px 0 18px; }
+.ctx { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 14px; background: var(--quilt); font-size: 11.5px; font-weight: 800; color: var(--ink-3); text-align: center; position: relative; line-height: 1.2; }
+.ctx svg { width: 26px; height: 26px; color: var(--ink-3); }
+.ctx.on { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.ctx.on svg { color: var(--ink); }
+[data-skin="dark"] .ctx.on { box-shadow: inset 0 0 0 2px var(--gold); }
+.ctx.on::after { content: ""; position: absolute; right: 6px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.play { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--gold-wash); color: var(--gold-ink); display: grid; place-items: center; cursor: pointer; }
+.play svg { width: 14px; height: 14px; }
+.kbd-list { display: grid; gap: 0; padding-bottom: 6px; }
+.kbd-list div { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1.5px dashed var(--line); font-size: 14.5px; font-weight: 700; }
+.kbd-list div:first-child { border-top: 0; }
+.kbd-list kbd { font-size: 12px; padding: 4px 7px 3px; }
+
+/* ===================== Rise and shine ===================== */
+.rise { width: 1120px; min-height: 860px; padding: 26px 40px 50px; }
+.rise-top { display: flex; align-items: center; gap: 10px; font: 650 20px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.rise-banner { position: relative; margin: 20px auto 0; max-width: 1000px; }
+.rise-banner .plate { padding: 10px; }
+.rise-banner .txt { position: absolute; left: 50px; top: 44px; max-width: 290px; color: #2B2D5C; }
+.rise-banner h1 { font-size: 58px; line-height: .95; margin: 0 0 12px; }
+.rise-banner p { font-size: 17px; margin: 0; color: #4C4D78; font-weight: 700; }
+[data-skin="dark"] .rise-banner .txt { color: #2B2D5C; }
+.rise-body { max-width: 1000px; margin: -46px auto 0; position: relative; display: grid; grid-template-columns: 1fr 300px; gap: 20px; padding: 0 30px; }
+.rise-card { background: var(--sheet); border-radius: 22px; box-shadow: var(--sh-2); padding: 20px 22px; }
+.rise-card h2 { font: 600 22px/1.15 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 0 0 4px; }
+.rise-card > p { margin: 0 0 12px; color: var(--ink-2); font-size: 14.5px; }
+.rise-card u { text-decoration: 1.5px dashed underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
+.tabline { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px; font-weight: 800; font-size: 15px; }
+.tabline + .tabline { border-top: 1.5px dashed var(--line); border-radius: 0 0 14px 14px; }
+.tabline small { display: block; font-size: 12.5px; color: var(--ink-3); font-weight: 700; }
+.tabline .go { margin-left: auto; color: var(--ink-3); }
+.tabline .go svg { width: 16px; height: 16px; }
+.tabline.hover { background: var(--quilt); }
+.rise-side { display: grid; gap: 14px; align-content: start; }
+.facts { display: grid; gap: 10px; }
+.fact { display: flex; gap: 12px; align-items: center; background: var(--sheet); border-radius: 18px; padding: 14px 16px; box-shadow: var(--sh-1); }
+.fact .ico { width: 26px; height: 26px; }
+.fact b { display: block; font: 600 20px/1.1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.fact small { font-size: 12.5px; color: var(--ink-3); font-weight: 700; }
+
+/* ===================== Notification ===================== */
+.toast { width: 380px; border-radius: 12px; padding: 14px 16px 16px; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; box-shadow: 0 16px 40px -12px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); }
+.toast.l { background: #F9F9F9; color: #1a1a1a; } .toast.d { background: #2C2C2C; color: #f2f2f2; box-shadow: 0 16px 40px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+.toast .app { display: flex; align-items: center; gap: 8px; font-size: 12px; opacity: .8; margin-bottom: 10px; }
+.toast .app svg { width: 16px; height: 16px; }
+.toast .app .x { margin-left: auto; opacity: .7; }
+.toast .body { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start; }
+.toast .body svg { width: 52px; height: 52px; }
+.toast b { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
+.toast p { margin: 0; font-size: 13.5px; opacity: .82; line-height: 1.4; }
+.toast .acts-t { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.toast .acts-t span { text-align: center; font-size: 13px; padding: 7px; border-radius: 6px; }
+.toast.l .acts-t span { background: #EAEAEA; } .toast.d .acts-t span { background: #3B3B3B; }
+
+/* ===================== Store ===================== */
+.store-grid { display: grid; gap: 30px; }
+.shot { width: 1280px; height: 800px; position: relative; overflow: hidden; border-radius: 0; font-family: "Nunito"; }
+.shot-1 { background: #FFF7EA; color: #2B2D5C; }
+.shot-1::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#EADFCB 1.6px, transparent 1.8px); background-size: 28px 28px; opacity: .8; }
+.shot .copy { position: absolute; left: 88px; top: 150px; width: 520px; }
+.shot h1 { font: 650 86px/.94 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.02em; margin: 26px 0 22px; }
+.shot h1 em { color: #C9781A; font-weight: 500; }
+.shot .copy p { font-size: 25px; line-height: 1.4; margin: 0; color: #5B5C84; font-weight: 600; }
+.shot .brandline { display: flex; align-items: center; gap: 14px; font: 650 32px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.shot-1 .pp-wrap { position: absolute; left: 720px; top: 112px; z-index: 1; }
+.shot-1 .peek { position: absolute; left: 960px; top: 44px; width: 104px; height: 80px; overflow: hidden; z-index: 0; }
+.shot-1 .peek svg { width: 104px; height: 114px; }
+.shot-1 .hand { position: absolute; z-index: 2; width: 24px; height: 17px; border-radius: 12px 12px 7px 7px; background: #FFFDF8; box-shadow: inset 0 0 0 2.6px #2B2D5C; top: 104px; }
+.shot-2 { background: #1B1D3D; color: #FFF3DF; }
+.shot-2 .bg { position: absolute; inset: 0 0 0 -170px; background: url(img/night.webp) center / cover; transform: scaleX(-1); }
+.shot-2 .copy { left: auto; right: 70px; top: 250px; width: 520px; }
+.shot-2 h1 { font-size: 66px; margin: 0 0 14px; }
+.shot-2 h1 em { color: #F7B955; }
+.shot-2 .copy p { color: #C9C6E4; font-size: 22px; }
+.shot-2 .mini { position: absolute; right: 70px; top: 470px; width: 520px; }
+.shot-2 .mini .list { box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.shot-2 .mini .row { grid-template-columns: 32px 1fr 150px; padding: 14px 18px; }
+.shot-2 .mini .group-h h3 { font-size: 26px; }
+.promo { width: 440px; height: 280px; position: relative; overflow: hidden; background: #1B1D3D; color: #FFF3DF; }
+.promo .bg { position: absolute; inset: 0 0 0 -110px; background: url(img/night.webp) center / cover; transform: scaleX(-1); }
+.promo .copy { position: absolute; right: 18px; top: 92px; width: 178px; }
+.promo .copy svg { width: 46px; height: 46px; display: block; margin-bottom: 10px; }
+.promo b { display: block; font: 650 38px/1 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -.02em; }
+.promo p { margin: 8px 0 0; font: 700 15px/1.35 "Nunito"; color: #D6D3EE; }
+.store-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.store-cap { font-size: 13.5px; font-weight: 700; color: var(--ink-3); margin: 8px 0 0 4px; }
+.store-frame { border-radius: 14px; overflow: hidden; box-shadow: var(--sh-2); }
+
+/* ===================== Motion ===================== */
+.motion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.stage-card { background: var(--sheet); border-radius: 24px; padding: 16px; box-shadow: var(--sh-2); }
+.stage-card .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 12px; }
+.stage-card h3 { margin: 0; }
+.stage-card p { margin: 12px 4px 4px; font-size: 14px; color: var(--ink-2); }
+.scene { position: relative; width: 520px; height: 300px; border-radius: 16px; overflow: hidden; background: var(--paper); transition: background 1s; }
+.scene .tabs { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: var(--sunk); display: flex; align-items: flex-end; gap: 4px; padding: 0 14px; }
+.scene .tab { height: 36px; width: 150px; border-radius: 11px 11px 0 0; background: var(--quilt); display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 800 12.5px/1 "Nunito"; color: var(--ink-2); white-space: nowrap; overflow: hidden; flex: 0 0 auto; }
+.scene .tab .fav { width: 16px; height: 16px; border-radius: 5px; font-size: 10px; }
+.scene .tab.active { background: var(--paper); color: var(--ink); }
+.scene .win { position: absolute; right: 34px; top: 70px; width: 74px; height: 74px; border-radius: 50%; overflow: hidden; background: #2B2D5C; box-shadow: inset 0 0 0 5px #C99566, 0 0 0 2.4px #2B2D5C; transition: background 1s; }
+.scene .win::before, .scene .win::after { content: ""; position: absolute; background: #C99566; z-index: 2; }
+.scene .win::before { left: 34px; top: 0; bottom: 0; width: 5px; } .scene .win::after { top: 34px; left: 0; right: 0; height: 5px; }
+.scene .win .moon { position: absolute; left: 14px; top: 12px; width: 20px; height: 20px; border-radius: 50%; box-shadow: 6px -2px 0 0 #F7B955; transition: opacity .6s; }
+.scene .win .sun { position: absolute; left: 22px; top: 80px; width: 32px; height: 32px; border-radius: 50%; background: #F4A93B; box-shadow: 0 0 0 6px rgba(244,169,59,.3); }
+.scene .bed { position: absolute; left: 150px; top: 136px; }
+.scene .actor { position: absolute; left: 0; top: 0; width: 70px; height: 77px; z-index: 2; will-change: transform; }
+.scene .actor svg { width: 100%; height: 100%; overflow: visible; }
+.scene .bed .quilt { z-index: 3; }
+.scene .zz { z-index: 4; }
+.scene .zz.a { left: 300px; top: 140px; } .scene .zz.b { left: 318px; top: 122px; } .scene .zz.c { left: 334px; top: 106px; }
+.scene .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: var(--quilt); }
+.scene .glow { position: absolute; inset: 0; background: radial-gradient(circle at 85% 30%, rgba(247,185,85,.35), transparent 55%); opacity: 0; transition: opacity 1s; pointer-events: none; }
+/* Layer toggles for Nod's face and arms */
+.actor .e-open, .actor .arms-up, .actor .mouth-yawn { opacity: 0; }
+.actor .e-shut { opacity: 1; }
+.actor.awake .e-open { opacity: 1; } .actor.awake .e-shut { opacity: 0; }
+.actor.stretch .arms-up { opacity: 1; } .actor.stretch .arms-down { opacity: 0; }
+.actor.yawn .mouth-yawn { opacity: 1; } .actor.yawn .e-open { opacity: 0; } .actor.yawn .e-shut { opacity: 1; }
+
+/* ===================== Sound, voice, why ===================== */
+.sound-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.sound { background: var(--sheet); border-radius: 22px; padding: 20px; box-shadow: var(--sh-1); display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; }
+.sound button { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--btn); color: var(--btn-ink); cursor: pointer; display: grid; place-items: center; box-shadow: var(--sh-2); transition: transform .15s; }
+.sound button:active { transform: scale(.94); }
+.sound button svg { width: 22px; height: 22px; }
+.sound h4 { margin: 0; font: 800 16px/1.3 "Nunito"; }
+.sound p { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+.sound.playing button { animation: wob .5s ease-in-out 2; }
+@keyframes wob { 50% { transform: scale(1.08) rotate(-4deg); } }
+.voice { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--sheet); border-radius: 22px; box-shadow: var(--sh-1); overflow: hidden; font-size: 15px; }
+.voice th { text-align: left; font: 800 13px/1.2 "Nunito"; color: var(--ink-3); padding: 14px 18px 10px; background: var(--quilt); }
+.voice td { padding: 13px 18px; border-top: 1.5px dashed var(--line); vertical-align: top; }
+.voice td:first-child { color: var(--ink-3); width: 22%; font-weight: 700; font-size: 13.5px; }
+.voice td:nth-child(2) { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--blush); width: 30%; }
+.voice td:nth-child(3) { font-weight: 700; }
+.voice-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+.why .card { padding: 24px; }
+.why h4 { font: 600 22px/1.15 "Fraunces"; font-variation-settings: "SOFT" 100, "WONK" 1; margin: 10px 0 8px; }
+.why ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; }
+.why li { margin: 6px 0; }
+.why li b { color: var(--ink); }
+.why .badge-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
+.why .badge-ico svg { width: 26px; height: 26px; }
+footer.end { text-align: center; padding: 70px 0 60px; color: var(--ink-3); font-weight: 700; font-size: 14px; }
+footer.end svg { width: 90px; height: 99px; display: block; margin: 0 auto 10px; }
+
+/* ===================== Responsive ===================== */
+@media (max-width: 980px) {
+  .hero, .meet, .type-spec, .logo-stage, .store-row, .motion-grid { grid-template-columns: 1fr; }
+  .icon-grid { grid-template-columns: repeat(5, 1fr); }
+  .grid-3, .sound-row, .voice-rules { grid-template-columns: 1fr; }
+  .shape-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .icon-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero p { font-size: 17px; }
+  .voice td:first-child { display: none; }
+  .ts-row { grid-template-columns: 1fr; gap: 2px; }
+  .f-d1 { font-size: 40px; }
+  .pair .big-aa { font-size: 90px; } .pair .big-aa span { font-size: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .zz.go { opacity: .9 !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== SVG sprite: Nod, icons, logo ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="8" height="8" fill="#FFF7EA"/><rect width="4.2" height="8" fill="#6F7BD0"/></pattern>
+  <pattern id="lstripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="9" height="9" fill="#FFF7EA"/><rect width="4.6" height="9" fill="#7F8BE0"/></pattern>
+
+  <!-- Nod: the character, built from layers so eyes and arms can change -->
+  <symbol id="nod-arms-down" viewBox="0 0 100 110">
+    <g fill="none" stroke-linecap="round"><path d="M17 66 C12 70 11 76 14 80" stroke="#2B2D5C" stroke-width="10"/><path d="M17 66 C12 70 11 76 14 80" stroke="#FFFDF8" stroke-width="5"/>
+    <path d="M83 66 C88 70 89 76 86 80" stroke="#2B2D5C" stroke-width="10"/><path d="M83 66 C88 70 89 76 86 80" stroke="#FFFDF8" stroke-width="5"/></g>
+  </symbol>
+  <symbol id="nod-arms-up" viewBox="0 0 100 110">
+    <g fill="none" stroke-linecap="round"><path d="M20 60 C12 52 7 42 6 30" stroke="#2B2D5C" stroke-width="10"/><path d="M20 60 C12 52 7 42 6 30" stroke="#FFFDF8" stroke-width="5"/>
+    <path d="M80 60 C88 52 93 42 94 30" stroke="#2B2D5C" stroke-width="10"/><path d="M80 60 C88 52 93 42 94 30" stroke="#FFFDF8" stroke-width="5"/></g>
+  </symbol>
+  <symbol id="nod-body" viewBox="0 0 100 110">
+    <path d="M24 101 C16 101 13 94 14.5 84 L17 47 C17 40 18.5 34 21.5 30 L23 17 C23.5 13 27.5 12 30 15 L36.5 23.5 C45 21 55 21 63.5 23.5 L70 15 C72.5 12 76.5 13 77 17 L78.5 30 C81.5 34 83 40 83 47 L85.5 84 C87 94 84 101 76 101 L60 101 C57 101 55.5 98 50 98 C44.5 98 43 101 40 101 Z" fill="#FFFDF8" stroke="#2B2D5C" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="50" cy="37" r="3.4" fill="#F4A93B"/>
+    <ellipse cx="31" cy="60" rx="5.5" ry="3.4" fill="#F28C7A" opacity=".6"/>
+    <ellipse cx="69" cy="60" rx="5.5" ry="3.4" fill="#F28C7A" opacity=".6"/>
+  </symbol>
+  <symbol id="nod-cap" viewBox="0 0 100 110">
+    <path d="M27 31 C30 14 50 6 66 11 C80 15 90 26 93 40 C94 44 91 46 89 43 C85 33 80 29 74 28 C60 24 42 25 27 31 Z" fill="url(#stripe)" stroke="#2B2D5C" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M24 33 C40 25 62 24 78 29" fill="none" stroke="#2B2D5C" stroke-width="7.4" stroke-linecap="round"/>
+    <path d="M24 33 C40 25 62 24 78 29" fill="none" stroke="#FFF7EA" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="91" cy="45" r="6" fill="#F4A93B" stroke="#2B2D5C" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="nod-eyes-shut" viewBox="0 0 100 110"><g fill="none" stroke="#2B2D5C" stroke-width="2.6" stroke-linecap="round"><path d="M33 51 q5 4.5 10 0"/><path d="M57 51 q5 4.5 10 0"/><path d="M47.5 62 q2.5 1.6 5 0"/></g></symbol>
+  <symbol id="nod-eyes-open" viewBox="0 0 100 110"><g fill="#2B2D5C"><circle cx="38" cy="51" r="3.3"/><circle cx="62" cy="51" r="3.3"/></g><path d="M45 59 q5 5.5 10 0" fill="none" stroke="#2B2D5C" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="nod-yawn" viewBox="0 0 100 110"><ellipse cx="50" cy="63" rx="4.6" ry="5.8" fill="#C9545E" stroke="#2B2D5C" stroke-width="2.2"/></symbol>
+
+  <!-- Logo -->
+  <symbol id="logo" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="30" fill="#2B2D5C"/>
+    <circle cx="108" cy="22" r="2.2" fill="#FFF7EA" opacity=".75"/><circle cx="18" cy="30" r="1.7" fill="#FFF7EA" opacity=".55"/><circle cx="24" cy="62" r="1.3" fill="#FFF7EA" opacity=".45"/>
+    <path d="M30 100 L31 54 C31 47 32.5 42 36 38 L37.5 24 C38 20 42 19 44.5 22 L51 30 C59 28 69 28 77 30 L83.5 22 C86 19 90 20 90.5 24 L92 38 C95.5 42 97 47 97 54 L98 100 Z" fill="#FFFDF8"/>
+    <path d="M44 33 C46 18 62 10 78 13 C92 16 103 26 106 40 C107 44 103 46 101 43 C97 35 92 32 86 31 C72 28 58 29 44 33 Z" fill="url(#lstripe)" stroke="#2B2D5C" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M43 34 C57 29 74 28.5 88 32" fill="none" stroke="#FFF7EA" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="103" cy="46" r="6.5" fill="#F4A93B"/>
+    <circle cx="64" cy="46" r="3.6" fill="#F4A93B"/>
+    <g fill="none" stroke="#2B2D5C" stroke-width="3.6" stroke-linecap="round"><path d="M43 61 q6.5 5.5 13 0"/><path d="M72 61 q6.5 5.5 13 0"/></g>
+    <ellipse cx="41" cy="72" rx="6" ry="3.6" fill="#F28C7A" opacity=".75"/><ellipse cx="87" cy="72" rx="6" ry="3.6" fill="#F28C7A" opacity=".75"/>
+    <path d="M12 97 C12 87 18 84 28 85 C50 88 78 88 100 85 C110 84 116 87 116 97 L116 104 C116 112 110 116 100 115 C78 112 50 112 28 115 C18 116 12 112 12 104 Z" fill="#FFFDF8" stroke="#2B2D5C" stroke-width="3"/>
+    <path d="M40 87.5 q4.5 -6.5 9.5 0 M79 87.5 q4.5 -6.5 9.5 0" fill="#FFFDF8" stroke="#2B2D5C" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M28 100 C50 103 78 103 100 100" fill="none" stroke="#A9B8F0" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <!-- awake variant for notifications -->
+  <symbol id="logo-awake" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="30" fill="#F4A93B"/>
+    <circle cx="64" cy="128" r="60" fill="#F7C46E"/>
+    <path d="M30 100 L31 54 C31 47 32.5 42 36 38 L37.5 24 C38 20 42 19 44.5 22 L51 30 C59 28 69 28 77 30 L83.5 22 C86 19 90 20 90.5 24 L92 38 C95.5 42 97 47 97 54 L98 100 Z" fill="#FFFDF8" stroke="#2B2D5C" stroke-width="3"/>
+    <circle cx="64" cy="44" r="3.6" fill="#F4A93B"/>
+    <g fill="#2B2D5C"><circle cx="50" cy="60" r="4.4"/><circle cx="78" cy="60" r="4.4"/></g>
+    <path d="M56 70 q8 8 16 0" fill="none" stroke="#2B2D5C" stroke-width="3.6" stroke-linecap="round"/>
+    <ellipse cx="41" cy="72" rx="6" ry="3.6" fill="#F28C7A" opacity=".75"/><ellipse cx="87" cy="72" rx="6" ry="3.6" fill="#F28C7A" opacity=".75"/>
+    <path d="M12 97 C12 87 18 84 28 85 C50 88 78 88 100 85 C110 84 116 87 116 97 L116 104 C116 112 110 116 100 115 C78 112 50 112 28 115 C18 116 12 112 12 104 Z" fill="#FFFDF8" stroke="#2B2D5C" stroke-width="3"/>
+    <path d="M28 100 C50 103 78 103 100 100" fill="none" stroke="#A9B8F0" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="logo-16" viewBox="0 0 16 16">
+    <rect width="16" height="16" rx="3.6" fill="#2B2D5C"/>
+    <path d="M3.6 12 V5.4 L4 2 L6 3.6 H10 L12 2 L12.4 5.4 V12 Z" fill="#FFFDF8"/>
+    <path d="M5 7.3 q.9 .8 1.8 0 M9.2 7.3 q.9 .8 1.8 0" fill="none" stroke="#2B2D5C" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="8" cy="5.2" r="1" fill="#F4A93B"/>
+    <rect x="1.4" y="10.4" width="13.2" height="4.2" rx="2" fill="#FFFDF8" stroke="#2B2D5C" stroke-width=".8"/>
+  </symbol>
+  <symbol id="logo-32" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="7.5" fill="#2B2D5C"/>
+    <path d="M7.6 25 L7.8 13.4 C7.8 11.8 8.2 10.6 9 9.7 L9.4 5.8 C9.5 4.9 10.5 4.6 11.1 5.3 L12.8 7.4 C14.8 6.9 17.2 6.9 19.2 7.4 L20.9 5.3 C21.5 4.6 22.5 4.9 22.6 5.8 L23 9.7 C23.8 10.6 24.2 11.8 24.2 13.4 L24.4 25 Z" fill="#FFFDF8"/>
+    <circle cx="16" cy="11.4" r="1.6" fill="#F4A93B"/>
+    <g fill="none" stroke="#2B2D5C" stroke-width="1.5" stroke-linecap="round"><path d="M10.6 15.4 q1.7 1.4 3.4 0"/><path d="M18 15.4 q1.7 1.4 3.4 0"/></g>
+    <ellipse cx="10.3" cy="18.2" rx="1.6" ry="1" fill="#F28C7A" opacity=".8"/><ellipse cx="21.7" cy="18.2" rx="1.6" ry="1" fill="#F28C7A" opacity=".8"/>
+    <rect x="3" y="21.2" width="26" height="8" rx="3.6" fill="#FFFDF8" stroke="#2B2D5C" stroke-width="1.4"/>
+  </symbol>
+
+  <!-- Snooze option icons: 32 grid, 2.2 stroke, one spot of colour each -->
+  <symbol id="i-startup" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 9.6 A9.4 9.4 0 1 0 21.8 9.6"/><path d="M16 5.5 V15"/></g><circle cx="16" cy="19.6" r="2.6" style="fill:var(--gold)"/></symbol>
+  <symbol id="i-hour" viewBox="0 0 32 32"><path d="M12.6 25.6 C13 22.6 14.6 21.2 16 20.6 C17.4 21.2 19 22.6 19.4 25.6 Z" style="fill:var(--gold)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.8 H22.5 M9.5 27.2 H22.5"/><path d="M11.2 5 C11.2 11.2 16 12.8 16 16 C16 19.2 11.2 20.8 11.2 27"/><path d="M20.8 5 C20.8 11.2 16 12.8 16 16 C16 19.2 20.8 20.8 20.8 27"/></g></symbol>
+  <symbol id="i-morning" viewBox="0 0 32 32"><path d="M8.6 23 A7.4 7.4 0 0 1 23.4 23 Z" style="fill:var(--gold)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 23 A7.4 7.4 0 0 1 23.4 23"/><path d="M4 23 H28"/><path d="M16 6.6 V10.2 M6.8 11.6 L9.2 14 M25.2 11.6 L22.8 14"/><path d="M11 27.4 H21"/></g></symbol>
+  <symbol id="i-evening" viewBox="0 0 32 32"><path d="M10 22 A6 6 0 0 1 22 22 Z" style="fill:var(--blush)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22 A6 6 0 0 1 22 22"/><path d="M4 22 H28"/><path d="M8 26.4 H13 M17 26.4 H24"/><path d="M23.5 5.5 L24.3 7.7 L26.5 8.5 L24.3 9.3 L23.5 11.5 L22.7 9.3 L20.5 8.5 L22.7 7.7 Z" stroke-width="1.6"/></g></symbol>
+  <symbol id="i-tmorning" viewBox="0 0 32 32"><g style="fill:var(--gold)"><path d="M4.6 10.4 A5 5 0 0 1 10.4 4.8 Z"/><path d="M27.4 10.4 A5 5 0 0 0 21.6 4.8 Z"/></g><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17.4" r="9.2"/><path d="M16 12.4 V17.6 L19.4 19.6"/><path d="M9.8 25 L8 27.6 M22.2 25 L24 27.6"/><path d="M4.6 10.4 A5 5 0 0 1 10.4 4.8 Z M27.4 10.4 A5 5 0 0 0 21.6 4.8 Z" stroke-width="2"/></g></symbol>
+  <symbol id="i-tevening" viewBox="0 0 32 32"><path d="M18.6 5.2 A11 11 0 1 0 27 20.6 A8.6 8.6 0 0 1 18.6 5.2 Z" style="fill:var(--gold)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.6 5.2 A11 11 0 1 0 27 20.6 A8.6 8.6 0 0 1 18.6 5.2 Z"/><path d="M25.2 5 V9.4 M23 7.2 H27.4" stroke-width="1.8"/></g></symbol>
+  <symbol id="i-sat" viewBox="0 0 32 32"><path d="M16 3.8 L23.4 12 L16 12 Z" style="fill:var(--gold)"/><path d="M9.6 12.8 L16 12 L16 21.6 Z" style="fill:var(--peri)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.8 L23.4 12 L16 21.6 L8.6 12 Z"/><path d="M16 3.8 V21.6 M8.6 12 H23.4"/><path d="M16 21.6 C13.6 24 18.6 25 16 28.4"/></g><path d="M12.6 24.2 l2.6 1.2 -2.6 1.2 Z M19.4 25.6 l-2.6 1.2 2.6 1.2 Z" style="fill:var(--blush)"/></symbol>
+  <symbol id="i-monday" viewBox="0 0 32 32"><rect x="14" y="15.2" width="4" height="4.6" rx="1.2" style="fill:var(--gold)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="10.4" width="22.4" height="15.8" rx="3.6"/><path d="M12 10.4 V8.4 C12 7.3 12.9 6.4 14 6.4 H18 C19.1 6.4 20 7.3 20 8.4 V10.4"/><path d="M4.8 17.4 H13.4 M18.6 17.4 H27.2"/></g></symbol>
+  <symbol id="i-week" viewBox="0 0 32 32"><circle cx="22.6" cy="20.2" r="2.6" style="fill:var(--gold)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.8" y="6.8" width="22.4" height="20.4" rx="4"/><path d="M4.8 12.8 H27.2"/><path d="M11 4.4 V8.6 M21 4.4 V8.6"/></g><g fill="currentColor"><circle cx="9.6" cy="20.2" r="1.3"/><circle cx="13.9" cy="20.2" r="1.3"/><circle cx="18.2" cy="20.2" r="1.3"/></g></symbol>
+  <symbol id="i-month" viewBox="0 0 32 32"><path d="M27.2 20 L20 27.2 L20 22 C20 20.9 20.9 20 22 20 Z" style="fill:var(--gold)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 27.2 H8.8 C6.6 27.2 4.8 25.4 4.8 23.2 V10.8 C4.8 8.6 6.6 6.8 8.8 6.8 H23.2 C25.4 6.8 27.2 8.6 27.2 10.8 V20 Z"/><path d="M27.2 20 H22 C20.9 20 20 20.9 20 22 V27.2"/><path d="M4.8 12.8 H27.2"/><path d="M11 4.4 V8.6 M21 4.4 V8.6"/></g><g fill="currentColor"><circle cx="9.6" cy="17.4" r="1.2"/><circle cx="13.6" cy="17.4" r="1.2"/><circle cx="17.6" cy="17.4" r="1.2"/><circle cx="21.6" cy="17.4" r="1.2"/><circle cx="9.6" cy="21.8" r="1.2"/><circle cx="13.6" cy="21.8" r="1.2"/></g></symbol>
+  <symbol id="i-custom" viewBox="0 0 32 32"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11.2" stroke="currentColor" stroke-width="2.2"/><path d="M16 9.6 V16" stroke="currentColor" stroke-width="2.2"/><path d="M16 16 L21.4 19.4" style="stroke:var(--gold)" stroke-width="2.8"/></g><g fill="currentColor"><circle cx="16" cy="7.4" r="0"/><circle cx="24.6" cy="16" r="1.1"/><circle cx="16" cy="24.6" r="1.1"/><circle cx="7.4" cy="16" r="1.1"/></g><circle cx="16" cy="16" r="2" style="fill:var(--gold)"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 32 32"><circle cx="16" cy="16" r="2.6" style="fill:var(--gold)"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 14 A8.8 8.8 0 0 1 23.4 10.2"/><path d="M24 5.2 V10.6 H18.6"/><path d="M24.6 18 A8.8 8.8 0 0 1 8.6 21.8"/><path d="M8 26.8 V21.4 H13.4"/></g></symbol>
+  <symbol id="i-window" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="4.2"/><path d="M4 12 H28"/><path d="M9 17 H18 M9 21 H15"/></g><circle cx="8.4" cy="9" r="1.4" style="fill:var(--gold)"/><circle cx="12.2" cy="9" r="1.4" style="fill:var(--blush)"/><circle cx="16" cy="9" r="1.4" style="fill:var(--peri)"/></symbol>
+  <symbol id="i-selection" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6.5 H24 C25.7 6.5 27 7.8 27 9.5 V17" opacity=".45"/><path d="M8 9.8 H20.5 C22.2 9.8 23.5 11.1 23.5 12.8 V14" opacity=".75"/><rect x="4.6" y="13.2" width="15.6" height="13" rx="3.2"/></g><circle cx="23.6" cy="23.2" r="5.2" style="fill:var(--gold)"/><path d="M21.2 23.3 L23 25 L26 21.6" fill="none" stroke="#2B2D5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+  <!-- UI icons -->
+  <symbol id="u-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L20 20"/></g></symbol>
+  <symbol id="u-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" fill="currentColor" opacity=".25"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6 V4.6 M12 19.4 V21.4 M2.6 12 H4.6 M19.4 12 H21.4 M5.3 5.3 L6.7 6.7 M17.3 17.3 L18.7 18.7 M5.3 18.7 L6.7 17.3 M17.3 6.7 L18.7 5.3"/></g></symbol>
+  <symbol id="u-moon" viewBox="0 0 24 24"><path d="M14 3.6 A8.6 8.6 0 1 0 20.6 15.4 A6.8 6.8 0 0 1 14 3.6 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="u-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></g></symbol>
+  <symbol id="u-x" viewBox="0 0 24 24"><path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="u-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8 L13.6 5 L16.3 4.4 L17 7 L19.6 7.7 L19 10.4 L21.2 12 L19 13.6 L19.6 16.3 L17 17 L16.3 19.6 L13.6 19 L12 21.2 L10.4 19 L7.7 19.6 L7 17 L4.4 16.3 L5 13.6 L2.8 12 L5 10.4 L4.4 7.7 L7 7 L7.7 4.4 L10.4 5 Z"/></g></symbol>
+  <symbol id="u-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="6" width="18.8" height="12" rx="3"/><path d="M6.4 10 H7 M10 10 H10.6 M13.6 10 H14.2 M17 10 H17.6 M8 14 H16"/></g></symbol>
+  <symbol id="u-down" viewBox="0 0 24 24"><path d="M6.5 9.5 L12 15 L17.5 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="u-right" viewBox="0 0 24 24"><path d="M9.5 6.5 L15 12 L9.5 17.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="u-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5 V8 A4 4 0 0 1 16 8 V10.5"/></g></symbol>
+  <symbol id="u-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 V6 M3 15 H21 V19 M21 15 V12 C21 10.3 19.7 9 18 9 H11 V15"/><rect x="5.4" y="9.4" width="4" height="3.4" rx="1.7"/></g></symbol>
+  <symbol id="u-play" viewBox="0 0 24 24"><path d="M8 5.5 V18.5 L18.5 12 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="u-replay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12 A7.4 7.4 0 1 0 7 6.6"/><path d="M6.6 2.8 V6.8 H10.6"/></g></symbol>
+  <symbol id="u-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5 H15 L14 9 L17.5 12.5 H6.5 L10 9 Z"/><path d="M12 12.5 V20.5"/></g></symbol>
+  <symbol id="u-puzzle" viewBox="0 0 24 24"><path d="M5 8 H9 A2.2 2.2 0 1 1 13 8 H17 V12 A2.2 2.2 0 1 1 17 16 V20 H5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="u-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5 A8.5 8.5 0 1 0 12 20.5 C13.4 20.5 13.8 19.4 13.2 18.4 C12.4 17.2 13.2 15.8 14.6 15.8 H16.6 A3.9 3.9 0 0 0 20.5 11.9 C20.5 7.3 16.7 3.5 12 3.5 Z"/></g><g fill="currentColor"><circle cx="8" cy="11" r="1.3"/><circle cx="11" cy="7.6" r="1.3"/><circle cx="15.4" cy="8.4" r="1.3"/></g></symbol>
+  <symbol id="u-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5 V11 A6 6 0 0 1 18 11 V16.5 L19.5 18 H4.5 Z"/><path d="M10 20.5 H14"/></g></symbol>
+  <symbol id="u-click" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 L19 13 L14.6 14.6 L13 19 Z"/><path d="M5 5 L6.6 6.6 M9.4 3 V5 M3 9.4 H5"/></g></symbol>
+  <symbol id="u-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 L12 4 L20.5 8 V16.5 L12 20.5 L3.5 16.5 Z"/><path d="M3.5 8 L12 12 L20.5 8 M12 12 V20.5"/></g></symbol>
+  <symbol id="u-heart" viewBox="0 0 24 24"><path d="M12 20 C5 15.6 3 12.4 3 9.4 A4.4 4.4 0 0 1 12 7.2 A4.4 4.4 0 0 1 21 9.4 C21 12.4 19 15.6 12 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="u-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5 15.5 L15.5 5 A2.1 2.1 0 0 1 19 8.5 L8.5 19 Z"/></g></symbol>
+  <symbol id="u-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8 V6.5 A2.5 2.5 0 0 0 13.5 4 H6.5 A2.5 2.5 0 0 0 4 6.5 V13.5 A2.5 2.5 0 0 0 6.5 16 H8"/></g></symbol>
+  <symbol id="u-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6 V18 M15 6 V18"/></g></symbol>
+  <symbol id="u-check" viewBox="0 0 24 24"><path d="M5 12.5 L10 17 L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="u-arrow" viewBox="0 0 80 56"><path d="M4 50 C14 22 40 10 70 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M60 2 L72 8 L62 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+<a class="back" href="../index.html">← All directions</a>
+
+<!-- ===================== 1. Hero ===================== -->
+<header class="hero">
+  <div>
+    <h1>Land of <em>Nod</em></h1>
+    <p>Every tab you snooze becomes <strong>Nod</strong>, a small sleepy creature shaped like a browser tab, who climbs into bed, snores politely and bounds back out on time.</p>
+    <p>The buttons stay plain and quick; the picture book lives in the moments in between: tucking in, the empty nap room, rise and shine.</p>
+    <div class="meta">
+      <span class="pill"><i style="background:#FFF7EA;box-shadow:inset 0 0 0 1.5px #EADFCB"></i>Pillow cream</span>
+      <span class="pill"><i style="background:#2B2D5C"></i>Nod ink</span>
+      <span class="pill"><i style="background:#F4A93B"></i>Wake marigold</span>
+      <span class="pill">Fraunces + Nunito</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="plate"><img src="img/hero.webp" alt="Five little tab-shaped characters in striped nightcaps asleep in one big bed under a patchwork quilt, one peeking with a half-open eye" width="1344" height="768"></div>
+    <span class="caption">Five tabs, one quilt. Someone's not quite asleep.</span>
+  </div>
+</header>
+
+<!-- ===================== 2. Foundations ===================== -->
+<section id="foundations">
+  <div class="section-mark"><svg viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-open"/></svg>Foundations</div>
+  <h2>Meet Nod</h2>
+  <p class="lede">One character, drawn one way. Nod is a tab with ears (the tab's top corners), a favicon dot on its forehead, rosy cheeks and a striped nightcap that comes off when it's awake. Illustrations are gouache and coloured pencil with a confident ink line; the UI version is a flat vector with the same line weight.</p>
+  <div class="meet">
+    <div class="plate"><img src="img/nod-sheet.webp" alt="Character sheet: Nod sleeping on a pillow, yawning, stretching awake, and waving" width="1344" height="768" loading="lazy"></div>
+    <div>
+      <ul class="rules">
+        <li><svg viewBox="0 0 24 24" style="color:var(--gold-ink)"><use href="#u-check"/></svg><span><b>Nod appears in moments, not in controls.</b> Tucking in, the empty nap room, onboarding, rise and shine, notifications, the store. Never inside a list row or a button.</span></li>
+        <li><svg viewBox="0 0 24 24" style="color:var(--gold-ink)"><use href="#u-check"/></svg><span><b>Asleep = eyes shut, cap on.</b> Awake = dot eyes, and in the UI the cap comes off. The state is always readable from the face.</span></li>
+        <li><svg viewBox="0 0 24 24" style="color:var(--gold-ink)"><use href="#u-check"/></svg><span><b>One colour spot per drawing.</b> The marigold dot (or pompom, or sun) is where the eye lands.</span></li>
+        <li><svg viewBox="0 0 24 24" style="color:var(--blush-ink)"><use href="#u-x"/></svg><span><b>Nod never apologises for errors</b> or says anything cute when something fails. Plain words do that job.</span></li>
+      </ul>
+      <div class="nod-row">
+        <figure><svg width="74" height="81" viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-cap"/></svg>Asleep</figure>
+        <figure><svg width="74" height="81" viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-yawn"/><use href="#nod-cap"/></svg>Yawning</figure>
+        <figure><svg width="74" height="81" viewBox="0 0 100 110" style="overflow:visible"><use href="#nod-arms-up"/><use href="#nod-body"/><use href="#nod-eyes-open"/></svg>Awake</figure>
+      </div>
+    </div>
+  </div>
+
+  <h3>Colour</h3>
+  <p class="note">A bedroom at two times of day. Daylight is cream paper, pillow white and ink; Lights out is the same room after dark, with the ink inverted to cream and marigold taking over as the action colour. White pillows survive in both themes because Nod is always white.</p>
+  <div class="core3">
+    <div style="background:#FFF7EA;color:#2B2D5C;box-shadow:inset 0 0 0 1.5px #EADFCB, var(--sh-2)"><b>Pillow cream</b><span>#FFF7EA · the page, the paper</span></div>
+    <div style="background:#2B2D5C;color:#FFF7EA"><b>Nod ink</b><span>#2B2D5C · text, outlines, night</span></div>
+    <div style="background:#F4A93B;color:#2B2D5C"><b>Wake marigold</b><span>#F4A93B · the sun, the wake moment</span></div>
+  </div>
+  <div class="grid-2">
+    <div class="palette" data-skin="light">
+      <h4>Daylight</h4>
+      <p>Light theme tokens</p>
+      <div class="sw-grid" id="sw-light"></div>
+    </div>
+    <div class="palette" data-skin="dark">
+      <h4>Lights out</h4>
+      <p>Dark theme tokens</p>
+      <div class="sw-grid" id="sw-dark"></div>
+    </div>
+  </div>
+
+  <h3>Typography</h3>
+  <p class="note"><b>Fraunces</b> with its Soft and Wonky axes turned up is the storybook voice: headings, group names, big moments. <b>Nunito</b> is the round, very legible UI face for everything you click and read quickly. Both are on Google Fonts and both have tabular numbers for times.</p>
+  <div class="type-spec">
+    <div class="card">
+      <div class="ts-row"><small>Display<br>Fraunces 600 · 52/52</small><span class="f-d1">Rise and shine!</span></div>
+      <div class="ts-row"><small>Title<br>Fraunces 600 · 34/38</small><span class="f-d2">Tomorrow</span></div>
+      <div class="ts-row"><small>Aside<br>Fraunces 600 italic · 24</small><span class="f-d3">Someone's still snoring.</span></div>
+      <div class="ts-row"><small>Label<br>Nunito 800 · 17</small><span class="f-u1">Wake them all</span></div>
+      <div class="ts-row"><small>Body<br>Nunito 600 · 15/22</small><span class="f-u2">Napping since Sat 12 Dec, 9:56 pm</span></div>
+      <div class="ts-row"><small>Meta<br>Nunito 700 · 12.5</small><span class="f-u3">en.wikipedia.org</span></div>
+      <div class="ts-row"><small>Times<br>Nunito 800 tabular</small><span class="f-num">9:00 am · 12:56 pm · 18:00</span></div>
+    </div>
+    <div class="card pair">
+      <span class="big-aa">Aa<span>Aa</span></span>
+      Fraunces for the story, Nunito for the controls. Sentence case everywhere, no tracked capitals, numerals in Nunito so times line up in a column. Weight carries hierarchy; colour stays for state.
+    </div>
+  </div>
+
+  <h3>Shape, space and depth</h3>
+  <p class="note">Everything is a pillow: generous radii, soft warm shadows tinted with ink rather than grey, and a dashed "quilt stitch" used for dividers and to mark the one card that matters on a screen.</p>
+  <div class="shape-row">
+    <div class="card"><div class="demo"><div style="display:flex;gap:8px;align-items:end"><i style="width:26px;height:26px;border-radius:8px;background:var(--peri-wash);display:block"></i><i style="width:38px;height:38px;border-radius:13px;background:var(--peri-wash);display:block"></i><i style="width:52px;height:52px;border-radius:20px;background:var(--peri-wash);display:block"></i><i style="width:56px;height:28px;border-radius:999px;background:var(--peri-wash);display:block"></i></div></div><small>Radius 8 · 13 · 20 · 999</small></div>
+    <div class="card"><div class="space-bars"><i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:48px"></i><i style="height:72px"></i></div><small>Space 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72</small></div>
+    <div class="card"><div class="elev"><i style="box-shadow:var(--sh-1)"></i><i style="box-shadow:var(--sh-2)"></i><i style="box-shadow:var(--sh-3)"></i></div><small>Rest · Lifted · Floating</small></div>
+    <div class="card"><div class="demo"><div style="width:120px;height:52px;border-radius:16px;background:var(--sheet);box-shadow:var(--sh-1);outline:1.5px dashed var(--stitch);outline-offset:-6px"></div></div><small>Quilt stitch, 1.5px dashed</small></div>
+  </div>
+
+  <h3>Snooze icons</h3>
+  <p class="note">Drawn on a 32 grid with a 2.2 round stroke in ink, each carrying exactly one spot of colour, like Nod's forehead dot. They read as little objects from a bedroom shelf rather than clip-art: a kite for Saturday, a satchel for Monday, a moon for tomorrow evening.</p>
+  <div class="icon-grid" id="icon-grid"></div>
+  <div class="icon-sizes">
+    <div><svg width="20" height="20"><use href="#i-tmorning"/></svg>20</div>
+    <div><svg width="24" height="24"><use href="#i-tmorning"/></svg>24</div>
+    <div><svg width="30" height="30"><use href="#i-tmorning"/></svg>30 (popup)</div>
+    <div><svg width="48" height="48"><use href="#i-tmorning"/></svg>48</div>
+  </div>
+
+  <h3>Logo and app icon</h3>
+  <p class="note">Nod peeking over a white pillow on a night-ink tile, eyes shut, cap on. The pillow keeps the old brand's one good idea; everything else is new. Under 32px the cap is dropped and the face simplified to ears, two closed eyes, the marigold dot and the pillow, drawn to the pixel grid.</p>
+  <div class="logo-stage">
+    <div class="card">
+      <div class="logo-sizes">
+        <figure><svg width="128" height="128"><use href="#logo"/></svg>128</figure>
+        <figure><svg width="48" height="48"><use href="#logo"/></svg>48</figure>
+        <figure><svg width="32" height="32"><use href="#logo-32"/></svg>32</figure>
+        <figure><svg width="16" height="16" class="px16"><use href="#logo-16"/></svg>16</figure>
+        <figure><svg width="64" height="64" style="image-rendering:pixelated"><use href="#logo-16"/></svg>16 at 4×</figure>
+      </div>
+      <div class="wordmark"><svg width="52" height="52"><use href="#logo"/></svg><b>Pillowtab</b></div>
+    </div>
+    <div class="card">
+      <h4>In the toolbar</h4>
+      <p>The badge is marigold with ink numbers: the colour of the wake, counting what wakes today.</p>
+      <div class="toolbar l"><div class="addr">en.wikipedia.org/wiki/Nap</div><div class="tb-ico puzzle"><svg width="18" height="18"><use href="#u-puzzle"/></svg></div><div class="tb-ico"><svg width="16" height="16"><use href="#logo-16"/></svg><span class="badge">2</span></div></div>
+      <div class="toolbar d"><div class="addr">en.wikipedia.org/wiki/Nap</div><div class="tb-ico puzzle"><svg width="18" height="18"><use href="#u-puzzle"/></svg></div><div class="tb-ico"><svg width="16" height="16"><use href="#logo-16"/></svg><span class="badge">2</span></div></div>
+      <div class="zoom-badge"><div class="z"><svg width="96" height="96" style="image-rendering:pixelated"><use href="#logo-16"/></svg><span class="badge">2</span></div><p style="margin:0;font-size:13.5px;color:var(--ink-2)">Zoomed: the badge sits on the pillow, never over the face.</p></div>
+      <div style="margin-top:16px;display:flex;gap:12px;align-items:center"><div class="plate" style="width:120px;padding:5px;border-radius:16px"><img src="img/logo-concepts.webp" alt="Four painted app-icon concepts" style="border-radius:12px" loading="lazy"></div><p style="margin:0;font-size:13.5px;color:var(--ink-2)">Painted concepts. The top-left one became the shipped SVG.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-rule"></div>
+
+<!-- ===================== 3. Mockups ===================== -->
+<section id="mockups">
+  <div class="section-mark"><svg viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-cap"/></svg>Mockups</div>
+  <h2>The product, plainly</h2>
+  <p class="lede">Real HTML and CSS with real-looking data, as of Monday 14 December, 11:56 am. Each mockup has its own Daylight / Lights out switch.</p>
+
+  <!-- Popup -->
+  <div class="frame">
+    <div class="frame-head"><div><h3>Popup</h3><p>Ten presets, numbered keys, wake dates on every tile. The one option that has already passed today is drawn as an empty outline.</p></div></div>
+    <div class="scroll">
+      <div class="side" id="popup-side">
+        <div><div class="side-label"><svg viewBox="0 0 24 24"><use href="#u-sun"/></svg>Daylight</div><div class="pp-slot" data-skin="light" style="background:transparent"></div></div>
+        <div><div class="side-label"><svg viewBox="0 0 24 24"><use href="#u-moon"/></svg>Lights out</div><div class="pp-slot" data-skin="dark" style="background:transparent"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <template id="tpl-popup">
+    <div class="popup ui">
+      <div class="pp-head">
+        <svg class="nodhead" viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-open"/></svg>
+        <h2>What needs a nap?</h2>
+      </div>
+      <div class="pp-what">
+        <div class="seg"><button class="on">This tab <kbd>T</kbd></button><button>Window <kbd>W</kbd></button><button disabled>Selected <kbd>S</kbd></button></div>
+        <div class="pp-preview"><span class="fav wiki">W</span><div><b>Nap - Wikipedia</b><small>en.wikipedia.org</small></div></div>
+      </div>
+      <h3 class="pp-h">When should it wake up?</h3>
+      <div class="opts">
+        <button class="opt"><svg class="oi"><use href="#i-startup"/></svg><span class="lbl">Next startup</span><span class="when">When Chrome opens</span><span class="n">1</span></button>
+        <button class="opt"><svg class="oi"><use href="#i-hour"/></svg><span class="lbl">In an hour</span><span class="when">Today, 12:56 pm</span><span class="n">2</span></button>
+        <button class="opt off"><svg class="oi"><use href="#i-morning"/></svg><span class="lbl">This morning</span><span class="when">Already up</span><span class="n">3</span></button>
+        <button class="opt"><svg class="oi"><use href="#i-evening"/></svg><span class="lbl">This evening</span><span class="when">Today, 6:00 pm</span><span class="n">4</span></button>
+        <button class="opt focus chosen"><svg class="oi"><use href="#i-tmorning"/></svg><span class="lbl">Tomorrow morning</span><span class="when">Tue 15 Dec, 9:00 am</span><span class="n">5</span></button>
+        <button class="opt"><svg class="oi"><use href="#i-tevening"/></svg><span class="lbl">Tomorrow evening</span><span class="when">Tue 15 Dec, 6:00 pm</span><span class="n">6</span></button>
+        <button class="opt"><svg class="oi"><use href="#i-sat"/></svg><span class="lbl">Saturday</span><span class="when">Sat 19 Dec <span class="mod">9 am<svg><use href="#u-down"/></svg></span></span><span class="n">7</span></button>
+        <button class="opt"><svg class="oi"><use href="#i-monday"/></svg><span class="lbl">Next Monday</span><span class="when">Mon 21 Dec <span class="mod">9 am<svg><use href="#u-down"/></svg></span></span><span class="n">8</span></button>
+        <button class="opt"><svg class="oi"><use href="#i-week"/></svg><span class="lbl">Next week</span><span class="when">Mon 21 Dec <span class="mod">6 pm<svg><use href="#u-down"/></svg></span></span><span class="n">9</span></button>
+        <button class="opt"><svg class="oi"><use href="#i-month"/></svg><span class="lbl">Next month</span><span class="when">Thu 14 Jan <span class="mod">9 am<svg><use href="#u-down"/></svg></span></span><span class="n">0</span></button>
+      </div>
+      <div class="pp-more">
+        <button class="opt"><svg class="oi"><use href="#i-custom"/></svg><span class="lbl">Pick a time</span><span class="when">Any day, any minute</span><span class="n">C</span></button>
+        <label class="repeat"><svg class="ico"><use href="#i-repeat"/></svg><span>Repeat</span><span class="sp"></span><kbd>R</kbd><span class="switch"></span></label>
+      </div>
+      <footer class="pp-foot">
+        <a class="pp-nap" href="#nap-room"><svg class="ico"><use href="#u-bed"/></svg>Nap room</a>
+        <span class="today"><b>2</b> waking up today</span>
+        <span class="sp"></span>
+        <button class="icon-btn" title="Keyboard keys"><svg class="ico"><use href="#u-key"/></svg></button>
+        <button class="icon-btn" title="Settings"><svg class="ico"><use href="#u-gear"/></svg></button>
+      </footer>
+      <div class="tuck">
+        <div class="bed">
+          <div class="post l"></div><div class="post r"></div>
+          <div class="pillow"></div>
+          <svg class="sleeper" viewBox="0 0 100 110"><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-cap"/></svg>
+          <div class="frame-b"></div>
+          <div class="quilt"></div>
+          <span class="zz a">z</span><span class="zz b">z</span><span class="zz c">z</span>
+        </div>
+        <h3>Tucked in.</h3>
+        <p><b>Nap - Wikipedia</b> is asleep until<br><b>Tue 15 Dec, 9:00 am</b>.</p>
+        <div class="hint">Find it any time in the nap room.</div>
+      </div>
+    </div>
+  </template>
+
+  <div class="frame">
+    <div class="frame-head"><div><h3>Popup, tucking in</h3><p>After a choice: the tile you picked lifts, everything else blurs away, Nod drops into bed and the quilt comes up. About a second, matching "close popup after 1 second".</p></div>
+      <button class="btn-replay" id="replay-tuck"><svg><use href="#u-replay"/></svg>Replay</button></div>
+    <div class="scroll">
+      <div class="side" id="tuck-side">
+        <div><div class="side-label"><svg viewBox="0 0 24 24"><use href="#u-sun"/></svg>Daylight</div><div class="pp-slot" data-skin="light" style="background:transparent"></div></div>
+        <div><div class="side-label"><svg viewBox="0 0 24 24"><use href="#u-moon"/></svg>Lights out</div><div class="pp-slot" data-skin="dark" style="background:transparent"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nap room -->
+  <div class="frame" id="nap-room">
+    <div class="frame-head"><div><h3>Nap room</h3><p>Grouped by when things wake. A window is open to show its tabs; hover shows the row's menu.</p></div><div class="toggle" data-target="nap"></div></div>
+    <div class="scroll"><div class="fit" data-w="1120" data-h="1210"><div class="fit-inner">
+      <div class="browser" id="nap" data-skin="light">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg><use href="#logo-16"/></svg>Pillowtab · Nap room</div></div>
+        <div class="nap ui">
+          <div class="nap-top"><svg width="34" height="34"><use href="#logo"/></svg><span class="brand">Pillowtab</span><span class="sp"></span><button class="icon-btn" title="Settings"><svg class="ico"><use href="#u-gear"/></svg></button></div>
+          <div class="nap-hello">
+            <div>
+              <h1>Seven tabs are napping.</h1>
+              <p><b>Two</b> wake up today. Next up: <b>How long should a nap be?</b> at 1:30 pm.</p>
+            </div>
+            <div class="bed" style="width:220px">
+              <div class="post l"></div><div class="post r"></div>
+              <div class="pillow"></div>
+              <svg class="sleeper" viewBox="0 0 100 110"><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-cap"/></svg>
+              <div class="frame-b"></div>
+              <div class="quilt"></div>
+              <span class="zz a go">z</span><span class="zz b go">z</span><span class="zz c go">z</span>
+            </div>
+          </div>
+          <div class="nap-body">
+            <div class="search"><svg class="ico"><use href="#u-search"/></svg><span class="ph">Search napping tabs: try "github" or "friday"</span><kbd>/</kbd></div>
+            <div class="filters">
+              <span class="chip on"><svg class="ico"><use href="#u-moon"/></svg>Sleeping <span class="ct">7</span></span>
+              <span class="chip"><svg class="ico"><use href="#i-repeat"/></svg>Repeating <span class="ct">1</span></span>
+              <span class="chip"><svg class="ico"><use href="#i-window"/></svg>Windows <span class="ct">1</span></span>
+              <span class="chip"><svg class="ico"><use href="#u-sun"/></svg>History <span class="ct">23</span></span>
+              <span class="count">Tip: click any site icon to see only that site</span>
+            </div>
+
+            <div class="group">
+              <div class="group-h"><h3>Every so often</h3><span class="n">1</span><span class="collapse"><svg><use href="#u-down"/></svg></span></div>
+              <div class="list">
+                <div class="row"><span class="fav duo">d</span><div class="t"><b>Duolingo: daily Spanish lesson <span class="tag"><svg><use href="#i-repeat"/></svg>Every morning</span></b><small>Set up on Tue 1 Dec, 8:12 am</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-tmorning"/></svg><div><span>Next wake-up</span><b>Tomorrow, 9:00 am</b></div></div><div class="acts"><button class="icon-btn sun" title="Wake now"><svg class="ico"><use href="#u-sun"/></svg></button><button class="icon-btn" title="More"><svg class="ico"><use href="#u-more"/></svg></button><button class="icon-btn" title="Remove"><svg class="ico"><use href="#u-x"/></svg></button></div></div>
+              </div>
+            </div>
+
+            <div class="group" style="position:relative">
+              <div class="group-h"><h3>Today</h3><span class="n">2</span><span class="collapse"><svg><use href="#u-down"/></svg></span><span class="sp"></span><span class="wake-all"><svg class="ico"><use href="#u-sun"/></svg>Wake them all</span></div>
+              <div class="list">
+                <div class="row"><span class="fav wiki">W</span><div class="t"><b>How long should a nap be? - Wikipedia</b><small>Napping since Sat 12 Dec, 9:56 pm</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-hour"/></svg><div><span>Wakes up</span><b>Today, 1:30 pm</b></div></div><div class="acts"><button class="icon-btn sun"><svg class="ico"><use href="#u-sun"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-more"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-x"/></svg></button></div></div>
+                <div class="row hover"><span class="fav gdoc"></span><div class="t"><b>Weekly grocery list</b><small>Napping since Sat 12 Dec, 2:56 pm</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-evening"/></svg><div><span>Wakes up</span><b>Tonight, 6:00 pm</b></div></div><div class="acts"><button class="icon-btn sun"><svg class="ico"><use href="#u-sun"/></svg></button><button class="icon-btn" style="background:var(--sheet);color:var(--ink)"><svg class="ico"><use href="#u-more"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-x"/></svg></button></div></div>
+              </div>
+              <div class="menu" style="right:14px;top:166px">
+                <div><svg class="ico"><use href="#u-edit"/></svg>Change wake-up time</div>
+                <div><svg class="ico"><use href="#u-copy"/></svg>Duplicate with a new time</div>
+                <div style="opacity:.45"><svg class="ico"><use href="#u-pause"/></svg>Pause (repeating only)</div>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="group-h"><h3>Tomorrow</h3><span class="n">2</span><span class="collapse"><svg><use href="#u-down"/></svg></span><span class="sp"></span><span class="wake-all"><svg class="ico"><use href="#u-sun"/></svg>Wake them all</span></div>
+              <div class="list">
+                <div class="row"><span class="fav gh"></span><div class="t"><b>Pull request: Fix the date picker on small screens</b><small>Napping since Sat 12 Dec, 7:56 am</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-tmorning"/></svg><div><span>Wakes up</span><b>Tomorrow, 9:00 am</b></div></div><div class="acts"><button class="icon-btn sun"><svg class="ico"><use href="#u-sun"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-more"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-x"/></svg></button></div></div>
+                <div class="row"><span class="fav gf">gf</span><div class="t"><b>Slow cooker chilli recipe</b><small>Napping since Sat 12 Dec, 12:56 am</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-tevening"/></svg><div><span>Wakes up</span><b>Tomorrow, 6:00 pm</b></div></div><div class="acts"><button class="icon-btn sun"><svg class="ico"><use href="#u-sun"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-more"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-x"/></svg></button></div></div>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="group-h"><h3>This week</h3><span class="n">2</span><span class="collapse"><svg><use href="#u-down"/></svg></span><span class="sp"></span><span class="wake-all"><svg class="ico"><use href="#u-sun"/></svg>Wake them all</span></div>
+              <div class="list">
+                <div class="row"><div class="stack"><span class="fav osm"></span><span class="fav wv"></span><span class="fav bk">B</span></div><div class="t"><b>4 tabs from openstreetmap.org, wikivoyage.org and 2 more <span class="tag"><svg><use href="#i-window"/></svg>Window</span></b><small>Napping since Thu 10 Dec, 8:56 am</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-week"/></svg><div><span>Wakes up</span><b>Friday, 7:00 pm</b></div></div><div class="acts"><button class="icon-btn sun"><svg class="ico"><use href="#u-sun"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-more"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-x"/></svg></button></div></div>
+                <div class="kids">
+                  <div class="kid"><span class="fav osm"></span>Lisbon | OpenStreetMap<small>openstreetmap.org</small></div>
+                  <div class="kid"><span class="fav wv"></span>Lisbon – Travel guide at Wikivoyage<small>wikivoyage.org</small></div>
+                  <div class="kid"><span class="fav bk">B</span>Hotels in Alfama, Lisbon<small>booking.com</small></div>
+                  <div class="kid"><span class="fav to">TO</span>The 50 best things to do in Lisbon<small>timeout.com</small></div>
+                </div>
+                <div class="row"><span class="fav yt"></span><div class="t"><b>How to sharpen a kitchen knife (beginner's guide)</b><small>Napping since Sun 13 Dec, 10:14 pm</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-sat"/></svg><div><span>Wakes up</span><b>Saturday, 9:00 am</b></div></div><div class="acts"><button class="icon-btn sun"><svg class="ico"><use href="#u-sun"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-more"/></svg></button><button class="icon-btn"><svg class="ico"><use href="#u-x"/></svg></button></div></div>
+              </div>
+            </div>
+            <p class="history-note">Woken tabs stay in History for a month. <a href="#settings">Change that</a></p>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="frame">
+    <div class="frame-head"><div><h3>Nap room, empty (first run) and no results</h3><p>The first time, Nod points up at the toolbar where the button lives. A search with no matches gets the smaller, bored version.</p></div><div class="toggle" data-target="empty"></div></div>
+    <div class="scroll"><div class="fit" data-w="1120" data-h="800"><div class="fit-inner">
+      <div class="browser" id="empty" data-skin="light">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg><use href="#logo-16"/></svg>Pillowtab · Nap room</div></div>
+        <div class="empty ui" style="position:relative">
+          <div class="nap-top"><svg width="34" height="34"><use href="#logo"/></svg><span class="brand">Pillowtab</span><span class="sp"></span><button class="icon-btn"><svg class="ico"><use href="#u-gear"/></svg></button></div>
+          <div class="pointer">up there, top right<svg><use href="#u-arrow"/></svg></div>
+          <div class="empty-main">
+            <div class="plate"><img src="img/hello.webp" alt="Nod standing on two pillows, pointing up and to the right, holding a pushpin" loading="lazy"></div>
+            <div>
+              <h1>Nobody's napping yet.</h1>
+              <p>Snooze a tab and it rests here until it's time. Here's how to tuck in your first one.</p>
+              <div class="steps">
+                <div class="step"><span class="si"><svg><use href="#u-pin"/></svg></span><span><b>Pin Pillowtab</b> from the puzzle piece in your toolbar, so the pillow is always one click away.</span></div>
+                <div class="step"><span class="si"><svg><use href="#u-click"/></svg></span><span><b>Click it on any tab</b> and choose when it should wake. Or press a number key, 1 to 0.</span></div>
+                <div class="step"><span class="si"><svg><use href="#u-sun"/></svg></span><span><b>Carry on.</b> The tab closes now and comes back on its own, right on time.</span></div>
+              </div>
+              <button class="btn primary">Show me where the button is</button>
+            </div>
+          </div>
+          <div class="nores">
+            <img src="img/empty.webp" alt="Nod sitting on a made bed with a mug, nightcap off, looking bored" loading="lazy">
+            <div><h4>Nobody here by that name.</h4><p>No napping tab matches <b>"invoice"</b>. Try fewer words, or look in History.</p></div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- Settings -->
+  <div class="frame" id="settings">
+    <div class="frame-head"><div><h3>Settings</h3><p>One calm column of pillow cards. Your morning and evening are the first thing, because every preset depends on them.</p></div><div class="toggle" data-target="set"></div></div>
+    <div class="scroll"><div class="fit" data-w="1120" data-h="1020"><div class="fit-inner">
+      <div class="browser" id="set" data-skin="light">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg><use href="#logo-16"/></svg>Pillowtab · Settings</div></div>
+        <div class="settings ui">
+          <nav class="set-nav">
+            <div class="brand"><svg width="30" height="30"><use href="#logo"/></svg>Pillowtab</div>
+            <a class="on" href="#settings"><svg class="ico"><use href="#u-sun"/></svg>Your day</a>
+            <a href="#settings"><svg class="ico"><use href="#u-palette"/></svg>Look and feel</a>
+            <a href="#settings"><svg class="ico"><use href="#u-bell"/></svg>Waking up</a>
+            <a href="#settings"><svg class="ico"><use href="#u-click"/></svg>Right-click menu</a>
+            <a href="#settings"><svg class="ico"><use href="#u-key"/></svg>Shortcuts</a>
+            <a href="#settings"><svg class="ico"><use href="#u-box"/></svg>History and data</a>
+            <a href="#settings"><svg class="ico"><use href="#u-heart"/></svg>About</a>
+            <a class="back-nap" href="#nap-room"><svg class="ico"><use href="#u-bed"/></svg>Back to the nap room</a>
+          </nav>
+          <div class="set-main">
+            <h1>Settings</h1>
+            <p>Changes save as you make them.</p>
+            <div class="set-card">
+              <h2>Your day</h2>
+              <div class="day-pair">
+                <div class="am"><svg class="big"><use href="#i-morning"/></svg><div><b>Morning starts at</b><span class="tm">9:00 am<svg><use href="#u-down"/></svg></span></div></div>
+                <div class="pm"><svg class="big"><use href="#i-tevening"/></svg><div><b>Evening starts at</b><span class="tm">6:00 pm<svg><use href="#u-down"/></svg></span></div></div>
+              </div>
+            </div>
+            <div class="set-card">
+              <h2>Look and feel</h2>
+              <div class="set-row"><div><b>Theme</b><small>Lights out is easier on the eyes at night.</small></div><div class="seg"><button>Daylight</button><button>Lights out</button><button class="on">Match system</button></div></div>
+              <div class="set-row"><div><b>Clock</b></div><div class="seg"><button class="on">12-hour</button><button>24-hour</button></div></div>
+              <div class="set-row"><div><b>Weeks start on</b><small>Used by the date picker and repeat days.</small></div><span class="select">Sunday<svg><use href="#u-down"/></svg></span></div>
+              <div class="set-row"><div><b>Show Nod</b><small>The sleepy character in big moments. Off keeps everything plain.</small></div><span class="switch on"></span></div>
+            </div>
+            <div class="set-card">
+              <h2>Waking up</h2>
+              <div class="set-row"><div><b>Notifications</b><small>When a tab wakes on its own.</small></div><div class="ctl"><button class="play" title="Play the chime" data-sound="wake"><svg><use href="#u-play"/></svg></button><div class="seg"><button class="on">With chime</button><button>Quietly</button><button>Off</button></div></div></div>
+              <div class="set-row"><div><b>Close the popup after</b><small>Long enough to see the tab tucked in.</small></div><div class="seg"><button>Right away</button><button class="on">1 second</button><button>2 seconds</button></div></div>
+              <div class="set-row"><div><b>Number on the toolbar button</b></div><div class="seg"><button class="on">Waking today</button><button>All napping</button><button>None</button></div></div>
+            </div>
+            <div class="set-card">
+              <h2>Right-click menu</h2>
+              <div class="set-row" style="border:0;padding-bottom:4px"><div><b>Show these when you right-click a tab or link</b><small>Saturday, Monday, next week and next month wake in the morning.</small></div><span class="select">Morning<svg><use href="#u-down"/></svg></span></div>
+              <div class="ctx-grid">
+                <div class="ctx on"><svg><use href="#i-startup"/></svg>Next startup</div>
+                <div class="ctx on"><svg><use href="#i-hour"/></svg>In an hour</div>
+                <div class="ctx"><svg><use href="#i-morning"/></svg>This morning</div>
+                <div class="ctx on"><svg><use href="#i-evening"/></svg>This evening</div>
+                <div class="ctx on"><svg><use href="#i-tmorning"/></svg>Tomorrow morning</div>
+                <div class="ctx"><svg><use href="#i-tevening"/></svg>Tomorrow evening</div>
+                <div class="ctx on"><svg><use href="#i-sat"/></svg>Saturday</div>
+                <div class="ctx"><svg><use href="#i-monday"/></svg>Next Monday</div>
+                <div class="ctx"><svg><use href="#i-week"/></svg>Next week</div>
+                <div class="ctx"><svg><use href="#i-month"/></svg>Next month</div>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:18px">
+              <div class="set-card"><h2>Shortcuts</h2><div class="kbd-list"><div>Snooze until tomorrow morning <kbd>Alt+Shift+T</kbd></div><div>Snooze for an hour <kbd>Alt+Shift+H</kbd></div><div>Open the nap room <kbd>Alt+Shift+N</kbd></div></div><p style="margin:0 0 14px;font-size:13px;color:var(--ink-3);font-weight:700">Change them in chrome://extensions/shortcuts</p></div>
+              <div class="set-card"><h2>History and data</h2><div class="set-row" style="border:0"><div><b>Forget woken tabs after</b></div><span class="select">1 month<svg><use href="#u-down"/></svg></span></div><div style="display:flex;gap:8px;padding:0 0 16px"><button class="btn soft">Export</button><button class="btn soft">Import</button></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- Rise and shine -->
+  <div class="frame">
+    <div class="frame-head"><div><h3>Rise and shine</h3><p>The first tab of a woken window. The big picture says what happened; the list gets you back to work in one click.</p></div><div class="toggle" data-target="rise"></div></div>
+    <div class="scroll"><div class="fit" data-w="1120" data-h="900"><div class="fit-inner">
+      <div class="browser" id="rise" data-skin="light">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url"><svg><use href="#logo-16"/></svg>Rise and shine · Pillowtab</div></div>
+        <div class="rise ui">
+          <div class="rise-top"><svg width="30" height="30"><use href="#logo"/></svg>Pillowtab</div>
+          <div class="rise-banner">
+            <div class="plate"><img src="img/rise.webp" alt="Nod stretching joyfully at sunrise beside a bed where two others are still yawning" loading="lazy"></div>
+            <div class="txt"><h1 class="display">Rise and shine!</h1><p>Your Lisbon window<br>slept for 4 days.</p></div>
+          </div>
+          <div class="rise-body">
+            <div class="rise-card">
+              <h2>4 tabs woke up</h2>
+              <p>Snoozed on <u>Thu 10 Dec at 8:56 am</u>, set to wake <u>Mon 14 Dec at 9:00 am</u>. Click one to jump to it.</p>
+              <div class="tabline"><span class="fav osm" style="width:28px;height:28px"></span><div>Lisbon | OpenStreetMap<small>openstreetmap.org</small></div><span class="go"><svg><use href="#u-right"/></svg></span></div>
+              <div class="tabline hover"><span class="fav wv" style="width:28px;height:28px"></span><div>Lisbon – Travel guide at Wikivoyage<small>wikivoyage.org</small></div><span class="go"><svg><use href="#u-right"/></svg></span></div>
+              <div class="tabline"><span class="fav bk" style="width:28px;height:28px">B</span><div>Hotels in Alfama, Lisbon<small>booking.com</small></div><span class="go"><svg><use href="#u-right"/></svg></span></div>
+              <div class="tabline"><span class="fav to" style="width:28px;height:28px">TO</span><div>The 50 best things to do in Lisbon<small>timeout.com</small></div><span class="go"><svg><use href="#u-right"/></svg></span></div>
+            </div>
+            <div class="rise-side">
+              <div class="facts">
+                <div class="fact"><svg class="ico" style="color:var(--ink-2)"><use href="#i-window"/></svg><div><b>A whole window</b><small>4 tabs from 4 websites</small></div></div>
+                <div class="fact"><svg class="ico" style="color:var(--ink-2)"><use href="#i-week"/></svg><div><b>4 days asleep</b><small>Right on time</small></div></div>
+              </div>
+              <button class="btn primary" style="justify-content:center"><svg class="ico"><use href="#u-bed"/></svg>Open the nap room</button>
+              <button class="btn soft" style="justify-content:center">Snooze the window again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="frame">
+    <div class="frame-head"><div><h3>Wake-up notification</h3><p>System notifications can't take our fonts, so the character does the work: the icon is Nod, awake, on a marigold tile.</p></div></div>
+    <div class="scroll">
+      <div class="side">
+        <div><div class="side-label"><svg viewBox="0 0 24 24"><use href="#u-sun"/></svg>Light system theme</div>
+          <div class="toast l"><div class="app"><svg><use href="#logo-16"/></svg>Pillowtab · now<span class="x">✕</span></div><div class="body"><svg><use href="#logo-awake"/></svg><div><b>Rise and shine: a tab woke up</b><p>Slow cooker chilli recipe, after a 2-day nap.</p></div></div><div class="acts-t"><span>Go to the tab</span><span>Snooze 1 more hour</span></div></div>
+          <div class="toast l" style="margin-top:14px"><div class="app"><svg><use href="#logo-16"/></svg>Pillowtab · now<span class="x">✕</span></div><div class="body"><svg><use href="#logo"/></svg><div><b>Tucked in</b><p>Weekly grocery list will wake up tomorrow at 9:00 am.</p></div></div></div>
+        </div>
+        <div><div class="side-label"><svg viewBox="0 0 24 24"><use href="#u-moon"/></svg>Dark system theme</div>
+          <div class="toast d"><div class="app"><svg><use href="#logo-16"/></svg>Pillowtab · now<span class="x">✕</span></div><div class="body"><svg><use href="#logo-awake"/></svg><div><b>Rise and shine: 4 tabs woke up</b><p>Your Lisbon window is back after 4 days.</p></div></div><div class="acts-t"><span>Go to the window</span><span>Snooze 1 more hour</span></div></div>
+          <div class="toast d" style="margin-top:14px"><div class="app"><svg><use href="#logo-16"/></svg>Pillowtab · now<span class="x">✕</span></div><div class="body"><svg><use href="#logo"/></svg><div><b>Can't snooze that page</b><p>Browser pages like Settings and New Tab can't be snoozed.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-rule"></div>
+
+<!-- ===================== 4. Store ===================== -->
+<section id="store">
+  <div class="section-mark"><svg viewBox="0 0 100 110"><use href="#nod-arms-up"/><use href="#nod-body"/><use href="#nod-eyes-open"/></svg>Store</div>
+  <h2>On the shelf</h2>
+  <p class="lede">In a grid of grey productivity screenshots, a sleeping character in a nightcap is the thing people stop on. Shown scaled down; the real files are 1280×800 and 440×280.</p>
+  <div class="store-grid">
+    <div>
+      <div class="store-frame"><div class="fit" data-w="1280" data-h="800" data-min="0"><div class="fit-inner">
+        <div class="shot shot-1">
+          <div class="copy">
+            <div class="brandline"><svg width="58" height="58"><use href="#logo"/></svg>Pillowtab</div>
+            <h1>Tabs need naps <em>too.</em></h1>
+            <p>Snooze a tab now. It closes, sleeps soundly, and reopens right when you need it.</p>
+          </div>
+          <div class="peek"><svg viewBox="0 0 100 110"><use href="#nod-body"/><use href="#nod-eyes-open"/></svg></div><span class="hand" style="left:966px"></span><span class="hand" style="left:1034px"></span>
+          <div class="pp-wrap" id="store-popup" data-skin="light" style="background:transparent"></div>
+        </div>
+      </div></div></div>
+      <div class="store-cap">Screenshot 1 · the popup, with Nod peeking over the top</div>
+    </div>
+    <div class="store-row">
+      <div>
+        <div class="store-frame"><div class="fit" data-w="1280" data-h="800" data-min="0"><div class="fit-inner">
+          <div class="shot shot-2">
+            <div class="bg"></div>
+            <div class="copy"><h1 class="display">Every tab wakes <em>right on time.</em></h1><p>Today, tomorrow, Saturday, or every morning at nine.</p></div>
+            <div class="mini ui" data-skin="dark" style="background:transparent">
+              <div class="group-h"><h3>Today</h3><span class="n">3</span></div>
+              <div class="list">
+                <div class="row"><span class="fav wiki">W</span><div class="t"><b>How long should a nap be?</b><small>Napping since Saturday</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-hour"/></svg><div><span>Wakes up</span><b>1:30 pm</b></div></div></div>
+                <div class="row"><span class="fav gdoc"></span><div class="t"><b>Weekly grocery list</b><small>Napping since Saturday</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-evening"/></svg><div><span>Wakes up</span><b>6:00 pm</b></div></div></div>
+                <div class="row"><div class="stack"><span class="fav osm"></span><span class="fav wv"></span><span class="fav bk">B</span></div><div class="t"><b>Lisbon trip, 4 tabs</b><small>Napping since Thursday</small></div><div class="wake"><svg class="ico" style="color:var(--ink-2)"><use href="#i-tevening"/></svg><div><span>Wakes up</span><b>9:00 pm</b></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+        <div class="store-cap">Screenshot 2 · the nap room at night</div>
+      </div>
+      <div>
+        <div class="store-frame" style="max-width:440px"><div class="fit" data-w="440" data-h="280" data-min="0"><div class="fit-inner">
+          <div class="promo"><div class="bg"></div><div class="copy"><svg><use href="#logo"/></svg><b>Pillowtab</b><p>Snooze tabs now.<br>Wake them later.</p></div></div>
+        </div></div></div>
+        <div class="store-cap">Promo tile · 440×280</div>
+        <div class="plate" style="margin-top:22px;max-width:440px"><img src="img/night.webp" alt="Nod asleep hugging a pillow on a cloud in a night sky with a crescent moon" loading="lazy"></div>
+        <div class="store-cap">Source art for the night compositions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-rule"></div>
+
+<!-- ===================== 5. Motion ===================== -->
+<section id="motion">
+  <div class="section-mark"><svg viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-yawn"/><use href="#nod-cap"/></svg>Motion</div>
+  <h2>Bedtime and wake-up</h2>
+  <p class="lede">Squash and stretch, but short. The tab hops out of the tab strip as Nod, yawns, and is tucked in; on waking the sun comes up, the quilt flips back and Nod bounds home into the strip. With reduced motion on, both become a gentle cross-fade between the first and last frame.</p>
+  <div class="motion-grid">
+    <div class="stage-card">
+      <div class="sc-head"><h3>Snooze: tucked in</h3><button class="btn-replay" data-run="snooze"><svg><use href="#u-replay"/></svg>Replay</button></div>
+      <div class="scroll" style="padding:0;margin:0"><div class="fit" data-w="520" data-h="300" data-min="0"><div class="fit-inner"><div class="scene" id="scene-snooze"></div></div></div></div>
+      <p>1.6 s for the demo, 1 s in the popup. Easing: a small overshoot on landing (cubic-bezier .3, 1.5, .5, 1), then the quilt eases up.</p>
+    </div>
+    <div class="stage-card">
+      <div class="sc-head"><h3>Wake: rise and shine</h3><button class="btn-replay" data-run="wake"><svg><use href="#u-replay"/></svg>Replay</button></div>
+      <div class="scroll" style="padding:0;margin:0"><div class="fit" data-w="520" data-h="300" data-min="0"><div class="fit-inner"><div class="scene" id="scene-wake"></div></div></div></div>
+      <p>Sunrise warms the room, then a big stretch, then a hop back into the tab strip, landing with a marigold glow on the woken tab.</p>
+    </div>
+  </div>
+  <template id="tpl-scene">
+    <div class="glow"></div>
+    <div class="tabs"><div class="tab"><span class="fav gh"></span>Pull request #212</div><div class="tab active"><span class="fav wiki">W</span>Nap - Wikipedia</div><div class="tab"><span class="fav gdoc"></span>Weekly grocery list</div></div>
+    <div class="win"><div class="moon"></div><div class="sun"></div></div>
+    <div class="floor"></div>
+    <div class="bed">
+      <div class="post l"></div><div class="post r"></div>
+      <div class="pillow"></div>
+      <div class="frame-b"></div>
+      <div class="quilt"></div>
+    </div>
+    <div class="actor"><svg viewBox="0 0 100 110"><use class="arms-down" href="#nod-arms-down"/><use class="arms-up" href="#nod-arms-up"/><use href="#nod-body"/><use class="e-shut" href="#nod-eyes-shut"/><use class="e-open" href="#nod-eyes-open"/><use class="mouth-yawn" href="#nod-yawn"/><use class="cap" href="#nod-cap"/></svg></div>
+    <span class="zz a">z</span><span class="zz b">z</span><span class="zz c">z</span>
+  </template>
+</section>
+
+<div class="stitch-rule"></div>
+
+<!-- ===================== 6. Sound ===================== -->
+<section id="sound">
+  <div class="section-mark"><svg viewBox="0 0 100 110"><use href="#nod-arms-up"/><use href="#nod-body"/><use href="#nod-eyes-open"/></svg>Sound</div>
+  <h2>A music box on the nightstand</h2>
+  <p class="lede">Sounds come from the same bedroom: a little music box that plays the wake-up, and a pillow being plumped for the tuck-in. Synthesised live here with the Web Audio API; the shipped versions would be rendered to short mp3s by the existing tools/make_sound.py.</p>
+  <div class="sound-row">
+    <div class="sound" data-s="wake"><button aria-label="Play the wake-up chime"><svg><use href="#u-play"/></svg></button><div><h4>Wake-up chime</h4><p>A rising four-note music-box arpeggio with a tiny stretch at the start. 1.4 s.</p></div></div>
+    <div class="sound" data-s="tuck"><button aria-label="Play the tuck-in sound"><svg><use href="#u-play"/></svg></button><div><h4>Tuck-in</h4><p>A soft pillow "fwump" and two falling notes, like "night-night". 0.8 s, off by default.</p></div></div>
+    <div class="sound" data-s="snore"><button aria-label="Play Nod's snore"><svg><use href="#u-play"/></svg></button><div><h4>Nod snores</h4><p>An easter egg for clicking the sleeping Nod in the nap room. Never plays on its own.</p></div></div>
+  </div>
+</section>
+
+<div class="stitch-rule"></div>
+
+<!-- ===================== 7. Voice ===================== -->
+<section id="voice">
+  <div class="section-mark"><svg viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-open"/></svg>Voice</div>
+  <h2>How it talks</h2>
+  <p class="lede">A kind grown-up reading a bedtime story: warm, a little funny, never baby talk. Controls say exactly what they do; the jokes live in headings and empty moments.</p>
+  <div class="voice-rules">
+    <div class="card"><h4>Buttons are literal</h4><p>"Wake now", "Remove", "Export". If a button needs a joke to make sense, it's the wrong button.</p></div>
+    <div class="card"><h4>Moments get a story</h4><p>Headings, empty states and notifications may be playful, in one short line, then get out of the way.</p></div>
+    <div class="card"><h4>Errors are plain</h4><p>Say what happened and what to do. No sad faces, no "oops", no character.</p></div>
+  </div>
+  <table class="voice">
+    <thead><tr><th>Where</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Popup, first question</td><td>SNOOZE WHAT?</td><td>What needs a nap?</td></tr>
+      <tr><td>Popup, second question</td><td>WHEN?</td><td>When should it wake up?</td></tr>
+      <tr><td>Disabled option</td><td>3. This Morning (greyed)</td><td>This morning · Already up</td></tr>
+      <tr><td>Custom time</td><td>Choose your own time</td><td>Pick a time</td></tr>
+      <tr><td>Popup footer</td><td>See Sleeping Tabs / TABS WAKING UP TODAY - 2</td><td>Nap room · 2 waking up today</td></tr>
+      <tr><td>Snoozing state</td><td>Snoozing tab</td><td>Tucked in. Nap - Wikipedia is asleep until Tue 15 Dec, 9:00 am.</td></tr>
+      <tr><td>Nap room entry</td><td>STARTED NAPPING AT 9:56 PM ON SAT 12 DEC 2026 · WAKING UP Today @ 1:30 PM</td><td>Napping since Sat 12 Dec, 9:56 pm · Wakes up today, 1:30 pm</td></tr>
+      <tr><td>Group action</td><td>wake up all</td><td>Wake them all</td></tr>
+      <tr><td>Empty nap room</td><td>(pin-the-icon instructions)</td><td>Nobody's napping yet. Snooze a tab and it rests here until it's time.</td></tr>
+      <tr><td>No search results</td><td>No tabs found :(</td><td>Nobody here by that name. Try fewer words, or look in History.</td></tr>
+      <tr><td>Wake notification</td><td>A tab woke up! · chilli -- snoozed 2 days ago</td><td>Rise and shine: a tab woke up · Slow cooker chilli recipe, after a 2-day nap.</td></tr>
+      <tr><td>Shortcut snooze</td><td>A new tab is now napping :)</td><td>Tucked in · Weekly grocery list will wake up tomorrow at 9:00 am.</td></tr>
+      <tr><td>Error</td><td>Can't snooze that :( The link you are trying to snooze is invalid.</td><td>Can't snooze that page · Browser pages like Settings and New Tab can't be snoozed.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="stitch-rule"></div>
+
+<!-- ===================== 8. Why ===================== -->
+<section id="why" class="why">
+  <div class="section-mark"><svg viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-cap"/></svg>Why, and what it costs</div>
+  <h2>Why Land of Nod</h2>
+  <p class="lede">Pillowtab's whole idea is a metaphor: tabs take naps. This direction stops treating the metaphor as decoration and makes it a character people remember, while keeping the tool itself quick and quiet.</p>
+  <div class="grid-3">
+    <div class="card"><span class="badge-ico" style="background:var(--gold-wash);color:var(--gold-ink)"><svg><use href="#u-heart"/></svg></span><h4>Why it suits Pillowtab</h4><ul>
+      <li><b>Instantly ownable.</b> No other tab manager has a face. Nod is a logo, a mascot and an animation in one drawing.</li>
+      <li><b>It explains the product.</b> A tab goes to bed and gets up again. You understand snoozing from the store tile alone.</li>
+      <li><b>Delight where it's earned.</b> Waking up to a forgotten tab is a nice moment; the illustration makes it one.</li>
+    </ul></div>
+    <div class="card"><span class="badge-ico" style="background:var(--blush-wash);color:var(--blush-ink)"><svg><use href="#u-bell"/></svg></span><h4>What it risks</h4><ul>
+      <li><b>Too cute for some.</b> Power users with 80 tabs may roll their eyes. Mitigated by keeping Nod out of controls and a "Show Nod" switch.</li>
+      <li><b>Consistency is hard.</b> A character lives or dies by being drawn the same way every time. The AI art here is a direction, not final art; budget for an illustrator to redraw the six key scenes.</li>
+      <li><b>Jokes wear thin.</b> Copy has to stay short and rotate sparingly.</li>
+    </ul></div>
+    <div class="card"><span class="badge-ico" style="background:var(--peri-wash);color:var(--peri-ink)"><svg><use href="#u-box"/></svg></span><h4>How hard to build</h4><ul>
+      <li><b>Moderate.</b> Tokens drop into styles/common.css as custom properties; light and dark are two blocks.</li>
+      <li><b>One SVG sprite</b> holds Nod's layers, 14 option icons and UI icons. Eyes and arms are swapped with classes, so all animation is plain CSS keyframes, no library.</li>
+      <li><b>Six webp illustrations</b>, about 360 KB total, loaded only on the nap room, rise and shine and onboarding. The popup uses only SVG, so it stays instant.</li>
+      <li>Fonts: bundle Fraunces and Nunito subsets locally (about 120 KB) to avoid a network request in the extension.</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer class="end">
+  <svg viewBox="0 0 100 110"><use href="#nod-arms-down"/><use href="#nod-body"/><use href="#nod-eyes-shut"/><use href="#nod-cap"/></svg>
+  Land of Nod · a design direction for Pillowtab. Goodnight.
+</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- Swatches ---------- */
+  const tokens = [
+    ['--paper', 'Paper', 'Page'], ['--sheet', 'Pillow', 'Cards, popup'], ['--quilt', 'Quilt', 'Chips, hover'], ['--sunk', 'Under the bed', 'Wells'],
+    ['--ink', 'Ink', 'Text, lines'], ['--ink-2', 'Ink soft', 'Secondary text'], ['--ink-3', 'Ink faint', 'Meta, hints'], ['--line', 'Stitch', 'Dividers'],
+    ['--gold', 'Marigold', 'Wake, badge'], ['--gold-wash', 'Marigold wash', 'Wake buttons'], ['--blush', 'Blush', 'Cheeks, evening'], ['--blush-wash', 'Blush wash', 'Danger wash'],
+    ['--peri', 'Periwinkle', 'Sleep, repeat'], ['--peri-wash', 'Periwinkle wash', 'Tags'], ['--btn', 'Action', 'Primary button']
+  ];
+  for (const id of ['sw-light', 'sw-dark']) {
+    const host = document.getElementById(id);
+    const cs = getComputedStyle(host);
+    host.innerHTML = tokens.map(([t, name, use]) => {
+      const v = cs.getPropertyValue(t).trim();
+      return `<div class="sw"><div class="swc" style="background:${v}"></div><div><b>${name}</b><code>${t} ${v.toUpperCase()}</code><br><code style="font-family:Nunito;font-weight:700">${use}</code></div></div>`;
+    }).join('');
+  }
+
+  /* ---------- Icon grid ---------- */
+  const icons = [['i-startup','Next startup'],['i-hour','In an hour'],['i-morning','This morning'],['i-evening','This evening'],['i-tmorning','Tomorrow morning'],['i-tevening','Tomorrow evening'],['i-sat','Saturday'],['i-monday','Next Monday'],['i-week','Next week'],['i-month','Next month'],['i-custom','Pick a time'],['i-repeat','Repeat'],['i-window','Window'],['i-selection','Selected tabs']];
+  document.getElementById('icon-grid').innerHTML = icons.map(([id, l]) => `<div class="icon-cell"><svg><use href="#${id}"/></svg><span>${l}</span></div>`).join('');
+
+  /* ---------- Popups from template ---------- */
+  const tpl = document.getElementById('tpl-popup');
+  document.querySelectorAll('#popup-side .pp-slot, #tuck-side .pp-slot, #store-popup').forEach(slot => {
+    slot.appendChild(tpl.content.cloneNode(true));
+  });
+  const tuckPopups = [...document.querySelectorAll('#tuck-side .popup')];
+  function runTuck() {
+    tuckPopups.forEach(p => {
+      p.classList.remove('tucking');
+      p.querySelectorAll('.zz').forEach(z => z.classList.remove('go'));
+      void p.offsetWidth;
+      p.classList.add('tucking');
+      setTimeout(() => p.querySelectorAll('.zz').forEach(z => z.classList.add('go')), 1200);
+    });
+  }
+  document.getElementById('replay-tuck').addEventListener('click', runTuck);
+
+  /* ---------- Theme toggles on mockups ---------- */
+  const pageDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  document.querySelectorAll('.toggle[data-target]').forEach(t => {
+    const target = document.getElementById(t.dataset.target);
+    t.innerHTML = '<button data-v="light"><svg viewBox="0 0 24 24"><use href="#u-sun"/></svg>Daylight</button><button data-v="dark"><svg viewBox="0 0 24 24"><use href="#u-moon"/></svg>Lights out</button>';
+    const set = v => { target.dataset.skin = v; t.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); };
+    set(pageDark() ? 'dark' : 'light');
+    t.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.v); });
+  });
+
+  /* ---------- Fit scaled compositions ---------- */
+  function fitAll() {
+    document.querySelectorAll('.fit').forEach(f => {
+      const inner0 = f.firstElementChild;
+      inner0.style.width = f.dataset.w + 'px';
+      const w = +f.dataset.w, h = inner0.offsetHeight || +f.dataset.h;
+      const min = f.dataset.min !== undefined ? +f.dataset.min : 0.62;
+      const avail = f.parentElement.clientWidth;
+      const s = Math.max(min, Math.min(1, avail / w));
+      const inner = f.firstElementChild;
+      inner.style.transform = `scale(${s})`;
+      inner.style.width = w + 'px';
+      f.style.width = (w * s) + 'px';
+      f.style.height = (h * s) + 'px';
+    });
+  }
+  addEventListener('resize', fitAll);
+  fitAll();
+  document.fonts && document.fonts.ready.then(fitAll);
+
+  /* ---------- Motion scenes (Web Animations API) ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sceneTpl = document.getElementById('tpl-scene');
+  const scenes = {};
+  for (const k of ['snooze', 'wake']) {
+    const el = document.getElementById('scene-' + k);
+    el.appendChild(sceneTpl.content.cloneNode(true));
+    scenes[k] = el;
+  }
+  // positions (scene coordinates)
+  const TAB = { x: 228, y: 4, s: .42 };      // over the active tab
+  const BED = { x: 225, y: 150, s: 1 };      // in bed, head on pillow
+  const tf = p => `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
+  let anims = [];
+  function stopAll(scene) { anims.filter(a => a.scene === scene).forEach(a => a.a.cancel()); anims = anims.filter(a => a.scene !== scene); }
+  function A(scene, el, kf, opt) { const a = el.animate(kf, Object.assign({ fill: 'both', easing: 'ease-in-out' }, opt)); anims.push({ scene, a }); return a; }
+  const later = (scene, ms, fn) => { const id = setTimeout(fn, reduce ? 0 : ms); anims.push({ scene, a: { cancel: () => clearTimeout(id) } }); };
+
+  function setState(sc, st) {
+    const actor = sc.querySelector('.actor'), tab = sc.querySelector('.tab.active'), quilt = sc.querySelector('.quilt');
+    const zz = sc.querySelectorAll('.zz'), win = sc.querySelector('.win'), glow = sc.querySelector('.glow');
+    actor.className = 'actor';
+    zz.forEach(z => z.classList.remove('go'));
+    if (st === 'awake-tab') {
+      actor.style.transform = tf(TAB); actor.style.opacity = 0;
+      tab.style.width = '150px'; tab.style.opacity = 1; quilt.style.transform = 'translateY(46px)'; quilt.style.clipPath = 'inset(0 0 100% 0)';
+      win.style.background = '#BFD3F5'; win.querySelector('.sun').style.transform = 'translateY(-58px)'; win.querySelector('.moon').style.opacity = 0; glow.style.opacity = 0;
+      sc.style.background = '';
+    } else {
+      actor.style.transform = tf(BED); actor.style.opacity = 1;
+      tab.style.width = '0px'; tab.style.opacity = 0; tab.style.padding = '0'; quilt.style.transform = 'none'; quilt.style.clipPath = 'none';
+      win.style.background = '#2B2D5C'; win.querySelector('.sun').style.transform = 'none'; win.querySelector('.moon').style.opacity = 1; glow.style.opacity = 0;
+      zz.forEach(z => z.classList.add('go'));
+      sc.style.background = '';
+    }
+  }
+
+  function runSnooze() {
+    const sc = scenes.snooze; stopAll(sc); setState(sc, 'awake-tab');
+    const actor = sc.querySelector('.actor'), tab = sc.querySelector('.tab.active'), quilt = sc.querySelector('.quilt'), win = sc.querySelector('.win');
+    tab.style.padding = '';
+    if (reduce) { A(sc, sc, [{ opacity: .4 }, { opacity: 1 }], { duration: 400 }); setState(sc, 'asleep'); return; }
+    actor.className = 'actor awake';
+    A(sc, tab, [{ transform: 'none' }, { transform: 'translateY(-4px) rotate(-2deg)' }, { transform: 'translateY(-2px) rotate(2deg)' }, { transform: 'none' }], { duration: 380 });
+    A(sc, tab, [{ width: '150px', opacity: 1, paddingLeft: '12px', paddingRight: '12px' }, { width: '0px', opacity: 0, paddingLeft: '0px', paddingRight: '0px' }], { duration: 380, delay: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+    A(sc, actor, [
+      { transform: tf(TAB), opacity: 0, offset: 0 },
+      { transform: tf({ x: 230, y: 40, s: .9 }), opacity: 1, offset: .22 },
+      { transform: tf({ x: 228, y: 20, s: 1 }), offset: .42 },
+      { transform: `translate(${BED.x}px, ${BED.y - 6}px) scale(1.06, .9)`, offset: .78 },
+      { transform: tf(BED), opacity: 1, offset: 1 }
+    ], { duration: 1100, delay: 380, easing: 'cubic-bezier(.3,1.25,.5,1)' });
+    later(sc, 900, () => { actor.className = 'actor yawn'; });
+    later(sc, 1400, () => { actor.className = 'actor'; });
+    A(sc, quilt, [{ transform: 'translateY(46px)', clipPath: 'inset(0 0 100% 0)' }, { transform: 'none', clipPath: 'inset(0 0 0% 0)' }], { duration: 420, delay: 1420, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+    A(sc, win, [{ background: '#BFD3F5' }, { background: '#2B2D5C' }], { duration: 900, delay: 600 });
+    A(sc, win.querySelector('.sun'), [{ transform: 'translateY(-58px)' }, { transform: 'none' }], { duration: 900, delay: 600 });
+    A(sc, win.querySelector('.moon'), [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 1100 });
+    later(sc, 1850, () => sc.querySelectorAll('.zz').forEach(z => z.classList.add('go')));
+  }
+
+  function runWake() {
+    const sc = scenes.wake; stopAll(sc); setState(sc, 'asleep');
+    const actor = sc.querySelector('.actor'), tab = sc.querySelector('.tab.active'), quilt = sc.querySelector('.quilt'), win = sc.querySelector('.win'), glow = sc.querySelector('.glow');
+    if (reduce) { setState(sc, 'awake-tab'); tab.style.padding = ''; A(sc, sc, [{ opacity: .4 }, { opacity: 1 }], { duration: 400 }); return; }
+    A(sc, win, [{ background: '#2B2D5C' }, { background: '#BFD3F5' }], { duration: 900, delay: 200 });
+    A(sc, win.querySelector('.moon'), [{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 200 });
+    A(sc, win.querySelector('.sun'), [{ transform: 'none' }, { transform: 'translateY(-58px)' }], { duration: 1000, delay: 250, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    A(sc, glow, [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 400 });
+    later(sc, 800, () => { sc.querySelectorAll('.zz').forEach(z => z.classList.remove('go')); });
+    later(sc, 1000, () => { actor.className = 'actor awake'; });
+    A(sc, quilt, [{ transform: 'none', clipPath: 'inset(0 0 0% 0)' }, { transform: 'translateY(30px)', clipPath: 'inset(0 0 60% 0)' }], { duration: 350, delay: 1150, easing: 'ease-in' });
+    later(sc, 1250, () => { actor.className = 'actor awake stretch'; });
+    A(sc, actor, [
+      { transform: tf(BED), offset: 0 },
+      { transform: `translate(${BED.x}px, ${BED.y + 4}px) scale(1.08, .9)`, offset: .12 },
+      { transform: `translate(${BED.x}px, ${BED.y - 34}px) scale(.94, 1.12)`, offset: .3 },
+      { transform: `translate(${BED.x}px, ${BED.y - 30}px) scale(1)`, offset: .5 },
+      { transform: tf({ x: 232, y: 30, s: .8 }), offset: .82 },
+      { transform: tf(TAB), opacity: 1, offset: .94 },
+      { transform: tf(TAB), opacity: 0, offset: 1 }
+    ], { duration: 1500, delay: 1250, easing: 'cubic-bezier(.35,1.2,.5,1)' });
+    later(sc, 2000, () => { actor.className = 'actor awake'; });
+    tab.style.padding = '';
+    A(sc, tab, [{ width: '0px', opacity: 0, paddingLeft: '0px', paddingRight: '0px' }, { width: '150px', opacity: 1, paddingLeft: '12px', paddingRight: '12px' }], { duration: 420, delay: 2450, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+    A(sc, tab, [{ boxShadow: '0 0 0 0 rgba(244,169,59,0)' }, { boxShadow: '0 0 0 4px rgba(244,169,59,.7)' }, { boxShadow: '0 0 0 0 rgba(244,169,59,0)' }], { duration: 900, delay: 2800, fill: 'none' });
+  }
+  setState(scenes.snooze, 'awake-tab'); scenes.snooze.querySelector('.tab.active').style.padding = '';
+  setState(scenes.wake, 'asleep');
+  document.querySelectorAll('[data-run]').forEach(b => b.addEventListener('click', () => (b.dataset.run === 'snooze' ? runSnooze : runWake)()));
+  // play once when scrolled into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { (e.target.id === 'scene-snooze' ? runSnooze : runWake)(); io.unobserve(e.target); } }), { threshold: .6 });
+  io.observe(scenes.snooze); io.observe(scenes.wake);
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { runTuck(); io2.disconnect(); } }), { threshold: .5 });
+  io2.observe(document.getElementById('tuck-side'));
+
+  /* ---------- Sound (Web Audio, click only) ---------- */
+  let ctx;
+  const ac = () => (ctx = ctx || new (window.AudioContext || window.webkitAudioContext)());
+  function bell(c, f, t, dur, vol) {
+    // music-box tine: sine + quiet 3rd harmonic + tiny detuned partial, fast attack, long decay
+    const out = c.createGain(); out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(vol, t + .006); out.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    out.connect(c.destination);
+    [[1, 1], [3.01, .12], [5.4, .035]].forEach(([m, g]) => {
+      const o = c.createOscillator(), gg = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; gg.gain.value = g;
+      o.connect(gg).connect(out); o.start(t); o.stop(t + dur + .05);
+    });
+  }
+  function noise(c, t, dur, freq, vol) {
+    const len = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource(); src.buffer = buf;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = freq;
+    const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .25); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    src.connect(lp).connect(g).connect(c.destination); src.start(t); src.stop(t + dur);
+    return { lp, g };
+  }
+  const sounds = {
+    wake() {
+      const c = ac(), t = c.currentTime + .03;
+      // little stretch: a soft upward glide
+      const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle';
+      o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(660, t + .22);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + .26);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + .3);
+      [[783.99, .26], [987.77, .38], [1174.66, .5], [1567.98, .66]].forEach(([f, dt], i) => bell(c, f, t + dt, 1.3 + i * .15, .16));
+    },
+    tuck() {
+      const c = ac(), t = c.currentTime + .03;
+      noise(c, t, .22, 700, .22);
+      bell(c, 659.25, t + .18, .9, .11);
+      bell(c, 523.25, t + .42, 1.1, .11);
+    },
+    snore() {
+      const c = ac(), t = c.currentTime + .03;
+      for (let k = 0; k < 2; k++) {
+        const s = t + k * 1.3;
+        const n = noise(c, s, .9, 380, .28);
+        n.lp.frequency.setValueAtTime(260, s); n.lp.frequency.linearRampToValueAtTime(520, s + .6);
+        const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 28; lg.gain.value = .12;
+        lfo.connect(lg).connect(n.g.gain); lfo.start(s); lfo.stop(s + .9);
+        const w = c.createOscillator(), wg = c.createGain(); w.type = 'sine';
+        w.frequency.setValueAtTime(900, s + .95); w.frequency.exponentialRampToValueAtTime(600, s + 1.2);
+        wg.gain.setValueAtTime(0, s + .95); wg.gain.linearRampToValueAtTime(.03, s + 1); wg.gain.exponentialRampToValueAtTime(.0001, s + 1.22);
+        w.connect(wg).connect(c.destination); w.start(s + .95); w.stop(s + 1.25);
+      }
+    }
+  };
+  document.querySelectorAll('.sound').forEach(el => el.querySelector('button').addEventListener('click', () => {
+    sounds[el.dataset.s](); el.classList.remove('playing'); void el.offsetWidth; el.classList.add('playing');
+  }));
+  document.querySelectorAll('[data-sound]').forEach(b => b.addEventListener('click', () => sounds[b.dataset.sound]()));
+})();
+</script>
+</body>
+</html>

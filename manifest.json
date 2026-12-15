@@ -1,6 +1,6 @@
 {
-	"name": "Pillowtab - Snooze Tabs & Windows for later",
-	"short_name": "Pillowtab",
+	"name": "Back at 9 - Snooze Tabs & Windows for later",
+	"short_name": "Back at 9",
 	"description": "Declutter your browser by snoozing tabs and windows until you actually need them.",
 	"version": "3.0.0",
 	
@@ -16,10 +16,10 @@
 		"default_popup": "html/popup.html"
 	},
 	"author": "Sari Louis (based on Snoozz by Rohan Bhansali)",
-	"homepage_url": "https://github.com/sarilouis/pillowtab",
+	"homepage_url": "https://github.com/sarilouis/back-at-9",
 	"browser_specific_settings": {
 		"gecko": {
-			"id": "pillowtab@sarilouis",
+			"id": "backat9@sarilouis",
 			"strict_min_version": "140.0",
 			"data_collection_permissions": {
 				"required": ["browsingActivity"]
@@ -51,10 +51,10 @@
 	},
 	"commands": {
 		"_execute_action": {
-            "description": "Open the Pillowtab popup"
+            "description": "Open the Back at 9 popup"
         },
 		"nap-room": {
-			"description": "Show me my sleeping tabs"
+			"description": "Open Snoozed tabs"
 		},
 		"startup": {
 			"description": "Snooze until the next time you launch your browser"
@@ -63,28 +63,28 @@
 			"description": "Snooze for an hour"
 		},
 		"today-morning": {
-			"description": "Snooze till today morning"
+			"description": "Snooze until this morning"
 		},
 		"today-evening": {
-			"description": "Snooze till today evening"
+			"description": "Snooze until this evening"
 		},
 		"tom-morning": {
-			"description": "Snooze till tomorrow morning"
+			"description": "Snooze until tomorrow morning"
 		},
 		"tom-evening": {
-			"description": "Snooze till tomorrow evening"
+			"description": "Snooze until tomorrow evening"
 		},
 		"weekend": {
-			"description": "Snooze till this Saturday"
+			"description": "Snooze until Saturday"
 		},
 		"monday": {
-			"description": "Snooze till next Monday"
+			"description": "Snooze until next Monday"
 		},
 		"week": {
-			"description": "Snooze till one week from now"
+			"description": "Snooze for a week"
 		},
 		"month": {
-			"description": "Snooze till one month from now"
+			"description": "Snooze for a month"
 		},
 		"custom-1": {
 			"description": "Snooze with custom option 1"

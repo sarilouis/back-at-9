@@ -115,9 +115,9 @@ async function buildContextMenus(cachedMenus) {
 		});
 	} else {
 		await chrome.contextMenus.removeAll();
-		await chrome.contextMenus.create({id: 'pillowtab', contexts: contexts, title: 'Snooze', documentUrlPatterns: ['<all_urls>']})
+		await chrome.contextMenus.create({id: 'backat9', contexts: contexts, title: 'Snooze', documentUrlPatterns: ['<all_urls>']})
 		for (var o of cm) await chrome.contextMenus.create({
-			parentId: 'pillowtab',
+			parentId: 'backat9',
 			id: o, 
 			contexts: contexts,
 			title: choices[o].menuLabel,
@@ -134,7 +134,7 @@ if (chrome.commands) chrome.commands.onCommand.addListener(async (command, tab) 
 	if (command.startsWith('custom-')) {
 		var customIds = Object.entries(await getChoices()).filter(([id, c]) => c.custom).map(([id]) => id);
 		var n = parseInt(command.replace('custom-', ''));
-		if (!customIds[n - 1]) return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', `There's no custom option ${n}. Add one in Pillowtab's settings.`, true);
+		if (!customIds[n - 1]) return createNotification(null, `There's no custom option ${n}`, 'icons/ext-icon-128.png', `Add one in Back at 9's settings, under Snooze options.`, true);
 		command = customIds[n - 1];
 	}
 	tab = tab || await getTabsInWindow(true);
@@ -143,7 +143,7 @@ if (chrome.commands) chrome.commands.onCommand.addListener(async (command, tab) 
 
 /*	ADDRESS BAR: type "zz", a space, then words 	*/
 // Suggests matching snoozed tabs (and tabs inside snoozed windows). Choosing one just opens the page: the entry stays
-// snoozed and still wakes at its time. The first line opens the nap room with the same search.
+// snoozed and still comes back at its time. The first line opens Snoozed tabs with the same search.
 var OMNIBOX_MAX = 8;
 var escapeXml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'})[c]);
 // Chrome and Edge show <match>, <dim> and <url> markup; Firefox shows plain text
@@ -157,11 +157,11 @@ async function getOmniboxMatches(text) {
 	var words = getSearchWords(text);
 	if (!words.length) return [];
 	var entries = (await getSnoozedTabs()).filter(t => searchEntry(t, words));
-	// sleeping ones first, soonest first, then history, most recent first
+	// snoozed ones first, soonest first, then history, most recent first
 	entries.sort((a, b) => (!!a.opened - !!b.opened) || (a.opened ? b.opened - a.opened : a.wakeUpTime - b.wakeUpTime));
 	var matches = [], seen = new Set();
 	for (var t of entries) {
-		var label = t.opened ? `woke ${dayjs(t.opened).format('ddd D MMM')}` : t.paused ? 'paused' : `wakes ${formatSnoozedUntil(t)}`;
+		var label = t.opened ? `came back ${dayjs(t.opened).format('ddd D MMM')}` : t.paused ? 'paused' : (t.startUp || (t.repeat && t.repeat.type === 'startup')) ? `back when ${getBrowserName()} starts` : `back ${formatWhen(t.wakeUpTime)}`;
 		var pages = t.tabs ? t.tabs.filter((lt, i) => words.some(w => getSearchIndex(t).tabs[i].includes(w))) : [t];
 		// a window found only by its dates or state: list its tabs
 		if (t.tabs && !pages.length) pages = t.tabs;
@@ -174,7 +174,8 @@ async function getOmniboxMatches(text) {
 	return matches;
 }
 async function omniboxInputChanged(text, suggest) {
-	chrome.omnibox.setDefaultSuggestion({description: getBrowser() === 'firefox' ? `Search Pillowtab for "${text}"` : `Search Pillowtab for <match>${escapeXml(text)}</match>`});
+	chrome.omnibox.setDefaultSuggestion({description: getBrowser() === 'firefox' ? `Search snoozed tabs for "${text}"` : `Search snoozed tabs for <match>${escapeXml(text)}</match>`});
+	await fetchHourFormat();
 	var words = getSearchWords(text);
 	var matches = (await getOmniboxMatches(text)).slice(0, OMNIBOX_MAX);
 	suggest(matches.map(({page, label}) => ({
@@ -187,7 +188,7 @@ async function omniboxInputChanged(text, suggest) {
 async function omniboxInputEntered(text, disposition) {
 	var snoozedUrls = (await getSnoozedTabs()).flatMap(t => t.tabs ? t.tabs.map(lt => lt.url) : [t.url]);
 	var url = snoozedUrls.includes(text) ? text : chrome.runtime.getURL(`html/nap-room.html?q=${encodeURIComponent(text)}`);
-	// Firefox reader view pages are saved as about:reader; open the original page, as waking up does
+	// Firefox reader view pages are saved as about:reader; open the original page, as coming back does
 	if (url.startsWith('about:reader')) url = decodeURIComponent(url.substr(url.lastIndexOf('url=') + 4));
 	if (disposition === 'currentTab') {
 		var [current] = await chrome.tabs.query({active: true, currentWindow: true});
@@ -206,12 +207,14 @@ async function snoozeInBackground(item, tab) {
 	var isHref = item.linkUrl && item.linkUrl.length;
 	// for a page, a tab (Firefox's tab menu) or a keyboard shortcut use the tab's own address; pageUrl isn't always that tab's
 	var url = isHref ? item.linkUrl : (tab && tab.url) || item.pageUrl;
-	if(!isValid({url})) return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', 'The link you are trying to snooze is invalid.', true);
+	if (!isValid({url})) return isHref
+		? createNotification(null, 'This link can\'t be snoozed', 'icons/ext-icon-128.png', 'Only web addresses can be snoozed. Try a link to a normal website.', true)
+		: createNotification(null, 'This page can\'t be snoozed', 'icons/ext-icon-128.png', 'Browser pages like Settings stay open. Try a normal website.', true);
 
 	var snoozeTime = c && c.time;
 	if (c && ['weekend', 'monday', 'week', 'month'].includes(item.menuItemId)) snoozeTime = await getTimeWithModifier(item.menuItemId);
 	if (!snoozeTime || c.disabled || dayjs().isAfter(dayjs(snoozeTime))) {
-		return createNotification(null, `Can't snooze that :(`, 'icons/ext-icon-128.png', 'The time you have selected is invalid.', true);
+		return createNotification(null, 'That time has passed', 'icons/ext-icon-128.png', `${c && c.name ? `${sayLabel(c.name)} was earlier today. ` : ''}Choose a later time.`, true);
 	}
 	// add attributes
 	var startUp = item.menuItemId === 'startup' ? true : undefined;
@@ -225,8 +228,9 @@ async function snoozeInBackground(item, tab) {
 	var snoozed = await snoozeTab(item.menuItemId === 'startup' ? 'startup' : snoozeTime.valueOf(), assembledTab);
 	
 	await fetchHourFormat();	// the background never loads the 12/24-hour setting otherwise
-	var msg = `${!isHref ? tab.title : getHostname(url)} will wake up ${formatSnoozedUntil(assembledTab)}.`
-	createNotification(snoozed.tabDBId, 'A new tab is now napping :)', 'icons/ext-icon-128.png', msg);
+	var until = startUp ? `the next time ${getBrowserName()} starts` : `${['today', 'tomorrow'].includes(formatDay(wakeUpTime)) ? formatWhen(wakeUpTime) : `${formatDay(wakeUpTime)} ${formatClock(wakeUpTime)}`}`;
+	var what = !isHref ? (tab.title || getBetterUrl(url)) : `${title || getBetterUrl(url)}${getSite(url) && title ? ` · ${getSite(url)}` : ''}`;
+	createNotification(snoozed.tabDBId, `Snoozed until ${until}`, 'icons/ext-icon-128.png', what);
 
 	if (!isHref) await chrome.tabs.remove(tab.id);
 	await sendMessage({updateDash: true});
@@ -255,7 +259,7 @@ async function setUpExtension() {
 	options = Object.assign({}, DEFAULT_OPTIONS, options);
 	options = upgradeSettings(options);
 	await saveOptions(options);
-	// installing or updating Pillowtab isn't a browser startup, so don't wake "on next startup" tabs
+	// installing or updating Back at 9 isn't a browser startup, so don't wake "on next startup" tabs
 	await init(false);
 }
 function sendToLogs([which, p1]) {
@@ -291,7 +295,7 @@ chrome.runtime.onInstalled.addListener(async details => {
 	if (details && details.reason && details.reason == 'update' && details.previousVersion && details.previousVersion != chrome.runtime.getManifest().version) {
 		if (chrome.runtime.getManifest().version.search(/^\d{1,3}(\.\d{1,3}){1,2}$/) !== 0) return;		// skip if minor version
 		await new Promise(r => chrome.storage.local.set({'updated': true}, r));
-		if (chrome.notifications) createNotification(null, 'Pillowtab has been updated', 'icons/ext-icon-128.png', 'Click here to see what\'s new.', true);
+		if (chrome.notifications) createNotification(null, 'Back at 9 has been updated', 'icons/ext-icon-128.png', 'See what\'s new.', true);
 	}
 });
 chrome.runtime.onStartup.addListener(_ => init(true));

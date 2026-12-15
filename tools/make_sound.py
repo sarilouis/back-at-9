@@ -1,4 +1,4 @@
-"""Generate Pillowtab's notification chime (sounds/chime.mp3).
+"""Generate Back at 9's notification chime (sounds/chime.mp3).
 
 Two soft bell tones, synthesised from sine waves. Needs ffmpeg on the PATH to encode the MP3.
 Usage: python tools/make_sound.py

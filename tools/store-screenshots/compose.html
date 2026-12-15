@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Layout for the composed store images; shoot-store.mjs opens it with ?shot=…&repo=…&popup=… -->
+<html><head><meta charset="utf-8">
+<style id="fonts"></style>
+<style>
+	* { box-sizing: border-box; margin: 0; }
+	:root { --sans: 'Instrument Sans', sans-serif; --mono: 'Martian Mono', monospace;
+		--paper: #FFFFFF; --wash: #F4F6FD; --ink: #14228A; --ink2: #4F5A8C; --ink3: #9AA1C6; --rule2: #C9CFEA; --rail: #3352F2; --rail-soft: #C6D0FF; --now: #FF5B2E; }
+	body { font-family: var(--sans); color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+	.frame { position: relative; width: 1280px; height: 800px; background: var(--wash); overflow: hidden; }
+	.copy { position: absolute; left: 88px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; }
+	.logo { width: 88px; height: 88px; border-radius: 22px; margin-bottom: 36px; box-shadow: 0 18px 36px -18px rgba(20, 34, 138, .5); }
+	h1 { font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -.02em; }
+	h1 b { font-weight: 600; color: var(--rail); }
+	p { margin-top: 22px; font-size: 25px; line-height: 1.4; color: var(--ink2); max-width: 470px; }
+	.when { margin-top: 34px; font: 500 15px/1 var(--mono); color: var(--ink3); display: flex; gap: 0; align-items: center; }
+	.when span { display: inline-flex; align-items: center; gap: 8px; }
+	.when span + span::before { content: ''; width: 34px; height: 2px; background: var(--rail-soft); margin: 0 12px 0 4px; }
+	.when .on { color: var(--rail); }
+	.when .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--now); }
+	.popup { position: absolute; right: 96px; top: 50%; width: 440px; transform: translateY(-50%); border-radius: 16px; overflow: hidden;
+		box-shadow: 0 1px 0 rgba(20, 34, 138, .06), 0 40px 80px -30px rgba(20, 34, 138, .45), 0 0 0 1px rgba(20, 34, 138, .08); background: #fff; }
+	.popup img { display: block; width: 100%; }
+	/* rail motif along the bottom */
+	.rail { position: absolute; left: 0; right: 0; bottom: 64px; height: 2px; background: var(--rail-soft); }
+	.rail::after { content: ''; position: absolute; left: 0; width: 22%; top: 0; height: 2px; background: var(--rail); }
+	/* promo tile */
+	.tile { width: 440px; height: 280px; background: var(--wash); position: relative; overflow: hidden; display: flex; align-items: center; padding: 0 36px; gap: 26px; }
+	.tile .logo { width: 104px; height: 104px; margin: 0; border-radius: 24px; flex: none; }
+	.tile h1 { font-size: 42px; }
+	.tile p { margin-top: 10px; font-size: 18px; line-height: 1.35; max-width: 240px; }
+	.tile .rail { bottom: 34px; }
+</style></head>
+<body>
+<script>
+	var q = new URLSearchParams(location.search), shot = q.get('shot'), repo = 'file:///' + q.get('repo').replace(/^\//, '');
+	document.getElementById('fonts').textContent = [
+		['Instrument Sans', 'instrument-sans-latin', '400 700'], ['Martian Mono', 'martian-mono-latin', '100 800']
+	].map(([f, file, w]) => `@font-face { font-family: '${f}'; font-weight: ${w}; src: url(${repo}/fonts/${file}.woff2) format('woff2'); }`).join('\n');
+	var logo = `<img class="logo" src="${repo}/icons/logo.svg" alt="">`;
+	if (shot === 'promo-tile-440x280') {
+		document.body.innerHTML = `<div class="tile">${logo}<div><h1>Back at <b>9</b></h1><p>Snooze tabs and windows until you need them.</p></div></div>`;
+	} else {
+		document.body.innerHTML = `<div class="frame">
+			<div class="copy">${logo}<h1>Back at <b>9</b></h1>
+				<p>Snooze tabs and windows for later. They come back on their own, right on time.</p>
+				<div class="when"><span class="on"><i class="dot"></i>Today</span><span>Tomorrow</span><span>Next week</span><span>Later</span></div></div>
+			<div class="popup"><img src="file:///${q.get('popup').replace(/^\//, '')}" alt=""></div>
+			</div>`;
+	}
+</script>
+</body></html>

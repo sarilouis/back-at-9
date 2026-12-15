@@ -3,8 +3,8 @@
 # Usage: python build.py
 #
 # Creates, in build/:
-#   pillowtab-<version>-chrome.zip   for the Chrome Web Store and Microsoft Edge Add-ons
-#   pillowtab-<version>-firefox.zip  for addons.mozilla.org
+#   back-at-9-<version>-chrome.zip   for the Chrome Web Store and Microsoft Edge Add-ons
+#   back-at-9-<version>-firefox.zip  for addons.mozilla.org
 #
 # The code is packaged as it is in the repository, without minifying, so store reviewers
 # can read it and Firefox doesn't need a separate source upload. Needs only Python 3.
@@ -16,7 +16,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'build')
-FILES = ['html', 'icons', 'scripts', 'sounds', 'styles', 'LICENSE']
+FILES = ['fonts', 'html', 'icons', 'scripts', 'sounds', 'styles', 'LICENSE']
 SKIP = {'.DS_Store', 'Thumbs.db'}
 
 with open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8') as f:
@@ -45,7 +45,7 @@ def firefox_manifest():
 
 def package(name, make_manifest):
 	manifest, exclude = make_manifest()
-	path = os.path.join(OUT, f'pillowtab-{VERSION}-{name}.zip')
+	path = os.path.join(OUT, f'back-at-9-{VERSION}-{name}.zip')
 	with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
 		z.writestr('manifest.json', json.dumps(manifest, indent='\t', ensure_ascii=False))
 		for item in FILES:
@@ -63,7 +63,7 @@ def package(name, make_manifest):
 
 
 if __name__ == '__main__':
-	print(f'Building Pillowtab v{VERSION}')
+	print(f'Building Back at 9 v{VERSION}')
 	os.makedirs(OUT, exist_ok=True)
 	package('chrome', chrome_manifest)
 	package('firefox', firefox_manifest)

@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back at nine — a timeline direction for Pillowtab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,200..600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Tokens. Blue ink on white; one orange "now".
+   ========================================================= */
+:root, .th-light{
+  --paper:#FFFFFF; --wash:#F4F6FD; --chip:#EDF0FC; --chip-hi:#E1E7FF;
+  --ink:#14228A; --ink2:#4F5A8C; --ink3:#9AA1C6; --rule:#E1E5F4; --rule2:#C9CFEA;
+  --rail:#3352F2; --rail-soft:#C6D0FF; --now:#FF5B2E; --on-rail:#FFFFFF;
+  --shadow:0 1px 0 rgba(20,34,138,.06), 0 24px 48px -22px rgba(20,34,138,.32);
+  --shadow2:0 1px 2px rgba(20,34,138,.10), 0 10px 22px -12px rgba(20,34,138,.30);
+  /* browser chrome around mockups */
+  --bw-strip:#E3E6EF; --bw-tab:#FFFFFF; --bw-bar:#FFFFFF; --bw-ink:#3B4152; --bw-omni:#EEF0F5; --bw-line:#D8DCE6;
+  --hero:url(img/hero.webp);
+  color-scheme:light;
+}
+:root[data-theme="dark"], .th-dark{
+  --paper:#0B0F26; --wash:#10153A; --chip:#161D48; --chip-hi:#1F2862;
+  --ink:#E6EAFF; --ink2:#A3ACD9; --ink3:#5F689A; --rule:#20285A; --rule2:#2F3874;
+  --rail:#7F95FF; --rail-soft:#2C3784; --now:#FF7A4D; --on-rail:#0B0F26;
+  --shadow:0 1px 0 rgba(0,0,0,.4), 0 26px 52px -20px rgba(0,0,0,.8);
+  --shadow2:0 1px 2px rgba(0,0,0,.4), 0 12px 26px -12px rgba(0,0,0,.75);
+  --bw-strip:#1B1D26; --bw-tab:#2A2D3A; --bw-bar:#2A2D3A; --bw-ink:#C9CCD8; --bw-omni:#1D1F29; --bw-line:#363A4A;
+  --hero:url(img/hero-dark.webp);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B0F26; --wash:#10153A; --chip:#161D48; --chip-hi:#1F2862;
+    --ink:#E6EAFF; --ink2:#A3ACD9; --ink3:#5F689A; --rule:#20285A; --rule2:#2F3874;
+    --rail:#7F95FF; --rail-soft:#2C3784; --now:#FF7A4D; --on-rail:#0B0F26;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 26px 52px -20px rgba(0,0,0,.8);
+    --shadow2:0 1px 2px rgba(0,0,0,.4), 0 12px 26px -12px rgba(0,0,0,.75);
+    --bw-strip:#1B1D26; --bw-tab:#2A2D3A; --bw-bar:#2A2D3A; --bw-ink:#C9CCD8; --bw-omni:#1D1F29; --bw-line:#363A4A;
+    --hero:url(img/hero-dark.webp);
+    color-scheme:dark;
+  }
+}
+:root{
+  --sans:"Instrument Sans", system-ui, sans-serif;
+  --mono:"Martian Mono", ui-monospace, monospace;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.55,0,.8,.2);
+  --r-tab:12px; --r-sm:6px; --r-md:10px; --r-lg:16px;
+}
+
+/* =========================================================
+   Page
+   ========================================================= */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.tm{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:400;letter-spacing:-.02em;white-space:nowrap;font-stretch:87.5%}
+.tm i{font-style:normal;font-size:.58em;margin-left:.15em;letter-spacing:0;color:var(--ink2)}
+.mono{font-family:var(--mono);font-stretch:87.5%;font-size:.86em}
+
+/* top: back link + tab-strip nav */
+.topnav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--rail)}
+.topnav .wrap{display:flex;align-items:flex-end;gap:18px;height:56px}
+.back{font-size:13px;color:var(--ink2);text-decoration:none;align-self:center;white-space:nowrap}
+.back:hover{color:var(--ink)}
+.strip{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;padding-left:10px}
+.strip::-webkit-scrollbar{display:none}
+.strip a{position:relative;flex:none;text-decoration:none;font-size:13.5px;color:var(--ink2);padding:8px 16px 9px;border-radius:10px 10px 0 0;white-space:nowrap}
+.strip a:hover{background:var(--wash);color:var(--ink)}
+.strip a.on{background:var(--rail);color:var(--on-rail)}
+.strip a.on::before,.strip a.on::after{content:"";position:absolute;bottom:0;width:8px;height:8px}
+.strip a.on::before{left:-8px;background:radial-gradient(circle at 0 0,transparent 8px,var(--rail) 8.5px)}
+.strip a.on::after{right:-8px;background:radial-gradient(circle at 100% 0,transparent 8px,var(--rail) 8.5px)}
+
+/* hero */
+.hero{padding:56px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:end}
+.hero h1{margin:0;font-weight:600;font-size:clamp(52px,8.4vw,112px);line-height:.9;letter-spacing:-.045em;font-stretch:85%}
+.hero h1 .tm{display:block;color:var(--rail);font-weight:300;letter-spacing:-.06em;font-stretch:80%;margin-top:.06em}
+.hero h1 .tm i{font-size:.32em;color:var(--rail);margin-left:.2em}
+.hero .idea{font-size:20px;line-height:1.45;margin:28px 0 0;max-width:30em}
+.hero .idea + p{color:var(--ink2);margin:14px 0 0;max-width:34em;font-size:15.5px}
+.hero-img{aspect-ratio:16/9;background:var(--hero) center/cover no-repeat;border-radius:var(--r-lg);border:1px solid var(--rule)}
+.hero-rail{margin-top:44px}
+
+/* section header: a tab sitting on the rule */
+.sec{padding:84px 0 0}
+.sh{display:flex;align-items:flex-end;gap:24px;border-bottom:2px solid var(--rail);margin-bottom:36px}
+.sh h2{position:relative;margin:0;background:var(--rail);color:var(--on-rail);font-size:22px;font-weight:600;letter-spacing:-.01em;padding:10px 22px 9px;border-radius:14px 14px 0 0;flex:none;margin-left:12px}
+.sh h2::before,.sh h2::after{content:"";position:absolute;bottom:0;width:12px;height:12px}
+.sh h2::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 12px,var(--rail) 12.5px)}
+.sh h2::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 12px,var(--rail) 12.5px)}
+.sh p{margin:0 0 10px;color:var(--ink2);font-size:14.5px;max-width:52em}
+.sub + .sub{margin-top:64px}
+.sub > h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+.sub > .lede{color:var(--ink2);margin:0 0 24px;max-width:48em;font-size:15px}
+
+/* swatches */
+.core{display:grid;grid-template-columns:3fr 3fr 1.3fr;min-height:180px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--rule);margin-bottom:28px}
+.core div{padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px}
+.core b{font-size:17px;font-weight:600}
+.core .mono{opacity:.85}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.palcol{border-radius:var(--r-lg);padding:18px 20px;border:1px solid var(--rule)}
+.palcol h4{margin:0 0 8px;font-size:14px;font-weight:600}
+.sw{display:grid;grid-template-columns:44px 1fr auto;gap:0 14px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.sw i{display:block;height:30px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(127,134,170,.35)}
+.sw b{font-weight:500;font-size:14px}
+.sw span{display:block;font-size:12.5px;color:var(--ink2)}
+.sw code{text-align:right;font:400 12px var(--mono);font-stretch:87.5%;color:var(--ink2)}
+
+/* type */
+.spec{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.spec-big{font-size:clamp(96px,15vw,190px);line-height:.85;color:var(--rail);font-weight:250;letter-spacing:-.07em;font-stretch:78%}
+.spec-big i{font-size:.24em;color:var(--rail)}
+.spec-pair{display:flex;flex-direction:column;gap:18px}
+.spec-pair div{border-top:1px solid var(--rule);padding-top:12px}
+.spec-pair b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.spec-pair .mo{font:300 26px var(--mono);font-stretch:87.5%;letter-spacing:-.02em}
+.spec-pair span{font-size:13px;color:var(--ink2)}
+.scale{width:100%;border-collapse:collapse;margin-top:32px}
+.scale td{border-top:1px solid var(--rule);padding:12px 0;vertical-align:baseline}
+.scale td:first-child{width:140px;font-size:12.5px;color:var(--ink2)}
+.scale td:last-child{text-align:right;font:400 11.5px var(--mono);font-stretch:87.5%;color:var(--ink2);white-space:nowrap;padding-left:12px}
+
+/* space / radius / elevation */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trio > div{border:1px solid var(--rule);border-radius:var(--r-lg);padding:18px 20px}
+.trio h4{font-size:14px;font-weight:600;margin:0 0 14px}
+.spc{display:flex;flex-direction:column;gap:8px}
+.spc div{display:flex;align-items:center;gap:10px;font:400 11.5px var(--mono);font-stretch:87.5%;color:var(--ink2)}
+.spc i{display:block;height:10px;background:var(--rail);border-radius:2px}
+.rad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rad div{height:62px;border:1.5px solid var(--rail);display:flex;align-items:flex-end;padding:8px 10px;font-size:12px;color:var(--ink2);position:relative}
+.elv{display:flex;flex-direction:column;gap:14px}
+.elv div{height:46px;background:var(--paper);display:flex;align-items:center;padding:0 14px;font-size:12.5px;color:var(--ink2);border-radius:var(--r-md)}
+
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden}
+.icons div{padding:22px 6px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:12px;color:var(--ink2);line-height:1.25;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.icons div:nth-child(7n){border-right:0}
+.icons div:nth-last-child(-n+7){border-bottom:0}
+.icons .big{width:32px;height:32px;color:var(--ink)}
+.icons .row{display:flex;gap:10px;color:var(--ink2)}
+.icons .row svg{width:16px;height:16px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic .f{fill:currentColor;stroke:none}
+
+/* logo */
+.logos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+.sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.sizes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;font:400 11px var(--mono);font-stretch:87.5%;color:var(--ink2)}
+.lock{display:flex;align-items:center;gap:14px;font-size:38px;font-weight:600;letter-spacing:-.035em;font-stretch:90%}
+.lockrow{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+.lock.inv{background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:var(--r-lg)}
+.toolbars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.tb{display:flex;align-items:center;gap:16px;height:46px;padding:0 14px;border-radius:10px;font-size:12px}
+.tb.l{background:#F1F3F6;color:#5f6368}
+.tb.d{background:#2A2D3A;color:#bdc1c6}
+.tb .omni{flex:1;height:30px;border-radius:15px;background:rgba(128,128,128,.16);display:flex;align-items:center;padding:0 14px;white-space:nowrap;overflow:hidden}
+.tbi{position:relative;width:16px;height:16px;flex:none}
+.tbi svg{width:16px;height:16px;display:block}
+.badge{position:absolute;right:-8px;bottom:-6px;background:#FF5B2E;color:#fff;font:600 9px/1 var(--sans);padding:2px 4px;border-radius:5px;box-shadow:0 0 0 1.5px var(--knock,#fff)}
+.tb .ghost{width:16px;height:16px;border-radius:4px;border:1.5px solid currentColor;opacity:.45;flex:none}
+.note{font-size:13.5px;color:var(--ink2);margin-top:14px;max-width:56em}
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.concepts figure{margin:0;border:1px solid var(--rule);border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.concepts figcaption{font-size:12.5px;color:var(--ink2);text-align:center}
+
+/* frames for mockups */
+.frame{margin:0 0 44px}
+.frame-bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.frame-bar .cap{font-size:15px;font-weight:600}
+.frame-bar .cap span{font-weight:400;color:var(--ink2);margin-left:8px;font-size:13.5px}
+.tt{display:inline-flex;border:1px solid var(--rule2);border-radius:99px;padding:2px;flex:none}
+.tt button{border:0;background:none;font-size:12.5px;padding:4px 12px;border-radius:99px;cursor:pointer;color:var(--ink2)}
+.tt button[aria-pressed="true"]{background:var(--rail);color:var(--on-rail)}
+.stage{background:var(--wash);color:var(--ink);border-radius:var(--r-lg);padding:28px;display:flex;justify-content:center;gap:32px;flex-wrap:wrap;transition:background .3s}
+.stage.flush{padding:28px}
+.scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-overflow-scrolling:touch}
+.scroll > .stage{width:max-content;min-width:100%}
+.frame figcaption{font-size:13.5px;color:var(--ink2);margin-top:12px;max-width:56em}
+.pair{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.fit{position:relative;overflow:hidden;margin:0 auto;border-radius:10px}
+.fit > .fi{position:absolute;top:0;left:0;transform-origin:0 0}
+
+/* =========================================================
+   App components (read tokens; live inside .th-*)
+   ========================================================= */
+.app{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;background:var(--paper)}
+.fav{width:16px;height:16px;flex:none;display:block;border-radius:3px}
+.kbd{display:inline-block;min-width:18px;padding:1px 5px;border:1px solid var(--rule2);border-bottom-width:2px;border-radius:5px;font:500 10.5px/15px var(--mono);font-stretch:87.5%;text-align:center;color:var(--ink2)}
+.ibtn{width:30px;height:30px;border-radius:8px;border:0;background:none;display:grid;place-items:center;color:var(--ink2);cursor:pointer;flex:none}
+.ibtn:hover{background:var(--chip);color:var(--ink)}
+.ibtn .ic{width:18px;height:18px}
+.seg{display:inline-flex;background:var(--wash);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;height:28px;padding:0 12px;border-radius:7px;font-size:13.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--paper);color:var(--ink);font-weight:550;box-shadow:0 1px 2px rgba(20,34,138,.14)}
+.seg button:disabled{color:var(--ink3);cursor:default}
+.th-dark .seg button.on{background:var(--chip-hi)}
+.btn{border:0;height:34px;padding:0 14px;border-radius:9px;background:var(--rail);color:var(--on-rail);font-size:13.5px;font-weight:550;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:none;color:var(--rail);box-shadow:inset 0 0 0 1.5px var(--rail-soft)}
+.btn .ic{width:16px;height:16px}
+
+/* tab chip: the signature shape (rounded top, flared feet) */
+.chip{position:relative;background:var(--chip);border-radius:var(--r-tab) var(--r-tab) 0 0}
+.chip::before,.chip::after{content:"";position:absolute;bottom:0;width:10px;height:10px;pointer-events:none}
+.chip::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 10px,var(--chip) 10.5px)}
+.chip::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 10px,var(--chip) 10.5px)}
+
+/* rail (horizontal) used in popup, nap room overview, store */
+.hrail{position:relative;height:64px}
+.hrail .ln{position:absolute;left:0;right:0;top:38px;height:2px;background:var(--rail);border-radius:2px}
+.hrail .ln::before{content:"";position:absolute;left:0;top:-4px;width:2px;height:10px;background:var(--now)}
+.hrail .tk{position:absolute;top:38px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.hrail .tk::before{content:"";width:1.5px;height:6px;background:var(--rail);opacity:.55;margin-top:2px}
+.hrail .tk b{font:400 10px/1 var(--mono);font-stretch:87.5%;color:var(--ink2);margin-top:5px;white-space:nowrap}
+.hrail .tk.now b{color:var(--now)}
+.hrail .tk.now::before{background:var(--now);opacity:1}
+.hrail .sl{position:absolute;top:22px;transform:translateX(-50%);width:14px;height:16px;border-radius:5px 5px 0 0;background:var(--chip-hi);display:grid;place-items:center;transition:opacity .2s}
+.hrail .sl .fav{width:10px;height:10px;border-radius:2px}
+.hrail .tg{position:absolute;top:4px;left:0;transform:translateX(-50%);transition:left .32s var(--ease);display:flex;flex-direction:column;align-items:center;z-index:2}
+.hrail .tg.r{align-items:flex-end;transform:translateX(calc(-100% + 16px))}
+.hrail .tg.r .t{border-radius:9px 9px 0 0}
+.hrail .tg .t{height:30px;padding:0 9px;border-radius:9px 9px 0 0;background:var(--rail);display:flex;align-items:center;gap:6px;color:var(--on-rail);font:500 11px var(--mono);font-stretch:87.5%;white-space:nowrap;position:relative;box-shadow:0 6px 14px -8px rgba(20,34,138,.6)}
+.hrail .tg .t .fav{width:12px;height:12px;background:#fff;border-radius:3px}
+.hrail .tg .t::before,.hrail .tg .t::after{content:"";position:absolute;bottom:0;width:6px;height:6px}
+.hrail .tg .t::before{left:-6px;background:radial-gradient(circle at 0 0,transparent 6px,var(--rail) 6.5px)}
+.hrail .tg .t::after{right:-6px;background:radial-gradient(circle at 100% 0,transparent 6px,var(--rail) 6.5px)}
+
+/* ---------- popup ---------- */
+.pop{width:400px;border-radius:14px;box-shadow:var(--shadow);position:relative;overflow:hidden;border:1px solid var(--rule)}
+.pop-h{padding:14px 16px 0;display:flex;align-items:center;justify-content:space-between}
+.pop-h .q{font-size:14px;font-weight:600}
+.pop-strip{margin:12px 0 0;padding:8px 16px 0;background:var(--wash);display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--rule)}
+.pop-strip .chip{--chip:var(--paper);height:38px;padding:0 12px;display:flex;align-items:center;gap:9px;font-size:13.5px;min-width:0;flex:1;max-width:286px;margin-left:10px}
+.pop-strip .chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop-strip .ghosttab{height:30px;flex:none;width:44px;display:flex;align-items:center;justify-content:center;opacity:.55;margin-bottom:4px;border-left:1px solid var(--rule2)}
+.pop-strip .ghosttab .fav{width:14px;height:14px}
+.pop-rail{padding:4px 16px 0}
+.pop-q2{display:flex;justify-content:space-between;align-items:baseline;padding:4px 16px 6px;font-size:14px;font-weight:600}
+.pop-q2 span{font-weight:400;font-size:12px;color:var(--ink2)}
+.opts{list-style:none;margin:0;padding:0 8px}
+.opt{display:grid;grid-template-columns:14px 20px minmax(0,1fr) auto 78px;align-items:center;gap:0 10px;height:40px;padding:0 8px;border-radius:9px;cursor:pointer;position:relative}
+.opt:hover,.opt.focus{background:var(--chip)}
+.opt .k{font:400 10.5px var(--mono);color:var(--ink3);text-align:center}
+.opt .ic{color:var(--rail)}
+.opt .nm{font-size:14px;display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0}
+.opt .mod{border:0;background:none;padding:0;font-size:12px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.opt .mod::after{content:"";width:4.5px;height:4.5px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:3px}
+.opt .d{font-size:12.5px;color:var(--ink2);white-space:nowrap;text-align:right}
+.opt .tm{font-size:16px;text-align:right;color:var(--ink)}
+.opt .tm i{display:inline-block;width:1.6em;text-align:left}
+.opt.off{cursor:default}
+.opt.off:hover{background:none}
+.opt.off .nm,.opt.off .tm,.opt.off .d,.opt.off .ic,.opt.off .tm i{color:var(--ink3)}
+.opt.off .d::after{content:" · passed"}
+.opt.focus .k{color:var(--rail)}
+.pop-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 12px}
+.pop-more button{height:38px;border:0;border-radius:10px;background:var(--wash);display:flex;align-items:center;gap:9px;padding:0 12px;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.pop-more button .ic{width:18px;height:18px;color:var(--rail)}
+.pop-more .kbd{margin-left:auto}
+.sw-t{width:28px;height:16px;border-radius:9px;background:var(--rule2);position:relative;margin-left:auto;flex:none}
+.sw-t::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .2s}
+.sw-t.on{background:var(--rail)}
+.sw-t.on::after{left:14px}
+.pop-f{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-top:1px solid var(--rule)}
+.pop-f a{font-size:13.5px;font-weight:550;text-decoration:none;color:var(--rail)}
+.pop-f .today{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.pop-f .today b{font:500 10.5px/1 var(--mono);background:var(--now);color:#fff;padding:3px 5px;border-radius:5px}
+.pop-f .sp{flex:1}
+/* snoozing state */
+.pop-done{position:absolute;z-index:5;left:0;right:0;top:0;bottom:0;background:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:0 28px;opacity:0;pointer-events:none;transition:opacity .25s}
+.pop.snoozing .pop-done{opacity:1;pointer-events:auto}
+.pop-done .what{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.pop-done .what .chip{--chip:var(--chip-hi);height:34px;padding:0 12px;display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13.5px;margin-left:10px;max-width:250px}
+.pop-done .what .chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop-done .lab{font-size:15px;color:var(--ink2);margin:34px 0 0}
+.pop-done .day{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:2px}
+.pop-done .big{font-size:84px;line-height:1;color:var(--rail);font-weight:250;letter-spacing:-.07em;font-stretch:78%;margin-top:4px}
+.pop-done .big i{font-size:.26em;color:var(--rail)}
+.pop-done .hrail{margin-top:26px}
+.pop-done .close{margin-top:22px;font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:10px}
+.pop-done .bar{flex:1;height:2px;background:var(--rule);border-radius:2px;overflow:hidden}
+.pop-done .bar i{display:block;height:100%;width:100%;background:var(--rail);transform-origin:0 0}
+.pop.snoozing .pop-done .bar i{animation:bar 1s linear both .9s}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- nap room ---------- */
+.nap{width:1120px;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+.nap-top{display:flex;align-items:center;gap:20px;padding:16px 28px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;letter-spacing:-.02em;font-stretch:90%}
+.brand small{font-size:14px;font-weight:400;color:var(--ink2);letter-spacing:0;font-stretch:100%;padding-left:10px;border-left:1px solid var(--rule2)}
+.search{flex:1;max-width:520px;margin:0 auto;height:40px;border-radius:12px;background:var(--wash);display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--ink3);font-size:14px}
+.search .ic{width:18px;height:18px;color:var(--ink2)}
+.search .kbd{margin-left:auto}
+.nap-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;padding:28px 28px 6px}
+.nap-head .lab{font-size:14px;color:var(--ink2)}
+.nap-head .next{display:flex;align-items:baseline;gap:18px;margin-top:2px}
+.nap-head .next .tm{font-size:64px;line-height:1;color:var(--rail);font-weight:250;letter-spacing:-.07em;font-stretch:78%}
+.nap-head .next .tm i{font-size:.3em;color:var(--rail)}
+.nap-head .next b{font-size:18px;font-weight:550;letter-spacing:-.01em}
+.nap-head .next span{display:block;font-size:13.5px;color:var(--ink2);font-weight:400}
+.nap-head .stats{display:flex;gap:28px;font-size:13px;color:var(--ink2);text-align:right}
+.nap-head .stats b{display:block;font:400 26px/1.1 var(--mono);font-stretch:87.5%;color:var(--ink);letter-spacing:-.03em}
+.nap-ov{padding:4px 28px 0}
+.filters{display:flex;align-items:center;gap:8px;padding:10px 28px 18px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.fl{height:30px;border-radius:99px;border:0;background:var(--wash);padding:0 12px;font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.fl small{font:400 10.5px var(--mono);color:var(--ink2)}
+.fl.on{background:var(--rail);color:var(--on-rail)}
+.fl.on small{color:var(--on-rail);opacity:.8}
+.fl .fav{width:14px;height:14px}
+.filters .hint{font-size:12.5px;color:var(--ink3);margin-left:8px}
+.nap-cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0}
+.tl{padding:8px 28px 28px 20px;border-right:1px solid var(--rule)}
+.grp{position:relative}
+.grp-h{display:grid;grid-template-columns:118px 26px minmax(0,1fr) auto;align-items:baseline;padding:22px 0 6px}
+.grp-h h3{grid-column:3;margin:0;font-size:18px;font-weight:600;letter-spacing:-.015em}
+.grp-h h3 span{font-weight:400;font-size:13.5px;color:var(--ink2);margin-left:8px}
+.grp-h button{grid-column:4;border:0;background:none;color:var(--rail);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.grp-h button .ic{width:15px;height:15px}
+.row{display:grid;grid-template-columns:118px 26px minmax(0,1fr);align-items:end;position:relative}
+.row .when{text-align:right;padding:0 4px 10px 0}
+.row .when .dd{display:block;font-size:12px;color:var(--ink2);line-height:1.2;margin-bottom:2px}
+.row .when .tm{font-size:21px;line-height:1;color:var(--ink);letter-spacing:-.04em}
+.row .node{align-self:stretch;position:relative}
+.row .node::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--rail-soft)}
+.row .node::after{content:"";position:absolute;left:8px;bottom:11px;width:10px;height:10px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--rail)}
+.row .base{position:relative;padding:8px 0 0 10px;border-bottom:2px solid var(--rail-soft);margin-left:-13px}
+.row.soon .node::after{background:var(--rail)}
+.row .base > .chip{height:52px;display:flex;align-items:center;gap:12px;padding:0 8px 0 14px;margin:0 10px 0 12px}
+.row .chip .fav{width:18px;height:18px;cursor:pointer}
+.row .ti{min-width:0;flex:1}
+.row .ti b{display:block;font-weight:550;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
+.row .ti span{display:block;font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rel{font:400 11px var(--mono);font-stretch:87.5%;color:var(--ink2);white-space:nowrap;margin-right:6px}
+.row .acts{display:flex;gap:0}
+.row:hover .base > .chip{--chip:var(--chip-hi)}
+.nowline{display:grid;grid-template-columns:118px 26px minmax(0,1fr);align-items:center;height:26px}
+.nowline .tm{text-align:right;padding-right:4px;font-size:11.5px;color:var(--now)}
+.nowline .tm i{color:var(--now)}
+.nowline .dot{position:relative;height:100%}
+.nowline .dot::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--rail-soft)}
+.nowline .dot::after{content:"";position:absolute;left:7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--now);box-shadow:0 0 0 4px color-mix(in srgb,var(--now) 22%,transparent)}
+.nowline .ln{height:2px;background:linear-gradient(90deg,var(--now),color-mix(in srgb,var(--now) 0%,transparent));margin-left:-6px}
+/* window entry */
+.row.win .base > .chip{height:auto;flex-direction:column;align-items:stretch;padding:0;gap:0}
+.win-h{display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 14px}
+.win-ic{width:18px;height:18px;color:var(--rail)}
+.win-strip{display:flex;align-items:flex-end;gap:10px;padding:0 20px;height:40px;margin:0 0 0}
+.win-strip .chip{--chip:var(--paper);height:34px;flex:1;min-width:0;margin:0;padding:0 10px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:12.5px}
+.win-strip .chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:16px;height:16px;color:var(--ink2);transform:rotate(180deg)}
+/* aside */
+.aside{padding:22px 24px 28px}
+.aside h4{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.aside h4 span{font-size:12.5px;font-weight:400;color:var(--ink2)}
+.aside .it{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.aside .it .fav{width:16px;height:16px}
+.aside .it b{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.aside .it span{grid-column:2;font-size:12px;color:var(--ink2)}
+.aside .it .ibtn{grid-row:1 / span 2;grid-column:3;width:28px;height:28px}
+.aside .it .rp{font:400 11px var(--mono);font-stretch:87.5%;color:var(--rail)}
+.aside .paused{opacity:.6}
+.aside .blk + .blk{margin-top:28px}
+.aside .small{font-size:12px;color:var(--ink2);margin-top:10px}
+.aside .small a{color:var(--rail)}
+.nap-foot{padding:14px 28px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink2);display:flex;justify-content:space-between}
+/* empty */
+.empty{padding:70px 28px 80px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.empty .hrail{width:640px}
+.empty .hrail .ln{background:repeating-linear-gradient(90deg,var(--rail) 0 6px,transparent 6px 12px);opacity:.6}
+.empty .hrail .tg .t{background:none;border:1.5px dashed var(--rail);border-bottom:0;color:var(--rail);box-shadow:none}
+.empty .hrail .tg .t::before,.empty .hrail .tg .t::after,.empty .hrail .tg .fav{display:none}
+.empty h2{font-size:34px;font-weight:600;letter-spacing:-.03em;margin:36px 0 6px}
+.empty p{color:var(--ink2);margin:0;max-width:30em;font-size:15.5px}
+.empty .steps{display:flex;gap:16px;margin-top:30px}
+.empty .steps div{width:250px;text-align:left;background:var(--wash);border-radius:var(--r-md);padding:14px 16px;font-size:13.5px;color:var(--ink2)}
+.empty .steps b{display:block;color:var(--ink);font-weight:550;margin-bottom:4px}
+
+/* ---------- settings ---------- */
+.set{width:980px;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+.set-body{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.set-nav{padding:22px 0 22px 20px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:2px}
+.set-nav a{font-size:14px;padding:7px 12px;border-radius:8px 0 0 8px;text-decoration:none;color:var(--ink2)}
+.set-nav a.on{background:var(--wash);color:var(--ink);font-weight:550;box-shadow:inset -2px 0 0 var(--rail)}
+.set-main{padding:8px 36px 32px}
+.set-main section{padding:24px 0;border-bottom:1px solid var(--rule)}
+.set-main section:last-child{border-bottom:0}
+.set-main h2{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:0 0 2px}
+.set-main .sh2{font-size:13.5px;color:var(--ink2);margin:0 0 16px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 0}
+.f + .f{border-top:1px solid var(--rule)}
+.f label{font-size:14.5px}
+.f label span{display:block;font-size:12.5px;color:var(--ink2)}
+.sel{height:34px;border-radius:9px;background:var(--wash);display:inline-flex;align-items:center;gap:10px;padding:0 12px;font-size:13.5px;min-width:130px;justify-content:space-between}
+.sel::after{content:"";width:5px;height:5px;border-right:1.4px solid var(--ink2);border-bottom:1.4px solid var(--ink2);transform:rotate(45deg) translateY(-2px)}
+.day{position:relative;height:96px;margin:6px 6px 4px}
+.day .tr{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--rule2)}
+.day .seg2{position:absolute;top:43px;height:4px;border-radius:2px;background:var(--rail)}
+.day .h{position:absolute;top:66px;transform:translateX(-50%);font:400 10px var(--mono);color:var(--ink3)}
+.day .h::before{content:"";position:absolute;left:50%;top:-20px;width:1px;height:6px;background:var(--rule2)}
+.day .hd{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.day .hd .t{height:30px;padding:0 10px;border-radius:9px 9px 0 0;background:var(--rail);color:var(--on-rail);display:flex;align-items:center;gap:6px;font:500 12px var(--mono);font-stretch:87.5%}
+.day .hd .t small{font:500 11px var(--sans);opacity:.85}
+.day .hd .k{width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--rail);margin-top:5px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.ck{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:6px 0}
+.ck i{width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--rule2);flex:none;position:relative}
+.ck i.on{background:var(--rail);box-shadow:none}
+.ck i.on::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid var(--on-rail);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ck .tm{margin-left:auto;font-size:11.5px;color:var(--ink2)}
+.kt{width:100%;border-collapse:collapse;font-size:13.5px}
+.kt td{padding:7px 0;border-top:1px solid var(--rule)}
+.kt td:last-child{text-align:right}
+.kt .unset{color:var(--ink3);font-size:12.5px}
+
+/* ---------- rise page + browser frame ---------- */
+.bw{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--bw-line);background:var(--bw-bar)}
+.bw-strip{background:var(--bw-strip);height:42px;display:flex;align-items:flex-end;padding:0 10px 0 82px;gap:0;position:relative}
+.bw-strip::before{content:"";position:absolute;left:16px;top:15px;width:52px;height:12px;background:radial-gradient(circle,#FF6058 5px,transparent 5.5px) 0 0/18px 12px repeat-x;opacity:.9}
+.bw-tab{--chip:transparent;height:34px;width:220px;flex:0 1 220px;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;color:var(--bw-ink);position:relative;border-radius:10px 10px 0 0}
+.bw-tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.bw-tab + .bw-tab:not(.on)::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:var(--bw-line)}
+.bw-tab.on{background:var(--bw-tab)}
+.bw-tab.on::before,.bw-tab.on::after{content:"";position:absolute;bottom:0;width:8px;height:8px;top:auto}
+.bw-tab.on::before{left:-8px;background:radial-gradient(circle at 0 0,transparent 8px,var(--bw-tab) 8.5px)}
+.bw-tab.on::after{right:-8px;background:radial-gradient(circle at 100% 0,transparent 8px,var(--bw-tab) 8.5px)}
+.bw-tab.on + .bw-tab::before{display:none}
+.bw-tab .x{width:12px;height:12px;opacity:.55;flex:none}
+.bw-tab.new{background:none;width:auto}
+.bw-bar{height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;color:var(--bw-ink);border-bottom:1px solid var(--bw-line)}
+.bw-bar .nav{display:flex;gap:14px;opacity:.6}
+.bw-bar .omni{flex:1;height:30px;border-radius:15px;background:var(--bw-omni);display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13px;white-space:nowrap;overflow:hidden}
+.bw-bar .omni .dim{opacity:.55}
+.bw-bar .ext{display:flex;align-items:center;gap:14px}
+.bw-bar .ext .tbi{--knock:var(--bw-bar)}
+.bw-bar .ext .hi{outline:2px solid color-mix(in srgb,var(--rail) 45%,transparent);outline-offset:5px;border-radius:4px}
+.bw-body{background:var(--paper);position:relative;overflow:hidden}
+.rise{padding:56px 72px 64px;width:1040px}
+.rise .top{display:flex;justify-content:space-between;align-items:center}
+.rise h1{font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:1;margin:56px 0 0;font-stretch:88%}
+.rise .lede{font-size:18px;color:var(--ink2);margin:14px 0 0;max-width:40em}
+.rise .lede b{color:var(--ink);font-weight:550}
+.span{position:relative;height:96px;margin:40px 0 8px}
+.span .ln{position:absolute;left:0;right:0;top:74px;height:2px;background:var(--rail-soft)}
+.span .run{position:absolute;left:8%;right:8%;top:73px;height:4px;background:var(--rail);border-radius:2px}
+.span .pt{position:absolute;top:0;transform:translateX(-50%);text-align:center}
+.span .pt .lab{font-size:12.5px;color:var(--ink2)}
+.span .pt .tm{display:block;font-size:20px;letter-spacing:-.04em}
+.span .pt .k{width:14px;height:14px;border-radius:50%;margin:12px auto 0;background:var(--paper);box-shadow:0 0 0 3px var(--rail)}
+.span .pt.b .k{background:var(--now);box-shadow:0 0 0 4px color-mix(in srgb,var(--now) 25%,transparent)}
+.span .mid{position:absolute;top:88px;left:50%;transform:translateX(-50%);font:400 11.5px var(--mono);font-stretch:87.5%;color:var(--rail);background:var(--paper);padding:0 8px}
+.rise h3{font-size:16px;font-weight:600;margin:40px 0 14px}
+.rise .tabs{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;padding:0 10px}
+.rise .tabs .chip{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;cursor:pointer}
+.rise .tabs .chip b{font-weight:500;font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rise .tabs .chip span{font-size:12.5px;color:var(--ink2)}
+.rise .tabs .chip > div{min-width:0;flex:1}
+.rise .tabs .chip .go{width:16px;height:16px;color:var(--rail)}
+.rise .tabs .chip:hover{--chip:var(--chip-hi)}
+.rise .foot{display:flex;gap:12px;margin-top:40px;align-items:center}
+.rise .foot span{font-size:13px;color:var(--ink2);margin-left:8px}
+
+/* ---------- notification ---------- */
+.ntf{width:364px;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--rule);padding:14px 14px 14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;position:relative}
+.ntf .app-ic{width:40px;height:40px;grid-row:1 / span 3}
+.ntf .src{font-size:12px;color:var(--ink2);display:flex;justify-content:space-between}
+.ntf b{font-size:14.5px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.ntf b .fav{width:16px;height:16px}
+.ntf p{margin:0;font-size:13px;color:var(--ink2)}
+.ntf p .tm{color:var(--rail);font-size:12px}
+.ntf .acts{grid-column:2;display:flex;gap:8px;margin-top:8px}
+.ntf .acts button{height:30px;border:0;border-radius:8px;background:var(--wash);padding:0 12px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.ntf .acts button:first-child{background:var(--rail);color:var(--on-rail)}
+
+/* ---------- store ---------- */
+.shots{display:flex;flex-direction:column;gap:28px}
+.shot{position:relative;width:1280px;height:800px;overflow:hidden;font-family:var(--sans)}
+.shot .hl{font-weight:600;letter-spacing:-.045em;line-height:.96;font-stretch:86%}
+.promo{width:440px;height:280px;position:relative;overflow:hidden;font-family:var(--sans)}
+.storerow{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:center}
+
+/* ---------- motion ---------- */
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.demo{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--rule)}
+.demo-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.demo-h b{font-size:15px;font-weight:600}
+.demo-h span{font-size:13px;color:var(--ink2);margin-left:8px}
+.dstage{position:relative;height:300px;overflow:hidden;background:var(--paper)}
+.dstrip{position:absolute;left:0;right:0;top:0;height:46px;background:var(--bw-strip)}
+.dtab{position:absolute;top:10px;height:36px;width:128px;border-radius:10px 10px 0 0;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:12px;color:var(--bw-ink);background:transparent;white-space:nowrap;overflow:hidden;will-change:transform}
+.dtab .fav{width:14px;height:14px}
+.dtab span{overflow:hidden;text-overflow:ellipsis}
+.dtab.on{background:var(--bw-tab)}
+.dtab.fly{background:var(--rail);color:var(--on-rail);z-index:3;box-shadow:0 10px 24px -10px rgba(20,34,138,.6)}
+.dtab.fly .fav{background:#fff;border-radius:3px}
+.dbody{position:absolute;left:0;right:0;top:46px;height:60px;background:var(--bw-tab);border-bottom:1px solid var(--bw-line)}
+.dbody::before{content:"";position:absolute;left:20px;top:16px;width:58%;height:8px;border-radius:4px;background:var(--bw-line);box-shadow:0 16px 0 -0px var(--bw-line)}
+.drail{position:absolute;left:24px;right:24px;top:206px;height:60px}
+.drail .ln{position:absolute;left:0;right:0;top:0;height:2px;background:var(--rail)}
+.drail .tk{position:absolute;top:0;transform:translateX(-50%);font:400 10px var(--mono);color:var(--ink2);padding-top:10px;white-space:nowrap}
+.drail .tk::before{content:"";position:absolute;left:50%;top:2px;width:1.5px;height:6px;background:var(--rail);opacity:.55}
+.drail .nowc{position:absolute;top:-16px;left:0;width:2px;height:34px;background:var(--now);border-radius:2px}
+.drail .nowc::after{content:"now";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:500 10px var(--mono);color:var(--now)}
+.dlabel{position:absolute;left:24px;top:106px;font-size:13px;color:var(--ink2);opacity:0}
+.dlabel .tm{display:block;font-size:34px;color:var(--rail);letter-spacing:-.06em;line-height:1.1;font-weight:300}
+.dlabel .tm i{color:var(--rail)}
+.dntf{position:absolute;right:14px;top:58px;width:250px;border-radius:10px;background:var(--paper);box-shadow:var(--shadow2);border:1px solid var(--rule);padding:10px 12px;display:flex;gap:10px;align-items:center;opacity:0;transform:translateX(30px)}
+.dntf b{display:block;font-size:12.5px}
+.dntf span{font-size:11.5px;color:var(--ink2)}
+.demo-f{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink2)}
+.mspec{width:100%;border-collapse:collapse;margin-top:28px;font-size:14px}
+.mspec td{padding:11px 12px 11px 0;border-top:1px solid var(--rule);vertical-align:top}
+.mspec td:nth-child(2),.mspec td:nth-child(3){font:400 12px var(--mono);font-stretch:87.5%;color:var(--ink2);white-space:nowrap}
+.mspec td:last-child{color:var(--ink2);font-size:13.5px}
+
+/* ---------- sound ---------- */
+.sounds{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.snd{border:1px solid var(--rule);border-radius:var(--r-lg);padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.play{width:56px;height:56px;border-radius:16px 16px 0 0;border:0;background:var(--rail);color:var(--on-rail);display:grid;place-items:center;cursor:pointer;position:relative}
+.play::before,.play::after{content:"";position:absolute;bottom:0;width:8px;height:8px}
+.play::before{left:-8px;background:radial-gradient(circle at 0 0,transparent 8px,var(--rail) 8.5px)}
+.play::after{right:-8px;background:radial-gradient(circle at 100% 0,transparent 8px,var(--rail) 8.5px)}
+.play svg{width:20px;height:20px}
+.snd b{font-size:17px;font-weight:600}
+.snd p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.notes{display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:10px}
+.notes i{display:block;width:26px;border-radius:5px 5px 0 0;background:var(--rail-soft);transition:background .15s}
+.notes i.lit{background:var(--rail)}
+
+/* ---------- voice / why ---------- */
+.voice{width:100%;border-collapse:collapse;font-size:14.5px}
+.voice th{text-align:left;font-weight:500;font-size:13px;color:var(--ink2);padding:0 16px 10px 0}
+.voice td{border-top:1px solid var(--rule);padding:12px 16px 12px 0;vertical-align:top}
+.voice td:first-child{color:var(--ink2);width:22%}
+.voice td:nth-child(2){color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--ink3);width:30%}
+.voice td:nth-child(3){font-weight:500}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:32px}
+.rules div{border-top:2px solid var(--rail);padding-top:12px}
+.rules b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+.rules span{font-size:14px;color:var(--ink2)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.why div{background:var(--wash);border-radius:var(--r-lg);padding:22px}
+.why h3{margin:0 0 10px;font-size:18px;font-weight:600}
+.why p,.why li{font-size:14.5px;color:var(--ink2);margin:0 0 8px}
+.why ul{margin:0;padding-left:18px}
+footer.end{margin:96px 0 0;padding:26px 0 48px;border-top:2px solid var(--rail);font-size:13px;color:var(--ink2)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid,.spec,.logos{grid-template-columns:minmax(0,1fr)}
+  .demos,.sounds,.why,.storerow{grid-template-columns:minmax(0,1fr)}
+  .icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .icons div{border-right:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important}
+  .concepts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .pal,.trio,.toolbars,.rules{grid-template-columns:minmax(0,1fr)}
+  .core{grid-template-columns:1fr;}
+  .icons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stage{padding:20px 14px}
+  .sh{flex-direction:column;align-items:flex-start;gap:8px}
+  .sh p{margin:0 0 10px 12px}
+  .voice td:first-child{display:none}
+  .pop{transform-origin:top center}
+  .mspec td:nth-child(3){display:none}
+  .mspec td:nth-child(2){white-space:normal}
+  .snd{grid-template-columns:minmax(0,1fr)}
+  .scale td:last-child{display:none}
+}
+@media (max-width:440px){ .pair > *{zoom:.82} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a class="back" href="../index.html">← All directions</a>
+    <div class="strip" id="strip">
+      <a href="#top" class="on">Back at nine</a>
+      <a href="#foundations">Foundations</a>
+      <a href="#mockups">Mockups</a>
+      <a href="#store">Store</a>
+      <a href="#motion">Motion</a>
+      <a href="#sound">Sound</a>
+      <a href="#voice">Voice</a>
+      <a href="#why">Why</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ======================================================= HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <h1>Back at<span class="tm">9:00<i>am</i></span></h1>
+      <p class="idea">Pillowtab as a timetable for your tabs. Every snoozed tab becomes a tab-shaped chip parked on one blue time rail, and the time it comes back is the biggest thing on every screen.</p>
+      <p>Blue ink on white paper, one orange line for “now”, and two typefaces: a narrow grotesk for words and a mono for every time. The only nod to the pillow is softness: tabs are plump, and they squish a little when they land.</p>
+    </div>
+    <div class="hero-img" role="img" aria-label="Soft white browser-tab shapes resting on a thin blue rail"></div>
+  </div>
+  <div class="hero-rail" id="heroRail"></div>
+</section>
+
+<!-- ======================================================= FOUNDATIONS -->
+<section class="sec" id="foundations">
+  <header class="sh"><h2>Foundations</h2><p>A tab, a rail, a time. Hierarchy comes from size and the mono figures; colour is almost only blue.</p></header>
+
+  <div class="sub">
+    <h3>Colour</h3>
+    <p class="lede">Ink is blue, not black, so even body text carries the brand. Rail blue marks anything you can act on and the rail itself. Orange appears in exactly two places: the “now” cursor and the “back today” count.</p>
+    <div class="core">
+      <div style="background:#FFFFFF;color:#14228A;border-right:1px solid #E1E5F4"><b>Paper</b><span class="mono">#FFFFFF · --paper</span></div>
+      <div style="background:#14228A;color:#fff"><b>Ink</b><span class="mono">#14228A · --ink</span></div>
+      <div style="background:#FF5B2E;color:#fff"><b>Now</b><span class="mono">#FF5B2E · --now</span></div>
+    </div>
+    <div class="pal" id="pal"></div>
+  </div>
+
+  <div class="sub">
+    <h3>Type</h3>
+    <p class="lede">Instrument Sans (narrowed to 85–90% width for headings) for words, Martian Mono for every time and count. Times are always mono, always tabular, always the largest element in their block. Both are on Google Fonts, under the OFL.</p>
+    <div class="spec">
+      <div class="spec-big tm">6:00<i>pm</i></div>
+      <div class="spec-pair">
+        <div><b>Instrument Sans</b><span>Words: titles, labels, buttons. 400, 500, 600. Width 85–100.</span></div>
+        <div><span class="mo">Martian Mono 0123456789</span><br><span>Times, dates in rails, counts, keys. 250–500. Width 78–87.5.</span></div>
+      </div>
+    </div>
+    <table class="scale">
+      <tr><td>Wake time, hero</td><td><span class="tm" style="font-size:64px;color:var(--rail);font-weight:250;letter-spacing:-.07em;font-stretch:78%">9:00<i>am</i></span></td><td>Mono 250 · 64–84</td></tr>
+      <tr><td>Page title</td><td><span style="font-size:34px;font-weight:600;letter-spacing:-.03em;font-stretch:88%">Nothing snoozed</span></td><td>Sans 600 · 34</td></tr>
+      <tr><td>Time in a row</td><td><span class="tm" style="font-size:21px;letter-spacing:-.04em">12:30<i>pm</i></span></td><td>Mono 400 · 16–21</td></tr>
+      <tr><td>Group</td><td><span style="font-size:18px;font-weight:600">Tomorrow</span> <span style="color:var(--ink2);font-size:13.5px">Tue 15 Dec</span></td><td>Sans 600 · 18</td></tr>
+      <tr><td>Tab title</td><td><span style="font-size:14.5px;font-weight:550">Pull request #482: Faster search in the nap room</span></td><td>Sans 550 · 14.5</td></tr>
+      <tr><td>Meta</td><td><span style="font-size:12.5px;color:var(--ink2)">forge.dev · snoozed Fri 11 Dec, 4:12 pm</span></td><td>Sans 400 · 12.5</td></tr>
+      <tr><td>Rail label</td><td><span class="mono" style="font-size:10.5px;color:var(--ink2)">Tue · Sat · Mon 21 · Jan 14</span></td><td>Mono 400 · 10</td></tr>
+    </table>
+  </div>
+
+  <div class="sub">
+    <h3>Shape, space and depth</h3>
+    <p class="lede">The one shape is the tab: 12 px rounded top, square bottom, small concave feet that join it to the line it sits on. Everything else is a plain rounded rectangle so the tab stays special. Depth is used only for things that float above the browser: the popup and notifications.</p>
+    <div class="trio">
+      <div><h4>Spacing, 4 px base</h4><div class="spc">
+        <div><i style="width:4px"></i>4</div><div><i style="width:8px"></i>8</div><div><i style="width:12px"></i>12</div><div><i style="width:16px"></i>16</div><div><i style="width:24px"></i>24</div><div><i style="width:36px"></i>36</div><div><i style="width:56px"></i>56</div></div></div>
+      <div><h4>Radius</h4><div class="rad">
+        <div class="chip" style="--chip:transparent;border:1.5px solid var(--rail);border-bottom:2px solid var(--rail);border-radius:12px 12px 0 0">tab · 12 / 0</div>
+        <div style="border-radius:6px">control · 6–10</div>
+        <div style="border-radius:16px">panel · 16</div>
+        <div style="border-radius:99px">filter · pill</div></div></div>
+      <div><h4>Elevation</h4><div class="elv" style="background:var(--wash);padding:14px;border-radius:12px">
+        <div>Flat: rows and chips</div>
+        <div style="box-shadow:var(--shadow2)">Raised: menus, the dragged tab</div>
+        <div style="box-shadow:var(--shadow)">Floating: popup, notification</div></div></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>Icons</h3>
+    <p class="lede">A 24 px grid, 1.6 px rounded strokes, drawn in rail blue. Times of day sit on a horizon; days sit on a seven-tick week ruler with a small tab marking the day; objects (window, selection) are drawn as tabs. Shown at 32 px and at 16 px.</p>
+    <div class="icons" id="icons"></div>
+  </div>
+
+  <div class="sub">
+    <h3>Logo and toolbar icon</h3>
+    <p class="lede">A browser tab standing on its strip, with clock hands at nine inside it: a tab that comes back at a time. The orange hub is the “now” dot. At 16 px the tile drops away and the tab itself is the icon, so it reads in any toolbar.</p>
+    <div class="logos">
+      <div class="sizes" id="sizes"></div>
+      <div class="lockrow" id="lock"></div>
+    </div>
+    <div class="toolbars" id="toolbars"></div>
+    <p class="note">The badge counts entries coming back today. It moves from Snoozz’s blue to Pillowtab’s orange, the same colour as the “now” line, so a number on the icon always means “today”.</p>
+    <div class="concepts" id="concepts"></div>
+  </div>
+</section>
+
+<!-- ======================================================= MOCKUPS -->
+<section class="sec" id="mockups">
+  <header class="sh"><h2>Mockups</h2><p>Hand-built in HTML and CSS with the real tokens. Each has its own light and dark switch. Hover the popup’s options to move the tab along the rail; click one to snooze.</p></header>
+
+  <div class="frame">
+    <div class="frame-bar"><div class="cap">Popup <span>light and dark, side by side</span></div></div>
+    <div class="scroll"><div class="stage"><div class="pair" id="popups"></div></div></div>
+    <figcaption>The tab you are snoozing is drawn as a tab, at the top, in its strip. The rail underneath shows the next month at a glance: the small chips are tabs already snoozed, and the blue tab shows where this one will land. Every option ends in its time, set in mono so the column lines up.</figcaption>
+  </div>
+
+  <div class="frame">
+    <div class="frame-bar"><div class="cap">Popup, snoozing <span>the moment after a click</span></div></div>
+    <div class="scroll"><div class="stage"><div class="pair" id="popdone"></div></div></div>
+    <figcaption>For the one second before the tab closes, the popup says only what you need to remember: which tab, and when it comes back.</figcaption>
+  </div>
+
+  <div class="frame">
+    <div class="frame-bar"><div class="cap">Nap room <span>with a window expanded</span></div><div class="tt" data-for="napStage"><button aria-pressed="true" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></div>
+    <div class="scroll"><div class="stage th-light" id="napStage"></div></div>
+    <figcaption>A vertical rail, read top to bottom in the order things come back. Each entry is a tab sitting on its own branch of the rail, with its time in the margin. The orange line is now. Windows open into a little tab strip. Repeating entries and history live in the side column so the timeline stays a timeline.</figcaption>
+  </div>
+
+  <div class="frame">
+    <div class="frame-bar"><div class="cap">Nap room, empty <span>first run</span></div><div class="tt" data-for="emptyStage"><button aria-pressed="false" data-t="light">Light</button><button aria-pressed="true" data-t="dark">Dark</button></div></div>
+    <div class="scroll"><div class="stage th-dark" id="emptyStage"></div></div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-bar"><div class="cap">Settings</div><div class="tt" data-for="setStage"><button aria-pressed="true" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></div>
+    <div class="scroll"><div class="stage th-light" id="setStage"></div></div>
+    <figcaption>Morning and evening are set on a 24-hour rail, the same rail as everywhere else, so “what does Morning mean?” is answered by a picture.</figcaption>
+  </div>
+
+  <div class="frame">
+    <div class="frame-bar"><div class="cap">Rise and shine page <span>first tab of a woken window</span></div><div class="tt" data-for="riseStage"><button aria-pressed="true" data-t="light">Light</button><button aria-pressed="false" data-t="dark">Dark</button></div></div>
+    <div class="scroll"><div class="stage th-light" id="riseStage"></div></div>
+    <figcaption>Renamed “Back on time” in the copy. It shows the gap the window was away for, as a span on the rail, then the tabs themselves; clicking one switches to it and closes this page.</figcaption>
+  </div>
+
+  <div class="frame">
+    <div class="frame-bar"><div class="cap">Wake-up notification <span>and the “snoozed” confirmation from the right-click menu</span></div></div>
+    <div class="scroll"><div class="stage"><div class="pair" id="ntfs"></div></div></div>
+    <figcaption>System notifications can’t be styled, so the design lives in the words and the icon: the tab title comes first, the time is always given. The layout above is what the Chrome notification template will produce on Windows and macOS.</figcaption>
+  </div>
+</section>
+
+<!-- ======================================================= STORE -->
+<section class="sec" id="store">
+  <header class="sh"><h2>Store</h2><p>Two 1280×800 screenshots and the 440×280 promo tile, built in HTML and shown scaled. Each puts the product inside a browser, so it reads as a tab tool before a word is read.</p></header>
+  <div class="shots">
+    <div class="fit" data-w="1280" data-h="800"><div class="fi" id="shot1"></div></div>
+    <div class="fit" data-w="1280" data-h="800"><div class="fi" id="shot2"></div></div>
+    <div class="storerow">
+      <div class="fit" data-w="440" data-h="280" style="margin:0"><div class="fi" id="promo"></div></div>
+      <div>
+        <p class="note" style="margin:0">Promo tile: the logo, the promise, and three tabs on the rail with their times. It survives being shrunk to a thumbnail because the tab chips and the blue line are the whole idea.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= MOTION -->
+<section class="sec" id="motion">
+  <header class="sh"><h2>Motion</h2><p>Tabs move like objects with a little weight: they lift, travel along the rail, and land with a small squish (the one pillow in the system). Nothing bounces. With reduced motion, everything becomes a 150 ms fade.</p></header>
+  <div class="demos">
+    <div class="demo th-light" id="demoA">
+      <div class="demo-h"><div><b>Snooze</b><span>the tab leaves the strip and parks</span></div><button class="btn ghost" data-replay="snooze">Replay</button></div>
+      <div class="dstage"></div>
+      <div class="demo-f"><span>Lift 120 ms · travel 560 ms · land 180 ms</span><span class="mono">ease (.2,.8,.2,1)</span></div>
+    </div>
+    <div class="demo th-dark" id="demoB">
+      <div class="demo-h"><div><b>Wake</b><span>now reaches the tab, it comes back</span></div><button class="btn ghost" data-replay="wake">Replay</button></div>
+      <div class="dstage"></div>
+      <div class="demo-f"><span>Now sweeps · squish 140 ms · return 520 ms</span><span class="mono">chime on arrival</span></div>
+    </div>
+  </div>
+  <table class="mspec">
+    <tr><td>Hover an option in the popup</td><td>180 ms</td><td>ease</td><td>The blue tab glides along the rail to that option’s time; the label updates as it moves.</td></tr>
+    <tr><td>Snooze from the popup</td><td>~900 ms</td><td>lift → travel → land</td><td>Tab chip lifts from the strip, slides to its time, settles. Then the confirmation and a 1 s bar before the popup closes.</td></tr>
+    <tr><td>Wake in the nap room</td><td>320 ms</td><td>ease-in</td><td>The row’s chip rises out of its branch and the row collapses; the rail closes up below it.</td></tr>
+    <tr><td>Expand a window</td><td>220 ms</td><td>ease</td><td>Chip grows, then its tab strip slides in from the left, 30 ms apart per tab.</td></tr>
+    <tr><td>Now line</td><td>every minute</td><td>linear</td><td>In the nap room the now dot moves down the rail in real time; rows it passes turn into history.</td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= SOUND -->
+<section class="sec" id="sound">
+  <header class="sh"><h2>Sound</h2><p>Two short, clean tones, synthesised live with the Web Audio API. Going up means a tab is coming back; going down means it has been put away.</p></header>
+  <div class="sounds">
+    <div class="snd"><button class="play" id="pWake" aria-label="Play the wake chime"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></button>
+      <div><b>Wake chime</b><p>A rising fifth, G to D, like a two-note station announcement in miniature, with a soft click as the tab lands back in the strip. Under a second, and polite at full volume.</p><div class="notes" id="nWake"><i style="height:14px"></i><i style="height:22px"></i><i style="height:30px"></i></div></div></div>
+    <div class="snd"><button class="play" id="pSnooze" aria-label="Play the snooze sound"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></button>
+      <div><b>Snooze sound (optional)</b><p>The same two notes, falling and quieter, over a muffled low “thup”: the squish of a tab landing on the rail. Off unless notifications are set to “with sound”.</p><div class="notes" id="nSnooze"><i style="height:30px"></i><i style="height:22px"></i><i style="height:10px"></i></div></div></div>
+  </div>
+</section>
+
+<!-- ======================================================= VOICE -->
+<section class="sec" id="voice">
+  <header class="sh"><h2>Voice</h2><p>Name the tab, say the time. “Snooze” stays the verb; “back” replaces “wake up” in headlines, because the user is waiting for a tab, not an alarm.</p></header>
+  <div class="rules">
+    <div><b>Tab first</b><span>Every message starts with what came back or went away, in the page’s own title.</span></div>
+    <div><b>Then the time</b><span>Exact and in the user’s format: “Tue 9:00 am”, never “soon” or “later”.</span></div>
+    <div><b>No exclamation marks</b><span>No “:)”, no emoji, no “Rise and shine”. Calm, a little dry, never cute.</span></div>
+  </div>
+  <table class="voice">
+    <thead><tr><th>Where</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><td>Popup footer</td><td>See Sleeping Tabs · Tabs waking up today - 2</td><td>Nap room · 2 back today</td></tr>
+      <tr><td>Popup, repeat</td><td>Repeat ?</td><td>Repeat</td></tr>
+      <tr><td>Popup, snoozing</td><td>Snoozing tab</td><td>Back Tue 15 Dec, 9:00 am</td></tr>
+      <tr><td>Nap room entry</td><td>Started napping at 4:12 PM · Waking up Tomorrow @ 9 AM</td><td>Snoozed Fri 11 Dec, 4:12 pm · back in 21 h</td></tr>
+      <tr><td>Wake all</td><td>wake up all</td><td>Open all 2 now</td></tr>
+      <tr><td>Notification, tab</td><td>A tab woke up! · Nap – Wikipedia -- snoozed 2 days ago</td><td>Back: Pull request #482 · snoozed Fri at 4:12 pm on forge.dev</td></tr>
+      <tr><td>Notification, window</td><td>A window woke up!</td><td>Window back: 5 tabs · Lisbon trip</td></tr>
+      <tr><td>Right-click snooze</td><td>A new tab is now napping :)</td><td>Snoozed until Tue 9:00 am · Quarterly plan, draft 3</td></tr>
+      <tr><td>Error</td><td>Can’t snooze that :(</td><td>This page can’t be snoozed. Browser pages like Settings stay open; try a normal website.</td></tr>
+      <tr><td>Rise and shine page</td><td>This window was snoozed at … It was scheduled to wake up 2 days later</td><td>Back on time. Snoozed Fri 11 Dec at 4:42 pm, back Mon 14 Dec at 9:00 am, 2 days 16 hours later.</td></tr>
+      <tr><td>No results</td><td>No tabs found :(</td><td>No snoozed tabs match “lisbon”. Clear search</td></tr>
+      <tr><td>Empty nap room</td><td>(first-run instructions)</td><td>Nothing snoozed. Snooze a tab and it lines up here, in the order it comes back.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================================================= WHY -->
+<section class="sec" id="why">
+  <header class="sh"><h2>Why</h2><p>What this direction buys, what it risks, and what it costs to build.</p></header>
+  <div class="why">
+    <div><h3>Why it suits Pillowtab</h3><ul>
+      <li>It is about tabs at first glance: the logo, the popup header, the store art and every list row are tab shapes.</li>
+      <li>It answers the only question users have (“when does it come back?”) before they ask it: the time is the biggest thing everywhere.</li>
+      <li>One rail ties popup, nap room, settings and store together, so the product feels like one tool rather than five pages.</li>
+      <li>Blue on white reads as dependable utility; it will sit comfortably next to Chrome and Edge.</li></ul></div>
+    <div><h3>What it risks</h3><ul>
+      <li>Blue utility is a crowded look. Without the tab shape and the mono times it would collapse into generic SaaS.</li>
+      <li>The log-scale rail needs care: an hour and a month must both be readable, and labels can collide on small screens.</li>
+      <li>It trades the old pillow’s warmth for precision. Some users will miss the cosiness.</li>
+      <li>Martian Mono is distinctive but wide; long dates must be set in the narrow width or abbreviated.</li></ul></div>
+    <div><h3>How hard to build</h3><ul>
+      <li>Easy: tokens are CSS custom properties; the tab shape is one class with two radial-gradient pseudo-elements; icons are inline SVG.</li>
+      <li>Medium: the popup rail needs a small function (log of hours from now) and a hover listener; the nap room rail is CSS grid plus a now row inserted by the existing grouping code.</li>
+      <li>Medium: the snooze and wake animations are a few Web Animations API calls, inside the popup’s existing one-second close delay.</li>
+      <li>Fonts: two Google fonts, bundled locally in the extension (about 120 kB as subset woff2).</li></ul></div>
+  </div>
+  <footer class="end">Back at nine · a round-2 direction for Pillowtab. Images made with Nano Banana as material studies; every mockup, icon and logo on this page is hand-built HTML, CSS and SVG.</footer>
+</section>
+</main>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ------------------------------------------------ favicons (invented sites) */
+const FV = {
+  forge:'<rect width="16" height="16" rx="3.5" fill="#1C1F2A"/><path d="M6 5 3.2 8 6 11M10 5l2.8 3L10 11" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  docs:'<rect width="16" height="16" rx="3.5" fill="#2F6BFF"/><path d="M4.5 5h7M4.5 8h7M4.5 11h4.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>',
+  mail:'<rect width="16" height="16" rx="3.5" fill="#F0533D"/><rect x="3" y="4.5" width="10" height="7" rx="1.2" stroke="#fff" stroke-width="1.3" fill="none"/><path d="M3.5 5.2 8 8.6l4.5-3.4" stroke="#fff" stroke-width="1.3" fill="none" stroke-linejoin="round"/>',
+  sky:'<rect width="16" height="16" rx="8" fill="#16A3E8"/><path d="M3.2 9.4 13 5.3l-2.4 7.2-2.3-2.4-2.6 1.2z" fill="#fff"/>',
+  atlas:'<rect width="16" height="16" rx="3.5" fill="#1F9D67"/><path d="M8 3.2a3.3 3.3 0 0 1 3.3 3.3C11.3 9 8 12.8 8 12.8S4.7 9 4.7 6.5A3.3 3.3 0 0 1 8 3.2z" fill="#fff"/><circle cx="8" cy="6.5" r="1.3" fill="#1F9D67"/>',
+  stay:'<rect width="16" height="16" rx="3.5" fill="#7A4DE8"/><path d="M3.5 8.2 8 4.2l4.5 4V12.3h-9z" fill="#fff"/><rect x="7" y="9.3" width="2" height="3" fill="#7A4DE8"/>',
+  loaf:'<rect width="16" height="16" rx="3.5" fill="#F29A1F"/><path d="M3.4 11.5V9.8c0-2.8 2-4.6 4.6-4.6s4.6 1.8 4.6 4.6v1.7z" fill="#fff"/><path d="M6.3 7.2l1 1.6M8.8 6.8l1 1.6" stroke="#F29A1F" stroke-width="1.1" stroke-linecap="round"/>',
+  ledger:'<rect width="16" height="16" rx="3.5" fill="#0E8C8C"/><path d="M5 11.5V8.5M8 11.5V4.5M11 11.5V7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+  tune:'<rect width="16" height="16" rx="3.5" fill="#E5304F"/><path d="M6.2 4.8v6.4L11.4 8z" fill="#fff"/>',
+  book:'<rect width="16" height="16" rx="3.5" fill="#E6E6EC"/><path d="M8 5.2C6.8 4.4 5.2 4.2 3.6 4.4v7c1.6-.2 3.2 0 4.4.8 1.2-.8 2.8-1 4.4-.8v-7c-1.6-.2-3.2 0-4.4.8zM8 5.2v7" stroke="#2A2D3A" stroke-width="1.1" fill="none" stroke-linejoin="round"/>',
+  names:'<rect width="16" height="16" rx="8" fill="#F5C518"/><circle cx="8" cy="8" r="4.6" stroke="#2A2306" stroke-width="1.1" fill="none"/><path d="M3.4 8h9.2M8 3.4c-2.3 2.6-2.3 6.6 0 9.2M8 3.4c2.3 2.6 2.3 6.6 0 9.2" stroke="#2A2306" stroke-width="1.1" fill="none"/>',
+  metric:'<rect width="16" height="16" rx="3.5" fill="#24305E"/><path d="M3.2 11.2 6.2 8l2.4 2 4.2-5" stroke="#7FE0C2" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  news:'<rect width="16" height="16" rx="3.5" fill="#111318"/><path d="M5 11.5v-7l6 7v-7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+const fav = (k, cls = 'fav') => `<svg class="${cls}" viewBox="0 0 16 16" aria-hidden="true">${FV[k]}</svg>`;
+
+/* ------------------------------------------------ icons */
+const week = 'M3 19.5h18M3 17v2.5M6 17v2.5M9 17v2.5M12 17v2.5M15 17v2.5M18 17v2.5M21 17v2.5';
+const tabm = (x, w, h, y = 15.5) => `M${x} ${y}V${y - h + 2}a2 2 0 0 1 2-2h${w - 4}a2 2 0 0 1 2 2V${y}`;
+const I = {
+  startup:'<path d="M8.4 7.3a6.2 6.2 0 1 0 7.2 0"/><path d="M12 4.2v6.6"/>',
+  hour:'<circle cx="12" cy="12.5" r="7.5"/><path d="M12 8.5v4l2.8 1.8"/><path d="M12 2.8h0"/>',
+  morning:'<path d="M3 18.5h18"/><path d="M7 18.5a5 5 0 0 1 10 0"/><path d="M12 7.5v2.3M5.8 11.2l1.6 1.4M18.2 11.2l-1.6 1.4"/><path d="M10 4.5 12 2.6l2 1.9"/>',
+  evening:'<path d="M3 18.5h18"/><path d="M8.5 18.5a3.5 3.5 0 0 1 7 0"/><path d="M12 4v7.5M9.3 9l2.7 2.6L14.7 9"/>',
+  tmorning:'<path d="M3 18.5h18"/><path d="M10.5 18.5a5 5 0 0 1 10 0"/><path d="M15.5 8v2.3M19.5 11.3l-1.2 1.2M11.6 11.3l1.2 1.2"/><path d="M3.5 10.5h3.8M5.6 8.6l1.9 1.9-1.9 1.9"/>',
+  tevening:'<path d="M3 18.5h18"/><path d="M12.5 18.5a3.3 3.3 0 0 1 6.6 0"/><path d="M15.8 5v7M13.4 9.8l2.4 2.4 2.4-2.4"/><path d="M3.5 10.5h3.8M5.6 8.6l1.9 1.9-1.9 1.9"/>',
+  saturday:`<path d="${week}"/><path d="${tabm(16.5, 6, 9)}"/><path d="M3 9.5h8M8.6 7.1 11 9.5l-2.4 2.4"/>`,
+  monday:`<path d="${week}"/><path d="${tabm(4, 5, 9)}"/><path d="M20 9.5h-8M14.4 7.1 12 9.5l2.4 2.4"/>`,
+  nweek:`<path d="${week}"/><path d="M3 10h17M16.6 6.6 20 10l-3.4 3.4"/>`,
+  nmonth:'<path d="M3.5 20V7.5a2.5 2.5 0 0 1 2.5-2.5h12a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M2 20h20M3.5 9.5h17"/><path d="M8 14.8h7.5M13 12.3l2.5 2.5-2.5 2.5"/>',
+  custom:'<path d="M3 19.5h18M6 17v2.5M18 17v2.5"/><path d="M12 19.5v-6"/><circle cx="12" cy="8.5" r="4.2"/><path d="M12 6.6v2l1.3.9"/>',
+  repeat:'<path d="M4 12.5V11a4 4 0 0 1 4-4h11.5M16.5 4l3 3-3 3"/><path d="M20 11.5V13a4 4 0 0 1-4 4H4.5M7.5 20l-3-3 3-3"/>',
+  window:'<rect x="2.8" y="4.5" width="18.4" height="15" rx="2.5"/><path d="M2.8 9.5h18.4"/><path d="M5.5 9.5V8a1.5 1.5 0 0 1 1.5-1.5h3.5A1.5 1.5 0 0 1 12 8v1.5"/>',
+  selection:'<path d="M2 19.5h20"/><path d="M4 19.5v-6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v6"/><path d="M13 19.5v-6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v6" opacity=".55"/><path d="M6.5 8l1.7 1.7L12 6"/>',
+  /* utility */
+  wake:'<path d="M12 19V8.5M7.5 12.5 12 8l4.5 4.5"/><path d="M4.5 4.5h15"/>',
+  more:'<circle cx="6" cy="12" r="1.2" class="f"/><circle cx="12" cy="12" r="1.2" class="f"/><circle cx="18" cy="12" r="1.2" class="f"/>',
+  x:'<path d="M7 7l10 10M17 7 7 17"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  sliders:'<path d="M4 7.5h9M17 7.5h3M4 16.5h3M11 16.5h9"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="16.5" r="2"/>',
+  keys:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.3 10h.01M12.6 10h.01M15.9 10h.01M18 10h.01M8 14h8"/>',
+  chev:'<path d="M7 14.5 12 9.5l5 5"/>',
+  snoozeAgain:'<path d="M12 5v10.5M7.5 11 12 15.5 16.5 11"/><path d="M4.5 19.5h15"/>',
+  open:'<path d="M14 5h5v5M19 5l-8 8"/><path d="M17 14v4a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 18V9a1.5 1.5 0 0 1 1.5-1.5H10"/>',
+  importI:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+  exportI:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/>'
+};
+const ic = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+/* ------------------------------------------------ logo */
+const C = {ink:'#14228A', rail:'#3352F2', now:'#FF5B2E', dk:'#7F95FF'};
+const TAB128 = 'M6 94H10a8 8 0 0 0 8-8V56a18 18 0 0 1 18-18H92a18 18 0 0 1 18 18V86a8 8 0 0 0 8 8H122V103H6Z';
+function appIcon(px, tile = C.ink){
+  return `<svg width="${px}" height="${px}" viewBox="0 0 128 128" aria-label="Pillowtab icon"><rect width="128" height="128" rx="28" fill="${tile}"/><path d="${TAB128}" fill="#fff"/><path d="M64 68V50M64 68H45" stroke="${tile}" stroke-width="9.5" stroke-linecap="round" fill="none"/><circle cx="64" cy="68" r="6.5" fill="${C.now}"/></svg>`;
+}
+function glyph(px, fill = C.rail, cut = '#fff', hub = true){
+  // toolbar glyph, no tile. 16-grid drawing used at 16 and 32.
+  return `<svg width="${px}" height="${px}" viewBox="0 0 16 16" aria-label="Pillowtab toolbar icon"><path d="M0 13.4H.3A1.2 1.2 0 0 0 1.5 12.2V6.4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5.8a1.2 1.2 0 0 0 1.2 1.2H16V15.4H0Z" fill="${fill}"/><path d="M8 9.4V6.3M8 9.4H5" stroke="${cut}" stroke-width="1.7" stroke-linecap="round" fill="none"/>${hub ? `<circle cx="8" cy="9.4" r="1.15" fill="${C.now}"/>` : ''}</svg>`;
+}
+const brand = (sub = '') => `<div class="brand">${glyph(22, 'var(--rail)', 'var(--paper)')}Pillowtab${sub ? `<small>${sub}</small>` : ''}</div>`;
+
+/* ------------------------------------------------ time model (now = Mon 14 Dec 2026, 11:20 am) */
+const MAXH = 744;
+const rx = (h) => Math.log1p(Math.max(h, 0)) / Math.log1p(MAXH);
+const T = (t, ap) => t ? `<span class="tm">${t}<i>${ap}</i></span>` : '<span></span>';
+const OPTS = [
+  {k:1, i:'startup',  n:'On next startup',  d:'Next launch', t:'',  ap:'', h:null, lab:'next launch'},
+  {k:2, i:'hour',     n:'In one hour',      d:'Today',        t:'12:20', ap:'pm', h:1,   lab:'12:20 pm'},
+  {k:3, i:'morning',  n:'This morning',     d:'Today',        t:'9:00',  ap:'am', h:-2,  off:1},
+  {k:4, i:'evening',  n:'This evening',     d:'Today',        t:'6:00',  ap:'pm', h:6.67, lab:'6:00 pm'},
+  {k:5, i:'tmorning', n:'Tomorrow morning', d:'Tue 15 Dec',   t:'9:00',  ap:'am', h:21.67, lab:'Tue 9:00 am'},
+  {k:6, i:'tevening', n:'Tomorrow evening', d:'Tue 15 Dec',   t:'6:00',  ap:'pm', h:30.67, lab:'Tue 6:00 pm'},
+  {k:7, i:'saturday', n:'Saturday',  mod:'Morning', d:'Sat 19 Dec', t:'9:00', ap:'am', h:117.67, lab:'Sat 9:00 am'},
+  {k:8, i:'monday',   n:'Next Monday', mod:'Morning', d:'Mon 21 Dec', t:'9:00', ap:'am', h:165.67, lab:'Mon 21, 9:00 am'},
+  {k:9, i:'nweek',    n:'Next week', mod:'Morning', d:'Mon 21 Dec', t:'9:00', ap:'am', h:165.67, lab:'Mon 21, 9:00 am'},
+  {k:0, i:'nmonth',   n:'Next month', mod:'Morning', d:'Thu 14 Jan', t:'9:00', ap:'am', h:741.67, lab:'Jan 14, 9:00 am'}
+];
+const TICKS = [[0,'now',1],[6.67,'6pm'],[12.67,'Tue'],[108.67,'Sat'],[156.67,'Mon 21'],[420.67,'Jan'],[741.67,'Jan 14']];
+const TICKS_S = [[0,'now',1],[6.67,'6pm'],[12.67,'Tue'],[108.67,'Sat'],[741.67,'Jan 14']];
+const SLEEPERS = [[1.17,'docs'],[6.67,'sky'],[21.67,'forge'],[24.5,'docs'],[117.67,'loaf'],[165.67,'mail'],[741.67,'names']];
+
+function hrail(W, {pad = 10, target = null, sleepers = SLEEPERS, ticks = TICKS, favk = 'forge', label = ''} = {}){
+  const x = h => (pad + rx(h) * (W - 2 * pad)).toFixed(1);
+  let s = `<div class="hrail" style="width:${W}px"><div class="ln"></div>`;
+  ticks.forEach(([h, l, now]) => { s += `<span class="tk${now ? ' now' : ''}" style="left:${x(h)}px"><b>${l}</b></span>`; });
+  sleepers.forEach(([h, k]) => { s += `<span class="sl" style="left:${x(h)}px">${fav(k)}</span>`; });
+  if (target !== null) s += `<div class="tg${rx(target) > .82 ? ' r' : ''}" style="left:${x(target)}px" data-w="${W}" data-pad="${pad}"><div class="t">${fav(favk)}<span>${label}</span></div></div>`;
+  return s + '</div>';
+}
+
+/* ------------------------------------------------ hero rail */
+const drawHero = () => { const el = $('#heroRail'); el.innerHTML = hrail(Math.max(el.clientWidth, 320), {pad: 20, target: 21.67, label: 'Tue 9:00 am', ticks: el.clientWidth < 900 ? TICKS_S : TICKS, sleepers: el.clientWidth < 600 ? SLEEPERS.filter((_, i) => i % 2) : SLEEPERS}); };
+drawHero(); addEventListener('resize', drawHero);
+
+/* ------------------------------------------------ palette */
+const PAL = {
+  Light:[['--paper','Paper','#FFFFFF','Page and popup'],['--wash','Wash','#F4F6FD','Strips, inputs, stages'],['--chip','Chip','#EDF0FC','Snoozed tab chips'],['--ink','Ink','#14228A','Text, logo tile'],['--ink2','Ink, quiet','#4F5A8C','Meta and labels'],['--rule','Rule','#E1E5F4','Hairlines'],['--rail','Rail blue','#3352F2','Rail, actions, times'],['--rail-soft','Rail, soft','#C6D0FF','Branches, past'],['--now','Now','#FF5B2E','Now cursor, badge']],
+  Dark:[['--paper','Paper','#0B0F26','Page and popup'],['--wash','Wash','#10153A','Strips, inputs, stages'],['--chip','Chip','#161D48','Snoozed tab chips'],['--ink','Ink','#E6EAFF','Text'],['--ink2','Ink, quiet','#A3ACD9','Meta and labels'],['--rule','Rule','#20285A','Hairlines'],['--rail','Rail blue','#7F95FF','Rail, actions, times'],['--rail-soft','Rail, soft','#2C3784','Branches, past'],['--now','Now','#FF7A4D','Now cursor, badge']]
+};
+$('#pal').innerHTML = Object.entries(PAL).map(([k, v]) => `<div class="palcol th-${k.toLowerCase()}" style="background:var(--paper);color:var(--ink)"><h4>${k}</h4>${v.map(([t, n, h, u]) => `<div class="sw"><i style="background:${h}"></i><div><b>${n}</b><span>${u}</span></div><code>${h}<br>${t}</code></div>`).join('')}</div>`).join('');
+
+/* ------------------------------------------------ icons grid */
+const ICONS = [['startup','On next startup'],['hour','In one hour'],['morning','This morning'],['evening','This evening'],['tmorning','Tomorrow morning'],['tevening','Tomorrow evening'],['saturday','Saturday'],['monday','Next Monday'],['nweek','Next week'],['nmonth','Next month'],['custom','Choose a time'],['repeat','Repeat'],['window','Window'],['selection','Selected tabs']];
+$('#icons').innerHTML = ICONS.map(([k, n]) => `<div><svg class="ic big" viewBox="0 0 24 24" style="color:var(--rail)">${I[k]}</svg><span class="row">${ic(k)}${ic(k)}</span>${n}</div>`).join('');
+$$('#icons .row svg:last-child').forEach(s => s.style.color = 'var(--ink3)');
+
+/* ------------------------------------------------ logo sizes */
+$('#sizes').innerHTML = [128, 48].map(p => `<figure>${appIcon(p)}<figcaption>${p}</figcaption></figure>`).join('') +
+  `<figure>${glyph(32)}<figcaption>32</figcaption></figure><figure>${glyph(16, C.rail, '#fff', false)}<figcaption>16</figcaption></figure>` +
+  `<figure><span class="tbi" style="width:32px;height:32px">${glyph(32)}<span class="badge" style="font-size:12px;padding:2px 5px;right:-10px;bottom:-6px;--knock:var(--paper)">3</span></span><figcaption>badge</figcaption></figure>`;
+$('#lock').innerHTML = `<div class="lock">${glyph(40, 'var(--rail)', 'var(--paper)')}Pillowtab</div><div class="lock inv">${glyph(40, 'var(--paper)', 'var(--ink)')}Pillowtab</div>`;
+const tb = (cls, fill, cut, k) => `<div class="tb ${cls}" style="--knock:${k}"><span class="ghost"></span><div class="omni">forge.dev/pillowtab/pull/482</div><span class="ghost"></span><span class="tbi">${glyph(16, fill, cut, false)}<span class="badge">3</span></span><span class="ghost" style="border-radius:50%"></span></div>`;
+$('#toolbars').innerHTML = tb('l', C.rail, '#fff', '#F1F3F6') + tb('d', C.dk, '#2A2D3A', '#2A2D3A');
+$('#concepts').innerHTML = [
+  [`<svg width="72" height="72" viewBox="0 0 128 128"><path d="${TAB128}" fill="none" stroke="${C.rail}" stroke-width="6"/><path d="M64 68V50M64 68H45" stroke="${C.rail}" stroke-width="7" stroke-linecap="round"/></svg>`, 'Line version, for one-colour print and the store listing’s small sizes.'],
+  [`<svg width="160" height="72" viewBox="0 0 220 100"><path d="M0 78H210" stroke="${C.rail}" stroke-width="5"/><path d="M60 78V44a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v34" fill="${C.rail}"/><path d="M92 60V45M92 60H79" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M6 66v12M50 66v12M140 66v12M184 66v12" stroke="${C.rail}" stroke-width="3" opacity=".5"/></svg>`, 'Long form: the tab on its rail, for headers and the promo tile.'],
+  [`<div style="display:flex;gap:10px">${appIcon(56, C.rail)}${appIcon(56, '#0B0F26')}</div>`, 'Tile variants: rail blue for light shelves, deep navy for dark ones.']
+].map(([s, c]) => `<figure>${s}<figcaption>${c}</figcaption></figure>`).join('');
+
+/* ------------------------------------------------ popup */
+function popup(theme, {focus = 4, done = false} = {}){
+  const o = OPTS[focus];
+  const rows = OPTS.map((p, i) => `<li class="opt${p.off ? ' off' : ''}${i === focus ? ' focus' : ''}" data-i="${i}">
+    <span class="k">${p.k}</span>${ic(p.i)}
+    <span class="nm">${p.n}${p.mod ? `<button class="mod">${p.mod}</button>` : ''}</span>
+    <span class="d">${p.d}</span>${T(p.t, p.ap)}</li>`).join('');
+  return `<div class="th-${theme}"><div class="pop app${done ? ' snoozing' : ''}" data-theme-name="${theme}">
+    <div class="pop-h"><span class="q">Snooze what?</span><div class="seg"><button class="on">This tab</button><button>Window</button><button disabled>Selected</button></div></div>
+    <div class="pop-strip"><div class="chip">${fav('forge')}<span>Pull request #482: Faster search in the nap room</span></div><div class="ghosttab">${fav('docs')}</div><div class="ghosttab">${fav('mail')}</div></div>
+    <div class="pop-rail">${hrail(368, {target: o.h ?? 0, label: o.lab, ticks: TICKS_S})}</div>
+    <div class="pop-q2">When? <span>press 1–9, 0</span></div>
+    <ul class="opts">${rows}</ul>
+    <div class="pop-more"><button>${ic('custom')}Choose a time<span class="kbd">C</span></button><button>${ic('repeat')}Repeat<span class="sw-t"></span></button></div>
+    <div class="pop-f">${glyph(18, 'var(--rail)', 'var(--paper)')}<a href="#">Nap room</a><span class="today"><b>3</b>back today</span><span class="sp"></span><button class="ibtn" title="Keyboard shortcuts">${ic('keys')}</button><button class="ibtn" title="Settings">${ic('sliders')}</button></div>
+    <div class="pop-done"><div class="what">Snoozed <div class="chip">${fav('forge')}<span>Pull request #482: Faster search…</span></div></div>
+      <div class="lab">Back</div><div class="day">${o.h === null ? 'Next time Chrome opens' : o.d.replace(/^(Tue|Sat|Mon|Thu)\b/, m => ({Tue:'Tuesday', Sat:'Saturday', Mon:'Monday', Thu:'Thursday'})[m])}</div>
+      <div class="big tm">${o.t}<i>${o.ap}</i></div>
+      ${hrail(344, {target: o.h ?? 0, label: o.lab, ticks: TICKS_S})}
+      <div class="close">Closing this tab<span class="bar"><i></i></span></div></div>
+  </div></div>`;
+}
+$('#popups').innerHTML = popup('light', {focus: 4}) + popup('dark', {focus: 6});
+$('#popdone').innerHTML = popup('light', {focus: 4, done: true}) + popup('dark', {focus: 9, done: true});
+
+function bindPopup(root){
+  const pop = $('.pop', root); if (!pop) return;
+  const tg = $('.pop-rail .tg', pop), lab = $('.pop-rail .tg span', pop);
+  const W = +tg.dataset.w, pad = +tg.dataset.pad;
+  const move = (i) => { const o = OPTS[i]; if (o.off) return; $$('.opt', pop).forEach(e => e.classList.toggle('focus', +e.dataset.i === i)); tg.style.left = (pad + rx(o.h ?? 0) * (W - 2 * pad)) + 'px'; tg.classList.toggle('r', rx(o.h ?? 0) > .82); lab.textContent = o.lab; };
+  $$('.opt', pop).forEach(li => {
+    li.addEventListener('mouseenter', () => move(+li.dataset.i));
+    li.addEventListener('click', e => {
+      if (e.target.closest('.mod')) return;
+      const i = +li.dataset.i, o = OPTS[i]; if (o.off) return;
+      const theme = pop.dataset.themeName;
+      root.innerHTML = popup(theme, {focus: i, done: true});
+      const p2 = $('.pop', root); p2.classList.remove('snoozing'); void p2.offsetWidth; p2.classList.add('snoozing');
+      setTimeout(() => { root.innerHTML = popup(theme, {focus: i}); bindPopup(root); }, 2600);
+    });
+  });
+}
+$$('#popups > div').forEach(d => { const w = document.createElement('div'); d.replaceWith(w); w.appendChild(d); bindPopup(w); });
+
+/* ------------------------------------------------ nap room */
+const acts = `<div class="acts"><button class="ibtn" title="Open now">${ic('wake')}</button><button class="ibtn" title="More">${ic('more')}</button><button class="ibtn" title="Remove">${ic('x')}</button></div>`;
+const row = (dd, t, ap, k, title, meta, rel, soon) => `<div class="row${soon ? ' soon' : ''}"><div class="when">${dd ? `<span class="dd">${dd}</span>` : ''}${T(t, ap)}</div><div class="node"></div>
+  <div class="base"><div class="chip">${fav(k)}<div class="ti"><b>${title}</b><span>${meta}</span></div><span class="rel">${rel}</span>${acts}</div></div></div>`;
+const grp = (name, date, all, inner) => `<div class="grp"><div class="grp-h"><h3>${name}<span>${date}</span></h3>${all ? `<button>${ic('wake')}Open all ${all} now</button>` : ''}</div>${inner}</div>`;
+const WINTABS = [['sky','Skyway: Lisbon, 3 to 9 Feb'],['stay','Alfama apartments with a view'],['atlas','Alfama walking route'],['docs','Trip budget'],['loaf','Pastéis de nata, best in town']];
+const WINSHORT = [['sky','Lisbon flights'],['stay','Alfama flat'],['atlas','Walking route'],['docs','Trip budget'],['loaf','Pastéis de nata']];
+function napRoom(){
+  return `<div class="nap app">
+  <div class="nap-top">${brand('Nap room')}<div class="search">${ic('search')}Search snoozed tabs<span class="kbd">/</span></div><button class="ibtn">${ic('sliders')}</button></div>
+  <div class="nap-head"><div><div class="lab">Next back</div><div class="next"><span class="tm">12:30<i>pm</i></span><b>Standup notes, Monday<span>docs.lumen.app · in 1 h 10 min</span></b></div></div>
+    <div class="stats"><div><b>9</b>snoozed</div><div><b>3</b>back today</div><div><b>14</b>in history</div></div></div>
+  <div class="nap-ov">${hrail(1064, {pad: 12})}</div>
+  <div class="filters"><button class="fl on">Sleeping <small>9</small></button><button class="fl">Repeating <small>2</small></button><button class="fl">Windows <small>1</small></button><button class="fl">History <small>14</small></button><span class="hint">Click any site icon to see only that site</span></div>
+  <div class="nap-cols"><div class="tl">
+    ${grp('Today', 'Mon 14 Dec', 2, `<div class="nowline">${T('11:20', 'am')}<span class="dot"></span><span class="ln"></span></div>
+      ${row('', '12:30', 'pm', 'docs', 'Standup notes, Monday', 'docs.lumen.app · snoozed today, 8:52 am', 'in 1 h 10 min', 1)}
+      <div class="row win soon"><div class="when">${T('6:00', 'pm')}</div><div class="node"></div><div class="base"><div class="chip">
+        <div class="win-h">${ic('window', 'ic win-ic')}<div class="ti"><b>Lisbon trip · 5 tabs</b><span>Window · 5 sites · snoozed Sat 12 Dec, 10:05 pm</span></div><span class="rel">in 6 h 40 min</span>${ic('chev', 'ic chev')}${acts}</div>
+        <div class="win-strip">${WINSHORT.map(([k, t]) => `<div class="chip">${fav(k)}<span>${t}</span></div>`).join('')}</div></div></div></div>`)}
+    ${grp('Tomorrow', 'Tue 15 Dec', 2,
+      row('', '9:00', 'am', 'forge', 'Pull request #482: Faster search in the nap room', 'forge.dev · snoozed Fri 11 Dec, 4:12 pm', 'in 21 h') +
+      row('', '9:00', 'am', 'docs', 'Quarterly plan, draft 3', 'docs.lumen.app · snoozed today, 10:47 am', 'in 21 h'))}
+    ${grp('This week', '', 0, row('Sat 19', '9:00', 'am', 'loaf', 'Sourdough on a 36-hour schedule', 'loaf.kitchen · snoozed Sun 13 Dec, 7:30 pm', 'in 5 days'))}
+    ${grp('Next week', '', 0, row('Mon 21', '9:00', 'am', 'mail', 'Invoice 2026-118 is due on Friday', 'mail.harbor.io · snoozed today, 9:14 am', 'in 7 days'))}
+    ${grp('Later', '', 0, row('Thu 14 Jan', '9:00', 'am', 'names', 'Renew pillowtab.app and 2 other domains', 'namehost.net · snoozed today, 9:20 am', 'in 31 days'))}
+  </div>
+  <div class="aside">
+    <div class="blk"><h4>On repeat <span>2</span></h4>
+      <div class="it">${fav('metric')}<div><b>Team dashboard</b></div><button class="ibtn">${ic('more')}</button><span><span class="rp">Weekdays 9:00 am</span> · next Tue</span></div>
+      <div class="it paused">${fav('ledger')}<div><b>Timesheet</b></div><button class="ibtn">${ic('more')}</button><span><span class="rp">Fridays 5:00 pm</span> · paused</span></div></div>
+    <div class="blk"><h4>Back already <span>History</span></h4>
+      <div class="it">${fav('book')}<div><b>Weekly reading list</b></div><button class="ibtn" title="Snooze again">${glyph(16, 'currentColor', 'var(--paper)', false)}</button><span>Back today, 9:00 am</span></div>
+      <div class="it">${fav('tune')}<div><b>Concert tickets on sale</b></div><button class="ibtn" title="Snooze again">${glyph(16, 'currentColor', 'var(--paper)', false)}</button><span>Opened early today, 8:41 am</span></div>
+      <div class="it">${fav('sky')}<div><b>Flights to Porto</b></div><button class="ibtn" title="Snooze again">${glyph(16, 'currentColor', 'var(--paper)', false)}</button><span>Removed Sun 13 Dec</span></div>
+      <p class="small">History is kept for 1 month. <a href="#">Change</a></p></div>
+  </div></div>
+  <div class="nap-foot"><span>Tabs come back at their time, or as soon as your browser is open again.</span><span>Showing 9 of 9</span></div>
+  </div>`;
+}
+$('#napStage').innerHTML = napRoom();
+$('#emptyStage').innerHTML = `<div class="nap app" style="width:1120px">
+  <div class="nap-top">${brand('Nap room')}<div class="search" style="opacity:.5">${ic('search')}Search snoozed tabs</div><button class="ibtn">${ic('sliders')}</button></div>
+  <div class="empty">${hrail(640, {pad: 10, sleepers: [], target: 21.67, label: 'your next tab', ticks: [[0, 'now', 1], [6.67, 'tonight'], [21.67, 'tomorrow'], [165.67, 'next week'], [741.67, 'next month']]})}
+    <h2>Nothing snoozed</h2><p>Snooze a tab and it lines up here, in the order it comes back.</p>
+    <div class="steps"><div><b>Pin Pillowtab</b>Click the puzzle piece in the toolbar, then the pin next to Pillowtab.</div><div><b>Snooze a tab</b>Click the Pillowtab icon and pick a time, or press 5 for tomorrow morning.</div><div><b>Or right-click</b>Right-click any page or link and choose Snooze.</div></div></div></div>`;
+
+/* ------------------------------------------------ settings */
+const ck = (on, n, t) => `<div class="ck"><i class="${on ? 'on' : ''}"></i>${n}${t ? `<span class="tm">${t}</span>` : ''}</div>`;
+const H = h => (h / 24 * 100).toFixed(2) + '%';
+$('#setStage').innerHTML = `<div class="set app">
+  <div class="nap-top">${brand('Settings')}<span style="flex:1"></span><a class="btn ghost" style="text-decoration:none" href="#">Nap room</a></div>
+  <div class="set-body"><nav class="set-nav"><a class="on" href="#">Your day</a><a href="#">Appearance</a><a href="#">Notifications</a><a href="#">Right-click menu</a><a href="#">Keyboard shortcuts</a><a href="#">History and data</a><a href="#">About</a></nav>
+  <div class="set-main">
+    <section><h2>Your day</h2><p class="sh2">“Morning” and “evening” in every snooze option mean these two times. Drag them along the day.</p>
+      <div class="day"><div class="tr"></div><div class="seg2" style="left:${H(9)};width:${(9 / 24 * 100).toFixed(2)}%"></div>
+        ${[0, 3, 6, 9, 12, 15, 18, 21, 24].map(h => `<span class="h" style="left:${H(h)}">${h === 0 || h === 24 ? '12am' : h === 12 ? '12pm' : (h % 12) + (h < 12 ? 'am' : 'pm')}</span>`).join('')}
+        <div class="hd" style="left:${H(9)}"><div class="t"><small>Morning</small>9:00 am</div><span class="k"></span></div>
+        <div class="hd" style="left:${H(18)}"><div class="t"><small>Evening</small>6:00 pm</div><span class="k"></span></div></div>
+      <p class="sh2" style="margin:8px 0 0">With evening at 6:00 pm, option 4 is called “This evening”. Before 4 pm it becomes “This afternoon”, from 8 pm “Tonight”.</p></section>
+    <section><h2>Appearance</h2>
+      <div class="f"><label>Theme</label><div class="seg"><button class="on">Light</button><button>Dark</button><button>System</button></div></div>
+      <div class="f"><label>Time format</label><div class="seg"><button class="on">12-hour</button><button>24-hour</button></div></div>
+      <div class="f"><label>Week starts on<span>Used by the date picker. “Saturday” always means the coming Saturday.</span></label><span class="sel">Sunday</span></div>
+      <div class="f"><label>Close the popup after snoozing</label><div class="seg"><button>At once</button><button class="on">After 1 s</button><button>After 2 s</button></div></div></section>
+    <section><h2>Notifications</h2>
+      <div class="f"><label>When a tab comes back</label><div style="display:flex;gap:10px;align-items:center"><button class="btn ghost" id="setChime">${ic('tune')}Play chime</button><div class="seg"><button class="on">With sound</button><button>Silent</button><button>Off</button></div></div></div>
+      <div class="f"><label>Number on the toolbar icon</label><div class="seg"><button>None</button><button class="on">Back today</button><button>All snoozed</button></div></div></section>
+    <section><h2>Right-click menu</h2><p class="sh2">Choose which times appear when you right-click a page or a link.</p>
+      <div class="checks">${ck(1, 'On next startup')}${ck(1, 'In one hour', '12:20 pm')}${ck(0, 'This morning', '9:00 am')}${ck(1, 'This evening', '6:00 pm')}${ck(1, 'Tomorrow morning', 'Tue 9:00 am')}${ck(0, 'Tomorrow evening', 'Tue 6:00 pm')}${ck(1, 'Saturday', 'Sat 9:00 am')}${ck(0, 'Next Monday', 'Mon 9:00 am')}${ck(0, 'Next week', 'Mon 9:00 am')}${ck(0, 'Next month', 'Jan 14')}</div></section>
+    <section><h2>Keyboard shortcuts</h2><p class="sh2">Set them on <a href="#" style="color:var(--rail)">chrome://extensions/shortcuts</a>. These are set now:</p>
+      <table class="kt"><tr><td>Open Pillowtab</td><td><span class="kbd">Alt</span> <span class="kbd">P</span></td></tr><tr><td>Snooze until tomorrow morning</td><td><span class="kbd">Alt</span> <span class="kbd">Shift</span> <span class="kbd">T</span></td></tr><tr><td>Open the nap room</td><td><span class="kbd">Alt</span> <span class="kbd">N</span></td></tr><tr><td>Snooze for an hour</td><td class="unset">Not set</td></tr></table></section>
+    <section><h2>History and data</h2>
+      <div class="f"><label>Remove tabs from history<span>Counted from when they come back.</span></label><span class="sel">After 1 month</span></div>
+      <div class="f"><label>Your snoozed tabs<span>A JSON file you can keep, or move to another browser.</span></label><div style="display:flex;gap:8px"><button class="btn ghost">${ic('importI')}Import</button><button class="btn ghost">${ic('exportI')}Export</button></div></div></section>
+  </div></div></div>`;
+// the tune icon is a favicon key; give the chime button a play glyph instead
+$('#setChime').innerHTML = `<svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg>Play chime`;
+
+/* ------------------------------------------------ browser frame */
+function browser(tabs, url, body, {ext = true, badge = '3', width} = {}){
+  return `<div class="bw app" ${width ? `style="width:${width}px"` : ''}><div class="bw-strip">${tabs.map(([k, t, on]) => `<div class="bw-tab${on ? ' on' : ''}">${k === 'pt' ? glyph(16, 'var(--rail)', 'var(--bw-tab)', false) : fav(k)}<span>${t}</span>${ic('x', 'ic x')}</div>`).join('')}<div class="bw-tab new" style="width:36px">+</div></div>
+  <div class="bw-bar"><div class="nav">←&nbsp;&nbsp;→&nbsp;&nbsp;↻</div><div class="omni">${url}</div>${ext ? `<div class="ext"><span class="tb ghost" style="width:16px;height:16px;border-radius:4px;border:1.5px solid currentColor;opacity:.45;padding:0"></span><span class="tbi hi">${glyph(16, 'var(--rail)', 'var(--bw-bar)', false)}${badge ? `<span class="badge">${badge}</span>` : ''}</span></div>` : ''}</div>
+  <div class="bw-body">${body}</div></div>`;
+}
+
+/* ------------------------------------------------ rise */
+const RISE = WINTABS.map(([k, t], i) => [k, t, ['skyway.travel', 'staylist.com', 'atlas.map', 'docs.lumen.app', 'loaf.kitchen'][i]]);
+$('#riseStage').innerHTML = browser([['pt', 'Back on time', 1], ...WINTABS.map(([k, t]) => [k, t])], `<span class="dim">pillowtab://</span>back`,
+  `<div class="rise app"><div class="top">${brand()}<a class="btn ghost" href="#" style="text-decoration:none">Open nap room</a></div>
+   <h1>Back on time.</h1><p class="lede">This window was snoozed <b>Fri 11 Dec at 4:42 pm</b> and came back <b>today at 9:00 am</b>, 2 days 16 hours later, as planned.</p>
+   <div class="span"><div class="ln"></div><div class="run"></div>
+     <div class="pt" style="left:8%"><span class="lab">Snoozed Fri 11 Dec</span>${T('4:42', 'pm')}<div class="k"></div></div>
+     <div class="pt b" style="left:92%"><span class="lab">Back today</span>${T('9:00', 'am')}<div class="k"></div></div>
+     <span class="mid">2 d 16 h</span></div>
+   <h3>5 tabs are back</h3>
+   <div class="tabs">${RISE.map(([k, t, d]) => `<div class="chip">${fav(k)}<div><b>${t}</b><span>${d}</span></div>${ic('open', 'ic go')}</div>`).join('')}</div>
+   <div class="foot"><button class="btn">${ic('x')}Close this page</button><span>Click a tab to go to it; this page closes on its own.</span></div></div>`, {width: 1040});
+
+/* ------------------------------------------------ notifications */
+const ntf = (theme, title, k, body, act) => `<div class="th-${theme}"><div class="ntf app"><span class="app-ic">${appIcon(40)}</span><div class="src"><span>Pillowtab</span><span>now</span></div><b>${k ? fav(k) : ''}${title}</b><p>${body}</p>${act ? `<div class="acts"><button>Go to tab</button><button>Snooze again</button></div>` : ''}</div></div>`;
+$('#ntfs').innerHTML = `<div style="display:flex;flex-direction:column;gap:16px">${ntf('light', 'Back: Pull request #482', 'forge', `forge.dev · snoozed Fri at 4:12 pm, back on time at <span class="tm">9:00 am</span>`, 1)}${ntf('light', 'Snoozed until Tue 9:00 am', 'docs', 'Quarterly plan, draft 3 · from the right-click menu')}</div>
+ <div style="display:flex;flex-direction:column;gap:16px">${ntf('dark', 'Window back: 5 tabs', 'sky', `Lisbon trip · snoozed Sat 12 Dec at 10:05 pm`, 1)}${ntf('dark', 'This page can’t be snoozed', '', 'Browser pages like Settings stay open. Try a normal website.')}</div>`;
+
+/* ------------------------------------------------ store */
+const pageSkel = (dark) => `<div style="padding:34px 44px;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:10px;font:600 22px var(--sans);color:${dark ? '#E6EAFF' : '#1C1F2A'}">${fav('forge')}Pull request #482: Faster search in the nap room</div>
+  ${[88, 72, 80, 60, 76, 40].map(w => `<div style="height:10px;width:${w}%;border-radius:5px;background:${dark ? '#262B40' : '#ECEEF3'}"></div>`).join('')}
+  <div style="height:140px;border-radius:10px;background:${dark ? '#1A1E2E' : '#F5F6F9'};margin-top:10px"></div></div>`;
+$('#shot1').innerHTML = `<div class="shot th-light" style="background:#fff">
+  <div style="position:absolute;left:-230px;top:420px;width:920px;height:518px;background:url(img/hero.webp) center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 42%,#000 62%,transparent 80%);mask-image:linear-gradient(180deg,transparent 30%,#000 42%,#000 62%,transparent 80%)"></div>
+  <div style="position:absolute;left:72px;top:96px;width:400px;color:var(--ink)">
+    ${glyph(48)}
+    <div class="hl" style="font-size:72px;margin-top:30px">Snooze tabs.<br><span style="color:var(--rail)">Back on time.</span></div>
+    <p style="font-size:21px;line-height:1.45;color:var(--ink2);margin:26px 0 0">Close a tab now and pick when it comes back: tonight, tomorrow at 9, next Monday. Pillowtab reopens it right on time.</p></div>
+  <div style="position:absolute;left:470px;top:56px;width:780px;height:760px">${browser([['forge', 'Pull request #482: Faster…', 1], ['docs', 'Quarterly plan, draft 3'], ['mail', 'Inbox (4)']], `forge.dev/pillowtab/pull/482`, pageSkel(false) + `<div style="height:600px"></div>`)}</div>
+  <div style="position:absolute;left:836px;top:146px">${popup('light', {focus: 4})}</div></div>`;
+$('#shot2').innerHTML = `<div class="shot th-dark" style="background:#0B0F26">
+  <div style="position:absolute;inset:0;background:url(img/hero-dark.webp) center 30%/cover no-repeat;opacity:.5"></div>
+  <div style="position:absolute;left:72px;top:64px;right:72px;display:flex;justify-content:space-between;align-items:flex-end;color:#E6EAFF">
+    <div class="hl" style="font-size:60px">Every snoozed tab,<br><span style="color:#7F95FF">in the order it comes back.</span></div>
+    <p style="font-size:19px;color:#A3ACD9;margin:0;width:330px">Search, filter by site, or open a whole day early. Windows come back with every tab.</p></div>
+  <div style="position:absolute;left:72px;top:250px;width:1136px;height:640px">${browser([['pt', 'Nap room', 1], ['forge', 'forge.dev'], ['metric', 'Team dashboard']], `<span class="dim">pillowtab://</span>nap-room`, `<div style="transform:scale(1.0);transform-origin:0 0">${napRoom()}</div>`, {badge: '3'})}</div></div>`;
+$('#promo').innerHTML = `<div class="promo th-light" style="background:#14228A;color:#fff">
+  <div style="position:absolute;left:26px;top:24px;display:flex;align-items:center;gap:10px;font:600 22px var(--sans);letter-spacing:-.02em;font-stretch:90%">${glyph(26, '#fff', '#14228A')}Pillowtab</div>
+  <div class="hl" style="position:absolute;left:26px;top:70px;font:600 34px/1 var(--sans);letter-spacing:-.04em;font-stretch:86%">Snooze tabs.<br><span style="color:#AFC0FF">Back on time.</span></div>
+  <div style="position:absolute;left:0;right:0;top:214px;height:2px;background:#7F95FF"></div>
+  <div style="position:absolute;left:0;top:208px;width:2px;height:14px;background:#FF5B2E"></div>
+  ${[[70, 'docs', '6:00 pm'], [208, 'forge', 'Tue 9:00'], [334, 'loaf', 'Sat 9:00']].map(([x, k, t], i) => `<div style="position:absolute;left:${x}px;top:${180 - (i === 1 ? 6 : 0)}px;height:${34 + (i === 1 ? 6 : 0)}px;padding:0 10px;border-radius:10px 10px 0 0;background:${i === 1 ? '#fff' : '#2B3BB0'};display:flex;align-items:center;gap:7px;font:500 11.5px var(--mono);font-stretch:87.5%;color:${i === 1 ? '#14228A' : '#DCE3FF'}">${fav(k)}${t}</div>`).join('')}
+  <div style="position:absolute;left:0;right:0;top:216px;height:64px;background:#101B70"></div>
+  <div style="position:absolute;left:26px;top:236px;font:400 12px var(--sans);color:#AFC0FF">Free and open source · Chrome, Edge, Firefox</div></div>`;
+
+/* ------------------------------------------------ theme toggles */
+$$('.tt').forEach(tt => tt.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const st = document.getElementById(tt.dataset.for);
+  st.classList.remove('th-light', 'th-dark'); st.classList.add('th-' + b.dataset.t);
+  $$('button', tt).forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+
+/* ------------------------------------------------ fit scaling */
+function fit(){ $$('.fit').forEach(f => { const w = +f.dataset.w, h = +f.dataset.h; const W = f.parentElement.clientWidth; const s = Math.min(1, W / w); f.style.width = (w * s) + 'px'; f.style.height = (h * s) + 'px'; f.firstElementChild.style.transform = `scale(${s})`; }); }
+addEventListener('resize', fit); fit();
+
+/* ------------------------------------------------ nav highlight */
+const secs = $$('#top, .sec'); const links = $$('#strip a');
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { const id = e.target.id; links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id)); const on = links.find(a => a.classList.contains('on')); on && on.scrollIntoView({block: 'nearest', inline: 'nearest'}); } }); }, {rootMargin: '-30% 0px -65% 0px'});
+secs.forEach(s => io.observe(s));
+
+/* ------------------------------------------------ motion demos */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DT = [['docs', 'Quarterly plan'], ['forge', 'Pull request #482'], ['mail', 'Inbox (4)'], ['sky', 'Skyway: Lisbon']];
+function demoDOM(st, rail){
+  st.innerHTML = `<div class="dstrip"></div><div class="dbody"></div><div class="dlabel">Back<span class="tm">Tue 9:00<i>am</i></span></div>
+  <div class="drail"><div class="ln"></div>${[[0, 'now'], [6.67, '6pm'], [12.67, 'Tue'], [108.67, 'Sat'], [156.67, 'Mon'], [741.67, 'Jan 14']].map(([h, l]) => `<span class="tk" style="left:${(rx(h) * 100).toFixed(2)}%">${l}</span>`).join('')}${rail ? '<div class="nowc"></div>' : ''}</div>
+  <div class="dntf">${glyph(24)}<div><b>Back: Pull request #482</b><span>Snoozed Fri at 4:12 pm</span></div></div>`;
+}
+function snoozeDemo(){
+  const st = $('#demoA .dstage'); demoDOM(st, false);
+  const tabs = DT.map(([k, t], i) => { const d = document.createElement('div'); d.className = 'dtab' + (i === 1 ? ' on' : ''); d.innerHTML = fav(k) + `<span>${t}</span>`; d.style.left = (16 + i * 132) + 'px'; st.appendChild(d); return d; });
+  const tab = tabs[1], rail = $('.drail', st), lab = $('.dlabel', st);
+  const W = rail.clientWidth, tx = 24 + rx(21.67) * W - 64 - (16 + 132);
+  const ty = 206 - 10 - 36;
+  if (reduce){ tab.animate([{opacity: 1}, {opacity: 0}], {duration: 150, fill: 'forwards'}); lab.animate([{opacity: 0}, {opacity: 1}], {duration: 150, delay: 150, fill: 'forwards'}); return; }
+  setTimeout(() => tab.classList.add('fly'), 300);
+  tab.animate([
+    {transform: 'translate(0,0) scale(1,1)', offset: 0},
+    {transform: 'translate(0,-6px) scale(1.04,.92)', offset: .12},
+    {transform: `translate(${tx * .15}px,${ty * .55}px) scale(1,1)`, offset: .45},
+    {transform: `translate(${tx}px,${ty - 4}px) scale(1,1)`, offset: .84},
+    {transform: `translate(${tx}px,${ty}px) scale(1.06,.9)`, offset: .92},
+    {transform: `translate(${tx}px,${ty}px) scale(1,1)`, offset: 1}
+  ], {duration: 1100, delay: 300, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards'});
+  tabs.slice(2).forEach((t, i) => t.animate([{transform: 'translateX(0)'}, {transform: 'translateX(-132px)'}], {duration: 380, delay: 700 + i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards'}));
+  lab.animate([{opacity: 0, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 400, delay: 1300, fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)'});
+}
+function wakeDemo(){
+  const st = $('#demoB .dstage'); demoDOM(st, true);
+  const strip = DT.filter((_, i) => i !== 1);
+  const tabs = strip.map(([k, t], i) => { const d = document.createElement('div'); d.className = 'dtab'; d.innerHTML = fav(k) + `<span>${t}</span>`; d.style.left = (16 + i * 132) + 'px'; st.appendChild(d); return d; });
+  const rail = $('.drail', st), W = rail.clientWidth, x = 24 + rx(21.67) * W - 64;
+  const tab = document.createElement('div'); tab.className = 'dtab fly'; tab.innerHTML = fav('forge') + '<span>Pull request #482</span>'; tab.style.left = x + 'px'; tab.style.top = (206 - 36) + 'px'; st.appendChild(tab);
+  const now = $('.nowc', st), ntfEl = $('.dntf', st);
+  const endX = 16 + 132 - x, endY = 10 - (206 - 36);
+  if (reduce){ now.style.left = (x - 24 + 64) + 'px'; tab.animate([{opacity: 1}, {opacity: 0}], {duration: 150, fill: 'forwards'}); ntfEl.animate([{opacity: 0}, {opacity: 1, transform: 'none'}], {duration: 150, fill: 'forwards'}); return; }
+  now.animate([{left: '0px'}, {left: (x - 24 + 64) + 'px'}], {duration: 1400, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards'});
+  setTimeout(() => {
+    tab.animate([
+      {transform: 'translate(0,0) scale(1,1)'}, {transform: 'translate(0,2px) scale(1.07,.86)', offset: .14},
+      {transform: `translate(${endX * .4}px,${endY * .7}px) scale(1,1)`, offset: .55},
+      {transform: `translate(${endX}px,${endY}px) scale(1,1)`}
+    ], {duration: 820, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards'});
+    tabs.slice(1).forEach((t, i) => t.animate([{transform: 'none'}, {transform: 'translateX(132px)'}], {duration: 360, delay: 260 + i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards'}));
+    setTimeout(() => { tab.classList.remove('fly'); tab.classList.add('on'); tab.animate([{boxShadow: '0 0 0 3px var(--rail)'}, {boxShadow: '0 0 0 0 transparent'}], {duration: 700}); }, 820);
+    ntfEl.animate([{opacity: 0, transform: 'translateX(30px)'}, {opacity: 1, transform: 'none'}], {duration: 420, delay: 900, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards'});
+  }, 1450);
+}
+$$('[data-replay]').forEach(b => b.addEventListener('click', () => (b.dataset.replay === 'snooze' ? snoozeDemo : wakeDemo)()));
+const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.id === 'demoA' ? snoozeDemo() : wakeDemo(); dio.unobserve(e.target); } }), {threshold: .5});
+dio.observe($('#demoA')); dio.observe($('#demoB'));
+snoozeDemo(); wakeDemo();
+
+/* ------------------------------------------------ sound (Web Audio, from clicks only) */
+let ctx;
+const ac = () => { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+function tone(t, f, dur, g){
+  const out = ctx.createGain(); out.gain.value = g;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 6000;
+  out.connect(lp).connect(ctx.destination);
+  [[1, 1], [2, .22], [3.01, .07], [4.2, .03]].forEach(([m, a], i) => {
+    const o = ctx.createOscillator(), e = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f * m;
+    const d = dur / (1 + i * .8);
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(a, t + .008); e.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(e).connect(out); o.start(t); o.stop(t + d + .05);
+  });
+}
+function click(t, g){
+  const b = ctx.createBuffer(1, ctx.sampleRate * .03, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+  const n = ctx.createBufferSource(); n.buffer = b; const hp = ctx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 3200; hp.Q.value = 1.2;
+  const e = ctx.createGain(); e.gain.value = g; n.connect(hp).connect(e).connect(ctx.destination); n.start(t);
+}
+function thup(t, g){
+  const o = ctx.createOscillator(), e = ctx.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(70, t + .12);
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + .01); e.gain.exponentialRampToValueAtTime(.0001, t + .16);
+  o.connect(e).connect(ctx.destination); o.start(t); o.stop(t + .2);
+}
+function light(id, times){ const bars = $$('#' + id + ' i'); times.forEach((ms, i) => { setTimeout(() => bars[i].classList.add('lit'), ms); setTimeout(() => bars[i].classList.remove('lit'), ms + 600); }); }
+function chime(){ ac(); const t = ctx.currentTime + .04; click(t, .25); tone(t + .05, 783.99, 1.1, .2); tone(t + .21, 1174.66, 1.4, .18); light('nWake', [0, 50, 210]); }
+$('#pWake').addEventListener('click', chime);
+$('#setChime').addEventListener('click', chime);
+$('#pSnooze').addEventListener('click', () => { ac(); const t = ctx.currentTime + .04; tone(t, 1174.66, .45, .1); tone(t + .12, 783.99, .6, .1); thup(t + .26, .35); light('nSnooze', [0, 120, 260]); });
+})();
+</script>
+</body>
+</html>

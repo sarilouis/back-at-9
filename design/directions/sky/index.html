@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Hour · a design language for Pillowtab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Nunito:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   Blue Hour tokens. Same names in the page and inside every mockup.
+   =================================================================== */
+:root, .ui.light {
+  --bg: #F4F7FC;          /* Linen */
+  --surface: #FFFFFF;     /* Pillow */
+  --sunk: #EAF0FA;        /* Sheet */
+  --haze: #DEE8F8;        /* Haze */
+  --line: #DAE3F2;
+  --blue: #4A6FC0;        /* Pillowcase blue */
+  --blue-deep: #34549E;   /* Deep chambray */
+  --blue-soft: #A9C1EE;   /* Morning */
+  --ink: #1B2A4E;         /* Night ink */
+  --ink-2: #55648A;
+  --ink-3: #8D9BBB;
+  --dawn: #F4B98E;        /* First light */
+  --on-blue: #FFFFFF;
+  --shadow-c: 38 64 128;
+  --hi: rgba(255,255,255,.95);
+  --cushion: linear-gradient(180deg, #FFFFFF 0%, #F7F9FE 100%);
+  --ic-fill: #C8D8F4;
+  --quilt: rgba(255,255,255,.16);
+  color-scheme: light;
+}
+:root[data-theme="dark"], .ui.dark {
+  --bg: #0D1630;          /* Midnight */
+  --surface: #17234A;     /* Moonlit pillow */
+  --sunk: #101A38;        /* Under the covers */
+  --haze: #22325E;
+  --line: #26375F;
+  --blue: #8EADF0;        /* Moonlit blue */
+  --blue-deep: #B7CCF6;   /* Moon glow */
+  --blue-soft: #3C5694;
+  --ink: #E9EFFB;         /* Moonlight */
+  --ink-2: #A9B6D6;
+  --ink-3: #6E7DA3;
+  --dawn: #EBAE84;
+  --on-blue: #0D1630;
+  --shadow-c: 2 6 20;
+  --hi: rgba(170,195,255,.07);
+  --cushion: linear-gradient(180deg, #1C2A53 0%, #17234A 100%);
+  --ic-fill: #2A3D70;
+  --quilt: rgba(255,255,255,.07);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1630; --surface: #17234A; --sunk: #101A38; --haze: #22325E; --line: #26375F;
+    --blue: #8EADF0; --blue-deep: #B7CCF6; --blue-soft: #3C5694; --ink: #E9EFFB; --ink-2: #A9B6D6;
+    --ink-3: #6E7DA3; --dawn: #EBAE84; --on-blue: #0D1630; --shadow-c: 2 6 20; --hi: rgba(170,195,255,.07);
+    --cushion: linear-gradient(180deg, #1C2A53 0%, #17234A 100%); --ic-fill: #2A3D70; --quilt: rgba(255,255,255,.07);
+    color-scheme: dark;
+  }
+}
+:root {
+  --r-s: 10px; --r-m: 16px; --r-l: 24px; --r-xl: 32px;
+  --e1: inset 0 1px 0 var(--hi), 0 1px 2px rgb(var(--shadow-c) / .07), 0 4px 12px -4px rgb(var(--shadow-c) / .16);
+  --e2: inset 0 1px 0 var(--hi), 0 2px 4px rgb(var(--shadow-c) / .06), 0 14px 32px -12px rgb(var(--shadow-c) / .32);
+  --e3: 0 36px 70px -24px rgb(var(--shadow-c) / .5), 0 10px 24px -10px rgb(var(--shadow-c) / .22);
+  --press: inset 0 2px 7px rgb(var(--shadow-c) / .18);
+  --plush: cubic-bezier(.3,.7,.2,1);
+  --settle: cubic-bezier(.34,1.4,.5,1);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; font-weight: 500;
+  color: var(--ink); background: var(--bg);
+}
+body::before { /* linen, barely there */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: url(img/linen.webp) center / 900px; opacity: .35; mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] body::before { opacity: .05; mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body::before { opacity: .05; mix-blend-mode: screen; } }
+main, header.top { position: relative; z-index: 1; }
+a { color: var(--blue-deep); }
+button { font: inherit; color: inherit; }
+.serif { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0; }
+h1, h2, h3, h4 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 560; letter-spacing: -.01em; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+@media (max-width: 640px) { .wrap { padding: 0 16px; } }
+
+header.top { padding: 18px 0 0; }
+.back { font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--surface); box-shadow: var(--e1); }
+.back:hover { color: var(--blue-deep); }
+
+/* hero */
+.hero { position: relative; margin-top: 18px; border-radius: 36px; overflow: hidden; min-height: 520px; box-shadow: var(--e2); }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.hero .night-img { opacity: 0; transition: opacity .8s var(--plush); }
+:root[data-theme="dark"] .hero .night-img { opacity: 1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero .night-img { opacity: 1; } }
+.hero-copy { position: relative; padding: 64px 56px; max-width: 600px; color: #13234A; }
+:root[data-theme="dark"] .hero-copy { color: #EEF3FD; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-copy { color: #EEF3FD; } }
+.hero-copy .lockup { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-variation-settings: "SOFT" 100; font-weight: 600; font-size: 20px; }
+.hero-copy .lockup svg { width: 40px; height: 40px; filter: drop-shadow(0 6px 12px rgb(20 40 90 / .25)); }
+.hero h1 { font-size: clamp(64px, 10vw, 128px); line-height: .9; font-weight: 480; margin: 40px 0 22px; letter-spacing: -.035em; }
+.hero p { font-size: 19px; line-height: 1.55; margin: 0; max-width: 34em; opacity: .9; }
+.hero .sub { margin-top: 18px; font-size: 15px; opacity: .75; }
+@media (max-width: 720px) {
+  .hero { min-height: 0; border-radius: 26px; }
+  .hero img { object-position: 78% 50%; }
+  .hero-copy { padding: 36px 24px 220px; }
+  .hero-copy::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(225 234 250 / .85), rgb(225 234 250 / 0) 70%); z-index: -1; }
+  :root[data-theme="dark"] .hero-copy::before { background: linear-gradient(180deg, rgb(10 20 48 / .8), rgb(10 20 48 / 0) 70%); }
+}
+
+/* sections */
+section.sec { padding: 104px 0 0; }
+section.sec > .wrap > h2 { font-size: clamp(36px, 5vw, 54px); line-height: 1.02; font-weight: 500; }
+.lede { font-size: 18px; color: var(--ink-2); max-width: 44em; margin: 14px 0 40px; }
+h3.sub-h { font-size: 26px; font-weight: 560; margin: 64px 0 8px; }
+.note { color: var(--ink-2); font-size: 15px; max-width: 46em; margin: 0 0 24px; }
+.panel { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--e2); padding: 32px; }
+@media (max-width: 640px) { .panel { padding: 20px; border-radius: var(--r-l); } }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 18px 4px 36px; margin: -18px -4px 0; }
+.cap-s { font-size: 13px; color: var(--ink-3); font-weight: 700; margin-top: 12px; }
+
+/* swatches */
+.pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.sw { border-radius: var(--r-m); overflow: hidden; background: var(--surface); box-shadow: var(--e1); }
+.sw i { display: block; height: 84px; }
+.sw div { padding: 10px 12px 12px; font-size: 13px; line-height: 1.35; }
+.sw b { display: block; font-size: 14px; }
+.sw code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; color: var(--ink-2); }
+.pal-h { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 14px; }
+.pal-h h4 { font-size: 22px; }
+.pal-h span { color: var(--ink-3); font-size: 14px; font-weight: 700; }
+.core { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0; border-radius: var(--r-l); overflow: hidden; box-shadow: var(--e2); min-height: 200px; }
+.core > div { padding: 20px 22px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; }
+.core b { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: 24px; font-weight: 560; }
+@media (max-width: 640px) { .core { grid-template-columns: 1fr; } .core > div { min-height: 110px; } }
+
+/* type */
+.type-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+@media (max-width: 860px) { .type-grid { grid-template-columns: 1fr; } }
+.specimen { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: clamp(64px, 9vw, 112px); line-height: .95; font-weight: 450; letter-spacing: -.03em; color: var(--blue); }
+.scale-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.scale-row small { color: var(--ink-3); font-weight: 700; font-size: 12px; }
+
+/* foundations: shape */
+.shape-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.cush-demo { display: flex; gap: 14px; flex-wrap: wrap; }
+.cush-demo div { width: 86px; height: 70px; background: var(--cushion); display: grid; place-items: end start; padding: 8px 10px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.sp-bars { display: grid; gap: 7px; }
+.sp-bars div { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.sp-bars i { height: 12px; border-radius: 6px; background: var(--blue-soft); }
+.texture-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.texture-pair div { height: 150px; border-radius: var(--r-m); box-shadow: var(--e1); display: flex; align-items: flex-end; padding: 10px 12px; font-size: 12px; font-weight: 700; }
+.tx-day { background: url(img/linen.webp) center / 600px, #F4F7FC; color: #55648A; }
+.tx-night { background: url(img/linen.webp) center / 600px, #17234A; background-blend-mode: multiply; color: #A9B6D6; }
+
+/* icons */
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+.icons figure { margin: 0; background: var(--cushion); border-radius: var(--r-m); box-shadow: var(--e1); padding: 18px 8px 12px; text-align: center; color: var(--blue); }
+.icons svg { width: 40px; height: 40px; }
+.icons figcaption { color: var(--ink-2); font-size: 12.5px; font-weight: 700; margin-top: 6px; line-height: 1.25; }
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.f { fill: var(--ic-fill); }
+.fs { fill: currentColor; stroke: none; }
+
+/* logo */
+.logo-row { display: flex; align-items: flex-end; gap: 36px; flex-wrap: wrap; }
+.logo-row figure { margin: 0; text-align: center; }
+.logo-row figcaption { font-size: 12px; color: var(--ink-3); font-weight: 700; margin-top: 10px; }
+.logo-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; }
+@media (max-width: 860px) { .logo-split { grid-template-columns: 1fr; } }
+.concepts img { width: 100%; border-radius: var(--r-l); display: block; box-shadow: var(--e1); }
+.toolbars { display: grid; gap: 10px; margin-top: 26px; }
+.tb { display: flex; align-items: center; gap: 12px; height: 44px; border-radius: 12px; padding: 0 14px; font-size: 12px; }
+.tb.l { background: #F1F3F6; color: #5f6368; }
+.tb.d { background: #2B2D33; color: #bdc1c6; }
+.tb .url { flex: 1; height: 28px; border-radius: 14px; display: flex; align-items: center; padding: 0 12px; }
+.tb.l .url { background: #fff; } .tb.d .url { background: #202124; }
+.tbi { position: relative; width: 16px; height: 16px; }
+.tbi svg { width: 16px; height: 16px; display: block; }
+.badge { position: absolute; right: -7px; bottom: -5px; min-width: 13px; height: 11px; padding: 0 3px; border-radius: 6px; background: #F4B98E; color: #1B2A4E; font: 800 9px/11px var(--sans); text-align: center; box-shadow: 0 0 0 1.5px var(--tbbg, #F1F3F6); }
+.tb.d .badge { --tbbg: #2B2D33; }
+.tb .ghost { width: 16px; height: 16px; border-radius: 4px; background: currentColor; opacity: .25; }
+.zoom-badge { position: relative; width: 96px; height: 96px; }
+.zoom-badge svg { width: 96px; height: 96px; }
+.zoom-badge .badge { transform: scale(4); transform-origin: right bottom; right: -14px; bottom: -10px; }
+
+/* theme toggles */
+.mock-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 64px 0 18px; }
+.mock-head h3 { font-size: 28px; }
+.mock-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; max-width: 40em; }
+.tt { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--sunk); box-shadow: var(--press); }
+.tt button { border: 0; background: none; padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .28s var(--plush), color .28s; }
+.tt button[aria-pressed="true"] { background: var(--surface); color: var(--blue-deep); box-shadow: var(--e1); }
+.tt svg { width: 16px; height: 16px; }
+.pair { display: flex; gap: 28px; align-items: flex-start; width: max-content; margin: 0 auto; }
+.pair > div { flex: none; }
+.pair .cap-s { text-align: center; }
+.stage-bg { border-radius: 36px; padding: 40px; width: max-content; min-width: 100%; }
+.stage-bg.sky { background: url(img/sky-day.webp) center bottom / cover; }
+.stage-bg.sky-n { background: url(img/sky-night.webp) center bottom / cover; }
+
+/* ===================================================================
+   UI KIT (the extension itself)
+   =================================================================== */
+.ui { font-family: var(--sans); color: var(--ink); background: var(--bg); font-size: 14px; line-height: 1.4; font-weight: 600; text-align: left; position: relative; }
+.ui button { cursor: pointer; }
+.cush { background: var(--cushion); box-shadow: var(--e1); border-radius: var(--r-m); border: 0; }
+.fav { width: 22px; height: 22px; border-radius: 7px; display: inline-grid; place-items: center; font: 800 12px/1 var(--sans); color: #fff; flex: none; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.fav-w { background: #fff; color: #222; font-family: Georgia, serif; font-weight: 400; font-size: 14px; }
+.fav-d { background: #3D7BEA; } .fav-g { background: #24292F; border-radius: 50%; } .fav-o { background: #74B566; }
+.fav-v { background: #2F6FB5; } .fav-t { background: #E2342C; } .fav-b { background: #0B3C86; } .fav-c { background: #E67A2E; }
+.fav-y { background: #E3412F; } .fav-n { background: #111; }
+.ib { width: 34px; height: 34px; border-radius: 12px; border: 0; background: transparent; color: var(--ink-2); display: inline-grid; place-items: center; transition: background .2s, color .2s, transform .2s var(--settle); }
+.ib:hover { background: var(--haze); color: var(--blue-deep); }
+.ib:active { transform: scale(.92); }
+.ib .ic { width: 20px; height: 20px; }
+.btn { text-decoration: none; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 800; font-size: 14px; background: var(--blue); color: var(--on-blue); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 8px 18px -8px rgb(var(--shadow-c) / .6); display: inline-flex; align-items: center; gap: 8px; transition: transform .2s var(--settle), filter .2s; }
+.btn:hover { filter: brightness(1.06); } .btn:active { transform: translateY(1px) scale(.98); }
+.btn.soft { background: var(--cushion); color: var(--blue-deep); box-shadow: var(--e1); }
+.btn .ic { width: 18px; height: 18px; }
+
+/* segmented */
+.seg { display: flex; padding: 4px; border-radius: 999px; background: var(--sunk); box-shadow: var(--press); }
+.seg button { flex: 1; border: 0; background: none; padding: 8px 10px; border-radius: 999px; font-weight: 800; font-size: 13px; color: var(--ink-2); white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.seg button.on { background: var(--surface); color: var(--blue-deep); box-shadow: var(--e1); }
+.seg button:disabled { color: var(--ink-3); opacity: .55; cursor: default; }
+.seg .ic { width: 16px; height: 16px; }
+
+/* ---------- popup ---------- */
+.popup { width: 420px; border-radius: 26px; padding: 16px 14px 10px; box-shadow: var(--e3); overflow: hidden; }
+.pp-q { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: 17px; font-weight: 600; margin: 2px 4px 10px; color: var(--ink); }
+.pp-top { margin-bottom: 16px; }
+.pp-prev { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--sunk); font-size: 13px; color: var(--ink-2); position: relative; z-index: 3; transition: background .5s var(--plush), box-shadow .5s; }
+.pp-prev span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 10px 10px 10px; text-align: left; min-height: 58px; transition: transform .2s var(--settle), box-shadow .2s; position: relative; }
+.opt:hover { transform: translateY(-1px); box-shadow: var(--e2); }
+.opt:active { transform: translateY(1px); box-shadow: var(--press); }
+.opt.focus { box-shadow: var(--e1), 0 0 0 2px var(--surface), 0 0 0 4px var(--blue-soft); }
+.oi { position: relative; width: 34px; height: 34px; border-radius: 12px; background: var(--haze); color: var(--blue); display: grid; place-items: center; flex: none; }
+.oi .ic { width: 22px; height: 22px; } .oi { --ic-fill: var(--surface); }
+.oi b { position: absolute; right: -5px; bottom: -5px; width: 16px; height: 16px; border-radius: 6px; background: var(--surface); color: var(--ink-2); font-size: 10px; line-height: 16px; text-align: center; box-shadow: 0 1px 3px rgb(var(--shadow-c) / .25); }
+.ot { display: flex; flex-direction: column; min-width: 0; padding-top: 1px; }
+.ol { font-weight: 800; font-size: 13.5px; color: var(--ink); white-space: nowrap; }
+.ow { font-size: 12px; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+.mod { margin-top: 5px; align-self: flex-start; display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; padding: 2px 6px 2px 8px; border-radius: 999px; background: var(--haze); color: var(--blue-deep); }
+.mod .ic { width: 12px; height: 12px; stroke-width: 2.4; }
+.opt.off { opacity: .42; pointer-events: none; box-shadow: none; background: var(--sunk); }
+.pp-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.opt.c { align-items: center; min-height: 52px; }
+.rep { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-m); font-weight: 800; font-size: 13.5px; }
+.rep small { display: block; font-weight: 600; font-size: 12px; color: var(--ink-2); }
+.switch { width: 40px; height: 24px; border-radius: 999px; background: var(--sunk); box-shadow: var(--press); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgb(var(--shadow-c) / .35); transition: transform .28s var(--settle); }
+.switch.on { background: var(--blue); } .switch.on::after { transform: translateX(16px); background: #fff; }
+.pp-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 4px 2px; border-top: 1px solid var(--line); }
+.pp-foot > svg { width: 28px; height: 28px; }
+.pp-nap { flex: 1; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1.2; margin-left: 2px; }
+.pp-nap b { font-weight: 800; font-size: 14px; color: var(--blue-deep); }
+.pp-nap span { font-size: 12px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; }
+.pp-nap span i { width: 7px; height: 7px; border-radius: 50%; background: var(--dawn); }
+
+/* blanket (snoozing state) */
+.blanket { position: absolute; left: 0; right: 0; bottom: 0; top: 136px; z-index: 2; transform: translateY(105%); transition: transform .7s var(--plush); }
+.blanket .quilt, .blanket2 .quilt { position: absolute; inset: 14px 0 0; background:
+  repeating-linear-gradient(45deg, transparent 0 27px, var(--quilt) 27px 28.5px),
+  repeating-linear-gradient(-45deg, transparent 0 27px, var(--quilt) 27px 28.5px),
+  linear-gradient(180deg, #5479C8, #3F62AE);
+}
+.ui.dark .blanket .quilt, .ui.dark .blanket2 .quilt { background:
+  repeating-linear-gradient(45deg, transparent 0 27px, var(--quilt) 27px 28.5px),
+  repeating-linear-gradient(-45deg, transparent 0 27px, var(--quilt) 27px 28.5px),
+  linear-gradient(180deg, #2E4787, #22366B); }
+.blanket svg.edge, .blanket2 svg.edge { position: absolute; top: 0; left: 0; width: 100%; height: 16px; display: block; }
+.blanket svg.edge, .blanket2 svg.edge { fill: #5479C8; }
+.ui.dark .blanket svg.edge, .ui.dark .blanket2 svg.edge { fill: #2E4787; }
+.blanket2 .fold { display: none; }
+.blanket .fold { position: absolute; left: 0; right: 0; top: 14px; height: 30px; background: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / .04)); border-bottom: 2px dashed rgb(255 255 255 / .32); box-shadow: 0 6px 10px -6px rgb(10 25 70 / .35); }
+.blanket .msg { position: absolute; inset: 14px 0 0; display: grid; place-content: center; text-align: center; color: #fff; gap: 4px; }
+.blanket .msg svg { width: 44px; height: 44px; margin: 0 auto 6px; opacity: 0; transform: translateY(8px); transition: .6s var(--plush) .45s; }
+.blanket .msg .t { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: 26px; font-weight: 500; }
+.blanket .msg .s { font-size: 14px; opacity: .85; }
+.popup.snoozing .blanket { transform: translateY(0); }
+.popup.snoozing .blanket .msg svg { opacity: 1; transform: none; }
+.popup.snoozing .pp-prev { background: var(--surface); box-shadow: var(--e2); }
+.popup.snoozing .pp-prev .fav { animation: none; }
+
+/* ---------- nap room ---------- */
+.nap { width: 1000px; border-radius: 28px; padding: 28px 40px 40px; box-shadow: var(--e2); overflow: hidden; }
+.nap-h { display: flex; align-items: center; gap: 14px; }
+.nap-h svg.logo { width: 40px; height: 40px; }
+.nap-h h4 { font-size: 30px; font-weight: 540; flex: 1; }
+.search { margin: 22px 0 12px; display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 999px; padding: 0 20px; background: var(--surface); box-shadow: var(--e1), 0 0 0 1px var(--line); color: var(--ink-3); font-size: 15px; }
+.search kbd { margin-left: auto; }
+kbd { font: 800 11px/1 var(--sans); padding: 4px 7px; border-radius: 7px; background: var(--sunk); color: var(--ink-2); box-shadow: inset 0 -1px 0 var(--line); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 7px 13px; border-radius: 999px; background: var(--sunk); color: var(--ink-2); font-weight: 800; font-size: 13px; }
+.chip .ic { width: 16px; height: 16px; }
+.chip.on { background: var(--blue); color: var(--on-blue); }
+.chip.site { background: var(--surface); box-shadow: var(--e1); color: var(--ink); }
+.chip.site .fav { width: 16px; height: 16px; font-size: 9px; border-radius: 5px; }
+.count { margin-left: auto; font-size: 13px; color: var(--ink-3); font-weight: 700; }
+.grp { margin-top: 30px; }
+.grp-h { display: flex; align-items: baseline; gap: 10px; margin: 0 4px 12px; }
+.grp-h h5 { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: 22px; font-weight: 560; margin: 0; }
+.grp-h .n { color: var(--ink-3); font-weight: 800; font-size: 13px; }
+.grp-h .wa { margin-left: auto; border: 0; background: none; color: var(--blue-deep); font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; }
+.grp-h .wa:hover { background: var(--haze); }
+.grp-h .wa .ic { width: 16px; height: 16px; }
+.ent { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 14px; padding: 12px 12px 12px 14px; margin-bottom: 8px; transition: box-shadow .2s, transform .2s var(--settle); }
+.ent:hover { box-shadow: var(--e2); }
+.ent .fav { width: 28px; height: 28px; border-radius: 9px; font-size: 14px; justify-self: center; }
+.ent-t { font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ent-m { font-size: 12.5px; color: var(--ink-2); font-weight: 600; margin-top: 1px; }
+.wake { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 999px; background: var(--haze); color: var(--blue-deep); font-weight: 800; font-size: 13px; white-space: nowrap; }
+.wake .ic { width: 16px; height: 16px; }
+.wake.paused { background: var(--sunk); color: var(--ink-3); }
+.acts { display: flex; gap: 2px; }
+.ib.sunb:hover { background: color-mix(in srgb, var(--dawn) 35%, transparent); color: var(--ink); }
+.winic { width: 32px; height: 32px; justify-self: center; border-radius: 11px; display: grid; place-items: center; background: var(--haze); color: var(--blue); position: relative; border: 0; }
+.winic .ic { width: 20px; height: 20px; }
+.winic b { position: absolute; right: -6px; top: -6px; font-size: 10px; background: var(--blue); color: var(--on-blue); border-radius: 999px; min-width: 17px; height: 17px; line-height: 17px; text-align: center; }
+.ent-tabs { grid-column: 2 / -1; background: var(--sunk); border-radius: 14px; padding: 6px; margin-top: 2px; box-shadow: var(--press); display: grid; gap: 2px; }
+.tabrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.tabrow:hover { background: var(--surface); }
+.tabrow .fav { width: 18px; height: 18px; font-size: 10px; border-radius: 6px; }
+.tabrow .host { margin-left: auto; color: var(--ink-3); font-weight: 600; font-size: 12.5px; }
+.hist { margin-top: 28px; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: var(--r-m); background: var(--sunk); color: var(--ink-2); font-weight: 700; font-size: 14px; }
+.hist .ic { width: 18px; height: 18px; }
+.nap-foot { margin-top: 18px; text-align: center; color: var(--ink-3); font-size: 13px; }
+.hl { background: color-mix(in srgb, var(--dawn) 45%, transparent); border-radius: 4px; padding: 0 2px; color: inherit; }
+
+.nap.empty { width: 1000px; }
+.scroll > .ui.nap, .scroll > .ui.set, .scroll > .ui.rise { margin: 0 auto; }
+.nap.compact { padding-bottom: 28px; }
+.empty-body { text-align: center; padding: 30px 0 30px; }
+.moonwin { width: 230px; height: 230px; margin: 0 auto 18px; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: var(--e2), 0 0 0 10px var(--sunk); display: grid; place-items: center; }
+.moonwin img { width: 92%; display: block; }
+.ui.dark .moonwin { box-shadow: 0 0 60px rgb(140 170 240 / .25), 0 0 0 10px var(--sunk); }
+.empty-body h4 { font-size: 30px; font-weight: 520; }
+.empty-body p { color: var(--ink-2); max-width: 30em; margin: 8px auto 22px; font-size: 15px; font-weight: 600; }
+.steps { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.steps div { display: flex; align-items: center; gap: 10px; padding: 10px 14px; text-align: left; font-size: 13px; color: var(--ink-2); max-width: 260px; }
+.steps b { color: var(--ink); display: block; font-size: 13.5px; }
+.steps .oi { width: 30px; height: 30px; }
+
+/* ---------- settings ---------- */
+.set { width: 1000px; border-radius: 28px; padding: 28px 36px 36px; box-shadow: var(--e2); }
+.set-grid { display: grid; grid-template-columns: 200px 1fr; gap: 32px; margin-top: 26px; }
+.set-nav { display: grid; gap: 2px; align-content: start; position: sticky; top: 0; }
+.set-nav a { text-decoration: none; color: var(--ink-2); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 12px; }
+.set-nav a.on { background: var(--surface); color: var(--blue-deep); box-shadow: var(--e1); }
+.card { padding: 22px 24px 10px; margin-bottom: 16px; }
+.card h5 { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: 21px; font-weight: 560; margin: 0; }
+.card > p { margin: 4px 0 6px; color: var(--ink-2); font-size: 13.5px; font-weight: 600; }
+.row { display: flex; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
+.card > p + .row, .card h5 + .row { border-top: 0; }
+.row > div:first-child { flex: 1; }
+.row b { font-weight: 800; font-size: 14.5px; display: block; }
+.row small { color: var(--ink-2); font-weight: 600; font-size: 12.5px; }
+.sel { border: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 14px; border-radius: 12px; background: var(--sunk); color: var(--ink); font-weight: 800; font-size: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.sel .ic { width: 14px; height: 14px; color: var(--ink-3); stroke-width: 2.4; }
+.row .seg { min-width: 290px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 14px; }
+.check { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 999px; background: var(--sunk); font-weight: 700; font-size: 13px; color: var(--ink-2); }
+.check i { width: 18px; height: 18px; border-radius: 7px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center; }
+.check.on { background: var(--haze); color: var(--ink); }
+.check.on i { background: var(--blue); box-shadow: none; color: var(--on-blue); }
+.check i .ic { width: 12px; height: 12px; stroke-width: 3; }
+.keys { display: flex; gap: 4px; }
+
+/* ---------- rise and shine ---------- */
+.rise { width: 1000px; border-radius: 28px; overflow: hidden; box-shadow: var(--e2); }
+.rise-sky { padding: 48px 48px 120px; text-align: center; background-size: cover; background-position: center 80%; position: relative; }
+.ui.light .rise-sky { background-image: url(img/sky-day.webp); color: #15254C; }
+.ui.dark .rise-sky { background-image: url(img/sky-night.webp); color: #EEF3FD; }
+.rise .moonwin { width: 170px; height: 170px; }
+.rise-sky h4 { font-size: 44px; font-weight: 480; letter-spacing: -.02em; margin-top: 6px; }
+.rise-sky p { margin: 10px auto 0; font-size: 16px; max-width: 34em; font-weight: 600; opacity: .85; }
+.rise-body { margin: -80px 48px 0; position: relative; padding: 20px; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--e2); }
+.rise-body .rt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rise-tab { display: flex; align-items: center; gap: 12px; padding: 14px 14px; font-weight: 800; font-size: 14px; }
+.rise-tab .fav { width: 26px; height: 26px; }
+.rise-tab small { display: block; color: var(--ink-3); font-weight: 600; font-size: 12px; }
+.rise-tab .go { margin-left: auto; color: var(--ink-3); }
+.rise-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 48px 30px; color: var(--ink-2); font-size: 13.5px; }
+
+/* ---------- notification ---------- */
+.toast { width: 364px; border-radius: 10px; padding: 14px 16px 16px; font-family: "Segoe UI", system-ui, sans-serif; box-shadow: 0 24px 50px -16px rgb(0 0 0 / .45), 0 0 0 1px rgb(0 0 0 / .08); }
+.ui.light.toast { background: #F7F8FA; color: #1a1a1a; }
+.ui.dark.toast { background: #2A2C33; color: #f2f2f2; }
+.toast .src { display: flex; align-items: center; gap: 8px; font-size: 12px; opacity: .75; font-weight: 400; }
+.toast .src svg { width: 16px; height: 16px; }
+.toast .src span:last-child { margin-left: auto; }
+.toast .tbody { display: flex; gap: 14px; margin-top: 12px; }
+.toast .tbody > svg { width: 48px; height: 48px; flex: none; }
+.toast .tt1 { font-weight: 600; font-size: 14px; }
+.toast .tt2 { font-size: 13px; opacity: .85; font-weight: 400; margin-top: 2px; line-height: 1.4; }
+.toast-img { margin-top: 12px; height: 92px; border-radius: 6px; background: url(img/hero.webp) 80% 60% / cover; }
+.ui.dark .toast-img { background-image: url(img/night.webp); }
+
+/* ---------- store ---------- */
+.store-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 860px) { .store-grid { grid-template-columns: 1fr; } }
+.frame { position: relative; width: 100%; overflow: hidden; border-radius: 16px; box-shadow: var(--e2); }
+.frame > .art { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.shot { width: 1280px; height: 800px; position: relative; overflow: hidden; }
+.shot-1 { background: url(img/sky-day.webp) center bottom / cover; }
+.shot-2 { background: url(img/sky-night.webp) center bottom / cover; }
+.shot h4 { font-size: 80px; line-height: .98; font-weight: 460; letter-spacing: -.03em; }
+.shot .copy { position: absolute; left: 88px; top: 150px; width: 460px; }
+.shot .copy p { font-size: 24px; line-height: 1.45; font-weight: 600; margin: 24px 0 0; }
+.shot .lock { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-variation-settings: "SOFT" 100; font-weight: 600; font-size: 28px; margin-bottom: 48px; }
+.shot .lock svg { width: 56px; height: 56px; filter: drop-shadow(0 8px 16px rgb(20 40 90 / .3)); }
+.shot-1 .copy { color: #13234A; }
+.shot-2 .copy { color: #EEF3FD; }
+.shot-1 .holder { position: absolute; right: 110px; top: 44px; transform: scale(1.02); transform-origin: right top; }
+.shot-2 .holder { position: absolute; left: 600px; top: 96px; transform: scale(.92); transform-origin: left top; }
+.promo { width: 440px; height: 280px; position: relative; overflow: hidden; background: linear-gradient(180deg, #7FA3E0 0%, #A9C4EE 100%); }
+.promo::before { content: ""; position: absolute; right: -40px; top: -20px; width: 330px; height: 330px; background: url(img/pillow-cloud.webp) center / cover; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
+.promo .pc { position: absolute; left: 28px; top: 34px; width: 190px; color: #fff; }
+.promo .pc svg { width: 52px; height: 52px; filter: drop-shadow(0 6px 14px rgb(20 40 90 / .35)); }
+.promo h4 { font-size: 44px; font-weight: 520; margin-top: 18px; letter-spacing: -.02em; text-shadow: 0 2px 16px rgb(30 60 130 / .25); }
+.promo p { margin: 6px 0 0; font-size: 17px; font-weight: 700; line-height: 1.3; text-shadow: 0 1px 10px rgb(30 60 130 / .3); }
+.promo-wrap { max-width: 440px; }
+
+/* ---------- motion ---------- */
+.motion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 860px) { .motion-grid { grid-template-columns: 1fr; } }
+.mcard { padding: 18px; }
+.mcard-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.mcard-h h4 { font-size: 22px; }
+.mcard p { color: var(--ink-2); font-size: 14px; margin: 14px 2px 0; }
+.stage { position: relative; height: 300px; border-radius: 22px; overflow: hidden; isolation: isolate; }
+.stage .sky-d, .stage .sky-n { position: absolute; inset: 0; }
+.stage .sky-d { background: linear-gradient(180deg, #7EA0E2 0%, #B9CFF3 55%, #F7E1D1 100%); }
+.stage .sky-n { background: linear-gradient(180deg, #0A1330 0%, #17285A 70%, #22386F 100%); opacity: 0; }
+.stage .stars { position: absolute; inset: 0; opacity: 0; background:
+  radial-gradient(1.3px 1.3px at 20% 22%, #fff 99%, transparent), radial-gradient(1px 1px at 34% 12%, #fff 99%, transparent),
+  radial-gradient(1.2px 1.2px at 62% 18%, #fff 99%, transparent), radial-gradient(1px 1px at 80% 30%, #fff 99%, transparent),
+  radial-gradient(1px 1px at 12% 40%, #fff 99%, transparent), radial-gradient(1.4px 1.4px at 48% 30%, #fff 99%, transparent); }
+.stage .sun { position: absolute; left: 50%; top: 70px; width: 110px; height: 110px; margin-left: -55px; border-radius: 50%; background: radial-gradient(circle, #FFF4E8 0 40%, #FAD9BC 62%, rgb(250 217 188 / 0) 72%); transform: translateY(0); }
+.stage .moon { position: absolute; right: 56px; top: 34px; width: 40px; height: 40px; opacity: 0; color: #DCE6FB; }
+.stage .moon svg { width: 40px; height: 40px; }
+.stage .bed { position: absolute; left: 50%; bottom: 40px; width: 240px; margin-left: -120px; height: 160px; }
+.stage .pillow-big { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; transform-origin: 50% 100%; filter: drop-shadow(0 14px 18px rgb(30 55 120 / .28)); }
+.stage .pillow-big svg { width: 100%; height: 100%; display: block; }
+.stage .tabcard { position: absolute; left: 30px; right: 30px; top: 36px; height: 46px; border-radius: 14px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 13px; font-weight: 800; color: #1B2A4E; box-shadow: 0 10px 20px -8px rgb(30 55 120 / .4); transform-origin: 50% 100%; z-index: 2; white-space: nowrap; overflow: hidden; }
+.stage .tabcard span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.stage .glow { position: absolute; left: 50%; top: 40px; width: 220px; height: 70px; margin-left: -110px; border-radius: 50%; box-shadow: 0 0 0 0 rgb(244 185 142 / .0); z-index: 1; }
+.stage .blanket2 { position: absolute; left: -10px; right: -10px; bottom: 0; height: 92px; z-index: 3; transform: translateY(105%); }
+.stage .blanket2 .quilt { inset: 14px 0 0; }
+.stage .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; z-index: 4; color: #fff; font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: 22px; font-weight: 500; opacity: 0; }
+.stage .cap small { display: block; font-family: var(--sans); font-size: 13px; font-weight: 700; opacity: .85; }
+.stage .cap.top { bottom: auto; top: 22px; color: #13234A; }
+
+/* snooze timeline (2.6s) */
+.stage.snooze .tabcard { transform: translateY(-120px); opacity: 0; }
+.stage.snooze.run .tabcard { animation: sn-card .9s var(--plush) .1s both; }
+.stage.snooze.run .pillow-big { animation: sn-squash .7s var(--settle) .62s both; }
+.stage.snooze.run .blanket2 { animation: sn-blanket .9s var(--plush) 1.05s both; }
+.stage.snooze.run .sky-n { animation: fade-in 1.1s ease 1.3s both; }
+.stage.snooze.run .stars { animation: fade-in 1.2s ease 1.7s both; }
+.stage.snooze.run .sun { animation: sun-set 1.3s var(--plush) 1.1s both; }
+.stage.snooze.run .moon { animation: moon-in .9s var(--plush) 1.9s both; }
+.stage.snooze.run .cap { animation: cap-in .7s var(--plush) 2.1s both; }
+@keyframes sn-card { 0% { transform: translateY(-120px); opacity: 0; } 30% { opacity: 1; } 72% { transform: translateY(6px) scale(1.06, .86); } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes sn-squash { 0% { transform: scale(1, 1); } 35% { transform: scale(1.05, .9); } 100% { transform: scale(1, 1); } }
+@keyframes sn-blanket { from { transform: translateY(105%); } to { transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sun-set { from { transform: translateY(0); opacity: 1; } to { transform: translateY(120px); opacity: 0; } }
+@keyframes moon-in { from { opacity: 0; transform: translateY(10px) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes cap-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* wake timeline: starts tucked in at night */
+.stage.wakes .sky-n, .stage.wakes .stars, .stage.wakes .moon { opacity: 1; }
+.stage.wakes .sun { transform: translateY(130px); opacity: 0; }
+.stage.wakes .blanket2 { transform: translateY(0); }
+.stage.wakes.run .sky-n { animation: fade-out 1.3s ease .1s both; }
+.stage.wakes.run .stars { animation: fade-out .8s ease both; }
+.stage.wakes.run .moon { animation: fade-out .6s ease both; }
+.stage.wakes.run .sun { animation: sun-rise 1.5s var(--plush) .3s both; }
+.stage.wakes.run .blanket2 { animation: wk-blanket .8s var(--plush) 1.0s both; }
+.stage.wakes.run .tabcard { animation: wk-card .9s var(--settle) 1.5s both; }
+.stage.wakes.run .glow { animation: wk-glow 1.2s ease-out 1.9s both; }
+.stage.wakes.run .cap { animation: cap-in .7s var(--plush) 2.1s both; }
+@keyframes sun-rise { from { transform: translateY(130px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes wk-blanket { from { transform: translateY(0); } to { transform: translateY(105%); } }
+@keyframes wk-card { 0% { transform: translateY(0); } 35% { transform: translateY(4px) scale(1.04, .9); } 70% { transform: translateY(-36px) scale(.97, 1.04); } 100% { transform: translateY(-28px) scale(1); } }
+@keyframes wk-glow { 0% { box-shadow: 0 0 0 0 rgb(244 185 142 / .7); transform: translateY(-28px); } 100% { box-shadow: 0 0 0 26px rgb(244 185 142 / 0); transform: translateY(-28px); } }
+@media (prefers-reduced-motion: reduce) {
+  .stage.run * { animation-duration: .5s !important; animation-delay: 0s !important; animation-timing-function: ease !important; }
+  .stage.run .tabcard, .stage.run .pillow-big, .stage.run .blanket2, .stage.run .sun { animation-name: fade-in !important; }
+  .stage.wakes.run .blanket2 { animation-name: fade-out !important; }
+  .stage.wakes.run .tabcard { transform: translateY(-28px); }
+  .stage.snooze.run .tabcard { transform: none; }
+  .stage.snooze.run .sun { opacity: 0; }
+  .stage.wakes.run .sun { transform: none; }
+  .blanket, .switch::after, .opt, .hero .night-img { transition-duration: .01s !important; }
+}
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 24px; }
+.specs div { padding: 16px 18px; font-size: 14px; color: var(--ink-2); }
+.specs b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+.specs code { font-size: 12px; color: var(--blue-deep); }
+
+/* sound */
+.sound-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .sound-grid { grid-template-columns: 1fr; } }
+.sound { display: flex; gap: 20px; align-items: center; padding: 24px; }
+.play { width: 72px; height: 72px; border-radius: 50%; border: 0; flex: none; background: var(--blue); color: var(--on-blue); display: grid; place-items: center; box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 14px 28px -10px rgb(var(--shadow-c) / .6); cursor: pointer; transition: transform .25s var(--settle); }
+.play:active { transform: scale(.92); }
+.play.ringing { animation: ring 1.4s ease-out; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgb(74 111 192 / .5); } 100% { box-shadow: 0 0 0 30px rgb(74 111 192 / 0); } }
+.play svg { width: 28px; height: 28px; }
+.sound h4 { font-size: 22px; }
+.sound p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; }
+
+/* voice */
+.voice { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--r-l); box-shadow: var(--e2); overflow: hidden; font-size: 15px; }
+.voice th { text-align: left; font-family: var(--serif); font-variation-settings: "SOFT" 100; font-weight: 560; font-size: 18px; padding: 18px 22px 12px; background: var(--sunk); }
+.voice td { padding: 14px 22px; border-top: 1px solid var(--line); vertical-align: top; }
+.voice td:first-child { color: var(--ink-3); width: 38%; font-weight: 600; }
+.voice td:nth-child(2) { font-weight: 700; }
+.voice td small { display: block; color: var(--ink-2); font-weight: 600; font-size: 13px; margin-top: 2px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.rules div { padding: 18px 20px; font-size: 14.5px; color: var(--ink-2); }
+.rules b { color: var(--ink); display: block; font-family: var(--serif); font-variation-settings: "SOFT" 100; font-size: 19px; font-weight: 560; margin-bottom: 4px; }
+
+/* why */
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) { .why { grid-template-columns: 1fr; } }
+.why > div { padding: 26px; }
+.why h4 { font-size: 24px; margin-bottom: 8px; }
+.why p, .why li { color: var(--ink-2); font-size: 15px; }
+.why ul { padding-left: 18px; margin: 8px 0 0; }
+.why li { margin-bottom: 6px; }
+footer.end { padding: 96px 0 72px; text-align: center; color: var(--ink-3); font-size: 14px; position: relative; z-index: 1; }
+footer.end svg { width: 32px; height: 32px; display: block; margin: 0 auto 10px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+
+<!-- ============ SVG sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tileg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5E86D6"/><stop offset="1" stop-color="#3D61B0"/>
+    </linearGradient>
+    <linearGradient id="pillowg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F6F9FF"/><stop offset="1" stop-color="#D3E0F6"/>
+    </linearGradient>
+    <linearGradient id="bigpillow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EBF9"/>
+    </linearGradient>
+  </defs>
+  <!-- logo: app tile, 128 grid -->
+  <symbol id="logo" viewBox="0 0 128 128">
+    <rect width="128" height="128" rx="30" fill="url(#tileg)"/>
+    <path d="M24 32Q32 39 43 41C58 38 70 38 85 41Q96 39 104 32Q97 40 97 52C100 61 100 69 97 78Q97 90 104 98Q96 91 85 89C70 92 58 92 43 89Q32 91 24 98Q31 90 31 78C28 69 28 61 31 52Q31 40 24 32Z" fill="#22408A" opacity=".3" stroke="#22408A" stroke-width="7" stroke-linejoin="round" stroke-opacity=".32" transform="translate(0 4)"/>
+    <path d="M24 32Q32 39 43 41C58 38 70 38 85 41Q96 39 104 32Q97 40 97 52C100 61 100 69 97 78Q97 90 104 98Q96 91 85 89C70 92 58 92 43 89Q32 91 24 98Q31 90 31 78C28 69 28 61 31 52Q31 40 24 32Z" fill="url(#pillowg)" stroke="url(#pillowg)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M48 68C58 61 70 60 80 62" fill="none" stroke="#B9CDF2" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <!-- 32px hinted -->
+  <symbol id="logo32" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="7.5" fill="url(#tileg)"/>
+    <path d="M6 8Q8 9.75 10.75 10.25C14.5 9.5 17.5 9.5 21.25 10.25Q24 9.75 26 8Q24.25 10 24.25 13C25 15.25 25 17.25 24.25 19.5Q24.25 22.5 26 24.5Q24 22.75 21.25 22.25C17.5 23 14.5 23 10.75 22.25Q8 22.75 6 24.5Q7.75 22.5 7.75 19.5C7 17.25 7 15.25 7.75 13Q7.75 10 6 8Z" fill="#fff" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M12 17C14.5 15.2 17.5 15 20 15.5" fill="none" stroke="#B9CDF2" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <!-- 16px hinted -->
+  <symbol id="logo16" viewBox="0 0 16 16">
+    <rect width="16" height="16" rx="3.6" fill="url(#tileg)"/>
+    <path d="M3 4Q4 4.88 5.38 5.12C7.25 4.75 8.75 4.75 10.62 5.12Q12 4.88 13 4Q12.12 5 12.12 6.5C12.5 7.62 12.5 8.62 12.12 9.75Q12.12 11.25 13 12.25Q12 11.38 10.62 11.12C8.75 11.5 7.25 11.5 5.38 11.12Q4 11.38 3 12.25Q3.88 11.25 3.88 9.75C3.5 8.62 3.5 7.62 3.88 6.5Q3.88 5 3 4Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="crescent" viewBox="0 0 40 40"><path d="M25 6a15 15 0 1 0 9 24A12 12 0 0 1 25 6Z" fill="currentColor"/></symbol>
+  <symbol id="bigpillow-s" viewBox="0 0 240 120">
+    <path d="M16.4 9.2Q37.2 20.4 65.8 23.6C104.8 18.8 136 18.8 175 23.6Q203.6 20.4 224.4 9.2Q206.2 22 206.2 41.2C214 55.6 214 68.4 206.2 82.8Q206.2 102 224.4 114.8Q203.6 103.6 175 100.4C136 105.2 104.8 105.2 65.8 100.4Q37.2 103.6 16.4 114.8Q34.6 102 34.6 82.8C26.8 68.4 26.8 55.6 34.6 41.2Q34.6 22 16.4 9.2Z" fill="url(#bigpillow)" stroke="url(#bigpillow)" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M70 80C96 66 132 64 160 70" fill="none" stroke="#C7D7F4" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="edge" viewBox="0 0 400 16" preserveAspectRatio="none">
+    <path d="M0 16V9Q25-3 50 9T100 9T150 9T200 9T250 9T300 9T350 9T400 9V16Z"/>
+  </symbol>
+
+  <!-- snooze option icons, 24 grid -->
+  <symbol id="i-startup" viewBox="0 0 24 24"><circle style="fill:var(--ic-fill)" cx="12" cy="13" r="8" stroke="none"/><path d="M7.6 8.2a6.6 6.6 0 1 0 8.8 0"/><path d="M12 4.5v7"/></symbol>
+  <symbol id="i-hour" viewBox="0 0 24 24"><circle style="fill:var(--ic-fill)" cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.2M12 13.5l3 1.7"/><path d="M10.2 3.5h3.6M12 3.5V6"/><path d="M12 6a7.5 7.5 0 0 1 6.5 3.75" stroke-width="2.6" stroke-opacity=".35"/></symbol>
+  <symbol id="i-morning" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M6.5 18a5.5 5.5 0 0 1 11 0Z"/><path d="M3 18h18M12 8.5V6.5M5.8 11.2 4.6 10M18.2 11.2l1.2-1.2"/><path d="M9.5 21h5"/></symbol>
+  <symbol id="i-evening" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M8 18a4 4 0 0 1 8 0Z"/><path d="M3 18h18M5 14.6h1.6M17.4 14.6H19"/><path d="M12 3.5v6.5M9.6 7.6 12 10l2.4-2.4"/><path d="M9.5 21h5"/></symbol>
+  <symbol id="i-tmorning" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M3.56 9.68Q5.08 11.01 7.17 11.39C10.02 10.82 12.3 10.82 15.15 11.39Q17.24 11.01 18.76 9.68Q17.43 11.2 17.43 13.48C18 15.19 18 16.71 17.43 18.42Q17.43 20.7 18.76 22.22Q17.24 20.89 15.15 20.51C12.3 21.08 10.02 21.08 7.17 20.51Q5.08 20.89 3.56 22.22Q4.89 20.7 4.89 18.42C4.32 16.71 4.32 15.19 4.89 13.48Q4.89 11.2 3.56 9.68Z"/><circle cx="18" cy="5.5" r="2.1"/><path d="M18 1.6v.6M21.9 5.5h-.6M14.1 5.5h.6M20.8 2.7l-.4.4M15.2 2.7l.4.4"/></symbol>
+  <symbol id="i-tevening" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M3.56 9.68Q5.08 11.01 7.17 11.39C10.02 10.82 12.3 10.82 15.15 11.39Q17.24 11.01 18.76 9.68Q17.43 11.2 17.43 13.48C18 15.19 18 16.71 17.43 18.42Q17.43 20.7 18.76 22.22Q17.24 20.89 15.15 20.51C12.3 21.08 10.02 21.08 7.17 20.51Q5.08 20.89 3.56 22.22Q4.89 20.7 4.89 18.42C4.32 16.71 4.32 15.19 4.89 13.48Q4.89 11.2 3.56 9.68Z"/><path d="M18.6 2.5a3.4 3.4 0 1 0 2.9 5.2 2.8 2.8 0 0 1-2.9-5.2Z"/></symbol>
+  <symbol id="i-saturday" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M4.5 10h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M15.5 11.5h1.3a2.6 2.6 0 0 1 0 5.2h-1.6"/><path d="M8 3.6c-.9 1 .9 2 0 3.2M11.8 3.6c-.9 1 .9 2 0 3.2"/><path d="M3.5 21.5h13"/></symbol>
+  <symbol id="i-monday" viewBox="0 0 24 24"><rect style="fill:var(--ic-fill)" x="3.5" y="8" width="17" height="12" rx="3.2"/><path d="M9 8V6.4A1.6 1.6 0 0 1 10.6 4.8h2.8A1.6 1.6 0 0 1 15 6.4V8"/><path d="M3.5 13.2h17M12 12v2.4"/></symbol>
+  <symbol id="i-week" viewBox="0 0 24 24"><rect style="fill:var(--ic-fill)" x="3.5" y="5" width="17" height="15.5" rx="3.6"/><path d="M8 3v4M16 3v4M3.5 9.8h17"/><rect style="fill:currentColor;stroke:none" x="6.5" y="13" width="11" height="3.2" rx="1.6"/></symbol>
+  <symbol id="i-month" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M3.5 8.6A3.6 3.6 0 0 1 7.1 5h9.8a3.6 3.6 0 0 1 3.6 3.6V15l-5.5 5.5H7.1a3.6 3.6 0 0 1-3.6-3.6Z"/><path d="M20.5 15h-3.7a1.8 1.8 0 0 0-1.8 1.8v3.7"/><path d="M8 3v4M16 3v4"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-custom" viewBox="0 0 24 24"><path d="M14.5 6.2V7.4M5 17V8.6A3.6 3.6 0 0 1 8.6 5h7.3a3.6 3.6 0 0 1 3.6 3.1M3.5 10h9M8 3v4M14.5 3v1"/><path d="M5 17a3 3 0 0 0 3 3h2"/><circle style="fill:var(--ic-fill)" cx="17" cy="16.5" r="4.6"/><path d="M17 14.4v2.3l1.5 1"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M16.5 3.8 19.2 6.5l-2.7 2.7"/><path d="M19.2 6.5H9.5a5 5 0 0 0-5 5v.3"/><path d="M7.5 20.2 4.8 17.5l2.7-2.7"/><path d="M4.8 17.5h9.7a5 5 0 0 0 5-5v-.3"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect style="fill:var(--ic-fill)" x="3" y="4.5" width="18" height="15" rx="3.6"/><path d="M3 9.2h18"/><path d="M6.3 6.9h.01M8.7 6.9h.01" stroke-width="2.4"/><path d="M7 13h6M7 16h9" stroke-opacity=".55"/></symbol>
+  <symbol id="i-selection" viewBox="0 0 24 24"><path d="M8 5.5h8.5a3 3 0 0 1 3 3V15"/><rect style="fill:var(--ic-fill)" x="3.5" y="8.8" width="13" height="11.2" rx="3"/><path d="M7 14.6l2.1 2.1 3.7-4"/></symbol>
+
+  <!-- UI glyphs -->
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle style="fill:var(--ic-fill)" cx="12" cy="12" r="4"/><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h8M18 7.5h2M4 16.5h2M12 16.5h8"/><circle style="fill:var(--ic-fill)" cx="15" cy="7.5" r="2.6"/><circle style="fill:var(--ic-fill)" cx="9" cy="16.5" r="2.6"/></symbol>
+  <symbol id="i-kbd" viewBox="0 0 24 24"><rect style="fill:var(--ic-fill)" x="2.5" y="6" width="19" height="12" rx="3.4"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M18 10h.01" stroke-width="2.3"/><path d="M8 14h8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M15 3.5a8.5 8.5 0 1 0 5.5 13.9A7 7 0 0 1 15 3.5Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.6h3.6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.6h3.6M12 8.5V12l2.5 1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path style="fill:var(--ic-fill)" d="M9 3.5h6l-1 5 3 3v1.5H7V11.5l3-3Z"/><path d="M12 13v7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap"><a class="back" href="../index.html">← All directions</a></div></header>
+
+<main>
+<!-- ================= 1. Hero ================= -->
+<div class="wrap">
+  <div class="hero">
+    <img src="img/hero.webp" alt="A white cotton pillow on linen sheets in the blue light just before sunrise">
+    <img class="night-img" src="img/night.webp" alt="" aria-hidden="true">
+    <div class="hero-copy">
+      <div class="lockup"><svg><use href="#logo"/></svg>Pillowtab</div>
+      <h1>Blue Hour</h1>
+      <p>Pillowtab should feel like a freshly made bed at first light: one soft, confident chambray blue and a great deal of pillowy white. Tabs aren't closed, they're tucked in, and when it's dark out the same room simply turns the lights down.</p>
+      <p class="sub">A design language in blue and white: sky and pillow.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 2. Foundations ================= -->
+<section class="sec" id="foundations"><div class="wrap">
+  <h2>Foundations</h2>
+  <p class="lede">Three colours do almost everything. Pillowcase blue carries every action and the brand; pillow white is the surface you touch; night ink is the text. A single warm note, first light, is saved for the moment a tab wakes.</p>
+
+  <div class="core">
+    <div style="background:#4A6FC0;color:#fff"><b>Pillowcase blue</b>#4A6FC0 · brand, actions, the blanket</div>
+    <div style="background:#FFFFFF;color:#1B2A4E;box-shadow:inset 0 0 0 1px #E3EAF6"><b>Pillow white</b>#FFFFFF on linen #F4F7FC</div>
+    <div style="background:#1B2A4E;color:#E9EFFB"><b>Night ink</b>#1B2A4E · text, and the night room</div>
+  </div>
+
+  <div class="pal-h"><h4>Day</h4><span>light theme</span></div>
+  <div class="pal">
+    <div class="sw"><i style="background:#F4F7FC;box-shadow:inset 0 -1px 0 #E3EAF6"></i><div><b>Linen</b><code>--bg #F4F7FC</code></div></div>
+    <div class="sw"><i style="background:#FFFFFF;box-shadow:inset 0 -1px 0 #E3EAF6"></i><div><b>Pillow</b><code>--surface #FFFFFF</code></div></div>
+    <div class="sw"><i style="background:#EAF0FA"></i><div><b>Sheet</b><code>--sunk #EAF0FA</code></div></div>
+    <div class="sw"><i style="background:#DEE8F8"></i><div><b>Haze</b><code>--haze #DEE8F8</code></div></div>
+    <div class="sw"><i style="background:#A9C1EE"></i><div><b>Morning</b><code>--blue-soft #A9C1EE</code></div></div>
+    <div class="sw"><i style="background:#4A6FC0"></i><div><b>Pillowcase blue</b><code>--blue #4A6FC0</code></div></div>
+    <div class="sw"><i style="background:#34549E"></i><div><b>Deep chambray</b><code>--blue-deep #34549E</code></div></div>
+    <div class="sw"><i style="background:#1B2A4E"></i><div><b>Night ink</b><code>--ink #1B2A4E</code></div></div>
+    <div class="sw"><i style="background:#55648A"></i><div><b>Dusk</b><code>--ink-2 #55648A</code></div></div>
+    <div class="sw"><i style="background:#F4B98E"></i><div><b>First light</b><code>--dawn #F4B98E</code></div></div>
+  </div>
+  <div class="pal-h"><h4>Night</h4><span>dark theme: the same room with the lights off</span></div>
+  <div class="pal">
+    <div class="sw"><i style="background:#0D1630"></i><div><b>Midnight</b><code>--bg #0D1630</code></div></div>
+    <div class="sw"><i style="background:#17234A"></i><div><b>Moonlit pillow</b><code>--surface #17234A</code></div></div>
+    <div class="sw"><i style="background:#101A38"></i><div><b>Under the covers</b><code>--sunk #101A38</code></div></div>
+    <div class="sw"><i style="background:#22325E"></i><div><b>Night haze</b><code>--haze #22325E</code></div></div>
+    <div class="sw"><i style="background:#3C5694"></i><div><b>Dark blue soft</b><code>--blue-soft #3C5694</code></div></div>
+    <div class="sw"><i style="background:#8EADF0"></i><div><b>Moonlit blue</b><code>--blue #8EADF0</code></div></div>
+    <div class="sw"><i style="background:#B7CCF6"></i><div><b>Moon glow</b><code>--blue-deep #B7CCF6</code></div></div>
+    <div class="sw"><i style="background:#E9EFFB"></i><div><b>Moonlight</b><code>--ink #E9EFFB</code></div></div>
+    <div class="sw"><i style="background:#A9B6D6"></i><div><b>Pale dusk</b><code>--ink-2 #A9B6D6</code></div></div>
+    <div class="sw"><i style="background:#EBAE84"></i><div><b>First light</b><code>--dawn #EBAE84</code></div></div>
+  </div>
+  <p class="cap-s">Contrast: blue on linen 4.5:1, moonlit blue on moonlit pillow 6.8:1, ink on pillow 14:1. Small blue text uses Deep chambray.</p>
+
+  <h3 class="sub-h">Typography</h3>
+  <p class="note">Fraunces with its <em>soft</em> axis turned all the way up: a serif with rounded, slightly swollen terminals, like letters stitched into a pillowcase. It's used for names and headings only. Everything you read and click is Nunito, a rounded sans that stays clear at 12px.</p>
+  <div class="type-grid">
+    <div class="panel">
+      <div class="specimen">Sleep tight, little tab.</div>
+      <p style="margin:18px 0 0;color:var(--ink-2);font-size:14px">Fraunces, SOFT 100, WONK 0, weights 450 to 600 · Google Fonts</p>
+    </div>
+    <div class="panel">
+      <div class="scale-row"><small>Display 44</small><span class="serif" style="font-size:44px;line-height:1;font-weight:480">Nap room</span></div>
+      <div class="scale-row"><small>Title 28</small><span class="serif" style="font-size:28px;font-weight:540">Good morning</span></div>
+      <div class="scale-row"><small>Heading 21</small><span class="serif" style="font-size:21px;font-weight:560">Tomorrow</span></div>
+      <div class="scale-row"><small>Label 14 / 800</small><span style="font-size:14px;font-weight:800">Tomorrow morning</span></div>
+      <div class="scale-row"><small>Body 15 / 600</small><span style="font-size:15px;font-weight:600">Napping since Sat 12 Dec, 9:56 PM</span></div>
+      <div class="scale-row"><small>Meta 12 / 600</small><span style="font-size:12px;font-weight:600;color:var(--ink-2)">Tue 15 Dec · 9 AM</span></div>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Shape, space and depth</h3>
+  <p class="note">Everything you can press is a cushion: generously rounded, white on top, a soft blue-tinted shadow beneath and a one-pixel highlight along the top edge. Pressing pushes it in (an inner shadow), like a thumb into a pillow. Wells you type or choose in are sunk into the sheet.</p>
+  <div class="shape-grid">
+    <div class="panel">
+      <b>Radius</b>
+      <div class="cush-demo" style="margin-top:14px">
+        <div style="border-radius:10px;box-shadow:var(--e1)">10 chip</div>
+        <div style="border-radius:16px;box-shadow:var(--e1)">16 cushion</div>
+        <div style="border-radius:24px;box-shadow:var(--e1)">24 panel</div>
+        <div style="border-radius:999px;box-shadow:var(--e1);place-items:center">pill</div>
+      </div>
+    </div>
+    <div class="panel">
+      <b>Elevation</b>
+      <div class="cush-demo" style="margin-top:14px">
+        <div style="border-radius:16px;box-shadow:var(--e1)">e1 rest</div>
+        <div style="border-radius:16px;box-shadow:var(--e2)">e2 lift</div>
+        <div style="border-radius:16px;box-shadow:var(--e3)">e3 popup</div>
+        <div style="border-radius:16px;box-shadow:var(--press);background:var(--sunk)">pressed</div>
+      </div>
+    </div>
+    <div class="panel">
+      <b>Spacing, on a 4px step</b>
+      <div class="sp-bars" style="margin-top:14px">
+        <div><i style="width:4px"></i>4</div><div><i style="width:8px"></i>8</div><div><i style="width:12px"></i>12</div>
+        <div><i style="width:16px"></i>16</div><div><i style="width:24px"></i>24</div><div><i style="width:32px"></i>32</div>
+        <div><i style="width:48px"></i>48</div><div><i style="width:72px"></i>72</div>
+      </div>
+    </div>
+    <div class="panel">
+      <b>Linen</b>
+      <p style="margin:4px 0 12px;font-size:13.5px;color:var(--ink-2)">A cotton weave (generated) laid under full-tab pages at 30% so white is never flat.</p>
+      <div class="texture-pair"><div class="tx-day">Linen by day</div><div class="tx-night">Linen by night</div></div>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Iconography</h3>
+  <p class="note">One family, drawn on a 24px grid with a 1.8px rounded line and a pale cushion fill behind the main shape, so each icon looks stuffed rather than outlined. Pillows, suns and moons tell the time of day; no clip-art colours, just the blue.</p>
+  <div class="icons">
+    <figure><svg class="ic"><use href="#i-startup"/></svg><figcaption>On next startup</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-hour"/></svg><figcaption>In one hour</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-morning"/></svg><figcaption>This morning</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-evening"/></svg><figcaption>This evening</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-tmorning"/></svg><figcaption>Tomorrow morning</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-tevening"/></svg><figcaption>Tomorrow evening</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-saturday"/></svg><figcaption>Saturday</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-monday"/></svg><figcaption>Next Monday</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-week"/></svg><figcaption>Next week</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-month"/></svg><figcaption>Next month</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-custom"/></svg><figcaption>Choose your own time</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-repeat"/></svg><figcaption>Repeat</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-window"/></svg><figcaption>Window</figcaption></figure>
+    <figure><svg class="ic"><use href="#i-selection"/></svg><figcaption>Selected tabs</figcaption></figure>
+  </div>
+
+  <h3 class="sub-h">Logo and app icon</h3>
+  <p class="note">A plump pillow with pinched corners on a tile of pillowcase blue, with one soft crease, the dent where your head was. No “zz”, no moon, no gradient sunset: just the pillow, so it survives being 16 pixels wide. The 32 and 16 px versions are redrawn, not shrunk.</p>
+  <div class="logo-split">
+    <div class="panel">
+      <div class="logo-row">
+        <figure><svg width="128" height="128"><use href="#logo"/></svg><figcaption>128</figcaption></figure>
+        <figure><svg width="48" height="48"><use href="#logo"/></svg><figcaption>48</figcaption></figure>
+        <figure><svg width="32" height="32"><use href="#logo32"/></svg><figcaption>32</figcaption></figure>
+        <figure><svg width="16" height="16"><use href="#logo16"/></svg><figcaption>16</figcaption></figure>
+        <figure><div class="zoom-badge"><svg><use href="#logo16"/></svg><span class="badge">2</span></div><figcaption>16 px with badge, enlarged</figcaption></figure>
+      </div>
+      <div class="toolbars">
+        <div class="tb l"><span class="ghost"></span><span class="url">en.wikipedia.org/wiki/Nap</span><span class="ghost"></span><span class="tbi"><svg><use href="#logo16"/></svg><span class="badge">2</span></span><span class="ghost"></span></div>
+        <div class="tb d"><span class="ghost"></span><span class="url">en.wikipedia.org/wiki/Nap</span><span class="ghost"></span><span class="tbi"><svg><use href="#logo16"/></svg><span class="badge">2</span></span><span class="ghost"></span></div>
+      </div>
+      <p class="cap-s">The badge counts tabs waking today. It's First light with night-ink text, the one warm thing in the toolbar, because it means “morning is coming”.</p>
+    </div>
+    <div class="concepts">
+      <img src="img/logo-concepts.webp" alt="Six generated pillow icon concepts on blue tiles">
+      <p class="cap-s">Nano Banana explorations. Kept: the pinched pillow and the single crease (top middle). Dropped: the moon (lost at 16 px), the cloud (reads as weather), the browser frame (too literal).</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 3. Mockups ================= -->
+<section class="sec" id="mockups"><div class="wrap">
+  <h2>The extension</h2>
+  <p class="lede">Built in HTML and CSS with the tokens above. Every surface has a day and a night version; the toggles switch each mockup on its own.</p>
+
+  <div class="mock-head"><div><h3>Popup</h3><p>“What needs a rest?” and “Wake it up…”. Ten cushions, numbered on their icon for the 1 to 0 keys. Tomorrow morning has keyboard focus; This morning has already passed.</p></div></div>
+  <div class="scroll"><div class="stage-bg sky"><div class="pair">
+    <div>
+      <!-- master popup -->
+      <div class="ui light popup" id="popup-master">
+        <div class="pp-top">
+          <div class="pp-q">What needs a rest?</div>
+          <div class="seg"><button class="on"><svg class="ic"><use href="#i-pin"/></svg>This tab</button><button><svg class="ic"><use href="#i-window"/></svg>Window</button><button disabled><svg class="ic"><use href="#i-selection"/></svg>Selected</button></div>
+          <div class="pp-prev"><span class="fav fav-w">W</span><span>How long should a nap be? – Wikipedia</span></div>
+        </div>
+        <div class="pp-q">Wake it up…</div>
+        <div class="opts">
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-startup"/></svg><b>1</b></span><span class="ot"><span class="ol">On next startup</span><span class="ow">When Chrome opens</span></span></button>
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-hour"/></svg><b>2</b></span><span class="ot"><span class="ol">In one hour</span><span class="ow">Today · 12:56 PM</span></span></button>
+          <button class="opt cush off"><span class="oi"><svg class="ic"><use href="#i-morning"/></svg><b>3</b></span><span class="ot"><span class="ol">This morning</span><span class="ow">Already passed</span></span></button>
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-evening"/></svg><b>4</b></span><span class="ot"><span class="ol">This evening</span><span class="ow">Today · 6 PM</span></span></button>
+          <button class="opt cush focus"><span class="oi"><svg class="ic"><use href="#i-tmorning"/></svg><b>5</b></span><span class="ot"><span class="ol">Tomorrow morning</span><span class="ow">Tue 15 Dec · 9 AM</span></span></button>
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-tevening"/></svg><b>6</b></span><span class="ot"><span class="ol">Tomorrow evening</span><span class="ow">Tue 15 Dec · 6 PM</span></span></button>
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-saturday"/></svg><b>7</b></span><span class="ot"><span class="ol">Saturday</span><span class="ow">Sat 19 Dec · 9 AM</span><span class="mod">Morning<svg class="ic"><use href="#i-chev"/></svg></span></span></button>
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-monday"/></svg><b>8</b></span><span class="ot"><span class="ol">Next Monday</span><span class="ow">Mon 21 Dec · 9 AM</span><span class="mod">Morning<svg class="ic"><use href="#i-chev"/></svg></span></span></button>
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-week"/></svg><b>9</b></span><span class="ot"><span class="ol">Next week</span><span class="ow">Mon 21 Dec · 6 PM</span><span class="mod">Evening<svg class="ic"><use href="#i-chev"/></svg></span></span></button>
+          <button class="opt cush"><span class="oi"><svg class="ic"><use href="#i-month"/></svg><b>0</b></span><span class="ot"><span class="ol">Next month</span><span class="ow">Thu 14 Jan · 9 AM</span><span class="mod">Morning<svg class="ic"><use href="#i-chev"/></svg></span></span></button>
+        </div>
+        <div class="pp-more">
+          <button class="opt cush c"><span class="oi"><svg class="ic"><use href="#i-custom"/></svg><b>C</b></span><span class="ot"><span class="ol">Choose a time</span><span class="ow">Any day, any minute</span></span></button>
+          <div class="rep"><span class="switch"></span><span>Repeat<small>Wake on a schedule</small></span></div>
+        </div>
+        <div class="pp-foot">
+          <svg><use href="#logo"/></svg>
+          <a class="pp-nap" href="#nap"><b>Nap room</b><span><i></i>2 waking today</span></a>
+          <button class="ib" title="Keyboard shortcuts"><svg class="ic"><use href="#i-kbd"/></svg></button>
+          <button class="ib" title="Settings"><svg class="ic"><use href="#i-sliders"/></svg></button>
+        </div>
+        <div class="blanket">
+          <svg class="edge" viewBox="0 0 400 16" preserveAspectRatio="none"><use href="#edge"/></svg>
+          <div class="quilt"></div><div class="fold"></div>
+          <div class="msg"><svg style="color:#E6EEFC"><use href="#crescent"/></svg><div class="t">Tucked in</div><div class="s">Wakes tomorrow at 9 AM</div></div>
+        </div>
+      </div>
+      <p class="cap-s" style="color:#2B4377">Day</p>
+    </div>
+    <div><div data-clone="#popup-master" data-ui="dark"></div><p class="cap-s" style="color:#2B4377">Night</p></div>
+  </div></div></div>
+
+  <div class="mock-head"><div><h3>Popup, snoozing</h3><p>After a choice, a quilted blanket of pillowcase blue is pulled up over the options, leaving only the tab, resting on its pillow. Then the popup closes. It replaces the old fill bar.</p></div></div>
+  <div class="scroll"><div class="stage-bg sky-n"><div class="pair">
+    <div><div data-clone="#popup-master" data-ui="light" data-snoozing></div><p class="cap-s" style="color:#C9D6F3">Day</p></div>
+    <div><div data-clone="#popup-master" data-ui="dark" data-snoozing></div><p class="cap-s" style="color:#C9D6F3">Night</p></div>
+  </div></div></div>
+
+  <!-- nap room -->
+  <div class="mock-head" id="nap"><div><h3>Nap room</h3><p>One quiet list, grouped by when things wake: wake times sit in a haze-blue pill, and the sun button wakes a tab early. Below it, the same room mid-search, then empty.</p></div>
+    <div class="tt" data-target="#nap-full, #nap-search, #nap-empty"><button data-v="light"><svg class="ic"><use href="#i-sun"/></svg>Day</button><button data-v="dark"><svg class="ic"><use href="#i-moon"/></svg>Night</button></div></div>
+  <div class="scroll">
+    <div class="ui light nap" id="nap-full">
+      <div class="nap-h"><svg class="logo"><use href="#logo"/></svg><h4>Nap room</h4><button class="ib" title="Settings"><svg class="ic"><use href="#i-sliders"/></svg></button></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span>Search naps, sites, or words like “tomorrow”</span><kbd>/</kbd></div>
+      <div class="chips">
+        <button class="chip"><svg class="ic"><use href="#i-moon"/></svg>Sleeping</button>
+        <button class="chip"><svg class="ic"><use href="#i-repeat"/></svg>Repeating</button>
+        <button class="chip"><svg class="ic"><use href="#i-window"/></svg>Windows</button>
+        <button class="chip"><svg class="ic"><use href="#i-history"/></svg>History</button>
+        <span class="count">7 napping · 2 wake today</span>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h5>Today</h5><span class="n">2</span><button class="wa"><svg class="ic"><use href="#i-sun"/></svg>Wake both</button></div>
+        <div class="ent cush">
+          <span class="fav fav-w">W</span>
+          <div style="min-width:0"><a class="ent-t">How long should a nap be? – Wikipedia</a><div class="ent-m">en.wikipedia.org · napping since Sat 12 Dec, 9:56 PM</div></div>
+          <span class="wake"><svg class="ic"><use href="#i-sun"/></svg>Today, 1:30 PM</span>
+          <div class="acts"><button class="ib sunb" title="Wake now"><svg class="ic"><use href="#i-sun"/></svg></button><button class="ib" title="More"><svg class="ic"><use href="#i-dots"/></svg></button><button class="ib" title="Remove"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        </div>
+        <div class="ent cush">
+          <span class="fav fav-d">D</span>
+          <div style="min-width:0"><a class="ent-t">Weekly grocery list</a><div class="ent-m">docs.google.com · every evening since Sat 5 Dec</div></div>
+          <span class="wake"><svg class="ic"><use href="#i-repeat"/></svg>Tonight, 6 PM</span>
+          <div class="acts"><button class="ib sunb" title="Wake now"><svg class="ic"><use href="#i-sun"/></svg></button><button class="ib"><svg class="ic"><use href="#i-dots"/></svg></button><button class="ib"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h5>Tomorrow</h5><span class="n">1</span></div>
+        <div class="ent cush">
+          <span class="fav fav-g">G</span>
+          <div style="min-width:0"><a class="ent-t">Fix the date picker on small screens · Pull request #212</a><div class="ent-m">github.com · napping since Sat 12 Dec, 7:56 AM</div></div>
+          <span class="wake"><svg class="ic"><use href="#i-sun"/></svg>Tue, 9 AM</span>
+          <div class="acts"><button class="ib sunb"><svg class="ic"><use href="#i-sun"/></svg></button><button class="ib"><svg class="ic"><use href="#i-dots"/></svg></button><button class="ib"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h5>This week</h5><span class="n">1</span></div>
+        <div class="ent cush">
+          <button class="winic" title="Collapse"><svg class="ic"><use href="#i-window"/></svg><b>4</b></button>
+          <div style="min-width:0"><a class="ent-t">4 tabs from openstreetmap.org, wikivoyage.org and 2 more</a><div class="ent-m">Window · napping since Sun 13 Dec, 8:56 AM</div></div>
+          <span class="wake"><svg class="ic"><use href="#i-sun"/></svg>Friday, 7 PM</span>
+          <div class="acts"><button class="ib sunb"><svg class="ic"><use href="#i-sun"/></svg></button><button class="ib"><svg class="ic"><use href="#i-dots"/></svg></button><button class="ib"><svg class="ic"><use href="#i-x"/></svg></button></div>
+          <div class="ent-tabs">
+            <div class="tabrow"><span class="fav fav-o">O</span><span>Lisbon · OpenStreetMap</span><span class="host">openstreetmap.org</span></div>
+            <div class="tabrow"><span class="fav fav-v">V</span><span>Lisbon – Travel guide at Wikivoyage</span><span class="host">wikivoyage.org</span></div>
+            <div class="tabrow"><span class="fav fav-t">T</span><span>The 30 best things to do in Lisbon</span><span class="host">timeout.com</span></div>
+            <div class="tabrow"><span class="fav fav-b">B</span><span>Casa do Sol, Alfama · 3 nights</span><span class="host">booking.com</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h5>Later</h5><span class="n">2</span><button class="wa"><svg class="ic"><use href="#i-sun"/></svg>Wake both</button></div>
+        <div class="ent cush">
+          <span class="fav fav-c">S</span>
+          <div style="min-width:0"><a class="ent-t">Slow cooker chilli recipe</a><div class="ent-m">bbcgoodfood.com · napping since Fri 11 Dec, 12:56 AM</div></div>
+          <span class="wake"><svg class="ic"><use href="#i-sun"/></svg>Thu 14 Jan, 9 AM</span>
+          <div class="acts"><button class="ib sunb"><svg class="ic"><use href="#i-sun"/></svg></button><button class="ib"><svg class="ic"><use href="#i-dots"/></svg></button><button class="ib"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        </div>
+        <div class="ent cush">
+          <span class="fav fav-y">Y</span>
+          <div style="min-width:0"><a class="ent-t">Gentle morning stretches, 10 minutes</a><div class="ent-m">youtube.com · every Monday · paused</div></div>
+          <span class="wake paused"><svg class="ic"><use href="#i-repeat"/></svg>Paused</span>
+          <div class="acts"><button class="ib sunb"><svg class="ic"><use href="#i-sun"/></svg></button><button class="ib"><svg class="ic"><use href="#i-dots"/></svg></button><button class="ib"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        </div>
+      </div>
+
+      <div class="hist"><svg class="ic"><use href="#i-history"/></svg>History · 12 woken in the last month<svg class="ic" style="margin-left:auto"><use href="#i-chev"/></svg></div>
+      <p class="nap-foot">Tabs wake at their time, or as soon as your browser is open again.</p>
+    </div>
+  </div>
+  <p class="cap-s">The full list, with History folded away. A window entry opens into a sunken sheet of its tabs.</p>
+
+  <div class="scroll" style="margin-top:28px">
+    <div class="ui light nap compact" id="nap-search">
+      <div class="nap-h"><svg class="logo"><use href="#logo"/></svg><h4>Nap room</h4><button class="ib" title="Settings"><svg class="ic"><use href="#i-sliders"/></svg></button></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><span style="color:var(--ink);font-weight:700">lisbon</span><kbd>/</kbd></div>
+      <div class="chips">
+        <button class="chip"><svg class="ic"><use href="#i-moon"/></svg>Sleeping</button>
+        <button class="chip"><svg class="ic"><use href="#i-repeat"/></svg>Repeating</button>
+        <button class="chip on"><svg class="ic"><use href="#i-window"/></svg>Windows</button>
+        <button class="chip"><svg class="ic"><use href="#i-history"/></svg>History</button>
+        <button class="chip site"><span class="fav fav-o">O</span>openstreetmap.org<svg class="ic" style="width:14px;height:14px"><use href="#i-x"/></svg></button>
+        <span class="count">Showing 1 of 9 · <a href="#nap" style="color:var(--blue-deep)">clear</a></span>
+      </div>
+
+      <div class="grp">
+        <div class="grp-h"><h5>This week</h5><span class="n">1 of 1</span></div>
+        <div class="ent cush">
+          <button class="winic" title="Collapse"><svg class="ic"><use href="#i-window"/></svg><b>4</b></button>
+          <div style="min-width:0"><a class="ent-t">4 tabs from openstreetmap.org, wikivoyage.org and 2 more</a><div class="ent-m">Window · napping since Sun 13 Dec, 8:56 AM</div></div>
+          <span class="wake"><svg class="ic"><use href="#i-sun"/></svg>Friday, 7 PM</span>
+          <div class="acts"><button class="ib sunb"><svg class="ic"><use href="#i-sun"/></svg></button><button class="ib"><svg class="ic"><use href="#i-dots"/></svg></button><button class="ib"><svg class="ic"><use href="#i-x"/></svg></button></div>
+          <div class="ent-tabs">
+            <div class="tabrow"><span class="fav fav-o">O</span><span><span class="hl">Lisbon</span> · OpenStreetMap</span><span class="host">openstreetmap.org</span></div>
+            <div class="tabrow"><span class="fav fav-v">V</span><span><span class="hl">Lisbon</span> – Travel guide at Wikivoyage</span><span class="host">wikivoyage.org</span></div>
+            <div class="tabrow"><span class="fav fav-t">T</span><span>The 30 best things to do in <span class="hl">Lisbon</span></span><span class="host">timeout.com</span></div>
+            <div class="tabrow"><span class="fav fav-b">B</span><span>Casa do Sol, Alfama · 3 nights</span><span class="host">booking.com</span></div>
+          </div>
+        </div>
+      </div>
+
+          </div>
+  </div>
+  <p class="cap-s">Searching and filtering: “lisbon” plus the Windows filter plus a site chip (from clicking the OpenStreetMap icon). Matches are marked in first light, and the window opens to the tabs that matched.</p>
+
+  <div class="scroll" style="margin-top:28px">
+    <div class="ui light nap empty" id="nap-empty">
+      <div class="nap-h"><svg class="logo"><use href="#logo"/></svg><h4>Nap room</h4><button class="ib"><svg class="ic"><use href="#i-sliders"/></svg></button></div>
+      <div class="empty-body">
+        <div class="moonwin"><img src="img/empty.webp" alt="A pillow resting on a cloud under a crescent moon"></div>
+        <h4>Nothing's napping</h4>
+        <p>Snooze a tab from the toolbar and it'll rest here until it's time. You can wake anything early.</p>
+        <div class="steps">
+          <div class="cush"><span class="oi"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Pin the pillow</b>Puzzle icon in the toolbar, then the pin next to Pillowtab</span></div>
+          <div class="cush"><span class="oi"><svg class="ic"><use href="#i-kbd"/></svg></span><span><b>Or set a shortcut</b>Snooze with one key, from any page</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cap-s">The empty state, and the first thing a new user sees.</p>
+
+  <!-- settings -->
+  <div class="mock-head"><div><h3>Settings</h3><p>Grouped into plain-language cushions with a side index. Choices are segmented pills, sunk into the sheet; the current one sits on top like a pillow.</p></div>
+    <div class="tt" data-target="#set"><button data-v="light"><svg class="ic"><use href="#i-sun"/></svg>Day</button><button data-v="dark"><svg class="ic"><use href="#i-moon"/></svg>Night</button></div></div>
+  <div class="scroll">
+    <div class="ui light set" id="set">
+      <div class="nap-h"><svg class="logo"><use href="#logo"/></svg><h4>Settings</h4><a class="btn soft" href="#nap">Nap room</a></div>
+      <div class="set-grid">
+        <nav class="set-nav"><a class="on" href="#set">Your day</a><a href="#set">Look</a><a href="#set">Waking up</a><a href="#set">Right-click menu</a><a href="#set">Keyboard shortcuts</a><a href="#set">History and data</a><a href="#set">About</a></nav>
+        <div>
+          <div class="card cush">
+            <h5>Your day</h5>
+            <p>“Morning” and “evening” in the popup mean these times.</p>
+            <div class="row"><div><b>Morning</b><small>This morning, Tomorrow morning, Every morning</small></div><button class="sel">9:00 AM<svg class="ic"><use href="#i-chev"/></svg></button></div>
+            <div class="row"><div><b>Evening</b><small>After 8 PM the popup says “Tonight”</small></div><button class="sel">6:00 PM<svg class="ic"><use href="#i-chev"/></svg></button></div>
+            <div class="row"><div><b>Week starts on</b><small>For the calendar in Choose a time</small></div><button class="sel">Monday<svg class="ic"><use href="#i-chev"/></svg></button></div>
+          </div>
+          <div class="card cush">
+            <h5>Look</h5>
+            <div class="row"><div><b>Theme</b><small>System follows your computer's dark mode</small></div><div class="seg"><button><svg class="ic"><use href="#i-sun"/></svg>Light</button><button><svg class="ic"><use href="#i-moon"/></svg>Dark</button><button class="on">System</button></div></div>
+            <div class="row"><div><b>Clock</b></div><div class="seg"><button class="on">12-hour · 6 PM</button><button>24-hour · 18:00</button></div></div>
+          </div>
+          <div class="card cush">
+            <h5>Waking up</h5>
+            <div class="row"><div><b>Tell me when a tab wakes</b><small>A notification, with or without the chime</small></div><div class="seg"><button class="on">With chime</button><button>Silently</button><button>Off</button></div></div>
+            <div class="row"><div><b>Number on the toolbar icon</b></div><button class="sel">Tabs waking today<svg class="ic"><use href="#i-chev"/></svg></button></div>
+            <div class="row"><div><b>Close the popup after snoozing</b><small>Time to watch the blanket go up</small></div><div class="seg"><button>Right away</button><button class="on">1 second</button><button>2 seconds</button></div></div>
+          </div>
+          <div class="card cush">
+            <h5>Right-click menu</h5>
+            <p>Options shown when you right-click a page or a link.</p>
+            <div class="checks">
+              <span class="check on"><i><svg class="ic"><use href="#i-check"/></svg></i>Next startup</span>
+              <span class="check on"><i><svg class="ic"><use href="#i-check"/></svg></i>In one hour</span>
+              <span class="check"><i></i>This morning</span>
+              <span class="check on"><i><svg class="ic"><use href="#i-check"/></svg></i>This evening</span>
+              <span class="check on"><i><svg class="ic"><use href="#i-check"/></svg></i>Tomorrow morning</span>
+              <span class="check"><i></i>Tomorrow evening</span>
+              <span class="check on"><i><svg class="ic"><use href="#i-check"/></svg></i>Saturday · morning</span>
+              <span class="check"><i></i>Next Monday</span>
+              <span class="check"><i></i>Next week</span>
+              <span class="check"><i></i>Next month</span>
+            </div>
+          </div>
+          <div class="card cush">
+            <h5>Keyboard shortcuts</h5>
+            <div class="row"><div><b>Open Pillowtab</b></div><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>P</kbd></span></div>
+            <div class="row"><div><b>Snooze for an hour</b></div><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>H</kbd></span></div>
+            <div class="row"><div><b>Snooze till tomorrow morning</b></div><span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd></span></div>
+            <div class="row"><div><small>Chrome keeps these in its own settings.</small></div><a class="btn soft" href="#set">Change in Chrome<svg class="ic"><use href="#i-chevr"/></svg></a></div>
+          </div>
+          <div class="card cush">
+            <h5>History and data</h5>
+            <div class="row"><div><b>Keep woken tabs in history for</b></div><button class="sel">1 month<svg class="ic"><use href="#i-chev"/></svg></button></div>
+            <div class="row"><div><b>Back up or move</b><small>Everything napping, history and settings, as one file</small></div><button class="btn soft"><svg class="ic"><use href="#i-down"/></svg>Export</button><button class="btn soft"><svg class="ic"><use href="#i-up"/></svg>Import</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- rise and shine -->
+  <div class="mock-head"><div><h3>Rise and shine</h3><p>The first tab of a window that wakes. The sky comes up, the illustration swaps the moon for a sun, and the window's tabs wait on a pillow-white card.</p></div>
+    <div class="tt" data-target="#rise"><button data-v="light"><svg class="ic"><use href="#i-sun"/></svg>Day</button><button data-v="dark"><svg class="ic"><use href="#i-moon"/></svg>Night</button></div></div>
+  <div class="scroll">
+    <div class="ui light rise" id="rise">
+      <div class="rise-sky">
+        <div class="moonwin"><img src="img/wake.webp" alt="A pillow on a cloud with the sun rising behind it"></div>
+        <h4>Good morning. This window is awake.</h4>
+        <p>You put it to bed on Sunday 13 December at 8:56 AM. It slept five days, right on schedule.</p>
+      </div>
+      <div class="rise-body">
+        <div class="rt">
+          <div class="rise-tab cush"><span class="fav fav-o">O</span><span>Lisbon · OpenStreetMap<small>openstreetmap.org</small></span><svg class="ic go"><use href="#i-chevr"/></svg></div>
+          <div class="rise-tab cush"><span class="fav fav-v">V</span><span>Lisbon – Travel guide<small>wikivoyage.org</small></span><svg class="ic go"><use href="#i-chevr"/></svg></div>
+          <div class="rise-tab cush"><span class="fav fav-t">T</span><span>The 30 best things to do in Lisbon<small>timeout.com</small></span><svg class="ic go"><use href="#i-chevr"/></svg></div>
+          <div class="rise-tab cush"><span class="fav fav-b">B</span><span>Casa do Sol, Alfama · 3 nights<small>booking.com</small></span><svg class="ic go"><use href="#i-chevr"/></svg></div>
+        </div>
+      </div>
+      <div class="rise-foot"><span>Pick a tab to go to it. This page closes itself.</span><a class="btn soft" href="#nap">Open the nap room</a></div>
+    </div>
+  </div>
+
+  <!-- notifications -->
+  <div class="mock-head"><div><h3>Notifications</h3><p>System notifications (Windows shown). The pillow icon does the branding; the copy says what woke and how long it slept, without exclamation marks.</p></div></div>
+  <div class="scroll"><div class="stage-bg sky"><div class="pair" style="flex-wrap:nowrap">
+    <div>
+      <div class="ui light toast">
+        <div class="src"><svg><use href="#logo16"/></svg><span>Google Chrome · Pillowtab</span><span>now</span></div>
+        <div class="tbody"><svg><use href="#logo"/></svg><div><div class="tt1">Awake: How long should a nap be?</div><div class="tt2">Napped 2 days on en.wikipedia.org. It's open in the background.</div></div></div>
+      </div>
+      <div class="ui light toast" style="margin-top:14px">
+        <div class="src"><svg><use href="#logo16"/></svg><span>Google Chrome · Pillowtab</span><span>now</span></div>
+        <div class="tbody"><svg><use href="#logo"/></svg><div><div class="tt1">Tucked in</div><div class="tt2">Slow cooker chilli recipe wakes Thursday 14 January at 9 AM.</div></div></div>
+      </div>
+      <p class="cap-s" style="color:#2B4377">Day</p>
+    </div>
+    <div>
+      <div class="ui dark toast">
+        <div class="src"><svg><use href="#logo16"/></svg><span>Google Chrome · Pillowtab</span><span>now</span></div>
+        <div class="tbody"><svg><use href="#logo"/></svg><div><div class="tt1">Your window is awake</div><div class="tt2">4 tabs from openstreetmap.org and 3 more. Slept 5 days.</div></div></div>
+      </div>
+      <div class="ui dark toast" style="margin-top:14px">
+        <div class="src"><svg><use href="#logo16"/></svg><span>Google Chrome · Pillowtab</span><span>now</span></div>
+        <div class="tbody"><svg><use href="#logo"/></svg><div><div class="tt1">This page can't nap</div><div class="tt2">New Tab pages have nothing to save. Try it on a website.</div></div></div>
+      </div>
+      <p class="cap-s" style="color:#2B4377">Night</p>
+    </div>
+  </div></div></div>
+</div></section>
+
+<!-- ================= 4. Store ================= -->
+<section class="sec" id="store"><div class="wrap">
+  <h2>Chrome Web Store</h2>
+  <p class="lede">Sky by day and sky by night, from the same generated cloud bank, behind real UI. Headlines in soft Fraunces; one idea per screen.</p>
+  <div class="store-grid">
+    <div>
+      <div class="frame" data-w="1280" data-h="800"><div class="art">
+        <div class="shot shot-1">
+          <div class="copy">
+            <div class="lock"><svg><use href="#logo"/></svg>Pillowtab</div>
+            <h4 class="serif">Put tabs to bed.</h4>
+            <p>Snooze a tab or a whole window. It wakes up on its own: tonight, tomorrow morning, or next week.</p>
+          </div>
+          <div class="holder"><div data-clone="#popup-master" data-ui="light"></div></div>
+        </div>
+      </div></div>
+      <p class="cap-s">Screenshot 1 · 1280×800</p>
+    </div>
+    <div>
+      <div class="frame" data-w="1280" data-h="800"><div class="art">
+        <div class="shot shot-2">
+          <div class="copy" style="width:440px">
+            <div class="lock"><svg><use href="#logo"/></svg>Pillowtab</div>
+            <h4 class="serif">One quiet room for later.</h4>
+            <p>Everything you snoozed, sorted by when it wakes. Search it, wake it early, or let it sleep.</p>
+          </div>
+          <div class="holder"><div data-clone="#nap-full" data-ui="dark"></div></div>
+        </div>
+      </div></div>
+      <p class="cap-s">Screenshot 2 · 1280×800, night</p>
+    </div>
+  </div>
+  <div class="promo-wrap" style="margin-top:28px">
+    <div class="frame" data-w="440" data-h="280"><div class="art">
+      <div class="promo">
+        <div class="pc"><svg><use href="#logo"/></svg><h4 class="serif">Pillowtab</h4><p>Snooze tabs till later.</p></div>
+      </div>
+    </div></div>
+    <p class="cap-s">Promo tile · 440×280, with the generated pillow on clouds</p>
+  </div>
+</div></section>
+
+<!-- ================= 5. Motion ================= -->
+<section class="sec" id="motion"><div class="wrap">
+  <h2>Motion</h2>
+  <p class="lede">Two moments, both slow enough to feel and short enough not to wait for. Things land with a little squash, like settling into a pillow, and the sky does the rest. With reduced motion on, each becomes a half-second crossfade to the same end state.</p>
+  <div class="motion-grid">
+    <div class="panel mcard">
+      <div class="mcard-h"><h4>Snooze: tucked in</h4><button class="btn soft" data-replay="#st-snooze"><svg class="ic"><use href="#i-replay"/></svg>Replay</button></div>
+      <div class="stage snooze" id="st-snooze">
+        <div class="sky-d"></div><div class="sky-n"></div><div class="stars"></div><div class="sun"></div>
+        <div class="moon"><svg><use href="#crescent"/></svg></div>
+        <div class="bed"><div class="pillow-big"><svg><use href="#bigpillow-s"/></svg></div><div class="tabcard"><span class="fav fav-w">W</span><span>How long should a nap be?</span></div></div>
+        <div class="blanket2"><svg class="edge" viewBox="0 0 400 16" preserveAspectRatio="none"><use href="#edge"/></svg><div class="quilt"></div><div class="fold"></div></div>
+        <div class="cap">Sleep well<small>Wakes tomorrow at 9 AM</small></div>
+      </div>
+      <p>The tab drops onto the pillow (squash, 0.9 s), the blanket comes up from below (0.9 s), the sun sets and the moon comes out. 2.6 s in the demo; the popup uses the first 1 s, matching “Close the popup after: 1 second”.</p>
+    </div>
+    <div class="panel mcard">
+      <div class="mcard-h"><h4>Wake: first light</h4><button class="btn soft" data-replay="#st-wake"><svg class="ic"><use href="#i-replay"/></svg>Replay</button></div>
+      <div class="stage wakes" id="st-wake">
+        <div class="sky-d"></div><div class="sky-n"></div><div class="stars"></div><div class="sun"></div>
+        <div class="moon"><svg><use href="#crescent"/></svg></div>
+        <div class="bed"><div class="glow"></div><div class="pillow-big"><svg><use href="#bigpillow-s"/></svg></div><div class="tabcard"><span class="fav fav-w">W</span><span>How long should a nap be?</span></div></div>
+        <div class="blanket2"><svg class="edge" viewBox="0 0 400 16" preserveAspectRatio="none"><use href="#edge"/></svg><div class="quilt"></div><div class="fold"></div></div>
+        <div class="cap top">Good morning<small>Napped 2 days, right on time</small></div>
+      </div>
+      <p>Night fades to dawn and the sun rises behind the pillow, the blanket slides off, and the tab sits up with a small stretch and a ring of first light. Used on the rise-and-shine page and, in short, when “wake now” is pressed in the nap room.</p>
+    </div>
+  </div>
+  <div class="specs">
+    <div class="cush" style="border-radius:16px"><b>Plush ease</b>For things arriving or covering. <code>cubic-bezier(.3,.7,.2,1)</code></div>
+    <div class="cush" style="border-radius:16px"><b>Settle</b>A slight overshoot for presses and landings. <code>cubic-bezier(.34,1.4,.5,1)</code></div>
+    <div class="cush" style="border-radius:16px"><b>Durations</b>160 ms presses, 280 ms toggles and chips, 700 ms blanket, 1.5 s sunrise.</div>
+    <div class="cush" style="border-radius:16px"><b>Small transitions</b>Cushions lift 1 px on hover and sink on press; switches and segments slide with Settle.</div>
+  </div>
+</div></section>
+
+<!-- ================= 6. Sound ================= -->
+<section class="sec" id="sound"><div class="wrap">
+  <h2>Sound</h2>
+  <p class="lede">The chime is a small bell in a soft room: three sine tones rising a fifth and an octave, rounded off with a short echo, quiet enough to hear from the next room without startling anyone. The snooze sound is a breath of air into a pillow. Both are synthesized right here; the extension would render them to short files with the existing <code>tools/make_sound.py</code>.</p>
+  <div class="sound-grid">
+    <div class="panel sound"><button class="play" id="play-chime" aria-label="Play the wake-up chime"><svg class="ic"><use href="#i-play"/></svg></button><div><h4>Wake-up chime</h4><p>G, D, then a quieter high G. About 1.8 s with the tail.</p></div></div>
+    <div class="panel sound"><button class="play" id="play-snooze" aria-label="Play the snooze sound"><svg class="ic"><use href="#i-play"/></svg></button><div><h4>Snooze, into the pillow</h4><p>Filtered air that falls in pitch, with a low, soft thump. Optional, off unless the chime is on.</p></div></div>
+  </div>
+</div></section>
+
+<!-- ================= 7. Voice ================= -->
+<section class="sec" id="voice"><div class="wrap">
+  <h2>Voice</h2>
+  <p class="lede">Calm, warm and literal. The bedroom gives us a few good verbs (tuck in, rest, wake), but buttons still say exactly what they do, and nothing shouts.</p>
+  <div class="rules">
+    <div class="cush"><b>Say the time like a person</b>“Tomorrow at 9 AM”, not “Tomorrow @ 9 AM”. Dates as “Tue 15 Dec”.</div>
+    <div class="cush"><b>No exclamation marks or emoticons</b>A tab waking up is good news, not an alarm.</div>
+    <div class="cush"><b>Sentence case, always</b>No tracked capitals. Labels are short; help sits under them in grey.</div>
+  </div>
+  <div class="scroll" style="padding-top:0;margin-top:0">
+  <table class="voice" style="min-width:640px">
+    <thead><tr><th>Now</th><th>Blue Hour</th></tr></thead>
+    <tbody>
+      <tr><td>SNOOZE WHAT?</td><td>What needs a rest?</td></tr>
+      <tr><td>WHEN?</td><td>Wake it up…</td></tr>
+      <tr><td>See Sleeping Tabs · TABS WAKING UP TODAY - 2</td><td>Nap room · 2 waking today</td></tr>
+      <tr><td>Snoozing tab</td><td>Tucked in<small>Wakes tomorrow at 9 AM</small></td></tr>
+      <tr><td>STARTED NAPPING AT 9:56 PM ON SAT 12 DEC 2026</td><td>Napping since Sat 12 Dec, 9:56 PM</td></tr>
+      <tr><td>WAKING UP · Today @ 1:30 PM</td><td>Today, 1:30 PM</td></tr>
+      <tr><td>wake up all</td><td>Wake both / Wake all 4</td></tr>
+      <tr><td>A tab woke up! · Nap - Wikipedia -- snoozed 2 days ago</td><td>Awake: Nap – Wikipedia<small>Napped 2 days on en.wikipedia.org. It's open in the background.</small></td></tr>
+      <tr><td>A new tab is now napping :)</td><td>Tucked in<small>Slow cooker chilli recipe wakes Thursday at 9 AM.</small></td></tr>
+      <tr><td>Can't snooze that :( · The link you are trying to snooze is invalid.</td><td>This link can't nap<small>Only web pages and files can be snoozed.</small></td></tr>
+      <tr><td>No tabs found :(</td><td>Nothing napping matches “lisbn”<small>Try fewer words, or a site name.</small></td></tr>
+      <tr><td>Repeat ?</td><td>Repeat<small>Wake on a schedule</small></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ================= 8. Why ================= -->
+<section class="sec" id="why"><div class="wrap">
+  <h2>Why Blue Hour</h2>
+  <p class="lede">It takes the owner's own instinct, blue for sleep and white for the pillow, and makes it tactile instead of corporate.</p>
+  <div class="why">
+    <div class="panel"><h4>Why it suits Pillowtab</h4>
+      <p>The name already promises softness; this is the first look that delivers it. Blue reads as night and rest the world over, white as clean linen, and together they're calm enough to sit in a toolbar all day. The night theme isn't an inverted afterthought: it's the same room after dark, which fits a product about time passing.</p>
+      <p>The pillow mark is simple enough to own at 16 px and to put on anything.</p>
+    </div>
+    <div class="panel"><h4>What it risks</h4>
+      <ul>
+        <li>Blue is the most common colour in software. The difference is in the details (the chambray tint, the cushions, the soft serif, the blanket); if a build cuts those, it slides back toward generic.</li>
+        <li>Cushion shadows on every option can feel heavy in a 420 px popup. Keep them to e1 and let white do the work.</li>
+        <li>The soft serif is opinionated. If it reads as too sweet, the system holds up with Nunito alone.</li>
+      </ul>
+    </div>
+    <div class="panel"><h4>How hard to build</h4>
+      <ul>
+        <li><b>Easy:</b> colours and dark theme are one block of CSS custom properties in <code>styles/</code>, swapped by the existing theme setting.</li>
+        <li><b>Easy:</b> the 14 icons are inline SVG with <code>currentColor</code>, replacing the PNG clip-art.</li>
+        <li><b>Medium:</b> fonts must be bundled as woff2 (extension pages shouldn't load Google Fonts); two families, about 120 KB.</li>
+        <li><b>Medium:</b> the blanket and sunrise are plain CSS keyframes; no library. The chime is a new mp3 from <code>make_sound.py</code>.</li>
+        <li>Store art and the toolbar PNGs export from the SVGs on this page.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="end"><svg><use href="#logo"/></svg>Blue Hour · a design direction for Pillowtab</footer>
+
+<script>
+(function () {
+  const root = document.documentElement;
+  const pageDark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const setUI = (el, v) => { el.classList.remove('light', 'dark'); el.classList.add(v); };
+
+  // clones of master mockups (store + paired views)
+  document.querySelectorAll('[data-clone]').forEach(slot => {
+    const src = document.querySelector(slot.dataset.clone);
+    const c = src.cloneNode(true);
+    c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    setUI(c, slot.dataset.ui || 'light');
+    if (slot.hasAttribute('data-snoozing')) c.classList.add('snoozing');
+    slot.replaceWith(c);
+  });
+
+  // per-mockup day/night toggles
+  const toggles = [...document.querySelectorAll('.tt[data-target]')];
+  function apply(tt, v) {
+    document.querySelectorAll(tt.dataset.target).forEach(el => setUI(el, v));
+    tt.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  }
+  toggles.forEach(tt => {
+    tt.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tt.dataset.touched = '1'; apply(tt, b.dataset.v); } });
+  });
+  function sync() { const v = pageDark() ? 'dark' : 'light'; toggles.forEach(tt => { if (!tt.dataset.touched) apply(tt, v); }); }
+  sync();
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+
+  // scale store frames
+  const frames = [...document.querySelectorAll('.frame')];
+  function fit() {
+    frames.forEach(f => {
+      const w = +f.dataset.w, h = +f.dataset.h, s = f.clientWidth / w;
+      f.style.height = (h * s) + 'px';
+      f.firstElementChild.style.transform = 'scale(' + s + ')';
+    });
+  }
+  fit(); new ResizeObserver(fit).observe(document.body);
+
+  // motion replays
+  function play(st) { st.classList.remove('run'); void st.offsetWidth; st.classList.add('run'); }
+  document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => play(document.querySelector(b.dataset.replay))));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.played) { e.target.dataset.played = 1; play(e.target); } }), { threshold: .6 });
+  document.querySelectorAll('.stage').forEach(s => io.observe(s));
+
+  // popup demo: click an option to see the blanket
+  document.querySelectorAll('.popup').forEach(p => p.addEventListener('click', e => {
+    if (!e.target.closest('.opt') || p.classList.contains('snoozing')) return;
+    p.classList.add('snoozing');
+    setTimeout(() => p.classList.remove('snoozing'), 2200);
+  }));
+
+  // sound
+  let ac;
+  function ctx() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+  function room(a) {
+    const inp = a.createGain(), out = a.createGain(), d = a.createDelay(1), fb = a.createGain(), wet = a.createGain(), lp = a.createBiquadFilter();
+    d.delayTime.value = .19; fb.gain.value = .3; wet.gain.value = .3; lp.type = 'lowpass'; lp.frequency.value = 2200;
+    out.gain.value = .9;
+    inp.connect(out); inp.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(wet); wet.connect(out); out.connect(a.destination);
+    return inp;
+  }
+  function bell(a, dest, f, t, g) {
+    [[1, 1, 1.9], [2, .16, 1.0], [3.01, .05, .6], [1.003, .35, 1.6]].forEach(([m, amp, len]) => {
+      const o = a.createOscillator(), v = a.createGain();
+      o.type = 'sine'; o.frequency.value = f * m;
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g * amp, t + .014);
+      v.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(v); v.connect(dest); o.start(t); o.stop(t + len + .05);
+    });
+  }
+  function chime() {
+    const a = ctx(), r = room(a), t = a.currentTime + .04;
+    bell(a, r, 783.99, t, .2); bell(a, r, 1174.66, t + .2, .16); bell(a, r, 1567.98, t + .42, .07);
+  }
+  function snooze() {
+    const a = ctx(), r = room(a), t = a.currentTime + .03, len = .8;
+    const buf = a.createBuffer(1, a.sampleRate * len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const n = a.createBufferSource(); n.buffer = buf;
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .7;
+    lp.frequency.setValueAtTime(1600, t); lp.frequency.exponentialRampToValueAtTime(220, t + .6);
+    const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .14); g.gain.exponentialRampToValueAtTime(.001, t + .7);
+    n.connect(lp); lp.connect(g); g.connect(r); n.start(t); n.stop(t + len);
+    const o = a.createOscillator(), og = a.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(190, t + .12); o.frequency.exponentialRampToValueAtTime(110, t + .5);
+    og.gain.setValueAtTime(0, t + .12); og.gain.linearRampToValueAtTime(.16, t + .18); og.gain.exponentialRampToValueAtTime(.001, t + .6);
+    o.connect(og); og.connect(r); o.start(t + .12); o.stop(t + .65);
+  }
+  function ring(b) { b.classList.remove('ringing'); void b.offsetWidth; b.classList.add('ringing'); }
+  document.getElementById('play-chime').addEventListener('click', e => { chime(); ring(e.currentTarget); });
+  document.getElementById('play-snooze').addEventListener('click', e => { snooze(); ring(e.currentTarget); });
+})();
+</script>
+</body>
+</html>
