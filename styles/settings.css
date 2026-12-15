@@ -150,6 +150,9 @@ body {
 	margin-top: 1px;
 	max-width: 38em;
 }
+.f > label span.note {
+	margin-top: 6px;
+}
 .f > label:only-child {
 	grid-column: 1 / -1;
 }

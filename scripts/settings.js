@@ -129,12 +129,12 @@ function addListeners() {
 	}));
 }
 
-function showToast(selector, text) {
+function showToast(selector, text, seconds = 4) {
 	var el = document.querySelector(`.toast-zone ${selector}`);
 	if (text) el.innerText = text;
 	el.classList.add('toast');
 	clearTimeout(el.timer);
-	el.timer = setTimeout(_ => el.classList.remove('toast'), 4000);
+	el.timer = setTimeout(_ => el.classList.remove('toast'), seconds * 1000);
 }
 
 async function save(e) {
@@ -657,13 +657,14 @@ async function importFile(file) {
 
 // Back at 9's exports, the {tabs, options} files from before (Pillowtab and Snoozz), and Snoozz's oldest files: an array of tabs
 function readBackup(data) {
-	if (Array.isArray(data)) return {tabs: data};
+	if (Array.isArray(data)) return {tabs: data, older: true};
 	if (!data || typeof data !== 'object') return {error: "this isn't a Back at 9 export."};
 	var hasTabs = Array.isArray(data.tabs), hasOptions = data.options && typeof data.options === 'object' && !Array.isArray(data.options);
 	if (data.format !== EXPORT_FORMAT && !(hasTabs && hasOptions)) return {error: "this isn't a Back at 9 export."};
 	if (data.version > EXPORT_VERSION) return {error: 'this file is from a newer version of Back at 9. Update Back at 9, then try again.'};
 	if (!hasTabs && !hasOptions) return {error: 'the file is empty.'};
-	return {tabs: hasTabs ? data.tabs : [], options: hasOptions ? data.options : undefined, app: data.app, exported: data.exported};
+	// older: no format field, so it may be from Snoozz (or from Back at 9 before it had one)
+	return {tabs: hasTabs ? data.tabs : [], options: hasOptions ? data.options : undefined, app: data.app, exported: data.exported, older: data.format !== EXPORT_FORMAT};
 }
 
 // A copy of an imported entry if it can be used here, or undefined.
@@ -720,6 +721,7 @@ async function openImportDialog(backup, fileName) {
 	d.querySelector('.source').innerText = source.join(' · ');
 	d.querySelector('.source').hidden = source.length === 0;
 	d.querySelector('.settings-choice').hidden = !backup.options;
+	d.querySelector('.from-snoozz').hidden = !backup.older;
 	document.getElementById('import-settings').checked = false;
 	document.getElementById('overdue-hour').checked = true;
 	await updateImportSummary();
@@ -790,7 +792,10 @@ async function doImport() {
 	if (plan.update.length) parts.push(`updated ${plan.update.length}`);
 	if (withSettings) parts.push('replaced your settings');
 	var text = parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'nothing new to import';
-	showToast('.import-success', `${fileName}: ${text.charAt(0).toUpperCase() + text.slice(1)}.`);
+	text = `${fileName}: ${text.charAt(0).toUpperCase() + text.slice(1)}.`;
+	// coming from Snoozz: the shortcuts set for it don't carry over
+	if (backup.older && entries.length) return showToast('.import-success', `${text} If you used keyboard shortcuts in Snoozz, set them again under Keyboard shortcuts.`, 8);
+	showToast('.import-success', text);
 }
 
 /*	A LIST OF ADDRESSES	*/
