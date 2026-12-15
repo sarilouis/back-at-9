@@ -1,60 +1,41 @@
-# Using Snoozz with Safari
+# Back at 9 on Safari
 
-<div align="center">
-	<img src="https://i.imgur.com/wzYR5gz.png" alt="Snoozz x Safari">
-</div><br><br>
+Back at 9 is released for Chrome, Microsoft Edge and Firefox. **It isn't released for Safari**, and the Safari build hasn't been tested since the move to Manifest V3. The code still has Safari branches from Snoozz, which Back at 9 is based on, so you can build it for your own Mac. Expect rough edges.
 
-I'm not paying Apple a hundred bucks a year for the privilege of publishing my free, open source extension in their App Store.
+## Requirements
 
-You can build your own version of Snoozz for Safari. Here's how you do it:
+- A Mac with **Xcode** and its Command Line Tools
+- **Safari 17** or later, with **Settings › Advanced › Show features for web developers** turned on, and **Develop › Allow Unsigned Extensions** chosen (Safari asks again after each restart)
 
-### Requirements
-- **MacOS 10.14.6+**
-- **Xcode 12+**
-	- Including [Command Line Tools]((https://developer.apple.com/download/more/)) for Xcode
-- **Safari 14+**
-	- Show **Developer** menu in **Safari** > **Preferences** > **Advanced**
-	- Allow [Unsigned Extensions](https://i.imgur.com/4l1piHd.png) in the **Develop** menu</details>
+## Build it
 
+From the folder that holds `manifest.json`:
 
-- **Snoozz for Safari** ([latest release](https://github.com/rohanb10/snoozz-tab-snoozing/releases/latest))
-	- The `activeTab` permission is used in place of `tabs` to minimise [access requests](https://developer.apple.com/documentation/safariservices/safari_web_extensions/managing_safari_web_extension_permissions) to the user.
-	- All unsupported WebExtension APIs are removed (`notifications`, `idle`, `commands`).
-
-### Simple Installation
-
-1. Extract the Snoozz-Safari-x.x.x.zip file, and open the containing folder in terminal
-2. Run `./safari.sh`
-
-
-### Advanced Installation
-
-1. In Terminal, navigate into the downloaded (unzipped) `Snoozz for Safari` directory and [convert the extension]((https://developer.apple.com/documentation/safariservices/safari_web_extensions/converting_a_web_extension_for_safari)) to an Xcode package using this command:
 ```
-	xcrun safari-web-extension-converter . --app-name "snoozz_for_safari"  --bundle-identifier com.snoozeman.snoozz --swift --force --no-open
+./safari.sh
 ```
 
-2. [Build and run](https://developer.apple.com/documentation/safariservices/safari_app_extensions/building_a_safari_app_extension#2957926) the xcodeproject.
-```
-	cd snoozz_for_safari
-	xcodebuild -scheme snoozz_for_safari build
-```
+The script does two things, which you can also run yourself:
 
-3. Open **Safari** > **Preferences** > **Extensions** and enable Snoozz.
+1. [Convert the extension](https://developer.apple.com/documentation/safariservices/converting-a-web-extension-for-safari) into an Xcode project:
+   ```
+   xcrun safari-web-extension-converter . --app-name "Back at 9" --bundle-identifier com.sarilouis.backat9 --swift --macos-only --force --no-open
+   ```
+2. Build it:
+   ```
+   cd "Back at 9"
+   xcodebuild -scheme "Back at 9" build
+   ```
 
-4. Get through all the scary warning menus and then get snoozing.
+Then open the app once, and turn on Back at 9 in **Safari › Settings › Extensions**. If `safari.sh` says "Permission denied", run `chmod +x ./safari.sh` first.
 
-### What's broken?
-- **Snoozing windows:**
-	This requires use of the `tabs` API. Using that API, you will see a privacy popup every single time you try to snooze a website you have not snoozed before. The popup explicitly states *Grant the extension permission to read all your data on this site* which is going to put off a lot of users.
+## What's different in Safari
 
-- **Notifications:**
-	Safari does not support the `notifications` API.
-- **Keyboard Shortcuts:**
-	Safari does not let you configure your own keyboard shortcuts.
-- **Inconsistent wake up times:**
-	Safari does not support the `idle` API. It is used to calculate the next tab to wake up after your computer comes back from standby. It's very likely that your tabs will not wake up until you interact with the extension in any way.
-- **UI bugs:**
-	This extension was designed for Chrome and Firefox, so things might look a teeny bit off.
-    
-Find anything else broken? Leave a [bug report](https://github.com/rohanb10/snoozz-tab-snoozing/issues/new/choose). It would be extremely helpful if you could [open up the logs](https://i.imgur.com/9xYn5Ll.png) and give me [an error code](https://i.imgur.com/B6YJjJD.png) (screenshot or copy/paste, either is fine)
+What the code does on purpose (from Snoozz, not tested since):
+
+- **Only single tabs**: snoozing a window or a selection is turned off, because reading every tab's address makes Safari ask for permission on each site.
+- **No keyboard shortcuts**: Safari doesn't let extensions have them. Settings says so in place of the shortcut table.
+- **Tabs can come back late**: the popup, Snoozed tabs and Settings ask the background to check for tabs that are due whenever they open, because Safari may not wake the background on time.
+- **No notifications**, if Safari doesn't offer the `notifications` API; tabs still come back.
+
+Found something broken? [Report it](https://github.com/sarilouis/back-at-9/issues) and say it's Safari.

@@ -24,8 +24,14 @@
 - Drop a file on the settings page to import it
 - Imported addresses are checked like snoozed ones, history older than the history setting isn't imported only to be removed, and notices say what was wrong with a file
 
+**Coming back**
+- Tabs and selections come back to the window they were snoozed from, while it's still open. Settings › Coming back › Where tabs come back can also send them to the window you're using, or to a new window (shared by everything coming back at once)
+- "Week starts on" now decides where This week and Next week begin on Snoozed tabs and the rail, and the order of weekdays in repeating entries and custom options. Saturday and Next Monday still mean the coming one, and weekly repeats come back on their weekday whatever the week start
+- Search understands the new words: "due", "on time", "early", "back" and "removed", as well as Snoozz's old ones
+
 **Also in 3.0.0**
 - Renamed to Back at 9
+- The Safari build instructions and script build Back at 9 (still unreleased and untested for Safari)
 - Chrome and Edge show site icons from the browser's own cache instead of Google's favicon service
 - New notification chime
 - Shows "Edge" instead of "Chrome" in Edge

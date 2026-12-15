@@ -1,4 +1,5 @@
 async function initialize() {
+	await WEEK_START_READY;	// "Week starts on" decides where weeks begin
 	document.querySelector('.nap-room').addEventListener('click', _ => openExtensionTab('/html/nap-room.html'));
 	fillAbout();
 	showBrowserNotes();
@@ -58,7 +59,7 @@ function updateFormValues(storage) {
 	['weekend', 'monday', 'week', 'month'].forEach(po => {
 		document.querySelector(`#popup_${po}`).value = storage.popup && storage.popup[po] ? storage.popup[po] : (storage.timeOfDay || 'morning');
 	});
-	['history', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart', 'backup'].forEach(o => {
+	['history', 'theme', 'notifications', 'badge', 'closeDelay', 'hourFormat', 'weekStart', 'comeBack', 'backup'].forEach(o => {
 		if (storage[o] !== undefined && document.querySelector(`#${o} option[value="${storage[o]}"]`)) {
 			document.getElementById(o).value = storage[o].toString()
 			document.getElementById(o).setAttribute('data-orig-value', storage[o]);
@@ -841,7 +842,8 @@ async function renderCustomMenuChoices(list, choices) {
 
 function buildOptionForm() {
 	var form = document.querySelector('#snooze-options .option-form');
-	var weekdays = [...Array(7).keys()].map(d => `<option value="${d}">${dayjs().day(d).format('dddd')}</option>`).join('');
+	// listed from the "Week starts on" day
+	var weekdays = [...Array(7).keys()].map(d => (d + (dayjs.Ls.en.weekStart || 0)) % 7).map(d => `<option value="${d}">${dayjs().day(d).format('dddd')}</option>`).join('');
 	var units = DELAY_UNITS.map(u => `<option value="${u}"${u === 'hour' ? ' selected' : ''}>${u}s</option>`).join('');
 	form.innerHTML = `
 		<h3 class="option-form-title">Add an option</h3>

@@ -94,6 +94,14 @@ The code isn't minified, so the packages contain exactly the files in this repos
 
 To load Back at 9 without building, load this folder as an unpacked extension (Chrome: `chrome://extensions`, Edge: `edge://extensions`, with Developer mode on) or a temporary add-on (Firefox: `about:debugging` › This Firefox › Load Temporary Add-on, then pick `manifest.json`).
 
+### Tests
+
+```
+node tools/tests/chrome-tests.mjs
+```
+
+builds the Chrome package, loads it into headless Chrome with a throwaway profile, and checks the week start, search words and where tabs come back, then opens every page to look for errors. It takes about a minute and needs Node 22 or later, Python 3 and Chrome (found at its usual place, or pass its path or set `CHROME`). It prints a line per check and exits with 1 if one fails. It doesn't cover Firefox; try changes there by hand with `about:debugging`.
+
 ### Icons, fonts and sound
 
 `tools/` has the scripts that generate the icons and the notification sound:
@@ -119,6 +127,7 @@ The fonts in `fonts/`, Instrument Sans and Martian Mono, are bundled under the S
 | `fonts/` | Instrument Sans and Martian Mono, with their licences |
 | `docs/` | [Features](docs/features.md), [changelog](docs/changelog.md), [privacy](docs/PRIVACY.md), [browser compatibility](docs/compatibility.md) |
 | `store/` | Store listing text and images |
+| `tools/tests/` | End-to-end tests in headless Chrome |
 
 See the [changelog](docs/changelog.md) for what's changed.
 

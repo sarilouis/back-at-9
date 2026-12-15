@@ -39,7 +39,7 @@ Contents:
 
 ## The time rail
 
-The rail (`scripts/rail.js`) is a horizontal line from now into the future, used in the popup and on the Snoozed tabs page. It's split into five equal-width segments: **Today**, **Tomorrow**, **This week**, **Next week** and **Later**. Inside each segment time runs evenly, so an hour today and a day next month are both readable. A segment with no time left in it (This week on the last day of the week) is left out. Later always covers at least 30 days, and stretches to fit the furthest entry. Weeks run Sunday to Saturday, as in the Snoozed tabs groups. On a narrow rail the segment names shorten (the weekday for Tomorrow, "Week", "Next wk").
+The rail (`scripts/rail.js`) is a horizontal line from now into the future, used in the popup and on the Snoozed tabs page. It's split into five equal-width segments: **Today**, **Tomorrow**, **This week**, **Next week** and **Later**. Inside each segment time runs evenly, so an hour today and a day next month are both readable. A segment with no time left in it (This week on the last day of the week) is left out. Later always covers at least 30 days, and stretches to fit the furthest entry. Weeks start on the "Week starts on" day (Sunday unless you change it), as in the Snoozed tabs groups. On a narrow rail the segment names shorten (the weekday for Tomorrow, "Week", "Next wk").
 
 - An orange mark is **now**, at the left end.
 - Each snoozed entry is a small chip with the site's icon (a window icon for windows and selections). Chips that would touch merge into a stack showing how many entries it holds. Entries set for the next startup sit at the start of the rail. Hover a chip to see its titles and times.
@@ -86,7 +86,7 @@ In Firefox the popup closes itself when you switch tabs.
 
 ## Snooze options and how their times are calculated
 
-All times are in the computer's local time zone. "Today", "tomorrow" and weekdays are calendar days, not 24-hour periods. Weeks are counted from **Sunday** here, whatever the "Week starts on" setting says (that setting only affects the date pickers; see [Settings](#settings)).
+All times are in the computer's local time zone. "Today", "tomorrow" and weekdays are calendar days, not 24-hour periods. Weeks start on the "Week starts on" day (Sunday by default; see [Settings](#settings)). That decides "This week" and "Next week", but not the options named after a day: Saturday is always the coming Saturday and Next Monday the coming Monday, and a weekly repeat comes back on its weekday whatever day the week starts on.
 
 The popup shows the labels in sentence case ("Tomorrow morning"); custom options keep the label you gave them.
 
@@ -202,8 +202,8 @@ How they come back:
 
 | Entry | Reopens |
 |---|---|
-| Tab | In the background (not focused) in the focused normal window, pinned if it was. If no normal window is open, in a new window with just that tab. If it was private: in an open private window, or a new private window with just that tab. |
-| Selection | As background tabs in the focused normal window (or private window, if it was private). With no such window open, in a new window with just those tabs. |
+| Tab | In the background (not focused), pinned if it was, in the window the **Where tabs come back** setting picks (see [Which window](#which-window)): by default the window it was snoozed from. If no suitable window is open, in a new window with just that tab. If it was private: in a private window, or a new private window with just that tab. |
+| Selection | As background tabs, in the window the same setting picks (or a private window, if it was private). With no suitable window open, in a new window with just those tabs. |
 | Window | In a new window that starts with the [Back on time page](#back-on-time-page), followed by the tabs, and the window is focused. If the focused normal window contains nothing but new-tab / Back at 9 pages, the tabs open there instead. A window snoozed from a private window comes back as a new private window with just its tabs, without the Back on time page (Chrome and Edge don't open extension pages in private windows). |
 
 Anything snoozed from a private window reopens in a private window, and anything else in a normal window, even when a private window is in front. If Back at 9 is no longer allowed in private windows when it comes back, it reopens in a normal window. Snoozing in a private window requires allowing Back at 9 in private windows (Chrome/Edge: "Allow in Incognito/InPrivate"; Firefox: "Run in Private Windows").
@@ -264,7 +264,7 @@ The Snoozed tabs page (`html/nap-room.html`) lists every entry on a timeline, in
 | Next startup | One-off startup snoozes, marked "next launch" |
 | Today | Back later today. A line marks the current time. |
 | Tomorrow | Back tomorrow |
-| This week | Back later this week (Sunday-to-Saturday) |
+| This week | Back later this week (weeks start on the "Week starts on" day) |
 | Next week | Back next week |
 | Later | Back after next week |
 | Repeating | Repeating entries (including paused ones), in the side column |
@@ -311,7 +311,7 @@ History entries are erased automatically after the **Remove tabs from history** 
 
 - the title or address, including the tabs inside windows and selections (part of a word is enough);
 - these whole words:
-  - state: "snoozed", "sleeping", "asleep", "napping"; "recurring", "repeating", "repeat", "every"; "paused"; "startup", "start", "launch" (or "next startup"); "history", "woke", "awake", "manually", "deleted", "removed"; "window", "selection";
+  - state, in the pages' own words: "snoozed"; "due" (or "due now": its time has passed and it's about to come back); "repeating", "repeat", "every"; "paused"; "startup", "launch" (or "next startup"); "back" or "history" (came back or was removed); "on time" (came back at its time); "early" (opened by hand before its time); "removed"; "window", "selection". The words Snoozz used still work: "sleeping", "asleep", "napping", "recurring", "start", "woke", "awake", "manually", "deleted";
   - relative dates of the return, creation and modification times: "today", "tomorrow", "yesterday", "this week", "next week", "last week", "later";
   - the weekday and month of the return (or the day it came back) and creation dates, for example "friday" or "december".
 
@@ -363,6 +363,18 @@ A startup snooze is stored with a time 20 years ahead and a startup flag (repeat
 - **Browser closed**: entries that came due while the browser was closed open about 3 seconds after it starts.
 - **Computer asleep**: alarms fire late. Back at 9 also checks again when the computer becomes active (Chrome and Edge: when the idle state becomes "active"; Firefox: on any idle state change).
 - **Offline**: when that check runs and the browser is offline, Back at 9 waits and retries every minute until it's online, so pages don't open as errors. The regular alarm doesn't wait for a connection.
+
+### Which window
+
+The **Where tabs come back** setting (Settings › Coming back) decides where a tab or a selection opens when it comes back by itself:
+
+- **Where they came from** (default): the window it was snoozed from, if that window is still open. Otherwise the window you're using (the focused one, or the last one).
+- **The window you're using**: the focused window, or the last one.
+- **A new window**: a new window. Everything that comes back at the same moment shares one new window (one for private tabs, one for the rest).
+
+A snooze records its window's id and a random id for the browser session (kept in `storage.session`, which the browser clears when it closes). Window ids are reused after a restart, so a window only counts while the session is the same: after the browser restarts, and for startup snoozes, "Where they came from" acts like "The window you're using". Snoozing from the popup, the right-click menu or a shortcut records the window; entries snoozed before 3.0.0, imported entries and links pasted in Settings have no window. A private entry only goes to a private window.
+
+Opening an entry from Snoozed tabs ("Open now", "Open all") always opens it in the window you're using, whatever the setting. Whole windows aren't affected: they come back as a window, as described above.
 
 ### Private windows
 
@@ -416,9 +428,10 @@ Open Settings from the popup's gear icon, the gear icon on Snoozed tabs, or the 
 | Your day | Evening | 12:00 pm to 11:55 pm in 5-minute steps | 6:00 pm | Used by This evening, Tomorrow evening, the Evening modifier and Every evening; also sets the afternoon / evening / night label, which the hint under it explains |
 | Appearance | Theme | Light, Dark, System | Light | See [Look and display](#look-and-display) |
 | Appearance | Time format | 12-hour, 24-hour | 12-hour | How times are shown, and the time pickers |
-| Appearance | Week starts on | Sunday … Saturday | Sunday | First day in the date picker and order of weekdays in the repeat form. It doesn't change "Saturday", "This week" or the Snoozed tabs groups. |
-| Notifications | When a tab comes back | With sound, Silent, Off; and Play chime | Silent | See [Notifications](#notifications-and-the-chime) |
-| Notifications | Number on the toolbar icon | None, Back today, All snoozed | Back today | See [Toolbar badge](#toolbar-badge) |
+| Appearance | Week starts on | Sunday … Saturday | Sunday | Where "This week" and "Next week" begin (Snoozed tabs groups, the rail, the Later calendar strip's weeks), the first day in the date picker, and the order of weekdays in the repeat form, in a repeating entry's label and in the custom option form. It doesn't change "Saturday" or "Next Monday", which always mean the coming one. |
+| Coming back | Where tabs come back | Where they came from, The window you're using, A new window | Where they came from | See [Which window](#which-window) |
+| Coming back | When a tab comes back | With sound, Silent, Off; and Play chime | Silent | See [Notifications](#notifications-and-the-chime) |
+| Coming back | Number on the toolbar icon | None, Back today, All snoozed | Back today | See [Toolbar badge](#toolbar-badge) |
 | The popup | Close the popup after snoozing | At once, After 1 s, After 2 s | After 1 s | How long the confirmation shows before the popup and the tabs close. "At once" is stored as 1 millisecond. |
 | Snooze options | – | Move, hide, add, edit and delete popup options | The ten built-in options in their original order | See [Your own snooze options](#your-own-snooze-options) |
 | Right-click menu | – | Checkboxes for the 10 built-in options and any custom ones, plus the Morning / Evening / Current time choice for Saturday, Next Monday, Next week, Next month | Next startup, in one hour, this evening, tomorrow morning, Saturday; all modifiers Morning | See [Right-click menu](#right-click-menu). Timed options show their time ("9:00 am", or "Tue 9:00 am"). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description also mentions tabs. |
@@ -535,7 +548,7 @@ Nothing is deleted. A notice then says what happened, for example "*file*: Added
 | Shortcut settings | Link to `chrome://extensions/shortcuts` or `edge://extensions/shortcuts` | Steps for about:addons |
 | Browser name in text | "Chrome" or "Edge" | "Firefox" |
 
-**Safari**: the code still has Safari branches (no window or selection snoozing, the popup and Snoozed tabs ask the background to check for due tabs, shortcuts can't be set), and `docs/safari.md`, `safari.sh` and `instructions_safari.txt` describe building Snoozz for Safari. Back at 9 isn't released for Safari and the Safari build hasn't been tested since the Manifest V3 move; those files still say Snoozz.
+**Safari**: the code still has Safari branches (no window or selection snoozing, the popup and Snoozed tabs ask the background to check for due tabs, shortcuts can't be set), and `docs/safari.md`, `safari.sh` and `instructions_safari.txt` explain how to build Back at 9 for Safari on your own Mac. Back at 9 isn't released for Safari and the Safari build hasn't been tested since the Manifest V3 move.
 
 See also [compatibility.md](compatibility.md).
 
@@ -549,16 +562,13 @@ None known.
 
 ### Rough edges
 
-- "Week starts on" doesn't affect "Saturday", "This week" / "Next week" grouping, the rail's segments or the weekly repeat calculation (Day.js keeps Sunday).
 - Changing the morning/evening time doesn't move existing one-off snoozes.
 - `ftp:` is accepted but current browsers can't open FTP addresses.
 - Shortcuts and the right-click menu only snooze single tabs, never windows or selections, and never repeat.
 - The popup's hidden "Group" target and the unused Storage code in `settings.js` are dead code.
-- Search's state words are still the old ones ("sleeping", "napping", "woke", "manually"); the new wording ("back", "early") isn't searchable.
 - The Snoozed tabs density choice is kept outside the settings, so Reset settings and export don't include it.
 - The page and file names `nap-room.html`, `rise-and-shine.html` and the `nap-room` command still use the old names (renaming the command would drop shortcuts people have set).
-- Safari files and docs still describe Snoozz.
-- No automated tests.
+- Automated tests (`tools/tests/chrome-tests.mjs`) cover only the week start, search words and where tabs come back, and only in Chrome.
 
 ### Missing features common in other tab snoozers
 
@@ -571,7 +581,7 @@ None known.
 - **Tab groups** (Chrome/Edge): snooze a tab group and restore it with its name and colour; the hidden "Group" target is a starting point.
 - **Quiet hours / do not disturb**: hold returns during set hours or while in full-screen, and deliver them afterwards.
 - **Pause all** snoozes (for a holiday).
-- **Come back into the same window** the tab came from, or a chosen window.
+- **Come back into a chosen window**: 3.0.0 brings tabs back to the window they came from while it's open. Still missing: picking a specific window when snoozing, and remembering a window across a browser restart (Firefox could, with `sessions.setWindowValue`; Chrome and Edge can't).
 - **Statistics** kept locally (how many tabs snoozed, most snoozed sites).
 - **Localisation** of the interface and date formats.
 - Window/selection shortcuts.
