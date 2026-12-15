@@ -1,0 +1,105 @@
+# Checks every push to main and every pull request:
+#   checks       syntax, unit tests (in two time zones) and build tests, on Linux and Windows; then builds the packages
+#   firefox-lint Mozilla's linter, the one addons.mozilla.org runs, on the Firefox package
+#   chrome-e2e   the end-to-end tests in headless Chrome (tools/tests/chrome-tests.mjs)
+# The packages are attached to each run as an artifact, to try a pull request without building it.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Syntax
+        run: |
+          for f in scripts/*.js tools/tests/*.mjs tools/tests/unit/*.mjs; do node --check "$f" || exit 1; done
+          python -c "import json; json.load(open('manifest.json', encoding='utf-8'))"
+
+      - name: Unit tests
+        run: |
+          for tz in UTC Pacific/Auckland; do
+            echo "::group::TZ=$tz"
+            TZ=$tz node --test tools/tests/unit/ || exit 1
+            echo "::endgroup::"
+          done
+
+      - name: Build tests
+        run: python -m unittest discover -s tools/tests -p "test_*.py" -v
+
+      - name: Build
+        if: matrix.os == 'ubuntu-latest'
+        run: python build.py
+
+      - uses: actions/upload-artifact@v5
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: packages
+          path: build/*.zip
+          if-no-files-found: error
+
+  firefox-lint:
+    name: Firefox lint
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: packages
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: web-ext lint
+        run: |
+          unzip -q back-at-9-*-firefox.zip -d firefox
+          npx --yes web-ext@8 lint --source-dir firefox
+
+  chrome-e2e:
+    name: End-to-end (Chrome)
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: stable
+      # Ubuntu 24.04 stops Chrome's sandbox from making user namespaces unless this is allowed
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: End-to-end tests
+        run: node tools/tests/chrome-tests.mjs "${{ steps.chrome.outputs.chrome-path }}"

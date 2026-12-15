@@ -97,10 +97,30 @@ To load Back at 9 without building, load this folder as an unpacked extension (C
 ### Tests
 
 ```
+node --test tools/tests/unit/
+python -m unittest discover -s tools/tests -p "test_*.py"
+```
+
+The unit tests (`tools/tests/unit/`) load the extension's scripts as they are into a sandbox with an in-memory `chrome.*` and a stopped clock, and check snooze times, custom options and repeats, search, the time rail, bringing tabs back, and sync between two devices sharing one sync area. They take under a second and need Node 22 or later, nothing else. `harness.mjs` explains how to write one. The build tests check the packages `build.py` makes: each browser's manifest, and that every file the manifest and the pages point to is in the package.
+
+```
 node tools/tests/chrome-tests.mjs
 ```
 
-builds the Chrome package, loads it into headless Chrome with a throwaway profile, and checks the week start, search words and where tabs come back, then opens every page to look for errors. It takes about a minute and needs Node 22 or later, Python 3 and Chrome (found at its usual place, or pass its path or set `CHROME`). It prints a line per check and exits with 1 if one fails. It doesn't cover Firefox; try changes there by hand with `about:debugging`.
+builds the Chrome package, loads it into headless Chrome with a throwaway profile, and checks the week start, search words, where tabs come back and sync, then opens every page to look for errors. It takes about a minute and needs Node 22 or later, Python 3 and Chrome (found at its usual place, or pass its path or set `CHROME`). It prints a line per check and exits with 1 if one fails. It doesn't cover Firefox; try changes there by hand with `about:debugging`.
+
+### Continuous integration and releases
+
+Every push to `main` and every pull request runs [CI](.github/workflows/ci.yml): the unit tests (on Linux and Windows, in two time zones), the build tests, Mozilla's `web-ext lint` on the Firefox package, and the end-to-end tests in headless Chrome. Each run keeps the built packages as an artifact, so a pull request can be tried without building it.
+
+To release, set the version in `manifest.json`, change its changelog heading from `### 3.0.0 (unreleased)` to `### 3.0.0`, merge, then tag:
+
+```
+git tag v3.0.0
+git push origin v3.0.0
+```
+
+The [release workflow](.github/workflows/release.yml) checks the tag against the manifest and the changelog, runs the tests, builds, and makes a GitHub release with both packages and that version's changelog as its notes. Upload the packages to the stores from there. A tag with a hyphen, like `v3.1.0-beta.1`, makes a pre-release and may keep the "(unreleased)" heading.
 
 ### Icons, fonts and sound
 
@@ -127,7 +147,8 @@ The fonts in `fonts/`, Instrument Sans and Martian Mono, are bundled under the S
 | `fonts/` | Instrument Sans and Martian Mono, with their licences |
 | `docs/` | [Features](docs/features.md), [changelog](docs/changelog.md), [privacy](docs/PRIVACY.md), [browser compatibility](docs/compatibility.md) |
 | `store/` | Store listing text and images |
-| `tools/tests/` | End-to-end tests in headless Chrome |
+| `tools/tests/` | Unit tests (`unit/`), build tests and end-to-end tests in headless Chrome |
+| `.github/workflows/` | CI and releases |
 
 See the [changelog](docs/changelog.md) for what's changed.
 
@@ -135,7 +156,7 @@ See the [changelog](docs/changelog.md) for what's changed.
 
 Found a bug or have an idea? [Open an issue](https://github.com/sarilouis/back-at-9/issues). For bugs, please say which browser and version you use, what you did, what you expected and what happened instead. A screenshot and any errors from the extension's console help a lot (on your browser's extensions page, open Back at 9's service worker or background page to see them).
 
-Pull requests are welcome. Please keep changes focused, test them in Chrome or Edge and in Firefox, and describe what you changed and why.
+Pull requests are welcome. Please keep changes focused, add or update unit tests for logic you change, test them in Chrome or Edge and in Firefox, and describe what you changed and why. CI runs on every pull request.
 
 ## Colours
 
