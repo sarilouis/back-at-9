@@ -20,7 +20,9 @@ import build  # noqa: E402
 class BuildTest(unittest.TestCase):
 	@classmethod
 	def setUpClass(cls):
-		cls.out = tempfile.mkdtemp(prefix='back-at-9-build-')
+		# inside build/ (ignored by git): build.py prints paths relative to the repository, which fails across drives on Windows
+		os.makedirs(build.OUT, exist_ok=True)
+		cls.out = tempfile.mkdtemp(prefix='tests-', dir=build.OUT)
 		build.OUT = cls.out
 		cls.zips = {}
 		for name, make in (('chrome', build.chrome_manifest), ('firefox', build.firefox_manifest)):
