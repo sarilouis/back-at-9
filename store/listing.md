@@ -8,17 +8,19 @@ Text and answers for the Chrome Web Store, Microsoft Edge Add-ons and Firefox Ad
 
 **Short description / summary**
 
-Chrome and Edge show the manifest's `description` as the summary (Chrome allows 132 characters; this is 81). Changing it means changing `manifest.json`:
+Chrome and Edge show the manifest's `description` as the summary (Chrome allows 132 characters; this is 108). Changing it means changing `manifest.json`:
 
-> Declutter your browser by snoozing tabs and windows until you actually need them.
+> Declutter your browser: snooze tabs and windows until you need them. A simple tab manager for too many tabs.
 
 AMO has its own summary field, limited to 250 characters (this is 249):
 
-> Snooze tabs and windows until you need them. Pick a time (tonight, tomorrow morning, next week, your own date) or a repeating schedule, and Back at 9 reopens them automatically. A timeline of what's coming back, dark theme. No accounts, no tracking.
+> Declutter your browser: snooze tabs and windows until you need them. Pick a time (tonight, tomorrow morning, next week, your own date) or a repeating schedule, and Back at 9 reopens them automatically. A simple tab manager. No accounts, no tracking.
 
 **Description:**
 
 > Too many tabs open "for later"? Snooze them. Back at 9 closes a tab, a selection of tabs or a whole window, and reopens it automatically when you want it back.
+>
+> Think of it as a tab manager for pages you're not ready to close: a read-later list that reminds you at the right time, so you can declutter your tab bar without losing anything.
 >
 > **Snooze in two clicks**
 > • Next startup, in an hour, this morning, this evening, tomorrow morning or evening, Saturday, next Monday, next week or next month
