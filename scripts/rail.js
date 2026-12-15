@@ -107,7 +107,8 @@ function buildRail({tabs = [], target = null, label = '', icon = '', width = 360
 			ti.onerror = _ => ti.src = '../icons/unknown.svg';
 			flag.append(ti);
 		}
-		flag.append(Object.assign(document.createElement('span'), {textContent: label}));
+		flag.append(document.createElement('span'));
+		setFlagLabel(flag.lastChild, label);
 		tg.append(flag);
 		rail.append(tg);
 	}
@@ -116,13 +117,22 @@ function buildRail({tabs = [], target = null, label = '', icon = '', width = 360
 }
 
 // Move an existing rail's target without rebuilding the rail (for hovering the popup's options)
+// The flag's text, set like the popup's options: the day in the body font, the time in the time font
+// ("15 Jan" + "@ 9:00 am"; "Next startup" is all day)
+function setFlagLabel(span, label) {
+	var at = label.indexOf('@'), day = at < 0 ? label : label.slice(0, at).trim(), time = at < 0 ? '' : label.slice(at);
+	span.replaceChildren();
+	if (day) span.append(Object.assign(document.createElement('span'), {className: 'flag-day', textContent: day}));
+	if (day && time) span.append(' ');
+	if (time) span.append(Object.assign(document.createElement('span'), {className: 'flag-time', textContent: time}));
+}
 function moveRailTarget(rail, target, label) {
 	var tg = rail && rail.querySelector('.rail-target');
 	if (!tg) return;
 	var x = target === null || target === 'startup' ? 0 : railX(target, rail.segments);
 	tg.style.left = (x * 100) + '%';
 	tg.classList.toggle('hidden', target === null);
-	tg.querySelector('span').textContent = label;
+	setFlagLabel(tg.querySelector('.rail-target-flag > span'), label);
 	fitRailFlag(rail, tg, x);
 }
 
