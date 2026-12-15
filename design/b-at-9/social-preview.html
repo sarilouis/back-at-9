@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Back at 9: GitHub social preview (1280 × 640)</title>
+<style>
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-stretch:75% 100%;src:url(../../fonts/instrument-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-weight:400 700;font-stretch:75% 112.5%;src:url(../../fonts/martian-mono-latin.woff2) format('woff2')}
+html,body{margin:0}
+.card{width:1280px;height:640px;position:relative;overflow:hidden;background:#fff;color:#14228A;font-family:'Instrument Sans',system-ui,sans-serif;--now:#FF5B2E}
+.left{position:absolute;left:96px;top:176px}
+.lockup{display:flex;align-items:center;gap:20px}
+.wm{font-weight:600;letter-spacing:-.03em;font-size:58px;line-height:1}
+.wm b{font-weight:600;color:#3352F2}
+.tag{font-size:28px;line-height:1.4;color:#4F5A8C;margin:28px 0 0;max-width:540px}
+.meta{font-family:'Martian Mono',monospace;font-stretch:87.5%;font-size:17px;color:#9AA1C6;margin:32px 0 0}
+.mark{position:absolute;right:72px;top:132px;display:flex;align-items:center;gap:6px}
+.mark span{font-weight:600;letter-spacing:-.03em;font-size:250px;line-height:1;color:#C6D0FF}
+.rail{position:absolute;left:0;right:0;bottom:80px;height:4px;background:#3352F2}
+.dot{position:absolute;left:96px;bottom:72px;width:20px;height:20px;border-radius:50%;background:#FF5B2E}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="clock-at" viewBox="0 0 100 100">
+      <path d="M61 32V58M61 58H33" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M61 58Q61 71 73 71Q88 71 88 52A38 38 0 1 0 70 82.5" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <circle cx="61" cy="58" r="8" fill="var(--now)"/>
+    </symbol></defs></svg>
+  <div class="left">
+    <div class="lockup"><img src="../../icons/logo.svg" width="84" height="84" alt=""><span class="wm">Back at <b>9</b></span></div>
+    <p class="tag">Snooze tabs and windows now. They come back on their own, right on time.</p>
+    <p class="meta">Free and open source · Chrome · Edge · Firefox</p>
+  </div>
+  <div class="mark" aria-label="B at 9"><span>B</span><svg width="226" height="226" style="color:#14228A"><use href="#clock-at"/></svg><span>9</span></div>
+  <div class="rail"></div><div class="dot"></div>
+</div>
+</body>
+</html>
