@@ -64,6 +64,8 @@ async function open(url, {w = 1280, h = 800, dpr = 1, background = false, wait =
 const close = s => send('Target.closeTarget', {targetId: s.targetId});
 const evalIn = async (s, expr) => (await send('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true}, s.sessionId)).result;
 async function shot(s, file, full = false) {
+	// the pages keep room for a scrollbar (scrollbar-gutter in common.css); headless Chrome hides scrollbars but keeps the room, an empty strip
+	await evalIn(s, `document.documentElement.style.scrollbarGutter = 'auto'; new Promise(r => setTimeout(r, 100))`);	// a timer: background tabs (the popup) don't run animation frames
 	let clip;
 	if (full) { const {result} = await send('Page.getLayoutMetrics', {}, s.sessionId); const c = result.cssContentSize; clip = {x: 0, y: 0, width: c.width, height: c.height, scale: 1}; }
 	const {result} = await send('Page.captureScreenshot', {format: 'png', ...(clip ? {clip, captureBeyondViewport: true} : {})}, s.sessionId);
