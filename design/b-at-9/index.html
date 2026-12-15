@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B@9: where the short form fits</title>
+<style>
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-stretch:75% 100%;src:url(../../fonts/instrument-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-weight:400 700;font-stretch:75% 112.5%;src:url(../../fonts/martian-mono-latin.woff2) format('woff2')}
+:root{--paper:#fff;--wash:#F4F6FD;--chip:#EDF0FC;--ink:#14228A;--ink2:#4F5A8C;--ink3:#9AA1C6;--rule:#E1E5F4;--rail:#3352F2;--now:#FF5B2E;--on-rail:#fff;
+  --sans:'Instrument Sans',system-ui,sans-serif;--mono:'Martian Mono',ui-monospace,monospace}
+.dark{--paper:#0B0F26;--wash:#10153A;--chip:#161D48;--ink:#E6EAFF;--ink2:#A3ACD9;--ink3:#5F689A;--rule:#20285A;--rail:#7F95FF;--now:#FF7A4D;--on-rail:#0B0F26}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 var(--sans);color:#14228A;background:#F4F6FD}
+main{max-width:1080px;margin:0 auto;padding:48px 28px 80px}
+h1{font-size:40px;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:56px 0 6px}
+p.lede{font-size:19px;color:#4F5A8C;max-width:720px;margin:0}
+p.note{color:#4F5A8C;max-width:720px;margin:4px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:26px;flex:1 1 300px;min-width:0;border:1px solid var(--rule)}
+.card .cap{font-size:13px;color:var(--ink2);margin-top:16px}
+.card .cap b{color:var(--ink)}
+.stage{height:150px;display:flex;align-items:center;justify-content:center;gap:22px}
+.verdict{display:inline-block;font:600 12px/1 var(--mono);padding:5px 8px;border-radius:6px;margin-right:6px}
+.yes{background:#DDF5E6;color:#14663A}.maybe{background:#FFF1D6;color:#8A5A00}.no{background:#FDE3E6;color:#A4192D}
+/* lockups */
+.wm{font-weight:600;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.wm .n{color:var(--rail)}
+.mono{font-family:var(--mono);font-weight:500;font-stretch:87.5%}
+svg.mg{display:inline-block;vertical-align:middle}
+/* table */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E1E5F4;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-top:1px solid #E1E5F4}
+th{background:#EDF0FC;font-weight:600;border-top:0}
+td:first-child{font-weight:600;width:24%}
+td:nth-child(2){width:14%;white-space:nowrap}
+.scale{overflow-x:auto}
+@media (max-width:640px){
+  main{padding:32px 16px 60px} h1{font-size:30px}
+  table,tbody,tr,td{display:block;width:auto!important} th{display:none}
+  tr{border-top:1px solid #E1E5F4;padding:6px 0} td{border:0;padding:4px 16px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>B@9: where the short form fits</h1>
+<p class="note" style="margin:0 0 14px"><b>Update, 15 Dec 2026:</b> the clock-@ became the logo and toolbar icon, and the extension now writes times with an @ (“back tomorrow @ 9:00 am”). The “today’s logo” images below are the old tab-with-clock icons, kept for comparison.</p>
+<p class="lede">Back at 9 already says its name in full everywhere, and the tab-with-clock-hands logo already <i>draws</i> “back at nine”. So B@9 only earns a place where it adds something the full name and the logo can’t. These are sketches to judge that, not finished art.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- the "@" drawn as a clock at nine: the @'s stem is the minute hand, the hour hand points to 9, the orange hub sits where the stem meets its foot, and the foot sweeps out into the dial -->
+    <symbol id="clock-at" viewBox="0 0 100 100">
+      <path d="M61 32V58M61 58H33" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M61 58Q61 71 73 71Q88 71 88 52A38 38 0 1 0 70 82.5" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <circle cx="61" cy="58" r="8" fill="var(--now)"/>
+    </symbol>
+    <symbol id="tab" viewBox="0 0 128 70">
+      <path d="M6 56H10a8 8 0 0 0 8-8V18A18 18 0 0 1 36 0H92a18 18 0 0 1 18 18V48a8 8 0 0 0 8 8H122V65H6Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h2>1. Four ways to set it</h2>
+<p class="note">Same tokens as the extension: Instrument Sans for words, Martian Mono for times, ink blue, rail blue, one orange “now”.</p>
+<div class="row">
+  <div class="card"><div class="stage"><span class="wm" style="font-size:64px">B@<span class="n">9</span></span></div>
+    <div class="cap"><b>A. Typed.</b> The wordmark’s blue 9, shortened. Cheapest, but it’s the “@” of an email address. It reads like a handle or a password (“P@ssw0rd”), and at a glance it can look like “B@g”.</div></div>
+  <div class="card"><div class="stage"><span class="wm" style="font-size:64px;display:inline-flex;align-items:center;gap:2px">B<svg class="mg" width="58" height="58" style="color:var(--ink);margin:0 1px"><use href="#clock-at"/></svg><span class="n">9</span></span></div>
+    <div class="cap"><b>B. The @ is a clock.</b> The @’s stem becomes the minute hand at 12, the hour hand points to 9, and the orange hub is the same “now” dot as the logo. It’s the only version where the @ means something: the time it comes back.</div></div>
+</div>
+<div class="row" style="margin-top:16px">
+  <div class="card"><div class="stage"><span class="mono" style="font-size:44px;color:var(--ink)">B@<span style="color:var(--rail)">9</span><span style="font-size:.45em;color:var(--ink2)">:00am</span></span></div>
+    <div class="cap"><b>C. Set like a time.</b> In Martian Mono, the way the extension sets every time (“9:00am”). Fun as a nod in store art, but it looks like UI rather than a name.</div></div>
+  <div class="card"><div class="stage">
+      <svg width="170" height="94" viewBox="0 0 128 70" style="color:var(--rail)"><use href="#tab" fill="currentColor"/><text x="64" y="42" text-anchor="middle" font-family="Martian Mono" font-weight="600" font-stretch="87.5%" font-size="25" fill="var(--on-rail)">B@9</text></svg>
+    </div>
+    <div class="cap"><b>D. In a tab.</b> B@9 inside the logo’s tab shape, like a chip on the time rail. A good sticker or avatar shape, but it’s a second logo that says in letters what the real one says in a picture.</div></div>
+</div>
+
+<h2>2. Next to the real logo</h2>
+<p class="note">The test that matters: does it shrink well, and does it fight the logo? Sizes are 128, 48, 32 and 16 px.</p>
+<div class="row">
+  <div class="card">
+    <div class="stage" style="height:170px;align-items:flex-end">
+      <img src="old-logo.svg" width="128" height="128" alt="">
+      <img src="old-logo.svg" width="48" height="48" alt="">
+      <img src="old-logo.svg" width="32" height="32" alt="">
+      <img src="old-brand.svg" width="16" height="16" alt="">
+    </div>
+    <div class="cap"><b>Today’s logo.</b> A tab with hands at nine. Holds up at 16 px.</div>
+  </div>
+  <div class="card">
+    <div class="stage" style="height:170px;align-items:flex-end">
+      <svg width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="10" y="10" width="108" height="108" style="color:#fff"><use href="#clock-at"/></svg></svg>
+      <svg width="48" height="48" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="10" y="10" width="108" height="108" style="color:#fff"><use href="#clock-at"/></svg></svg>
+      <svg width="32" height="32" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="10" y="10" width="108" height="108" style="color:#fff"><use href="#clock-at"/></svg></svg>
+      <svg width="16" height="16" viewBox="0 0 100 100" style="color:#3352F2"><use href="#clock-at"/></svg>
+    </div>
+    <div class="cap"><b>The clock-@ alone.</b> Reads as a clock, and at 16 px a blur. Without “tab” it loses the one thing round 2 asked every mark to say, so it can’t be the icon.</div>
+  </div>
+  <div class="card">
+    <div class="stage" style="height:170px;align-items:flex-end">
+      <svg width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="0" y="34" width="128" height="70" viewBox="0 0 128 70"><use href="#tab" fill="#fff"/><text x="64" y="42" text-anchor="middle" font-family="Martian Mono" font-weight="600" font-stretch="87.5%" font-size="25" fill="#14228A">B@9</text></svg></svg>
+      <svg width="48" height="48" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="0" y="34" width="128" height="70" viewBox="0 0 128 70"><use href="#tab" fill="#fff"/><text x="64" y="42" text-anchor="middle" font-family="Martian Mono" font-weight="600" font-stretch="87.5%" font-size="25" fill="#14228A">B@9</text></svg></svg>
+      <svg width="32" height="32" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="0" y="34" width="128" height="70" viewBox="0 0 128 70"><use href="#tab" fill="#fff"/><text x="64" y="42" text-anchor="middle" font-family="Martian Mono" font-weight="600" font-stretch="87.5%" font-size="25" fill="#14228A">B@9</text></svg></svg>
+      <svg width="16" height="16" viewBox="0 0 128 70"><use href="#tab" fill="#3352F2"/><text x="64" y="42" text-anchor="middle" font-family="Martian Mono" font-weight="600" font-size="25" fill="#fff">B@9</text></svg>
+    </div>
+    <div class="cap"><b>Text in the tab.</b> Fine at 128, unreadable from 32 down, which is where people actually see an extension icon.</div>
+  </div>
+</div>
+
+<h2>3. Where it could earn a place</h2>
+<p class="note">Places outside the extension, where there’s room for a bit of character and the full name is right next to it.</p>
+<div class="scale">
+<div style="width:1024px;height:512px;border-radius:16px;overflow:hidden;position:relative;background:#fff;border:1px solid #E1E5F4">
+  <!-- GitHub social preview, 1280x640 shown at 80% -->
+  <div style="position:absolute;left:72px;top:150px">
+    <div style="display:flex;align-items:center;gap:16px"><img src="old-logo.svg" width="64" height="64" alt=""><span class="wm" style="font-size:44px">Back at <span class="n">9</span></span></div>
+    <p style="font-size:22px;color:#4F5A8C;margin:22px 0 0;max-width:430px;line-height:1.4">Snooze tabs and windows now. They come back on their own, right on time.</p>
+    <p class="mono" style="font-size:14px;color:#9AA1C6;margin:26px 0 0">Free and open source · Chrome · Edge · Firefox</p>
+  </div>
+  <div style="position:absolute;right:56px;top:96px;display:flex;align-items:center;gap:4px">
+    <span class="wm" style="font-size:210px;line-height:1;color:#C6D0FF">B</span><svg width="190" height="190" style="color:#14228A"><use href="#clock-at"/></svg><span class="wm" style="font-size:210px;line-height:1;color:#C6D0FF">9</span>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:64px;height:3px;background:#3352F2"></div>
+  <div style="position:absolute;left:72px;bottom:58px;width:15px;height:15px;border-radius:50%;background:#FF5B2E"></div>
+</div>
+</div>
+<p class="note" style="margin-top:10px"><span class="verdict yes">yes</span><b>GitHub social preview</b> (the card shown when the repo link is shared on Slack, Mastodon and so on, 1280 × 640). The name is in full on the left, and B@9 is the big graphic on the right. The repo has no social preview image yet, so a shared link shows the owner’s GitHub avatar.</p>
+
+<div class="row" style="margin-top:22px">
+  <div class="card" style="flex:0 1 330px"><div class="stage" style="height:230px">
+    <svg width="210" height="210" viewBox="0 0 210 210"><circle cx="105" cy="105" r="103" fill="#14228A"/><circle cx="105" cy="105" r="94" fill="none" stroke="#3352F2" stroke-width="2" stroke-dasharray="2 9.85"/>
+      <text x="44" y="128" font-family="Instrument Sans" font-weight="600" font-size="68" fill="#fff" letter-spacing="-2">B</text>
+      <svg x="83" y="72" width="62" height="62" style="color:#fff"><use href="#clock-at"/></svg>
+      <text x="146" y="128" font-family="Instrument Sans" font-weight="600" font-size="68" fill="#7F95FF">9</text>
+      <text x="105" y="162" text-anchor="middle" font-family="Martian Mono" font-size="11" font-stretch="87.5%" fill="#A3ACD9">back at 9</text></svg>
+  </div><div class="cap"><span class="verdict yes">yes</span><b>Sticker / badge.</b> Round die-cut with the clock-@. Only worth it if there’s ever merch or a conference table, so it’s not urgent.</div></div>
+  <div class="card dark" style="flex:1 1 300px"><div class="stage" style="height:230px;flex-direction:column;gap:14px">
+    <span class="wm" style="font-size:72px;display:inline-flex;align-items:center;gap:2px">B<svg class="mg" width="64" height="64" style="color:var(--ink)"><use href="#clock-at"/></svg><span class="n">9</span></span>
+    <span class="mono" style="font-size:13px;color:var(--ink2)">dark theme, same mark</span>
+  </div><div class="cap"><b>Dark check.</b> Ink and rail swap to their dark tokens; the orange hub stays the only warm colour.</div></div>
+</div>
+
+<h2>4. Every place the name appears today</h2>
+<p class="note">Checked against the manifest, the pages, the scripts, the store listing and the docs.</p>
+<table>
+  <tr><th>Place</th><th>Verdict</th><th>Why</th></tr>
+  <tr><td>Toolbar icon, app icon, badge</td><td><span class="verdict no">no</span></td><td>The tab with hands at nine already says it, and letters don’t survive 16–32 px (section 2). The badge is a count.</td></tr>
+  <tr><td>Extension name, store listing, search</td><td><span class="verdict no">no</span></td><td>People search “back at 9”; search engines and store search drop or split on “@”, so B@9 is hard to find and to type in a review. A symbol in a store name also reads as spammy.</td></tr>
+  <tr><td>Page headers (Snoozed tabs, Settings, Back on time) and the popup footer</td><td><span class="verdict no">no</span></td><td>The header shows the glyph plus “Back at 9” with room to spare; under 420 px wide only the glyph shows. The popup footer has the glyph only. Nothing is short of space.</td></tr>
+  <tr><td>Times in the UI (“Back at 9:00 am”, rail chips)</td><td><span class="verdict no">no</span></td><td>Snoozz and Pillowtab wrote wake times as “Today @ 3 PM”. The redesign shows plain times (“9:00 am”) instead, and the design voice tables chose “at” over “@”. An @ in times would bring the old style back.</td></tr>
+  <tr><td>Tab titles (“snoozed tabs | back at 9”)</td><td><span class="verdict no">no</span></td><td>The favicon already brands the tab, and <code>isDefault</code> in common.js matches these exact titles to skip the extension’s own pages, so renaming them needs care for little gain.</td></tr>
+  <tr><td>File names (BackAt9_export_…, “Back at 9 backups”)</td><td><span class="verdict no">no</span></td><td>“@” is allowed in file names but is awkward in shells and links, and older exports already use BackAt9.</td></tr>
+  <tr><td>Address-bar keyword (<code>zz</code>)</td><td><span class="verdict no">no</span></td><td>Decided: keep <code>zz</code>. It’s quick to type, existing users know it, and “b@9” needs Shift or AltGr mid-word on most keyboards.</td></tr>
+  <tr><td>GitHub social preview, Chrome Web Store marquee (1400 × 560)</td><td><span class="verdict yes">yes</span></td><td>Big brand art beside the full name. The clock-@ is a memorable graphic here and costs nothing in clarity.</td></tr>
+  <tr><td>Stickers, avatars elsewhere, merch</td><td><span class="verdict yes">yes</span></td><td>Only if they ever happen. A round B@9 badge is the natural form.</td></tr>
+  <tr><td>Informal shorthand (issues, release posts, replies)</td><td><span class="verdict maybe">maybe</span></td><td>Fine for people to say, and screen readers read it as “B at 9”. Keep the docs and listing on “Back at 9” so there’s one name to search for.</td></tr>
+</table>
+</main>
+</body>
+</html>

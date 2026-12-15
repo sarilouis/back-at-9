@@ -43,7 +43,7 @@ The rail (`scripts/rail.js`) is a horizontal line from now into the future, used
 
 - An orange mark is **now**, at the left end.
 - Each snoozed entry is a small chip with the site's icon (a window icon for windows and selections). Chips that would touch merge into a stack showing how many entries it holds. Entries set for the next startup sit at the start of the rail. Hover a chip to see its titles and times.
-- A blue flag shows where the tab being snoozed will land, with its time ("9:00 am" today, "Tue 9:00 am" within a week, "12 Jan, 9:00 am" further out, or "Next startup").
+- A blue flag shows where the tab being snoozed will land, with its time ("@ 9:00 am" today, "Tue @ 9:00 am" within a week, "12 Jan @ 9:00 am" further out, or "Next startup").
 
 ## The popup
 
@@ -59,8 +59,8 @@ Clicking the toolbar icon opens the popup (`html/popup.html`). From top to botto
 
 **The rail** shows your snoozed entries (see [The time rail](#the-time-rail)). Hovering or focusing an option moves the blue flag to where that option lands. A note under the rail says what's already there:
 
-- "Lands with **2 others** at 9:00 am · 5 that day" when entries already come back in that minute;
-- "3 others back that day, none at 9:00 am" when only the day is shared;
+- "Lands with **2 others** @ 9:00 am · 5 that day" when entries already come back in that minute;
+- "3 others back that day, none @ 9:00 am" when only the day is shared;
 - "Opens the next time Chrome starts, with **N others**" for On next startup.
 
 **When?** Up to ten options numbered 0 to 9 (the ten built-in ones below unless you've changed them in [Settings › Snooze options](#your-own-snooze-options)), then **Choose a time** (key C) and the **Repeat** switch (key R). Each option shows its number, icon and label, then the day ("Today", "Tue 15 Dec", with the year when it's six months or more away) and the time in mono figures. A small count before the day says how many snoozed entries already come back in that same minute. Options whose time has already passed today (This morning after the morning time, This evening after the evening time) are faded and struck through, with no number key. Saturday, Next Monday, Next week and Next month each have a small Morning / Evening / Current time drop-down; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
@@ -277,12 +277,12 @@ Entries are sorted by the time they come back, and each row shows that time on t
 
 **Repeating and history at the side.** When the timeline has one-off entries and nothing is searched or filtered, Repeating and history move to a side column:
 
-- **Repeating** lists each repeating entry with its schedule and next time: "Weekdays 9:00 am · next Fri 11 Dec", "Every morning 9:00 am · next 9:00 am", "Every hour at :37", "Monthly on the 1st, 15th 9:00 am", "Every launch", or "paused".
-- **Back already** lists the four most recent history entries ("Back today, 8:52 am", "Opened early …", "Removed …"), says how long history is kept, and has **See all N** (or **See history**), which turns on the History filter.
+- **Repeating** lists each repeating entry with its schedule and the day it next comes back: "Weekdays @ 9:00 am · next Fri 11", "Every morning @ 9:00 am · next today", "Every hour @ :37", "Monthly on the 1st, 15th @ 9:00 am", "Every launch", or "paused".
+- **Back already** lists the four most recent history entries ("Back today @ 8:52 am", "Opened early …", "Removed …"), says how long history is kept, and has **See all N** (or **See history**), which turns on the History filter.
 
 Otherwise (while searching or filtering, or when there are no one-off entries) they're shown as the Repeating and History groups at the end of the timeline.
 
-**Each snoozed entry** is a tab-shaped card with its icon, title and a meta line: "github.com · snoozed today, 8:52 am" (or "edited …"), or "Window · 5 tabs from 3 sites · snoozed …". On the right, how long until it's back ("in 45 min", "in 21 h", "in 5 days", or "due 2 h ago"). The title of a single tab is a link: clicking it opens the page in a new tab without bringing the entry back. Clicking a window's or selection's title or icon lists its tabs, each a link. Buttons:
+**Each snoozed entry** is a tab-shaped card with its icon, title and a meta line: "github.com · snoozed today @ 8:52 am" (or "edited …"), or "Window · 5 tabs from 3 sites · snoozed …". On the right, how long until it's back ("in 45 min", "in 21 h", "in 5 days", or "due 2 h ago"). The title of a single tab is a link: clicking it opens the page in a new tab without bringing the entry back. Clicking a window's or selection's title or icon lists its tabs, each a link. Buttons:
 
 - **Open now** (sun): opens the entry now, without a notification. A one-off entry moves to History; a repeating entry opens but keeps its next scheduled time.
 - **More actions**:
@@ -335,7 +335,7 @@ Keys:
 
 Type **zz**, then a space, in the address bar (Chrome, Edge, Firefox) to search Back at 9 without opening Snoozed tabs. It uses the [Snoozed tabs search](#snoozed-tabs): words in any order, across titles and addresses, and whole words like "tomorrow" or "recurring".
 
-- Up to 8 suggestions, snoozed entries first (soonest first), then history (most recent first). Each shows the page's title, when it's back ("back tomorrow at 9:00 am", "back when Chrome starts", "paused", or "came back Mon 14 Dec") and its address; a tab inside a snoozed window or selection is suggested on its own, with the window's name. In Chrome and Edge the matching words are highlighted.
+- Up to 8 suggestions, snoozed entries first (soonest first), then history (most recent first). Each shows the page's title, when it's back ("back tomorrow @ 9:00 am", "back when Chrome starts", "paused", or "came back Mon 14 Dec") and its address; a tab inside a snoozed window or selection is suggested on its own, with the window's name. In Chrome and Edge the matching words are highlighted.
 - **Choosing a suggestion just opens the page** (in the current tab; Alt+Enter for a new tab). The entry stays snoozed and still comes back at its time, so opening one by mistake loses nothing.
 - The first line, **Search snoozed tabs for "…"**, opens Snoozed tabs with that search filled in.
 
@@ -384,7 +384,7 @@ Tabs, windows and selections snoozed from a private window reopen in a private w
 When a **window** comes back (automatically or with "Open now"), its first tab is Back at 9's Back on time page (`html/rise-and-shine.html`). It shows:
 
 - a headline: **Back on time.**, **Back early.** (opened by hand more than a minute before its time) or **Back.** (a one-off window that opened more than 10 minutes late);
-- "Snoozed **today at 9:00 am**, back **Fri 11 Dec at 9:00 am**, 2 days 16 hours later." (or "back **when Chrome started**"). A late window adds "It was due … while Chrome was closed or asleep.";
+- "Snoozed **today @ 9:00 am**, back **Fri 11 Dec @ 9:00 am**, 2 days 16 hours later." (or "back **when Chrome started**"). A late window adds "It was due … while Chrome was closed or asleep.";
 - a short timeline from the moment it was snoozed to the moment it came back, with the time in between;
 - "N tabs are back", and the window's tabs with their icons, titles and sites. Clicking one switches to that tab and closes the Back on time page; a tab that's no longer open is marked as gone;
 - **Open Snoozed tabs** and **Close this page** buttons.
@@ -397,10 +397,10 @@ The **When a tab comes back** setting has three values: **With sound** (shows no
 
 | When | Title | Text | Shown when the setting is Off? |
 |---|---|---|---|
-| A tab comes back automatically | Back: *title* | Snoozed *Fri at 4:12 pm* on *site* | No |
-| A window comes back automatically | Window back: *5 tabs from 3 different websites* | Snoozed *today at 9:00 am* | No |
+| A tab comes back automatically | Back: *title* | Snoozed *Fri @ 4:12 pm* on *site* | No |
+| A window comes back automatically | Window back: *5 tabs from 3 different websites* | Snoozed *today @ 9:00 am* | No |
 | A selection comes back automatically | Back: *5 tabs from 3 different websites* | Snoozed *…* | No |
-| Snoozed with the right-click menu or a shortcut | Snoozed until *tomorrow at 9:00 am* (or *Fri 9:00 am*, or *the next time Chrome starts*) | The page's title; for a link, its text and site | No |
+| Snoozed with the right-click menu or a shortcut | Snoozed until *tomorrow @ 9:00 am* (or *Fri @ 9:00 am*, or *the next time Chrome starts*) | The page's title; for a link, its text and site | No |
 | A link that can't be snoozed (right-click) | This link can't be snoozed | Only web addresses can be snoozed. Try a link to a normal website. | **Yes** |
 | A page that can't be snoozed (right-click, shortcut) | This page can't be snoozed | Browser pages like Settings stay open. Try a normal website. | **Yes** |
 | A time that has passed (right-click, shortcut) | That time has passed | *This Morning* was earlier today. Choose a later time. | **Yes** |
@@ -414,6 +414,8 @@ Times follow the 12- or 24-hour setting. The day reads "today", "yesterday", "to
 **The chime** (`sounds/chime.mp3`, two soft bell tones generated by `tools/make_sound.py`) plays with every notification when the setting is With sound, including the "Snoozed until" and error notifications. Settings has a **Play chime** button to hear it. In Chrome and Edge it plays from an offscreen document, because a Manifest V3 service worker can't play audio.
 
 ## Toolbar badge
+
+**The toolbar icon** is the blue clock-@ on light toolbars and a lighter blue one on dark toolbars (`icons/ext-icon-16-dark.png`, `-32-dark.png`). Firefox swaps them itself, following the browser theme (`theme_icons`, added to the Firefox manifest by `build.py`). Chrome and Edge have one icon for every theme, so Back at 9 sets it from the browser's light or dark mode: when the browser starts and when the extension is installed or updated (the background asks an offscreen document), and whenever one of its pages is open, including the popup. A custom browser theme with a dark toolbar but light mode keeps the darker icon.
 
 The **Number on the toolbar icon** setting: **Back today** (default) shows the number of snoozed entries due today; **All snoozed** shows all snoozed entries (paused and startup entries included); **None** hides it. The badge is orange (`#FF5B2E`) with white figures, and hidden when the number is 0. It counts entries, so a snoozed window counts as one. It updates whenever entries or settings change, at browser start, and on every check for due tabs (at least once an hour while something is snoozed), so it's also right after a restart and soon after midnight.
 
@@ -465,7 +467,7 @@ Settings › Sync shares snoozed tabs and settings between your browsers through
 
 **Space**: browsers give an extension 100 KB of sync storage: about 250 to 350 waiting tabs, counting the tabs in windows. If a snooze doesn't fit, it still works but stays on this device, says "not synced" on Snoozed tabs, and Settings says how many don't fit. The snoozes coming back soonest get the room first.
 
-**On Snoozed tabs** a snooze made on another device says where it came from: "snoozed today, 9:00 am · from Firefox on Mac".
+**On Snoozed tabs** a snooze made on another device says where it came from: "snoozed today @ 9:00 am · from Firefox on Mac".
 
 ### Which device
 
@@ -530,7 +532,7 @@ Nothing is deleted. A notice then says what happened, for example "*file*: Added
 - **Colours**: blue ink on white, with one orange for "now" (the now mark on the rail, the badge). The main tokens in `styles/common.css` are ink `#14228A`, rail blue `#3352F2` and now orange `#FF5B2E` on white `#FFFFFF`. The dark theme uses light ink `#E6EAFF`, rail `#7F95FF` and now `#FF7A4D` on `#0B0F26`.
 - **Themes**: **Light** (default), **Dark**, or **System** (follows the system's dark mode when a page opens; it doesn't switch live). Applies to the popup, Snoozed tabs, Settings and Back on time pages.
 - **Fonts**: Instrument Sans for text and Martian Mono for times and counts, bundled in `fonts/` under the SIL Open Font License and loaded from the extension itself. No page loads anything from a font service.
-- **Icons and logo**: line icons drawn for Back at 9 (`icons/`), and a logo of a browser tab with clock hands at nine. They're generated by `tools/make_icons.py`.
+- **Icons and logo**: line icons drawn for Back at 9 (`icons/`), and a logo: the @ of B@9 drawn as a clock at nine (its stem is the minute hand, the hour hand points to 9, and the orange hub is "now"). They're generated by `tools/make_icons.py`.
 - Text is English only. Dates use English names.
 - Site icons: Chrome and Edge use the browser's own icon cache; Firefox uses Google's favicon service; local files get a file icon; unknown icons get a placeholder.
 - Back at 9's pages are keyboard navigable (Tab, Enter, Escape closes dialogs and menus).
@@ -546,7 +548,7 @@ Nothing is deleted. A notice then says what happened, for example "*file*: Added
 | `contextMenus` | all | The right-click menu |
 | `idle` | all | Check for missed times when the computer is used again |
 | `favicon` | Chrome, Edge | Site icons from the browser's cache |
-| `offscreen` | Chrome, Edge | Play the chime |
+| `offscreen` | Chrome, Edge | Play the chime, and check whether the browser is in dark mode (for the toolbar icon) |
 | `downloads` (optional) | all | Save [automatic backups](#automatic-backups); asked for only when they're turned on |
 
 `build.py` removes `favicon` and `offscreen` from the Firefox package. There are no host permissions and no content scripts: Back at 9 never reads page contents. `html/settings.html` is listed as web-accessible.
@@ -568,6 +570,7 @@ Nothing is deleted. A notice then says what happened, for example "*file*: Added
 | Reader view | Edge `read:` addresses accepted (see note above) | `about:reader` reopens the original page |
 | Site icons | Browser icon cache | Google favicon service |
 | Chime | Offscreen document | Played directly |
+| Toolbar icon on dark themes | Set by the extension from the light or dark mode | Swapped by Firefox (`theme_icons`) |
 | Idle check | When the computer becomes active | On every idle state change |
 | Popup | – | Closes when you switch tabs |
 | Shortcut settings | Link to `chrome://extensions/shortcuts` or `edge://extensions/shortcuts` | Steps for about:addons |

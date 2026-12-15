@@ -1,4 +1,5 @@
 """Render icons/logo.svg and icons/toolbar*.svg to the PNG icons (icons/ext-icon-*.png, store/logo-300x300.png).
+icons/toolbar-dark.svg becomes ext-icon-16-dark.png and ext-icon-32-dark.png, for dark toolbars.
 
 Needs Pillow (pip install pillow) and Chrome, Chromium or Edge.
 Usage: python tools/render_logo.py [path to browser]
@@ -53,7 +54,10 @@ def main():
 		for size in (16, 32, 48, 128):
 			sources.get(size, logo).resize((size, size), Image.LANCZOS).save(os.path.join(ROOT, 'icons', f'ext-icon-{size}.png'), optimize=True)
 		logo.resize((300, 300), Image.LANCZOS).save(os.path.join(ROOT, 'store', 'logo-300x300.png'), optimize=True)
-	print('Rendered ext-icon-16/32/48/128.png and store/logo-300x300.png')
+		dark = render(browser, tmp, 'toolbar-dark.svg')
+		for size in (16, 32):
+			dark.resize((size, size), Image.LANCZOS).save(os.path.join(ROOT, 'icons', f'ext-icon-{size}-dark.png'), optimize=True)
+	print('Rendered ext-icon-16/32/48/128.png, ext-icon-16/32-dark.png and store/logo-300x300.png')
 
 
 if __name__ == '__main__':

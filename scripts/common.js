@@ -105,6 +105,29 @@ async function createNotification(id, title, imgUrl, message, force) {
 	var options = {type: 'basic', iconUrl: chrome.runtime.getURL(imgUrl), title, message};
 	await (id ? chrome.notifications.create(String(id), options) : chrome.notifications.create(options));
 }
+// The toolbar icon: a lighter one on dark toolbars. Firefox swaps it in itself (theme_icons, added by build.py), so it's
+// left alone there: setting it would override that. Chrome and Edge have one icon for every theme, so it's set from
+// the browser's light or dark mode: by every page while it's open, and by the background when the browser starts.
+var toolbarIcons = dark => ({16: `/icons/ext-icon-16${dark ? '-dark' : ''}.png`, 32: `/icons/ext-icon-32${dark ? '-dark' : ''}.png`});
+async function setToolbarIcon(dark) {
+	var action = chrome.action || chrome.browserAction;
+	if (getBrowser() === 'firefox' || !action || !action.setIcon) return;
+	try { await action.setIcon({path: toolbarIcons(dark)}) } catch (e) {}
+}
+// From the background (a service worker can't read the colour scheme): ask an offscreen document, which closes itself
+async function checkToolbarTheme() {
+	if (!chrome.offscreen || getBrowser() === 'firefox') return;
+	// a few tries: the document may be closing just as the question is sent (after playing the chime)
+	for (var i = 0; i < 3; i++) {
+		try {
+			var existing = await chrome.runtime.getContexts({contextTypes: ['OFFSCREEN_DOCUMENT']});
+			if (!existing.length) await chrome.offscreen.createDocument({url: 'html/offscreen.html', reasons: ['MATCH_MEDIA'], justification: 'Pick the toolbar icon for a light or dark browser theme'});
+			var dark = await sendMessage({colorScheme: true});
+			if (typeof dark === 'boolean') return await setToolbarIcon(dark);
+		} catch (e) {}
+		await new Promise(r => setTimeout(r, 300));
+	}
+}
 // A Manifest V3 service worker (Chrome, Edge) can't play audio, so it plays the sound in an offscreen document instead
 async function playSound(path) {
 	try {
@@ -160,6 +183,12 @@ if (typeof document !== 'undefined') {
 	// the theme last used, at once: reading the setting takes a moment, and a dark page shouldn't show a light frame first
 	try { if (document.body && localStorage.getItem('lastTheme') === 'dark') document.body.classList.add('dark') } catch (e) {}
 	setTheme();
+	// keep the toolbar icon in step with the browser's light or dark mode while a page is open
+	if (window.matchMedia) {
+		var darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+		setToolbarIcon(darkScheme.matches);
+		darkScheme.addEventListener('change', e => setToolbarIcon(e.matches));
+	}
 }
 
 // the page's first drawing is done: show its content (body.drawing in common.css)
@@ -221,8 +250,8 @@ function formatDay(time) {
 	if (Math.abs(days) < 7) return d.format('ddd');
 	return d.format(d.year() === dayjs().year() ? 'ddd D MMM' : 'ddd D MMM YYYY');
 }
-// "Fri at 4:12 pm", "today at 9:00 am"
-var formatWhen = time => `${formatDay(time)} at ${formatClock(time)}`;
+// "Fri @ 4:12 pm", "today @ 9:00 am": times are written with an @, like the name
+var formatWhen = time => `${formatDay(time)} @ ${formatClock(time)}`;
 // a window's or selection's name for a notification: "5 tabs from 3 sites", or "5 tabs · Lisbon trip" once it's been renamed
 var getGroupLabel = t => /^\d+ (selected )?tabs? from /.test(t.title || '') ? t.title.replace(' selected tab', ' tab') : `${getTabCountLabel(t.tabs)} · ${t.title}`;
 async function notifyBack(t, title) {
@@ -858,17 +887,6 @@ var clipboard = text => {
 	var el = Object.assign(document.createElement('textarea'), {innerText: text});
 	document.body.append(el); el.select();
 	document.execCommand('copy'); el.remove();
-}
-
-var formatSnoozedUntil = t => {
-	if (t.startUp || (t.repeat && t.repeat.type === 'startup')) return `Next ${getBrowserName()} Launch`;
-	var ts = t.wakeUpTime;
-	var date = dayjs(ts), now = dayjs();
-	if (date.isSame(now, 'd')) return (date.hour() > 17 ? 'Tonight' : 'Today') + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.isSame(now.add(1, 'd'), 'd')) return 'Tomorrow' + date.format(` [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.isSame(now, 'week')) return date.format(`dddd [@] ${getHourFormat(date.minute() !== 0)}`);
-	if (date.year() !== now.year()) return date.format(`ddd, MMM D, YYYY`);
-	return date.format(`ddd, MMM D [@] ${getHourFormat(date.minute() !== 0)}`);
 }
 
 var getHourFormat = showZeros => (HOUR_FORMAT && HOUR_FORMAT === 24) ? 'HH:mm' : `h${showZeros ? ':mm' : ''} A`;

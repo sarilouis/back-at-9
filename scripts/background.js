@@ -243,7 +243,7 @@ async function snoozeInBackground(item, tab) {
 	var snoozed = await snoozeTab(item.menuItemId === 'startup' ? 'startup' : snoozeTime.valueOf(), assembledTab);
 	
 	await fetchHourFormat();	// the background never loads the 12/24-hour setting otherwise
-	var until = startUp ? `the next time ${getBrowserName()} starts` : `${['today', 'tomorrow'].includes(formatDay(wakeUpTime)) ? formatWhen(wakeUpTime) : `${formatDay(wakeUpTime)} ${formatClock(wakeUpTime)}`}`;
+	var until = startUp ? `the next time ${getBrowserName()} starts` : formatWhen(wakeUpTime);
 	var what = !isHref ? (tab.title || getBetterUrl(url)) : `${title || getBetterUrl(url)}${getSite(url) && title ? ` · ${getSite(url)}` : ''}`;
 	createNotification(snoozed.tabDBId, `Snoozed until ${until}`, 'icons/ext-icon-128.png', what);
 
@@ -329,13 +329,14 @@ async function scheduleBackups(setting) {
 
 chrome.runtime.onInstalled.addListener(async details => {
 	setUpExtension();
+	checkToolbarTheme();
 	if (details && details.reason && details.reason == 'update' && details.previousVersion && details.previousVersion != chrome.runtime.getManifest().version) {
 		if (chrome.runtime.getManifest().version.search(/^\d{1,3}(\.\d{1,3}){1,2}$/) !== 0) return;		// skip if minor version
 		await new Promise(r => chrome.storage.local.set({'updated': true}, r));
 		if (chrome.notifications) createNotification(null, 'Back at 9 has been updated', 'icons/ext-icon-128.png', 'See what\'s new.', true);
 	}
 });
-chrome.runtime.onStartup.addListener(_ => init(true));
+chrome.runtime.onStartup.addListener(_ => { checkToolbarTheme(); init(true) });
 // name this browser session early, before a popup can, so every snooze in it records the same one
 getBrowserSession();
 chrome.alarms.onAlarm.addListener(async a => {

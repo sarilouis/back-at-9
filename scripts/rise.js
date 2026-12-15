@@ -52,13 +52,13 @@ function populate(found) {
 	var late = !found.repeat && !startUp && !early && backAt > due + 10 * 60e3;
 
 	document.getElementById('headline').innerText = early ? 'Back early.' : late ? 'Back.' : 'Back on time.';
-	var snoozed = `${dayForSentence(found.timeCreated)} at ${formatClock(found.timeCreated)}`;
-	var back = startUp ? `when ${getBrowserName()} started` : `${dayForSentence(backAt)} at ${formatClock(backAt)}`;
+	var snoozed = `${dayForSentence(found.timeCreated)} @ ${formatClock(found.timeCreated)}`;
+	var back = startUp ? `when ${getBrowserName()} started` : `${dayForSentence(backAt)} @ ${formatClock(backAt)}`;
 	var when = document.getElementById('when');
 	when.replaceChildren(
 		'Snoozed ', Object.assign(document.createElement('b'), {innerText: snoozed}),
 		', back ', Object.assign(document.createElement('b'), {innerText: back}),
-		`, ${formatDuration(Math.max(0, backAt - found.timeCreated))} later${late ? `. It was due ${dayForSentence(due)} at ${formatClock(due)}, while ${getBrowserName()} was closed or asleep` : ''}.`);
+		`, ${formatDuration(Math.max(0, backAt - found.timeCreated))} later${late ? `. It was due ${dayForSentence(due)} @ ${formatClock(due)}, while ${getBrowserName()} was closed or asleep` : ''}.`);
 	when.title = found.title || '';
 
 	document.getElementById('from-day').innerText = `Snoozed ${dayForSentence(found.timeCreated)}`;

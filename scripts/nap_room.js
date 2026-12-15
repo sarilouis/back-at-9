@@ -39,11 +39,13 @@ async function init() {
 			updateTabs();
 		}
 	});
-	chrome.runtime.onMessage.addListener(async msg => {
-		if (msg.updateDash) {
+	// not an async listener: Chrome takes the promise an async listener returns as its reply, which would answer
+	// messages meant for others (the offscreen document's colour scheme) with nothing
+	chrome.runtime.onMessage.addListener(msg => {
+		if (msg.updateDash) (async _ => {
 			CACHED_TABS = await getSnoozedTabs();
 			updateTabs();
-		}
+		})();
 	});
 	document.addEventListener('visibilitychange', _ => {if (!document.hidden) {SEARCH_INDEX = new WeakMap(); updateTabs()}});
 	await fetchHourFormat();
@@ -109,12 +111,12 @@ function dayLabel(ms, short = true) {
 	if (d.year() !== now.year()) return d.format('ddd D MMM YYYY');
 	return short && Math.abs(d.diff(now, 'd')) < 13 ? d.format('ddd D') : d.format('ddd D MMM');
 }
-// "today, 8:52 am", "yesterday, 6:10 pm", "Fri 11 Dec, 4:12 pm", "3 Nov", "3 Nov 2025"
+// "today @ 8:52 am", "yesterday @ 6:10 pm", "Fri 11 Dec @ 4:12 pm", "3 Nov", "3 Nov 2025"
 function whenText(ms) {
 	var d = dayjs(ms), now = dayjs();
-	if (d.isSame(now, 'd')) return `today, ${timeText(ms)}`;
-	if (d.isSame(now.subtract(1, 'd'), 'd')) return `yesterday, ${timeText(ms)}`;
-	if (now.diff(d, 'd') < 7) return `${d.format('ddd D MMM')}, ${timeText(ms)}`;
+	if (d.isSame(now, 'd')) return `today @ ${timeText(ms)}`;
+	if (d.isSame(now.subtract(1, 'd'), 'd')) return `yesterday @ ${timeText(ms)}`;
+	if (now.diff(d, 'd') < 7) return `${d.format('ddd D MMM')} @ ${timeText(ms)}`;
 	return d.format(d.year() === now.year() ? 'ddd D MMM' : 'D MMM YYYY');
 }
 // "in 1 h 10 min", "in 21 h", "in 5 days", "due 2 h ago"
@@ -125,13 +127,13 @@ function relText(ms) {
 	return diff < 0 ? `due ${s} ago` : `in ${s}`;
 }
 var DAY_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
-// how a repeating entry repeats: "Weekdays 9:00 am", "Every evening 6:00 pm", "Monthly on the 1st 9:00 am"
+// how a repeating entry repeats: "Weekdays @ 9:00 am", "Every evening @ 6:00 pm", "Monthly on the 1st @ 9:00 am"
 function repeatLabel(t) {
 	var r = t.repeat || {}, at = r.time && r.type !== 'daily_morning' && r.type !== 'daily_evening'
-		? timeText(dayjs().hour(r.time[0]).minute(r.time[1]).valueOf())
-		: timeText(t.wakeUpTime);
+		? '@ ' + timeText(dayjs().hour(r.time[0]).minute(r.time[1]).valueOf())
+		: '@ ' + timeText(t.wakeUpTime);
 	if (r.type === 'startup') return 'Every launch';
-	if (r.type === 'hourly') return `Every hour at :${String((r.time || [0, 0])[1]).padStart(2, '0')}`;
+	if (r.type === 'hourly') return `Every hour @ :${String((r.time || [0, 0])[1]).padStart(2, '0')}`;
 	if (r.type === 'daily') return `Every day ${at}`;
 	if (r.type === 'daily_morning') return `Every morning ${at}`;
 	if (r.type === 'daily_evening') return `Every evening ${at}`;
@@ -439,14 +441,15 @@ function buildCard(t, {variant = 'row', words = [], showRel = true, fold = null}
 	setHighlighted(title, displayTitle(t), words);
 	var meta;
 	if (variant === 'hist') {
-		meta = fold && fold.length > 1 ? `came back ${fold.length} times, last ${timeText(t.opened)}` : t.deleted ? 'removed' : t.opened < t.wakeUpTime ? 'opened early' : 'came back';
+		meta = fold && fold.length > 1 ? `came back ${fold.length} times, last @ ${timeText(t.opened)}` : t.deleted ? 'removed' : t.opened < t.wakeUpTime ? 'opened early' : 'came back';
 	} else if (variant === 'mini' && t.opened) {
 		meta = `${t.deleted ? 'Removed' : t.opened < t.wakeUpTime ? 'Opened early' : 'Back'} ${whenText(t.opened)}`;
 	} else if (t.repeat) {
-		meta = `${repeatLabel(t)} · ${t.paused ? 'paused' : t.startUp ? 'next startup' : `next ${dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? timeText(t.wakeUpTime) : dayLabel(t.wakeUpTime, false)}`}${syncText(t)}`;
+		meta = `${repeatLabel(t)} · ${t.paused ? 'paused' : t.startUp ? 'next startup' : `next ${dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? '@ ' + timeText(t.wakeUpTime) : dayLabel(t.wakeUpTime, false)}`}${syncText(t)}`;
 	} else meta = metaText(t);
 	var ti = el('div', {class: 'ti'}, title, el('span', {class: 'meta', text: meta}));
-	if (t.repeat && variant === 'mini') ti.querySelector('.meta').innerHTML = `<span class="rp">${esc(repeatLabel(t))}</span> · ${t.paused ? 'paused' : t.startUp ? 'next startup' : 'next ' + esc(dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? timeText(t.wakeUpTime) : dayLabel(t.wakeUpTime, false))}`;
+	// the narrow Repeating list: the schedule already has the time, so the next one only needs its day ("next today", "next Wed 16")
+	if (t.repeat && variant === 'mini') ti.querySelector('.meta').innerHTML = `<span class="rp">${esc(repeatLabel(t))}</span> · ${t.paused ? 'paused' : t.startUp ? 'next startup' : 'next ' + esc(dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? 'today' : dayLabel(t.wakeUpTime, true))}`;
 	var count = fold && fold.length > 1 ? el('span', {class: 'cnt', text: `${fold.length}×`}) : null;
 	var rel = showRel && !t.opened && !t.startUp && !t.paused ? el('span', {class: 'rel', text: relText(t.wakeUpTime)}) : null;
 	var acts = el('div', {class: 'acts'});

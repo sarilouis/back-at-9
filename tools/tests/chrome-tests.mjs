@@ -394,6 +394,21 @@ try {
 		await new Promise(r => setTimeout(r, 1500));
 		return {area: Object.keys(await chrome.storage.sync.get(null)).length, kept: (await getSnoozedTabs()).length === before, on: (await getSyncConfig()).on, tick: !!(await chrome.alarms.get('syncTick'))};`);
 	check('sync: "Turn off and remove" empties the sync area and keeps the snoozes here', off.area === 0 && off.kept && !off.on && !off.tick, off);
+
+	/* ---------- Toolbar icon on dark themes ---------- */
+	const icon = await bg(`
+		var set = [], real = chrome.action.setIcon;
+		chrome.action.setIcon = async o => { set.push(o.path) };
+		await checkToolbarTheme();
+		chrome.action.setIcon = real;
+		var dark = true, light = true;
+		try { await chrome.action.setIcon({path: toolbarIcons(true)}) } catch (e) { dark = e.message }
+		try { await chrome.action.setIcon({path: toolbarIcons(false)}) } catch (e) { light = e.message }
+		await new Promise(r => setTimeout(r, 1500));
+		return {set, dark, light, open: (await chrome.runtime.getContexts({contextTypes: ['OFFSCREEN_DOCUMENT']})).length};`);
+	check('the background asks the offscreen document for the colour scheme and sets the toolbar icon (light here)', icon.set.length === 1 && icon.set[0][16] === '/icons/ext-icon-16.png', icon);
+	check('the light and dark toolbar icons both load', icon.dark === true && icon.light === true, icon);
+	check('the offscreen document closes itself after answering', icon.open === 0, icon);
 	await sleep(500);
 	check('no errors in the pages or the service worker', errors.length === 0, errors);
 } catch (e) {
