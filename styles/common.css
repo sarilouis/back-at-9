@@ -301,7 +301,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 	color: var(--ink);
 	text-decoration: none;
 }
-/* the mark: the toolbar tab with its clock hands and orange hub (icons/brand*.svg, made by tools/make_icons.py) */
+/* the mark: the @ drawn as a clock at nine, with its orange hub (icons/brand*.svg, made by tools/make_icons.py) */
 .glyph {
 	flex: none;
 	background: url(../icons/brand.svg) center / contain no-repeat;

@@ -51,7 +51,7 @@ function railCluster(items, width) {
 // Build a rail element.
 //   tabs:   snoozed entries to show as chips ({id, title, url, tabs, wakeUpTime, startUp})
 //   target: a time (ms) to mark with the tab being snoozed, or null; 'startup' for on next startup
-//   label:  text for the target marker (e.g. "Tue 9:00 am")
+//   label:  text for the target marker (e.g. "Tue @ 9:00 am")
 //   width:  px; defaults to the container's width when rendered with renderRail
 //   icon:   favicon url for the target marker
 //   onChipClick(items): called when a chip or stack is clicked

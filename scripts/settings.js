@@ -241,7 +241,7 @@ async function showSync() {
 	if (!config.on) return;
 
 	var status = [], kb = n => (n / 1024).toFixed(1).replace(/\.0$/, '');
-	if (state.lastSync) status.push(`Last synced ${dayjs(state.lastSync).isSame(dayjs(), 'd') ? 'today' : dayjs(state.lastSync).format('D MMM')} at ${formatClock(state.lastSync)}.`);
+	if (state.lastSync) status.push(`Last synced ${dayjs(state.lastSync).isSame(dayjs(), 'd') ? 'today' : dayjs(state.lastSync).format('D MMM')} @ ${formatClock(state.lastSync)}.`);
 	else status.push('Syncing…');
 	if (state.bytes !== undefined) status.push(`${kb(state.bytes)} KB of the ${kb(SYNC_LIMITS.total)} KB your browser allows Back at 9.`);
 	var unsynced = (state.unsynced || []).length;
@@ -606,7 +606,7 @@ async function doExport() {
 
 var escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 function buildReadableExport(tabs) {
-	var format = `dddd, D MMMM YYYY [at] ${getHourFormat(true)}`;
+	var format = `dddd, D MMMM YYYY [@] ${getHourFormat(true)}`;
 	var link = t => isValid(t) ? `<a href="${escapeHtml(t.url)}">${escapeHtml(t.title || t.url)}</a>` : escapeHtml(t.title || t.url);
 	var when = t => {
 		if (t.opened) return `came back ${dayjs(t.opened).format(format)}`;
@@ -849,7 +849,7 @@ async function updateAddressesDialog() {
 	var time = await addressesWakeTime(choice);
 	// a later update (more typing, another choice) has already started
 	if (mine !== addressesUpdate) return;
-	var when = choice === 'startup' ? `when ${getBrowserName()} next starts` : time && time.format(`dddd, D MMMM [at] ${getHourFormat(true)}`);
+	var when = choice === 'startup' ? `when ${getBrowserName()} next starts` : time && time.format(`dddd, D MMMM [@] ${getHourFormat(true)}`);
 	document.querySelector('#addresses-dialog .addresses-count').innerText = !addresses.length ? 'No web addresses yet.'
 		: when ? `${plural(addresses.length, 'address', 'addresses')}, back ${when}.`
 		: 'Choose when they come back.';
@@ -898,7 +898,7 @@ async function showBackupStatus() {
 	var el = document.getElementById('backup-status');
 	var state = await getBackupState();
 	el.innerText = '';
-	if (state.last) el.append(`Last backup ${dayjs(state.last).format(`D MMMM YYYY [at] ${getHourFormat(true)}`)}. `);
+	if (state.last) el.append(`Last backup ${dayjs(state.last).format(`D MMMM YYYY [@] ${getHourFormat(true)}`)}. `);
 	if (await hasDownloadsPermission()) {
 		var now = Object.assign(document.createElement('button'), {type: 'button', className: 'link', innerText: 'Back up now'});
 		now.onclick = async _ => {

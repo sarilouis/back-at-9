@@ -85,35 +85,36 @@ for k, v in U.items():
 	write(f'{k}.svg', line(v))
 
 # ---------------------------------------------------------------- logo and toolbar icon
-# The logo: a white browser tab on its strip, on an ink tile, with clock hands at nine and an orange hub.
-TAB128 = 'M6 94H10a8 8 0 0 0 8-8V56a18 18 0 0 1 18-18H92a18 18 0 0 1 18 18V86a8 8 0 0 0 8 8H122V103H6Z'
+# The mark: the @ of B@9 drawn as a clock at nine. The @'s stem is the minute hand at 12, the hour hand
+# points to 9, the orange hub sits where the stem meets its foot, and the foot sweeps out into the dial.
+# Drawn on a 100 grid. LARGE is for the logo tile; SMALL has heavier strokes, for 16-32 px.
+LARGE = dict(hands='M61 32V58M61 58H33', dial='M61 58Q61 71 73 71Q88 71 88 52A38 38 0 1 0 70 82.5', sw=12, hub=8)
+SMALL = dict(hands='M61 30V58M61 58H30', dial='M61 58Q61 72 74 72Q90 72 90 52A40 40 0 1 0 70 86', sw=14, hub=10)
+
+
+def mark(g, colour, hub):
+	return (f'<path d="{g["hands"]}" stroke="{colour}" stroke-width="{g["sw"]}" stroke-linecap="round" fill="none"/>'
+			f'<path d="{g["dial"]}" stroke="{colour}" stroke-width="{g["sw"]}" stroke-linecap="round" fill="none"/>'
+			f'<circle cx="61" cy="{58}" r="{g["hub"]}" fill="{hub}"/>')
+
+
+# The logo: the white mark on an ink tile
 LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">'
-		f'<rect width="128" height="128" rx="28" fill="{INK}"/><path d="{TAB128}" fill="#fff"/>'
-		f'<path d="M64 68V50M64 68H45" stroke="{INK}" stroke-width="9.5" stroke-linecap="round" fill="none"/>'
-		f'<circle cx="64" cy="68" r="6.5" fill="{NOW}"/></svg>\n')
+		f'<rect width="128" height="128" rx="28" fill="{INK}"/>'
+		f'<svg x="12" y="12" width="104" height="104" viewBox="0 0 100 100">{mark(LARGE, "#fff", NOW)}</svg></svg>\n')
 write('logo.svg', LOGO)
 
 
-def toolbar(hub):
-	# No tile: drawn on a 16px grid so it stays sharp in the toolbar
-	return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">'
-			f'<path d="M0 13.4H.3A1.2 1.2 0 0 0 1.5 12.2V6.4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5.8a1.2 1.2 0 0 0 1.2 1.2H16V15.4H0Z" fill="{RAIL}"/>'
-			'<path d="M8 9.4V6.3M8 9.4H5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"/>'
-			+ (f'<circle cx="8" cy="9.4" r="1.15" fill="{NOW}"/>' if hub else '') + '</svg>\n')
+def glyph(colour, hub):
+	# No tile: the heavier mark, so it stays clear at 16 px in the toolbar and in the pages' headers
+	return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16">'
+			f'{mark(SMALL, colour, hub)}</svg>\n')
 
 
-write('toolbar.svg', toolbar(True))
-
-
-def brand(fill, cut, hub):
-	# The mark in the pages' headers and the popup's footer: the toolbar tab with its hands and the orange hub,
-	# in the page's own colours (the hands are cut in the page colour)
-	return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">'
-			f'<path d="M0 13.4H.3A1.2 1.2 0 0 0 1.5 12.2V6.4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5.8a1.2 1.2 0 0 0 1.2 1.2H16V15.4H0Z" fill="{fill}"/>'
-			f'<path d="M8 9.4V6.3M8 9.4H5" stroke="{cut}" stroke-width="1.7" stroke-linecap="round" fill="none"/>'
-			f'<circle cx="8" cy="9.4" r="1.15" fill="{hub}"/></svg>\n')
-
-
-write('brand.svg', brand(RAIL, '#FFFFFF', NOW))
-write('brand-dark.svg', brand('#7F95FF', '#0B0F26', '#FF7A4D'))
+write('toolbar.svg', glyph(RAIL, NOW))
+# A lighter one for dark toolbars (Firefox swaps it in itself; Chrome and Edge are told by setToolbarIcon in common.js)
+write('toolbar-dark.svg', glyph('#7F95FF', '#FF7A4D'))
+# The mark in the pages' headers and the popup's footer, in the page's own colours
+write('brand.svg', glyph(RAIL, NOW))
+write('brand-dark.svg', glyph('#7F95FF', '#FF7A4D'))
 print('ok', len(C), len(U))

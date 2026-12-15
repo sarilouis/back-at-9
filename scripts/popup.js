@@ -112,9 +112,9 @@ function dayText(t, long) {
 function railLabel(t) {
 	if (t === 'startup') return 'Next startup';
 	var now = dayjs();
-	if (t.isSame(now, 'd')) return timeText(t);
-	if (t.startOf('d').diff(now.startOf('d'), 'd') < 7) return t.format('ddd ') + timeText(t);
-	return t.format('D MMM, ') + timeText(t);
+	if (t.isSame(now, 'd')) return '@ ' + timeText(t);
+	if (t.startOf('d').diff(now.startOf('d'), 'd') < 7) return t.format('ddd [@] ') + timeText(t);
+	return t.format('D MMM [@] ') + timeText(t);
 }
 var timedEntries = _ => snoozedList.filter(s => !s.startUp && s.wakeUpTime);
 var sameMinute = t => timedEntries().filter(s => Math.abs(s.wakeUpTime - t.valueOf()) < 6e4).length;
@@ -128,8 +128,8 @@ function noteFor(t) {
 		return n ? [`Opens the next time ${getBrowserName()} starts, with `, b(`${n} other${n > 1 ? 's' : ''}`)] : [`Opens the next time ${getBrowserName()} starts`];
 	}
 	var same = sameMinute(t), day = sameDay(t);
-	if (same) return ['Lands with ', b(`${same} other${same > 1 ? 's' : ''}`), ` at ${timeText(t)}`, day > same ? ` · ${day} that day` : ''];
-	if (day) return [`${day} other${day > 1 ? 's' : ''} back that day, none at ${timeText(t)}`];
+	if (same) return ['Lands with ', b(`${same} other${same > 1 ? 's' : ''}`), ` @ ${timeText(t)}`, day > same ? ` · ${day} that day` : ''];
+	if (day) return [`${day} other${day > 1 ? 's' : ''} back that day, none @ ${timeText(t)}`];
 	return line;
 }
 var b = text => Object.assign(document.createElement('b'), {textContent: text});
@@ -198,7 +198,7 @@ async function updateChoiceTime(c, repeat = document.getElementById('repeat').ch
 		var next = await calculateNextSnoozeTime(repeatData(c, t));
 		t = next ? dayjs(next) : t;
 		date.innerText = dayText(t);
-		date.title = `First back ${dayText(t, true).replace(/^(Today|Tomorrow)$/, m => m.toLowerCase())}, ${timeText(t)}`;
+		date.title = `First back ${dayText(t, true).replace(/^(Today|Tomorrow)$/, m => m.toLowerCase())} @ ${timeText(t)}`;
 	} else if (repeat) {
 		date.innerText = 'Can’t repeat';
 		date.title = '';
@@ -454,7 +454,7 @@ async function buildRepeatCustomChoice() {
 			var wakeUpTime = await calculateNextSnoozeTime(data);
 			if (wakeUpTime) {
 				var w = dayjs(wakeUpTime);
-				document.getElementById('next-wakeup').innerText = `${dayText(w)}, ${timeText(w)}`;
+				document.getElementById('next-wakeup').innerText = `${dayText(w)} @ ${timeText(w)}`;
 				if (document.querySelector('.form-overlay.show')) moveTarget(w);
 			}
 			document.querySelector('.submit-btn').classList.toggle('disabled', false);

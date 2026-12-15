@@ -86,7 +86,7 @@ The screenshots and the promo tile come from `tools/store-screenshots/shoot-stor
 | notifications | Tells the user when a snoozed tab or window reopens. |
 | contextMenus | Adds "Snooze" options to the right-click menu for links and pages. |
 | idle | Checks for tabs that should have come back while the computer was asleep, as soon as it's in use again. |
-| offscreen | Plays the optional notification chime, which a service worker can't do. |
+| offscreen | Plays the optional notification chime, and checks whether the browser is in dark mode to show a lighter toolbar icon. A service worker can do neither. |
 | favicon | Shows each snoozed site's icon from the browser's own icon cache. |
 | downloads (optional) | Saves the user's automatic backups to their Downloads folder. Requested only when the user turns on automatic backups in settings. |
 

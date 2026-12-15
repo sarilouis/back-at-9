@@ -40,6 +40,8 @@ def firefox_manifest():
 	m['permissions'] = [p for p in m['permissions'] if p not in ('favicon', 'offscreen')]
 	m.pop('offline_enabled', None)
 	m.pop('minimum_chrome_version', None)
+	# the lighter toolbar icon on dark themes ("light" is the icon for dark themes); Chrome and Edge set it from code instead
+	m['action']['theme_icons'] = [{'light': f'icons/ext-icon-{s}-dark.png', 'dark': f'icons/ext-icon-{s}.png', 'size': s} for s in (16, 32)]
 	return m, CHROME_ONLY
 
 

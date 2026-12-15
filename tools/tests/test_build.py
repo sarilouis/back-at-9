@@ -59,6 +59,10 @@ class BuildTest(unittest.TestCase):
 		self.assertEqual(m['background']['scripts'][-1], 'scripts/background.js')
 		for p in ('favicon', 'offscreen'):
 			self.assertNotIn(p, m['permissions'])
+		# Firefox swaps in the lighter toolbar icon on dark themes itself
+		self.assertEqual([i['size'] for i in m['action']['theme_icons']], [16, 32])
+		for i in m['action']['theme_icons']:
+			self.assertTrue(os.path.isfile(os.path.join(ROOT, i['light'])), i['light'])
 		for k in ('offline_enabled', 'minimum_chrome_version'):
 			self.assertNotIn(k, m)
 		self.assertIn('gecko', m['browser_specific_settings'])

@@ -5,7 +5,7 @@
 ### 3.0.0 (unreleased)
 
 **The redesign**
-- A new look: blue ink on white with one orange for "now", in light and dark themes. New line icons, a new logo (a browser tab with clock hands at nine) and an orange toolbar badge
+- A new look: blue ink on white with one orange for "now", in light and dark themes. New line icons, a new logo (the @ of B@9 drawn as a clock at nine), with a lighter toolbar icon on dark browser themes, and an orange toolbar badge. Times are written with an @, like the name: "back tomorrow @ 9:00 am"
 - Bundled fonts, Instrument Sans and Martian Mono (SIL Open Font License), loaded from the extension itself, never from the web
 - New words: the nap room is now Snoozed tabs, the rise and shine page is now Back on time, and tabs come "back" instead of waking up. The "Open Snoozed tabs" shortcut and the "Snoozed" filter follow
 - The time rail: Today, Tomorrow, This week, Next week and Later on one line, with your snoozed tabs on it. In the popup it shows where the tab you're snoozing lands, and says when it lands with others
