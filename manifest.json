@@ -1,7 +1,7 @@
 {
 	"name": "Back at 9 - Snooze Tabs & Windows for later",
 	"short_name": "Back at 9",
-	"description": "Declutter your browser by snoozing tabs and windows until you actually need them.",
+	"description": "Declutter your browser: snooze tabs and windows until you need them. A simple tab manager for too many tabs.",
 	"version": "3.0.0",
 	
 	"icons": {
