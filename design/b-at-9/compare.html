@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab-with-clock vs clock-@ at toolbar size</title>
+<style>
+@font-face{font-family:'Instrument Sans';font-weight:400 700;src:url(../../fonts/instrument-sans-latin.woff2) format('woff2')}
+body{margin:0;background:#fff;font:14px/1.4 'Instrument Sans',system-ui,sans-serif;color:#14228A}
+.wrap{width:880px;padding:24px}
+h2{font-size:17px;margin:0 0 4px}
+p{margin:0 0 14px;color:#4F5A8C}
+.grid{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px 16px;align-items:center}
+.lab{font-weight:600}
+.col{font-weight:600;color:#4F5A8C}
+.bar{height:40px;border-radius:10px;display:flex;align-items:center;gap:12px;padding:0 12px}
+.bar.light{background:#EEF1F6}
+.bar.dark{background:#26282E}
+.url{flex:1;height:26px;border-radius:13px}
+.light .url{background:#fff}
+.dark .url{background:#383B42}
+.ic{width:16px;height:16px;position:relative;flex:none}
+.ic svg,.ic img{display:block;width:16px;height:16px}
+.other{border-radius:4px}
+.light .other{background:#9AA0AA}
+.dark .other{background:#8A9099}
+.other.r{border-radius:50%}
+.badge{position:absolute;left:7px;top:8px;min-width:12px;height:11px;padding:0 2px;border-radius:3px;background:#FF5B2E;color:#fff;font:700 9px/11px system-ui,sans-serif;text-align:center;box-sizing:border-box}
+.tiles{display:flex;align-items:flex-end;gap:14px}
+.sep{height:1px;background:#E1E5F4;margin:22px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="clock-at" viewBox="0 0 100 100">
+    <path d="M61 32V58M61 58H33" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M61 58Q61 71 73 71Q88 71 88 52A38 38 0 1 0 70 82.5" stroke="currentColor" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="61" cy="58" r="8" fill="var(--hub,#FF5B2E)"/>
+  </symbol>
+  <!-- the same mark tuned for 16 px: heavier strokes, like the current toolbar glyph -->
+  <symbol id="clock-at-16" viewBox="0 0 100 100">
+    <path d="M61 30V58M61 58H30" stroke="currentColor" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M61 58Q61 72 74 72Q90 72 90 52A40 40 0 1 0 70 86" stroke="currentColor" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle cx="61" cy="58" r="10" fill="var(--hub,#FF5B2E)"/>
+  </symbol>
+</defs></svg>
+
+<div class="wrap" id="toolbar">
+  <h2>In the toolbar, at 16 px</h2>
+  <p>The size Chrome, Edge and Firefox draw an extension icon. The grey shapes stand in for other extensions. The badge is the orange “back today” count.</p>
+  <div class="grid">
+    <div></div><div class="col">Tab with clock (today)</div><div class="col">Clock-@</div>
+    <div class="lab">Light</div>
+    <div class="bar light"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><img src="old-brand.svg" alt=""></span></div>
+    <div class="bar light"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><svg style="color:#3352F2"><use href="#clock-at-16"/></svg></span></div>
+    <div class="lab">Light, with badge</div>
+    <div class="bar light"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><img src="old-brand.svg" alt=""><span class="badge">3</span></span></div>
+    <div class="bar light"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><svg style="color:#3352F2"><use href="#clock-at-16"/></svg><span class="badge">3</span></span></div>
+    <div class="lab">Dark</div>
+    <div class="bar dark"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><img src="old-brand-dark.svg" alt=""></span></div>
+    <div class="bar dark"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><svg style="color:#7F95FF;--hub:#FF7A4D"><use href="#clock-at-16"/></svg></span></div>
+    <div class="lab">Dark, with badge</div>
+    <div class="bar dark"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><img src="old-brand-dark.svg" alt=""><span class="badge">3</span></span></div>
+    <div class="bar dark"><div class="url"></div><span class="ic other"></span><span class="ic other r"></span><span class="ic"><svg style="color:#7F95FF;--hub:#FF7A4D"><use href="#clock-at-16"/></svg><span class="badge">3</span></span></div>
+  </div>
+</div>
+
+<div class="wrap" id="tiles" style="padding-top:0">
+  <div class="sep"></div>
+  <h2>As the app icon: 128, 48 and 32 px</h2>
+  <p>Where the stores, the Extensions page and notifications show it.</p>
+  <div class="grid" style="grid-template-columns:150px 1fr 1fr">
+    <div></div><div class="col">Tab with clock (today)</div><div class="col">Clock-@</div>
+    <div class="lab">Tile</div>
+    <div class="tiles"><img src="old-logo.svg" width="128" height="128" alt=""><img src="old-logo.svg" width="48" height="48" alt=""><img src="old-logo.svg" width="32" height="32" alt=""></div>
+    <div class="tiles">
+      <svg width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="12" y="12" width="104" height="104" style="color:#fff"><use href="#clock-at"/></svg></svg>
+      <svg width="48" height="48" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="10" y="10" width="108" height="108" style="color:#fff"><use href="#clock-at-16"/></svg></svg>
+      <svg width="32" height="32" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#14228A"/><svg x="10" y="10" width="108" height="108" style="color:#fff"><use href="#clock-at-16"/></svg></svg>
+    </div>
+  </div>
+</div>
+</body>
+</html>
