@@ -47,7 +47,7 @@ jobs:
         run: |
           for tz in UTC Pacific/Auckland; do
             echo "::group::TZ=$tz"
-            TZ=$tz node --test tools/tests/unit/ || exit 1
+            TZ=$tz node --test "tools/tests/unit/*.test.mjs" || exit 1
             echo "::endgroup::"
           done
 

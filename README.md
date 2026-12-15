@@ -97,7 +97,7 @@ To load Back at 9 without building, load this folder as an unpacked extension (C
 ### Tests
 
 ```
-node --test tools/tests/unit/
+node --test "tools/tests/unit/*.test.mjs"
 python -m unittest discover -s tools/tests -p "test_*.py"
 ```
 

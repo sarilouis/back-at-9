@@ -48,7 +48,7 @@ jobs:
 
       - name: Tests
         run: |
-          node --test tools/tests/unit/
+          node --test "tools/tests/unit/*.test.mjs"
           python -m unittest discover -s tools/tests -p "test_*.py"
 
       - name: Build
