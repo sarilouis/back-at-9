@@ -46,8 +46,9 @@ def render(browser, tmp, name):
 def main():
 	browser = find_browser()
 	with tempfile.TemporaryDirectory() as tmp:
-		# 16 and 32 px: the toolbar glyph without a tile (16 px drops the orange hub); 48 and 128 px: the tiled logo
-		sources = {16: render(browser, tmp, 'toolbar-16.svg'), 32: render(browser, tmp, 'toolbar.svg')}
+		# 16 and 32 px: the toolbar glyph without a tile, orange hub included; 48 and 128 px: the tiled logo
+		toolbar = render(browser, tmp, 'toolbar.svg')
+		sources = {16: toolbar, 32: toolbar}
 		logo = render(browser, tmp, 'logo.svg')
 		for size in (16, 32, 48, 128):
 			sources.get(size, logo).resize((size, size), Image.LANCZOS).save(os.path.join(ROOT, 'icons', f'ext-icon-{size}.png'), optimize=True)

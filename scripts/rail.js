@@ -121,9 +121,24 @@ function moveRailTarget(rail, target, label) {
 	if (!tg) return;
 	var x = target === null || target === 'startup' ? 0 : railX(target, rail.segments);
 	tg.style.left = (x * 100) + '%';
-	tg.classList.toggle('right', x > .7);
 	tg.classList.toggle('hidden', target === null);
 	tg.querySelector('span').textContent = label;
+	fitRailFlag(rail, tg, x);
+}
+
+// Keep the target's flag inside the rail. Its tail sits on the target, sliding toward the flag's right end near the
+// end of the rail. Both the target and the flag ease to their new places with the same timing, so the flag never pokes
+// out past the rail on its way (which would widen the popup and make it jump).
+function fitRailFlag(rail, tg, x) {
+	var flag = tg.querySelector('.rail-target-flag'), w = rail.offsetWidth, fw = flag && flag.offsetWidth;
+	if (!w || !fw) return;
+	var px = x * w, off = Math.max(Math.min(-10, w + 10 - px - fw), -px - 10);
+	tg.classList.remove('right');
+	tg.classList.add('fitted');
+	flag.style.left = off.toFixed(1) + 'px';
+	// the corner the tail leaves square: bottom left, bottom right at the far end, or none in between
+	flag.classList.toggle('tail-right', -off >= fw - 10.5);
+	flag.classList.toggle('tail-mid', off < -10 && -off < fw - 10.5);
 }
 
 // Render into a container, sized to it
@@ -133,5 +148,7 @@ function renderRail(container, opts = {}) {
 	var inner = container.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
 	var rail = buildRail(Object.assign({width: Math.max(inner, 240)}, opts));
 	container.replaceChildren(rail);
+	var tg = rail.querySelector('.rail-target');
+	if (tg && opts.target !== null && opts.target !== undefined) fitRailFlag(rail, tg, opts.target === 'startup' ? 0 : railX(opts.target, rail.segments));
 	return rail;
 }

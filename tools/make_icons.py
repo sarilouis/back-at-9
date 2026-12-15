@@ -103,5 +103,17 @@ def toolbar(hub):
 
 
 write('toolbar.svg', toolbar(True))
-write('toolbar-16.svg', toolbar(False))
+
+
+def brand(fill, cut, hub):
+	# The mark in the pages' headers and the popup's footer: the toolbar tab with its hands and the orange hub,
+	# in the page's own colours (the hands are cut in the page colour)
+	return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">'
+			f'<path d="M0 13.4H.3A1.2 1.2 0 0 0 1.5 12.2V6.4a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5.8a1.2 1.2 0 0 0 1.2 1.2H16V15.4H0Z" fill="{fill}"/>'
+			f'<path d="M8 9.4V6.3M8 9.4H5" stroke="{cut}" stroke-width="1.7" stroke-linecap="round" fill="none"/>'
+			f'<circle cx="8" cy="9.4" r="1.15" fill="{hub}"/></svg>\n')
+
+
+write('brand.svg', brand(RAIL, '#FFFFFF', NOW))
+write('brand-dark.svg', brand('#7F95FF', '#0B0F26', '#FF7A4D'))
 print('ok', len(C), len(U))

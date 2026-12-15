@@ -491,7 +491,6 @@ async function getChoices(which) {
 			repeatTime: NOW.add(20, 'y'),
 			repeatTimeString: '',
 			repeat_id: 'startup',
-			menuLabel: 'till next startup'
 		},
 		'in-an-hour': {
 			label: 'In One Hour',
@@ -501,7 +500,6 @@ async function getChoices(which) {
 			repeatTime: NOW.add(1, 'h').format(getHourFormat(true)),
 			repeatTimeString: `Starts at`,
 			repeat_id: 'hourly',
-			menuLabel: 'for an hour'
 		},
 		'today-morning': {
 			label: 'This Morning',
@@ -510,7 +508,6 @@ async function getChoices(which) {
 			timeString: 'Today',
 			repeatTime: '',
 			repeatTimeString: '',
-			menuLabel: 'till this morning',
 			disabled: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]).valueOf() < dayjs(),
 			repeatDisabled: true,
 		},
@@ -522,7 +519,6 @@ async function getChoices(which) {
 			repeatTime: NOW.format(getHourFormat(true)),
 			repeatTimeString: 'Starts Tom at',
 			repeat_id: 'daily',
-			menuLabel: 'till this evening',
 			disabled: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).valueOf() < dayjs(),
 		},
 		'tom-morning': {
@@ -533,7 +529,6 @@ async function getChoices(which) {
 			repeatTime: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]).format(getHourFormat(true)),
 			repeatTimeString: `Starts ${NOW < NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]) ? 'Today' : 'Tom'} at`,
 			repeat_id: 'daily_morning',
-			menuLabel: 'till tomorrow morning'
 		},
 		'tom-evening': {
 			label: getEveningLabel(config.evening[0], 'tomorrow'),
@@ -543,7 +538,6 @@ async function getChoices(which) {
 			repeatTime: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).format(getHourFormat(true)),
 			repeatTimeString: `Starts ${NOW < NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]) ? 'Today' : 'Tom'} at`,
 			repeat_id: 'daily_evening',
-			menuLabel: 'till tomorrow evening'
 		},
 		'weekend': {
 			label: 'Saturday',
@@ -554,7 +548,6 @@ async function getChoices(which) {
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
 			repeatTimeString: `Saturdays at`,
 			repeat_id: 'weekends',
-			menuLabel: 'till the weekend',
 		},
 		'monday': {
 			label: 'Next Monday',
@@ -565,7 +558,6 @@ async function getChoices(which) {
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
 			repeatTimeString: `Mondays at`,
 			repeat_id: 'mondays',
-			menuLabel: 'till next Monday'
 		},
 		'week': {
 			label: 'Next Week',
@@ -575,7 +567,6 @@ async function getChoices(which) {
 			repeatTime: NOW.format(getHourFormat(true)),
 			repeatTimeString: `${NOW.format('dddd')}s at`,
 			repeat_id: 'weekly',
-			menuLabel: 'for a week',
 			// disabled: NOW.day() === 1,
 			// repeatDisabled: NOW.day() === 1 || NOW.day() === 6,
 		},
@@ -587,7 +578,6 @@ async function getChoices(which) {
 			repeatTime: NOW.format(getHourFormat(true)),
 			repeatTimeString: `${getOrdinal(NOW.format('D'))} of Month`,
 			repeat_id: 'monthly',
-			menuLabel: 'for a month'
 		},
 	}
 	// the user's order, with hidden options and their own options (Settings > Snooze options)
@@ -599,8 +589,8 @@ async function getChoices(which) {
 		c.custom = o.custom;
 		c.name = c.label;
 		if (!c.hidden) {
-			// the number key that picks it in the popup: 1 to 9, then 0
-			c.key = ++shown % 10;
+			// the number key that picks it in the popup: 0 to 9, top to bottom
+			c.key = shown++;
 			c.label = `${c.key}. ${c.label}`;
 			if (c.repeatLabel) c.repeatLabel = `${c.key}. ${c.repeatLabel}`;
 		}
@@ -647,7 +637,7 @@ function buildCustomOptionChoice(o, NOW, config) {
 		return {
 			label, repeatLabel: label, time, timeString: getDateLabel(time, NOW),
 			repeatTime: '', repeatTimeString: '', repeatDisabled: true,
-			menuLabel: `for ${getDelayText(c)}`, icon: 'in-an-hour'
+			icon: 'in-an-hour'
 		};
 	}
 	// a day and time: the next time it comes round (today, if it's that day and the time is still ahead)
@@ -658,7 +648,7 @@ function buildCustomOptionChoice(o, NOW, config) {
 		label, repeatLabel: `Every ${label}`, time, timeString: getDateLabel(time, NOW),
 		repeatTime: time.format(getHourFormat(true)), repeatTimeString: `${time.format('dddd')}s at`,
 		repeat_id: 'weekly', weekday: c.weekday,
-		menuLabel: `till ${label}`, icon: 'weekend'
+		icon: 'weekend'
 	};
 }
 
@@ -1015,6 +1005,13 @@ function getTimeGroup(tab, timeType = 'wakeUpTime', searchQuery = false) {
 
 // "1. Tomorrow Morning" -> "Tomorrow morning". The user's own labels are left as they wrote them.
 var WEEKDAYS = /\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/g;
+// An option in the right-click menu: the popup's words. In the middle of a sentence ("Snooze tomorrow morning"),
+// a small first letter, except for a day's name.
+function menuLabel(c, inSentence) {
+	var label = sayLabel(c.name || c.label, !!c.custom);
+	if (!inSentence || /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i.test(label)) return label;
+	return label.charAt(0).toLowerCase() + label.slice(1);
+}
 function sayLabel(label, custom) {
 	label = String(label || '').replace(/^\d+\.\s*/, '');
 	if (custom) return label;

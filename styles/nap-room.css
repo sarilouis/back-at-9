@@ -30,14 +30,14 @@ body.dark {
 	padding: 12px 24px;
 }
 .nap-top .brand {
-	font-size: 17px;
+	font-size: 18px;
 	white-space: nowrap;
 }
 .nap-top .brand small {
 	margin-left: 0;
 	padding-left: 10px;
 	border-left: 1px solid var(--rule2);
-	font-size: 13.5px;
+	font-size: 14.5px;
 	font-weight: 400;
 	letter-spacing: 0;
 }
@@ -70,7 +70,7 @@ body.dark {
 	border-radius: 0;
 	background: none;
 	color: var(--ink);
-	font-size: 14px;
+	font-size: 15px;
 	outline: none;
 }
 .search input::placeholder {
@@ -95,7 +95,7 @@ body.dark {
 .updated {
 	background: var(--wash);
 	border-bottom: 1px solid var(--rule);
-	font-size: 13.5px;
+	font-size: 14.5px;
 	color: var(--ink2);
 }
 .updated-in {
@@ -125,7 +125,7 @@ body.dark {
 	padding: 22px 24px 4px;
 }
 .nap-head .lab {
-	font-size: 13.5px;
+	font-size: 14.5px;
 	color: var(--ink2);
 }
 .next {
@@ -152,7 +152,7 @@ body.dark {
 }
 .next-t b {
 	display: block;
-	font-size: 17px;
+	font-size: 18px;
 	font-weight: 550;
 	letter-spacing: -.01em;
 	white-space: nowrap;
@@ -162,7 +162,7 @@ body.dark {
 }
 .next-t span {
 	display: block;
-	font-size: 13px;
+	font-size: 14px;
 	color: var(--ink2);
 }
 .next-t.none b {
@@ -173,7 +173,7 @@ body.dark {
 .stats {
 	display: flex;
 	gap: 24px;
-	font-size: 12.5px;
+	font-size: 13.5px;
 	color: var(--ink2);
 	text-align: right;
 }
@@ -211,7 +211,7 @@ body.dark {
 	border: 0;
 	background: var(--wash);
 	padding: 0 12px;
-	font-size: 13px;
+	font-size: 14px;
 	color: var(--ink);
 	display: inline-flex;
 	align-items: center;
@@ -222,7 +222,7 @@ body.dark {
 	background: var(--chip-hi);
 }
 .fl small {
-	font: 400 10.5px var(--mono);
+	font: 400 11.5px var(--mono);
 	font-stretch: 87.5%;
 	color: var(--ink2);
 }
@@ -245,7 +245,7 @@ body.dark {
 	height: 13px;
 }
 .filters .hint {
-	font-size: 12.5px;
+	font-size: 13.5px;
 	color: var(--ink3);
 	margin-left: 6px;
 }
@@ -253,12 +253,12 @@ body.dark {
 	flex: 1;
 }
 .filters .count {
-	font-size: 12.5px;
+	font-size: 13.5px;
 	color: var(--ink2);
 }
 .density > * {
 	padding: 3px 10px;
-	font-size: 12.5px;
+	font-size: 13.5px;
 }
 
 /* ---------------------------------------------------------------- columns */
@@ -298,7 +298,7 @@ body.dark {
 	border: 0;
 	background: none;
 	color: var(--ink);
-	font-size: 17px;
+	font-size: 18px;
 	font-weight: 600;
 	letter-spacing: -.015em;
 	cursor: pointer;
@@ -306,7 +306,7 @@ body.dark {
 }
 .grp-toggle small {
 	font-weight: 400;
-	font-size: 13px;
+	font-size: 14px;
 	color: var(--ink2);
 	letter-spacing: 0;
 	white-space: nowrap;
@@ -314,7 +314,7 @@ body.dark {
 	text-overflow: ellipsis;
 }
 .grp-toggle .n {
-	font: 400 11px var(--mono);
+	font: 400 12px var(--mono);
 	font-stretch: 87.5%;
 	color: var(--ink2);
 }
@@ -334,7 +334,7 @@ body.dark {
 	border: 0;
 	background: none;
 	color: var(--rail);
-	font-size: 12.5px;
+	font-size: 13.5px;
 	cursor: pointer;
 	display: flex;
 	align-items: center;
@@ -371,20 +371,20 @@ body.dark {
 }
 .row .when .dd {
 	display: block;
-	font-size: 11.5px;
+	font-size: 12.5px;
 	color: var(--ink2);
 	line-height: 1.2;
 	margin-bottom: 2px;
 	white-space: nowrap;
 }
 .row .when .tm {
-	font-size: 19px;
+	font-size: 20px;
 	line-height: 1;
 	letter-spacing: -.04em;
 }
 .row .when .launch {
 	display: block;
-	font-size: 12px;
+	font-size: 13px;
 	color: var(--ink2);
 	line-height: 1.2;
 }
@@ -486,7 +486,7 @@ body.dark {
 	max-width: 100%;
 	color: var(--ink);
 	font-weight: 550;
-	font-size: 14px;
+	font-size: 15px;
 	letter-spacing: -.005em;
 	white-space: nowrap;
 	overflow: hidden;
@@ -512,26 +512,26 @@ button.tab-name {
 }
 .ti .meta {
 	display: block;
-	font-size: 12px;
+	font-size: 13px;
 	color: var(--ink2);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 .ti .meta .rp {
-	font: 400 10.5px var(--mono);
+	font: 400 11.5px var(--mono);
 	font-stretch: 87.5%;
 	color: var(--rail);
 }
 .rel {
-	font: 400 10.5px var(--mono);
+	font: 400 11.5px var(--mono);
 	font-stretch: 87.5%;
 	color: var(--ink2);
 	white-space: nowrap;
 	padding-right: 6px;
 }
 .cnt {
-	font: 500 10.5px/1 var(--mono);
+	font: 500 11.5px/1 var(--mono);
 	font-stretch: 87.5%;
 	color: var(--rail);
 	background: var(--chip);
@@ -626,7 +626,7 @@ button.tab-name {
 	height: 14px;
 }
 .little-tab .tab-name {
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 450;
 }
 .little-tab.kf {
@@ -634,7 +634,7 @@ button.tab-name {
 }
 .strip-more {
 	align-self: center;
-	font-size: 11.5px;
+	font-size: 12.5px;
 	color: var(--ink3);
 }
 
@@ -647,7 +647,7 @@ button.tab-name {
 }
 .blk .when .n {
 	display: block;
-	font: 400 10.5px var(--mono);
+	font: 400 11.5px var(--mono);
 	font-stretch: 87.5%;
 	color: var(--rail);
 	margin-top: 4px;
@@ -683,13 +683,13 @@ button.tab-name {
 	height: 40px;
 }
 .stack .tab-name {
-	font-size: 13.5px;
+	font-size: 14.5px;
 }
 .showmore, .link {
 	border: 0;
 	background: none;
 	color: var(--rail);
-	font-size: 12.5px;
+	font-size: 13.5px;
 	cursor: pointer;
 	padding: 2px 0 6px 13px;
 	text-align: left;
@@ -709,7 +709,7 @@ button.tab-name {
 .nowline .tm {
 	text-align: right;
 	padding-right: 4px;
-	font-size: 11px;
+	font-size: 12px;
 	color: var(--now);
 }
 .nowline .tm i {
@@ -758,7 +758,7 @@ button.tab-name {
 	align-items: baseline;
 	gap: 12px;
 	margin-bottom: 10px;
-	font-size: 13.5px;
+	font-size: 14.5px;
 	color: var(--ink2);
 }
 .tail .tl2 b {
@@ -770,7 +770,7 @@ button.tab-name {
 	background: none;
 	color: var(--rail);
 	cursor: pointer;
-	font-size: 12.5px;
+	font-size: 13.5px;
 	white-space: nowrap;
 }
 .tail .cal {
@@ -802,7 +802,7 @@ button.tab-name {
 	border-radius: 1px;
 }
 .tail .cal b {
-	font: 400 9px var(--mono);
+	font: 400 10px var(--mono);
 	font-stretch: 80%;
 	color: var(--ink2);
 	white-space: nowrap;
@@ -821,13 +821,13 @@ button.tab-name {
 	grid-column: 3;
 	margin: 0 0 4px;
 	padding-left: 12px;
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 600;
 }
 .hday small {
 	font-weight: 400;
 	color: var(--ink2);
-	font-size: 12.5px;
+	font-size: 13.5px;
 	margin-left: 6px;
 }
 .row.hist {
@@ -838,7 +838,7 @@ button.tab-name {
 	padding: 0 4px 0 0;
 }
 .row.hist .when .tm {
-	font-size: 12.5px;
+	font-size: 13.5px;
 	color: var(--ink2);
 	letter-spacing: -.02em;
 }
@@ -878,13 +878,13 @@ button.tab-name {
 	flex: 0 1 auto;
 	min-width: 0;
 	font-weight: 450;
-	font-size: 13px;
+	font-size: 14px;
 }
 .card.card-hist .meta {
 	flex: none;
 	margin-left: auto;
 	padding-right: 6px;
-	font-size: 11.5px;
+	font-size: 12.5px;
 	color: var(--ink2);
 }
 .card.card-hist .win-strip {
@@ -901,14 +901,14 @@ button.tab-name {
 }
 .aside h2 {
 	margin: 0 0 8px;
-	font-size: 14.5px;
+	font-size: 15.5px;
 	font-weight: 600;
 	display: flex;
 	justify-content: space-between;
 	align-items: baseline;
 }
 .aside h2 small {
-	font: 400 11px var(--mono);
+	font: 400 12px var(--mono);
 	font-stretch: 87.5%;
 	color: var(--ink2);
 }
@@ -931,11 +931,11 @@ button.tab-name {
 	height: 16px;
 }
 .card.card-mini .tab-name {
-	font-size: 13px;
+	font-size: 14px;
 	font-weight: 500;
 }
 .card.card-mini .meta {
-	font-size: 11.5px;
+	font-size: 12.5px;
 }
 .card.card-mini.paused {
 	opacity: .55;
@@ -957,24 +957,24 @@ button.tab-name {
 	display: none;
 }
 .aside .small {
-	font-size: 12px;
+	font-size: 13px;
 	color: var(--ink2);
 	margin-top: 8px;
 }
 .aside .small .link {
 	padding: 0;
-	font-size: 12px;
+	font-size: 13px;
 }
 
 /* ---------------------------------------------------------------- no results, empty */
 .no-results {
 	padding: 30px 0 10px calc(var(--when) + 38px);
 	color: var(--ink2);
-	font-size: 15px;
+	font-size: 16px;
 }
 .no-results .link {
 	padding: 6px 0 0;
-	font-size: 14px;
+	font-size: 15px;
 }
 .empty {
 	padding: 64px 28px 72px;
@@ -1006,7 +1006,7 @@ button.tab-name {
 .empty p {
 	color: var(--ink2);
 	max-width: 30em;
-	font-size: 15.5px;
+	font-size: 16.5px;
 }
 .empty .steps {
 	display: flex;
@@ -1021,7 +1021,7 @@ button.tab-name {
 	background: var(--wash);
 	border-radius: var(--r-md);
 	padding: 14px 16px;
-	font-size: 13.5px;
+	font-size: 14.5px;
 	color: var(--ink2);
 }
 .empty .steps b {
@@ -1039,7 +1039,7 @@ button.tab-name {
 	gap: 6px 24px;
 	padding: 14px 24px 28px;
 	border-top: 1px solid var(--rule);
-	font-size: 12.5px;
+	font-size: 13.5px;
 	color: var(--ink2);
 }
 .nap-foot .keys {
@@ -1066,14 +1066,14 @@ button.tab-name {
 	display: none;
 }
 .compact .row .tab-name {
-	font-size: 13.5px;
+	font-size: 14.5px;
 	font-weight: 500;
 }
 .compact .row .when {
 	padding-bottom: 6px;
 }
 .compact .row .when .tm {
-	font-size: 15px;
+	font-size: 16px;
 }
 .compact .row .node::after {
 	bottom: 7px;
@@ -1124,7 +1124,7 @@ button.tab-name {
 	border-radius: 8px;
 	background: none;
 	color: var(--ink);
-	font-size: 13.5px;
+	font-size: 14.5px;
 	text-align: left;
 	cursor: pointer;
 }
@@ -1223,7 +1223,7 @@ button.tab-name {
 		display: none;
 	}
 	.row .when .tm {
-		font-size: 16px;
+		font-size: 17px;
 	}
 	.tl {
 		padding-left: 8px;

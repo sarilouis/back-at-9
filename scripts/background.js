@@ -122,7 +122,7 @@ async function buildContextMenus(cachedMenus) {
 		await chrome.contextMenus.create({
 			id: cm[0], 
 			contexts: contexts, 
-			title: `Snooze ${choices[cm[0]].custom ? choices[cm[0]].menuLabel : choices[cm[0]].name.toLowerCase()}`, 
+			title: `Snooze ${menuLabel(choices[cm[0]], true)}`, 
 			documentUrlPatterns: ['<all_urls>'],
 			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${choices[cm[0]].icon || cm[0]}.svg`}} : {}
 		});
@@ -133,7 +133,7 @@ async function buildContextMenus(cachedMenus) {
 			parentId: 'backat9',
 			id: o, 
 			contexts: contexts,
-			title: choices[o].menuLabel,
+			title: menuLabel(choices[o]),
 			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${choices[o].icon || o}.svg`}} : {}
 		});
 	}
