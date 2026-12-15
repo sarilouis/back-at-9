@@ -349,7 +349,7 @@
 					</select>
 				</div>
 				<div class="f" id="manage-data">
-					<label>Your snoozed tabs and settings<span>Export a file you can keep, or import one into another browser. You’ll see what a file holds before anything changes, and importing never deletes anything. You can also drop a file anywhere on this page.</span></label>
+					<label>Your snoozed tabs and settings<span>Export a file you can keep, or import one into another browser. You’ll see what a file holds before anything changes, and importing never deletes anything. You can also drop a file anywhere on this page.</span><span class="note">Coming from Snoozz? Export your tabs there, turn Snoozz off, then import the file here. Keyboard shortcuts don’t come with the file, so set them again under Keyboard shortcuts.</span></label>
 					<div class="f-controls">
 						<input type="file" accept=".json,.txt,.html,.htm,application/json,text/plain,text/html" id="import_hidden" hidden>
 						<button type="button" id="import" class="btn ghost"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
@@ -428,6 +428,7 @@
 		<h3 id="import-title">Import <span class="file-name"></span></h3>
 		<p class="sh2 source"></p>
 		<ul class="summary"></ul>
+		<p class="hint from-snoozz" hidden>If this file is from Snoozz, turn Snoozz off before you import, or both will bring these tabs back. Your keyboard shortcuts aren’t in the file: set them again under Keyboard shortcuts afterwards.</p>
 		<div class="dialog-group overdue">
 			<p class="overdue-text"></p>
 			<div class="ck"><input type="radio" name="import-overdue" id="overdue-hour" value="hour" checked><label for="overdue-hour"><span>Bring them back in an hour</span></label></div>

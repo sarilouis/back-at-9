@@ -73,6 +73,14 @@ Tips:
 - Set keyboard shortcuts on `chrome://extensions/shortcuts` (Chrome), `edge://extensions/shortcuts` (Edge) or about:addons › gear icon › Manage Extension Shortcuts (Firefox). None are set by default.
 - To snooze tabs in private windows, allow Back at 9 in private windows in your browser's extension settings.
 
+### Coming from Snoozz?
+
+1. In Snoozz, open Settings and export your tabs.
+2. Turn Snoozz off in your browser's extension settings. If both are on, both will bring your tabs back and each one opens twice.
+3. In Back at 9, open Settings › History and data › **Import** and choose the file. You'll see what it holds before anything changes. Tick *Replace my settings* to bring your Snoozz settings too.
+4. Set your keyboard shortcuts again (see the tips above). Browsers keep shortcuts per extension, so the ones you set for Snoozz don't carry over. The commands have the same names as in Snoozz.
+5. Once everything is back where you expect, remove Snoozz.
+
 <p align="center">
 	<img src="store/screenshot-4-settings-dark.png" alt="Back at 9 settings in the dark theme" width="720">
 </p>

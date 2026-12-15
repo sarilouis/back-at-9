@@ -436,7 +436,7 @@ Open Settings from the popup's gear icon, the gear icon on Snoozed tabs, or the 
 | Right-click menu | – | Checkboxes for the 10 built-in options and any custom ones, plus the Morning / Evening / Current time choice for Saturday, Next Monday, Next week, Next month | Next startup, in one hour, this evening, tomorrow morning, Saturday; all modifiers Morning | See [Right-click menu](#right-click-menu). Timed options show their time ("9:00 am", or "Tue 9:00 am"). Each tick or untick is saved immediately and the menu is rebuilt; unticking every option removes the menu. In Firefox the description also mentions tabs. |
 | Keyboard shortcuts | – | – | – | Per-browser instructions (in Firefox, click `about:addons` to copy it) and a table of every command with its keys, set ones first |
 | History and data | Remove tabs from history | After 24, 48, 72 hours; 7, 14 days; 1, 3, 6 months; 1 year; Never | After 1 month (30 days) | History retention, counted from when tabs come back. Choosing a shorter time asks for confirmation if it would erase entries now. "Never" is stored as 99999 days. |
-| History and data | Your snoozed tabs and settings | Import, Export | – | See [Import and export](#import-and-export). A file can also be dropped anywhere on the page. |
+| History and data | Your snoozed tabs and settings | Import, Export | – | See [Import and export](#import-and-export). A file can also be dropped anywhere on the page. A second line tells people coming from Snoozz to export there, turn Snoozz off, import here and set their keyboard shortcuts again. |
 | History and data | Snooze a list of links | Paste links | – | See [A list of links](#a-list-of-links) |
 | History and data | Automatic backups | Off, Daily, Weekly | Off | See [Automatic backups](#automatic-backups) |
 | Sync | Sync snoozed tabs across devices | Off, On | Off | See [Sync](#sync). Belongs to this browser: it isn't itself synced, exported or reset. Hidden in Safari. |
@@ -449,7 +449,7 @@ Open Settings from the popup's gear icon, the gear icon on Snoozed tabs, or the 
 
 **Your day** also draws the day as a 24-hour ruler with the morning and evening times on it. Drag either handle to change its time, in 5-minute steps; morning stays before noon and evening after it, as the menus allow. The menus under the ruler stay the real inputs.
 
-Messages appear as short notices at the bottom of the page for 4 seconds: "Copied to clipboard", the result of an import, a list of links or a backup, or what was wrong with a file.
+Messages appear as short notices at the bottom of the page for 4 seconds (8 after importing a file from Snoozz): "Copied to clipboard", the result of an import, a list of links or a backup, or what was wrong with a file.
 
 The **About** footer shows the version and links to GitHub, the changelog, bug reports, the privacy policy and the licence, and credits Snoozz.
 
@@ -495,7 +495,7 @@ With only one device using sync, tabs come back as they do without it.
 
 A file that is JSON but not one of these, a backup from a newer format version, or a file with no tabs or links gets a notice saying so; nothing changes.
 
-For a backup, a dialog shows where it's from (export date and Back at 9 version, when the file has them) and what will happen, before anything changes:
+For a backup, a dialog shows where it's from (export date and Back at 9 version, when the file has them) and what will happen, before anything changes. For a file without the `format` field (Snoozz, or an earlier version of Back at 9) it also says: "If this file is from Snoozz, turn Snoozz off before you import, or both will bring these tabs back. Your keyboard shortcuts aren't in the file: set them again under Keyboard shortcuts afterwards."
 
 - **To add**: entries with an id that isn't here.
 - **To update**: an entry that exists here is replaced only if the one here is still snoozed and the imported one is newer: it has come back, or it has a later "last modified" time (or one where the existing has none).
@@ -505,7 +505,7 @@ For a backup, a dialog shows where it's from (export date and Back at 9 version,
 - **Overdue** snoozed entries (their time has passed; not paused) get a choice: **Bring them back in an hour** (default), **Bring them back one at a time, every 10 minutes**, or **Open them now**. Overdue repeating entries move to their next time, and "next startup" entries wait for the next startup, without asking.
 - **Replace my settings with the ones in this file** (unticked; shown only when the file has settings). This includes the snooze options. Settings the file doesn't have get their default and old formats are converted. Automatic backups stay as they are on this device.
 
-Nothing is deleted. A notice then says what happened, for example "*file*: Added 5 tabs, updated 1 and replaced your settings." You can import the same file again straight away.
+Nothing is deleted. A notice then says what happened, for example "*file*: Added 5 tabs, updated 1 and replaced your settings." For a file without the `format` field that added or updated entries, the notice adds "If you used keyboard shortcuts in Snoozz, set them again under Keyboard shortcuts." and stays for 8 seconds. You can import the same file again straight away.
 
 ### A list of links
 
