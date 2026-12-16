@@ -49,11 +49,9 @@ For an exact description of every feature, see [docs/features.md](docs/features.
 
 | Browser | Get it |
 |---|---|
-| Chrome | Chrome Web Store: *link coming soon* <!-- TODO: add the Chrome Web Store link after the first release --> |
-| Microsoft Edge | Edge Add-ons: *link coming soon* <!-- TODO: add the Edge Add-ons link after the first release --> |
-| Firefox (140 or later) | Firefox Add-ons: *link coming soon* <!-- TODO: add the addons.mozilla.org link after the first release --> |
-
-Until then, you can [load it from source](#load-without-building).
+| Chrome | Not on the Chrome Web Store. Download `back-at-9-<version>-chrome.zip` from the [latest release](https://github.com/sarilouis/back-at-9/releases/latest), unzip it, then at `chrome://extensions` turn on Developer mode, click **Load unpacked** and pick the unzipped folder. It doesn't update itself: repeat with each new release. |
+| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/bofhgeejnaoegifgfpphpkclchigcpfl) |
+| Firefox (140 or later) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/back-at-9/) |
 
 After installing, pin Back at 9 to your toolbar: click the Extensions (puzzle piece) button and pin Back at 9.
 
