@@ -56,7 +56,7 @@ var OS_NAMES = {win: 'Windows', mac: 'Mac', linux: 'Linux', cros: 'ChromeOS', an
 async function defaultDeviceName() {
 	var os;
 	try { os = OS_NAMES[(await chrome.runtime.getPlatformInfo()).os] } catch (e) {}
-	return os ? `${getBrowserName()} on ${os}` : getBrowserName();
+	return os ? t('sync_device_name', getBrowserName(), os) : getBrowserName();
 }
 async function getSyncState() {
 	var p = await chrome.storage.local.get('syncState');

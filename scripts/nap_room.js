@@ -11,7 +11,9 @@ var LAST_MINUTE = 0, LAST_DAY = '';
 var COMPACT_ABOVE = 25, BLOCK_SHOWN = 3, TAIL_FROM = 4;
 var SYNC_VIEW = {on: false, names: {}, unsynced: []};	// Settings › Sync: which device each snooze came from
 
-var GROUP_NAMES = {due: 'Due now', next_startup: 'Next startup', today: 'Today', tomorrow: 'Tomorrow', this_week: 'This week', next_week: 'Next week', later: 'Later', recurring: 'Repeating', history: 'History'};
+var GROUP_NAMES = {due: _ => t('nap_group_due'), next_startup: _ => t('nap_group_next_startup'), today: _ => t('nap_group_today'), tomorrow: _ => t('nap_group_tomorrow'),
+	this_week: _ => t('nap_group_this_week'), next_week: _ => t('nap_group_next_week'), later: _ => t('nap_group_later'), recurring: _ => t('nap_group_recurring'), history: _ => t('nap_group_history')};
+var groupName = id => GROUP_NAMES[id]();
 var MAIN_ORDER = ['due', 'next_startup', 'today', 'tomorrow', 'this_week', 'next_week', 'later'];
 
 async function init() {
@@ -104,48 +106,50 @@ var tmHTML = ms => {
 	var d = dayjs(ms);
 	return `<span class="tm">${is24() ? d.format('HH:mm') : `${d.format('h:mm')}<i>${d.format('a')}</i>`}</span>`;
 };
-var timeText = ms => dayjs(ms).format(is24() ? 'HH:mm' : 'h:mm a');
+var timeText = ms => dayjs(ms).format(is24() ? 'HH:mm' : t('nap_fmt_time'));
 // "Sat 19", or "Thu 14 Jan" further out, with the year when it isn't this year
 function dayLabel(ms, short = true) {
 	var d = dayjs(ms), now = dayjs();
-	if (d.year() !== now.year()) return d.format('ddd D MMM YYYY');
-	return short && Math.abs(d.diff(now, 'd')) < 13 ? d.format('ddd D') : d.format('ddd D MMM');
+	if (d.year() !== now.year()) return d.format(t('nap_fmt_day_year'));
+	return short && Math.abs(d.diff(now, 'd')) < 13 ? d.format(t('nap_fmt_day_short')) : d.format(t('nap_fmt_day'));
 }
 // "today @ 8:52 am", "yesterday @ 6:10 pm", "Fri 11 Dec @ 4:12 pm", "3 Nov", "3 Nov 2025"
 function whenText(ms) {
 	var d = dayjs(ms), now = dayjs();
-	if (d.isSame(now, 'd')) return `today @ ${timeText(ms)}`;
-	if (d.isSame(now.subtract(1, 'd'), 'd')) return `yesterday @ ${timeText(ms)}`;
-	if (now.diff(d, 'd') < 7) return `${d.format('ddd D MMM')} @ ${timeText(ms)}`;
-	return d.format(d.year() === now.year() ? 'ddd D MMM' : 'D MMM YYYY');
+	if (d.isSame(now, 'd')) return t('nap_when_today', timeText(ms));
+	if (d.isSame(now.subtract(1, 'd'), 'd')) return t('nap_when_yesterday', timeText(ms));
+	if (now.diff(d, 'd') < 7) return t('nap_when_day', d.format(t('nap_fmt_day')), timeText(ms));
+	return d.format(d.year() === now.year() ? t('nap_fmt_day') : t('nap_fmt_date_year'));
 }
 // "in 1 h 10 min", "in 21 h", "in 5 days", "due 2 h ago"
 function relText(ms) {
 	var diff = ms - Date.now(), m = Math.round(Math.abs(diff) / 60000);
-	if (m < 1) return 'now';
-	var s = m < 60 ? `${m} min` : m < 600 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} days`;
-	return diff < 0 ? `due ${s} ago` : `in ${s}`;
+	if (m < 1) return t('nap_rel_now');
+	var s = m < 60 ? tn('nap_dur_min', m) : m < 600 ? (m % 60 ? t('nap_dur_h_min', Math.floor(m / 60), m % 60) : tn('nap_dur_h', Math.floor(m / 60))) : m < 2880 ? tn('nap_dur_h', Math.round(m / 60)) : tn('nap_dur_days', Math.round(m / 1440));
+	return diff < 0 ? t('nap_rel_due_ago', s) : t('nap_rel_in', s);
 }
-var DAY_PLURAL = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+var DAY_PLURAL = [_ => t('nap_days_sun'), _ => t('nap_days_mon'), _ => t('nap_days_tue'), _ => t('nap_days_wed'), _ => t('nap_days_thu'), _ => t('nap_days_fri'), _ => t('nap_days_sat')];
 // how a repeating entry repeats: "Weekdays @ 9:00 am", "Every evening @ 6:00 pm", "Monthly on the 1st @ 9:00 am"
-function repeatLabel(t) {
-	var r = t.repeat || {}, at = r.time && r.type !== 'daily_morning' && r.type !== 'daily_evening'
-		? '@ ' + timeText(dayjs().hour(r.time[0]).minute(r.time[1]).valueOf())
-		: '@ ' + timeText(t.wakeUpTime);
-	if (r.type === 'startup') return 'Every launch';
-	if (r.type === 'hourly') return `Every hour @ :${String((r.time || [0, 0])[1]).padStart(2, '0')}`;
-	if (r.type === 'daily') return `Every day ${at}`;
-	if (r.type === 'daily_morning') return `Every morning ${at}`;
-	if (r.type === 'daily_evening') return `Every evening ${at}`;
+function repeatLabel(tab) {
+	var r = tab.repeat || {}, at = r.time && r.type !== 'daily_morning' && r.type !== 'daily_evening'
+		? timeText(dayjs().hour(r.time[0]).minute(r.time[1]).valueOf())
+		: timeText(tab.wakeUpTime);
+	if (r.type === 'startup') return t('nap_repeat_launch');
+	if (r.type === 'hourly') return t('nap_repeat_hourly', String((r.time || [0, 0])[1]).padStart(2, '0'));
+	if (r.type === 'daily') return t('nap_repeat_daily', at);
+	if (r.type === 'daily_morning') return t('nap_repeat_morning', at);
+	if (r.type === 'daily_evening') return t('nap_repeat_evening', at);
 	if (r.weekly && r.weekly.length) {
 		// in week order, from the "Week starts on" day
-		var ws = dayjs.Ls.en.weekStart || 0, days = r.weekly.slice().sort((a, b) => (a - ws + 7) % 7 - (b - ws + 7) % 7);
+		var ws = (dayjs.Ls[dayjs.locale()] || {}).weekStart || 0, days = r.weekly.slice().sort((a, b) => (a - ws + 7) % 7 - (b - ws + 7) % 7);
 		var sorted = days.slice().sort(asc).join();
-		var label = sorted === '1,2,3,4,5' ? 'Weekdays' : sorted === '0,6' ? 'Weekends' : days.length === 7 ? 'Every day' : days.map(d => DAY_PLURAL[d]).join(', ');
-		return `${label} ${at}`;
+		if (sorted === '1,2,3,4,5') return t('nap_repeat_weekdays', at);
+		if (sorted === '0,6') return t('nap_repeat_weekends', at);
+		if (days.length === 7) return t('nap_repeat_daily', at);
+		return t('nap_repeat_days', days.map(d => DAY_PLURAL[d]()).join(', '), at);
 	}
-	if (r.monthly && r.monthly.length) return `Monthly on the ${r.monthly.slice().sort(asc).map(getOrdinal).join(', ')} ${at}`;
-	return `Repeating ${at}`;
+	if (r.monthly && r.monthly.length) return t('nap_repeat_monthly', r.monthly.slice().sort(asc).map(getOrdinal).join(', '), at);
+	return t('nap_repeat_other', at);
 }
 
 // Titles for display only (stored titles never change):
@@ -171,39 +175,38 @@ function suffixIsSite(suffix, url) {
 	if (!words.length || core.length < 2) return false;
 	return squash === core || (core.length > 2 && squash.startsWith(core)) || words[0] === core || words.every(w => labels.includes(w));
 }
-function cleanTitle(t) {
-	var title = (t.title || '').trim();
-	if (!title) return t.url ? cleanUrl(t.url) : 'Untitled';
-	if (title === t.url || /^(https?:\/\/|www\.)\S+$/i.test(title)) return cleanUrl(title);
+function cleanTitle(tab) {
+	var title = (tab.title || '').trim();
+	if (!title) return tab.url ? cleanUrl(tab.url) : t('nap_untitled');
+	if (title === tab.url || /^(https?:\/\/|www\.)\S+$/i.test(title)) return cleanUrl(title);
 	var m = title.match(/^(.*\S)\s+[-–—|·•:]\s+([^-–—|·•:]{2,40})$/);
-	return m && suffixIsSite(m[2], t.url) ? m[1] : title;
+	return m && suffixIsSite(m[2], tab.url) ? m[1] : title;
 }
-// "5 selected tabs from 1 website" reads as the first tab's title "and 4 more"
+// "5 selected tabs from 1 website" reads as the first tab's title "and 4 more" (titles are stored in English)
 var GENERATED_TITLE = /^\d+ (selected )?tabs? from \d+ (different )?websites?$/i;
-function displayTitle(t) {
-	if (t.tabs && t.tabs.length && (!t.title || GENERATED_TITLE.test(t.title))) {
-		var first = cleanTitle(t.tabs[0]);
-		return t.tabs.length > 1 ? `${first} and ${t.tabs.length - 1} more` : first;
+function displayTitle(tab) {
+	if (tab.tabs && tab.tabs.length && (!tab.title || GENERATED_TITLE.test(tab.title))) {
+		var first = cleanTitle(tab.tabs[0]);
+		return tab.tabs.length > 1 ? tn('nap_title_and_more', tab.tabs.length - 1, first) : first;
 	}
-	return cleanTitle(t);
+	return cleanTitle(tab);
 }
 function siteCount(tabs) {
 	return new Set(tabs.map(lt => getSite(lt.url)).filter(Boolean)).size;
 }
-function metaText(t) {
-	var snoozed = `${t.modifiedTime ? 'edited' : 'snoozed'} ${whenText(t.modifiedTime || t.timeCreated)}${syncText(t)}`;
-	if (t.tabs) {
-		var n = siteCount(t.tabs);
-		return `${t.selection ? 'Selection' : 'Window'} · ${t.tabs.length} tabs from ${n} site${n === 1 ? '' : 's'} · ${snoozed}`;
-	}
-	return `${getSite(t.url) || getBetterUrl(t.url || '')} · ${snoozed}`;
+function metaText(tab) {
+	var when = whenText(tab.modifiedTime || tab.timeCreated);
+	var snoozed = (tab.modifiedTime ? t('nap_meta_edited', when) : t('nap_meta_snoozed', when)) + syncText(tab);
+	if (tab.tabs) return `${kindName(tab)} · ${tn('nap_tabs_from_sites', tab.tabs.length, tn('nap_sites', siteCount(tab.tabs)))} · ${snoozed}`;
+	return `${getSite(tab.url) || getBetterUrl(tab.url || '')} · ${snoozed}`;
 }
 // With sync on: " · from Firefox on Mac" for a snooze made on another device, " · not synced" for one that didn't fit
-function syncText(t) {
-	if (!SYNC_VIEW.on || t.opened) return '';
-	if (SYNC_VIEW.unsynced.includes(t.id)) return ' · not synced';
-	return t.device && t.device !== SYNC_VIEW.me && SYNC_VIEW.names[t.device] ? ` · from ${SYNC_VIEW.names[t.device]}` : '';
+function syncText(tab) {
+	if (!SYNC_VIEW.on || tab.opened) return '';
+	if (SYNC_VIEW.unsynced.includes(tab.id)) return ' · ' + t('nap_not_synced');
+	return tab.device && tab.device !== SYNC_VIEW.me && SYNC_VIEW.names[tab.device] ? ' · ' + t('nap_from_device', SYNC_VIEW.names[tab.device]) : '';
 }
+var kindName = tab => tab.selection ? t('nap_kind_selection') : t('nap_kind_window');
 
 /*	GROUPS 	*/
 function groupOf(t, now = Date.now()) {
@@ -229,7 +232,27 @@ function matchesFilter(t) {
 }
 function visibleEntries(words) {
 	if (!isFiltering()) return CACHED_TABS.slice();
-	return CACHED_TABS.filter(t => matchesFilter(t) && searchEntry(t, words));
+	return CACHED_TABS.filter(e => matchesFilter(e) && matchesSearch(e, words));
+}
+// The search words are English ("repeating", "due now", "this week"). In another language the page's own names for
+// the groups and filters find the same entries, and still match titles as typed.
+var SEARCH_ALIASES = null;
+function searchAliases() {
+	if (SEARCH_ALIASES) return SEARCH_ALIASES;
+	if (/^en\b/i.test(LOCALE)) return SEARCH_ALIASES = [];
+	var names = [[t('nap_filter_sleeping'), 'snoozed'], [t('nap_filter_repeating'), 'repeating'], [t('nap_filter_windows'), 'window'], [t('nap_filter_history'), 'history'],
+		[t('nap_kind_window'), 'window'], [t('nap_kind_selection'), 'selection'], [t('nap_paused'), 'paused'], [t('nap_day_yesterday'), 'yesterday'],
+		...['due', 'next_startup', 'today', 'tomorrow', 'this_week', 'next_week', 'later', 'recurring', 'history'].map(g => [groupName(g), {next_startup: 'startup'}[g] || g])];
+	return SEARCH_ALIASES = names.map(([name, w]) => [name.toLowerCase().trim(), w]).filter(([name, w]) => name && name !== w);
+}
+// a name of several words becomes its one search word ("diese woche" -> this_week)
+function napSearchWords(query) {
+	var q = query.toLowerCase();
+	searchAliases().filter(([name]) => /\s/.test(name)).forEach(([name, w]) => q = q.split(name).join(` ${w} `));
+	return getSearchWords(q);
+}
+function matchesSearch(entry, words) {
+	return words.every(w => searchEntry(entry, [w]) || searchAliases().some(([name, a]) => name === w && searchEntry(entry, [a])));
 }
 // tabs that share a wake minute form one block: the time once, the tabs under it
 function blocksOf(entries) {
@@ -260,7 +283,7 @@ function render() {
 	LAST_MINUTE = Math.floor(now / 60000);
 	LAST_DAY = dayjs().format('YYYYMMDD');
 	var focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fk : null;
-	var words = getSearchWords(SEARCH_QUERY);
+	var words = napSearchWords(SEARCH_QUERY);
 	var filtering = isFiltering();
 	var all = CACHED_TABS, asleep = sleeping(all), hist = all.filter(t => t.opened);
 	var shown = visibleEntries(words), shownIds = new Set(shown.map(t => t.id));
@@ -324,29 +347,30 @@ function renderHead(asleep, hist, now) {
 	var lab = document.getElementById('next-lab'), el = document.getElementById('next');
 	if (next) {
 		var d = dayjs(next.wakeUpTime);
-		lab.textContent = 'Next back' + (d.isSame(dayjs(), 'd') ? '' : d.isSame(dayjs().add(1, 'd'), 'd') ? ' · tomorrow' : ` · ${dayLabel(next.wakeUpTime, false)}`);
+		lab.textContent = t('nap_next_back') + (d.isSame(dayjs(), 'd') ? '' : ' · ' + (d.isSame(dayjs().add(1, 'd'), 'd') ? t('nap_next_tomorrow') : dayLabel(next.wakeUpTime, false)));
 		el.innerHTML = `${tmHTML(next.wakeUpTime)}<div class="next-t"><b></b><span></span></div>`;
 		el.querySelector('b').textContent = displayTitle(next);
 		el.querySelector('b').title = next.title || '';
-		el.querySelector('.next-t span').textContent = `${next.tabs ? (next.selection ? 'Selection' : 'Window') : getSite(next.url) || ''} · ${relText(next.wakeUpTime)}`;
+		el.querySelector('.next-t span').textContent = `${next.tabs ? kindName(next) : getSite(next.url) || ''} · ${relText(next.wakeUpTime)}`;
 	} else {
-		lab.textContent = 'Next back';
+		lab.textContent = t('nap_next_back');
 		el.innerHTML = `<div class="next-t none"><b></b><span></span></div>`;
 		var startup = asleep.some(t => t.startUp && !t.paused);
-		el.querySelector('b').textContent = startup ? `The next time ${getBrowserName()} starts` : 'Nothing snoozed right now';
-		el.querySelector('span').textContent = startup ? 'Only tabs set for the next startup are waiting' : 'Tabs you snooze line up here, in the order they come back';
+		el.querySelector('b').textContent = startup ? t('nap_next_startup_title', getBrowserName()) : t('nap_next_none');
+		el.querySelector('span').textContent = startup ? t('nap_next_startup_text') : t('nap_next_none_text');
 	}
 	var today = dayjs(), due = asleep.filter(t => !t.repeat && !t.startUp && t.wakeUpTime <= now).length;
 	var backToday = asleep.filter(t => !t.paused && !t.startUp && t.wakeUpTime > now && dayjs(t.wakeUpTime).isSame(today, 'd')).length;
-	var stat = (n, label, cls = '') => `<div class="${cls}"><b>${n}</b>${label}</div>`;
-	document.getElementById('stats').innerHTML = (due ? stat(due, 'due now', 'due') : '') + stat(asleep.length, 'snoozed') + stat(backToday, 'back today') + stat(hist.length, 'in history');
+	var stat = (n, label, cls = '') => `<div class="${cls}"><b>${n}</b>${escapeHTML(label)}</div>`;
+	document.getElementById('stats').innerHTML = (due ? stat(due, tn('nap_stat_due', due), 'due') : '') + stat(asleep.length, tn('nap_stat_snoozed', asleep.length))
+		+ stat(backToday, tn('nap_stat_back_today', backToday)) + stat(hist.length, tn('nap_stat_history', hist.length));
 }
 
 // The overview rail: every sleeping entry as a chip; search dims the chips it doesn't match
 function renderOverview(shownIds) {
 	var box = document.getElementById('overview');
 	if (box.classList.contains('hidden')) return;
-	if (!shownIds) shownIds = new Set(visibleEntries(getSearchWords(SEARCH_QUERY)).map(t => t.id));
+	if (!shownIds) shownIds = new Set(visibleEntries(napSearchWords(SEARCH_QUERY)).map(t => t.id));
 	var tabs = sleeping(CACHED_TABS).filter(t => !t.paused), now = dayjs();
 	var width = Math.max(box.clientWidth, 240);
 	var rail = renderRail(box, {tabs, now, width, onChipClick: items => reveal(items.map(t => t.id))});
@@ -378,10 +402,10 @@ function renderFilterCounts(asleep, hist, shown, filtering) {
 		var img = siteButton.querySelector('img');
 		delete img.dataset.failed;
 		img.src = getFaviconUrl('https://' + FILTER.site);
-		siteButton.setAttribute('aria-label', `Showing only ${FILTER.site}. Show everything again`);
+		siteButton.setAttribute('aria-label', t('nap_site_filter_label', FILTER.site));
 	}
 	document.getElementById('site-hint').classList.toggle('hidden', !!FILTER.site || filtering);
-	document.getElementById('count').textContent = filtering ? `Showing ${shown.length} of ${CACHED_TABS.length}` : '';
+	document.getElementById('count').textContent = filtering ? t('nap_showing', shown.length, CACHED_TABS.length) : '';
 }
 
 function renderFooter(hasSleeping, hasHistory) {
@@ -394,9 +418,8 @@ function renderFooter(hasSleeping, hasHistory) {
 // "Never" is stored as 99999 days
 function historyKeptHTML() {
 	var days = HISTORY && HISTORY > 0 ? HISTORY : 30;
-	return days >= 99999
-		? 'History is kept until you remove it. <a id="historyHref" href="./settings.html#history">Change</a>'
-		: `History is kept for ${days} day${days > 1 ? 's' : ''}. <a id="historyHref" href="./settings.html#history">Change</a>`;
+	var kept = days >= 99999 ? t('nap_history_forever') : tn('nap_history_days', days);
+	return `${escapeHTML(kept)} <a id="historyHref" href="./settings.html#history">${escapeHTML(t('nap_history_change'))}</a>`;
 }
 
 /*	BUILDING BLOCKS 	*/
@@ -422,53 +445,54 @@ function favicon(url, cls = 'fav') {
 	var img = el('img', {class: `${cls} lozad`, alt: '', src: '../icons/transparent.png'});
 	img.setAttribute('data-src', getFaviconUrl(url));
 	if (!site) return img;
-	return el('button', {class: 'fav-btn', type: 'button', tabindex: '-1', 'data-act': 'site', 'data-site': site, title: `Show everything from ${site}`, 'aria-label': `Show everything from ${site}`}, img);
+	return el('button', {class: 'fav-btn', type: 'button', tabindex: '-1', 'data-act': 'site', 'data-site': site, title: t('nap_site_only', site), 'aria-label': t('nap_site_only', site)}, img);
 }
 
 // One entry as a tab-shaped card: icon, title, meta line, relative time, actions
-function buildCard(t, {variant = 'row', words = [], showRel = true, fold = null} = {}) {
-	var ids = fold ? fold.map(f => f.id) : [t.id];
-	var card = el('div', {class: `card${variant === 'row' || variant === 'stacked' ? ' tab-shape' : ''} card-${variant}`, 'data-id': t.id});
-	var expanded = t.tabs && (EXPANDED.has(t.id) || searchHitsInside(t, words));
+function buildCard(tab, {variant = 'row', words = [], showRel = true, fold = null} = {}) {
+	var ids = fold ? fold.map(f => f.id) : [tab.id];
+	var card = el('div', {class: `card${variant === 'row' || variant === 'stacked' ? ' tab-shape' : ''} card-${variant}`, 'data-id': tab.id});
+	var expanded = tab.tabs && (EXPANDED.has(tab.id) || searchHitsInside(tab, words));
 	var title, lead;
-	if (t.tabs) {
-		lead = el('button', {class: 'win-toggle', type: 'button', 'data-act': 'toggle', 'data-id': t.id, tabindex: '-1', 'aria-label': expanded ? 'Hide tabs' : 'Show tabs', 'aria-expanded': String(!!expanded)}, icon(t.selection ? 'choices/selection' : 'choices/window', 'win-ic'), icon('dropdown', 'chev'));
-		title = el('button', {class: 'tab-name', type: 'button', 'data-act': 'toggle', 'data-id': t.id, 'data-result': '', 'data-fk': `title|${t.id}`, title: `${t.title || ''}\n${expanded ? 'Hide' : 'Show'} its ${t.tabs.length} tabs`, 'aria-expanded': String(!!expanded)});
+	if (tab.tabs) {
+		lead = el('button', {class: 'win-toggle', type: 'button', 'data-act': 'toggle', 'data-id': tab.id, tabindex: '-1', 'aria-label': expanded ? t('nap_hide_tabs') : t('nap_show_tabs'), 'aria-expanded': String(!!expanded)}, icon(tab.selection ? 'choices/selection' : 'choices/window', 'win-ic'), icon('dropdown', 'chev'));
+		title = el('button', {class: 'tab-name', type: 'button', 'data-act': 'toggle', 'data-id': tab.id, 'data-result': '', 'data-fk': `title|${tab.id}`, title: `${tab.title || ''}\n${expanded ? tn('nap_hide_its_tabs', tab.tabs.length) : tn('nap_show_its_tabs', tab.tabs.length)}`, 'aria-expanded': String(!!expanded)});
 	} else {
-		lead = favicon(t.url);
-		title = el('a', {class: 'tab-name', href: t.url, target: '_blank', rel: 'noopener', 'data-result': '', 'data-fk': `title|${t.id}`, title: `${t.title || t.url}\nOpens without bringing it back`});
+		lead = favicon(tab.url);
+		title = el('a', {class: 'tab-name', href: tab.url, target: '_blank', rel: 'noopener', 'data-result': '', 'data-fk': `title|${tab.id}`, title: `${tab.title || tab.url}\n${t('nap_opens_without')}`});
 	}
-	setHighlighted(title, displayTitle(t), words);
+	setHighlighted(title, displayTitle(tab), words);
 	var meta;
 	if (variant === 'hist') {
-		meta = fold && fold.length > 1 ? `came back ${fold.length} times, last @ ${timeText(t.opened)}` : t.deleted ? 'removed' : t.opened < t.wakeUpTime ? 'opened early' : 'came back';
-	} else if (variant === 'mini' && t.opened) {
-		meta = `${t.deleted ? 'Removed' : t.opened < t.wakeUpTime ? 'Opened early' : 'Back'} ${whenText(t.opened)}`;
-	} else if (t.repeat) {
-		meta = `${repeatLabel(t)} · ${t.paused ? 'paused' : t.startUp ? 'next startup' : `next ${dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? '@ ' + timeText(t.wakeUpTime) : dayLabel(t.wakeUpTime, false)}`}${syncText(t)}`;
-	} else meta = metaText(t);
+		meta = fold && fold.length > 1 ? tn('nap_hist_times', fold.length, timeText(tab.opened)) : tab.deleted ? t('nap_hist_removed') : tab.opened < tab.wakeUpTime ? t('nap_hist_early') : t('nap_hist_back');
+	} else if (variant === 'mini' && tab.opened) {
+		var when = whenText(tab.opened);
+		meta = tab.deleted ? t('nap_mini_removed', when) : tab.opened < tab.wakeUpTime ? t('nap_mini_early', when) : t('nap_mini_back', when);
+	} else if (tab.repeat) {
+		meta = `${repeatLabel(tab)} · ${tab.paused ? t('nap_paused') : tab.startUp ? t('nap_next_startup') : dayjs(tab.wakeUpTime).isSame(dayjs(), 'd') ? t('nap_next_at', timeText(tab.wakeUpTime)) : t('nap_next_day', dayLabel(tab.wakeUpTime, false))}${syncText(tab)}`;
+	} else meta = metaText(tab);
 	var ti = el('div', {class: 'ti'}, title, el('span', {class: 'meta', text: meta}));
 	// the narrow Repeating list: the schedule already has the time, so the next one only needs its day ("next today", "next Wed 16")
-	if (t.repeat && variant === 'mini') ti.querySelector('.meta').innerHTML = `<span class="rp">${esc(repeatLabel(t))}</span> · ${t.paused ? 'paused' : t.startUp ? 'next startup' : 'next ' + esc(dayjs(t.wakeUpTime).isSame(dayjs(), 'd') ? 'today' : dayLabel(t.wakeUpTime, true))}`;
+	if (tab.repeat && variant === 'mini') ti.querySelector('.meta').innerHTML = `<span class="rp">${esc(repeatLabel(tab))}</span> · ${esc(tab.paused ? t('nap_paused') : tab.startUp ? t('nap_next_startup') : dayjs(tab.wakeUpTime).isSame(dayjs(), 'd') ? t('nap_next_today') : t('nap_next_day', dayLabel(tab.wakeUpTime, true)))}`;
 	var count = fold && fold.length > 1 ? el('span', {class: 'cnt', text: `${fold.length}×`}) : null;
-	var rel = showRel && !t.opened && !t.startUp && !t.paused ? el('span', {class: 'rel', text: relText(t.wakeUpTime)}) : null;
+	var rel = showRel && !tab.opened && !tab.startUp && !tab.paused ? el('span', {class: 'rel', text: relText(tab.wakeUpTime)}) : null;
 	var acts = el('div', {class: 'acts'});
-	if (t.opened) {
+	if (tab.opened) {
 		acts.append(
-			iconButton('again', 'snooze-again', 'Snooze again', t.id),
-			iconButton('erase', 'close', fold && fold.length > 1 ? `Remove these ${fold.length} from history` : 'Remove from history', t.id, {'data-ids': ids.join(',')}));
+			iconButton('again', 'snooze-again', t('nap_act_again'), tab.id),
+			iconButton('erase', 'close', fold && fold.length > 1 ? tn('nap_act_erase_these', fold.length) : t('nap_act_erase'), tab.id, {'data-ids': ids.join(',')}));
 	} else {
 		acts.append(
-			iconButton('open', 'sun', t.repeat ? 'Open now (it still repeats)' : 'Open now', t.id),
-			iconButton('menu', 'menu', 'More actions', t.id, {'aria-haspopup': 'menu', 'aria-expanded': 'false'}),
-			iconButton('remove', 'close', 'Remove (moves it to history)', t.id));
+			iconButton('open', 'sun', tab.repeat ? t('nap_act_open_repeating') : t('nap_act_open'), tab.id),
+			iconButton('menu', 'menu', t('nap_more_actions'), tab.id, {'aria-haspopup': 'menu', 'aria-expanded': 'false'}),
+			iconButton('remove', 'close', t('nap_act_remove'), tab.id));
 	}
 	var head = el('div', {class: 'card-h'}, lead, ti, count, rel, acts);
 	card.append(head);
-	if (t.tabs) {
+	if (tab.tabs) {
 		card.classList.add('win');
 		card.classList.toggle('open', !!expanded);
-		if (expanded) card.append(buildStrip(t, words));
+		if (expanded) card.append(buildStrip(tab, words));
 	}
 	return card;
 }
@@ -491,7 +515,7 @@ function buildStrip(t, words) {
 		setHighlighted(a, cleanTitle(lt), anyHit ? words : []);
 		strip.append(el('div', {class: 'little-tab tab-shape'}, favicon(lt.url, 'fav little-icon'), a));
 	});
-	if (anyHit && hits.filter(Boolean).length < t.tabs.length) strip.append(el('span', {class: 'strip-more', text: `${t.tabs.length - hits.filter(Boolean).length} other tab${t.tabs.length - hits.filter(Boolean).length === 1 ? '' : 's'}`}));
+	if (anyHit && hits.filter(Boolean).length < t.tabs.length) strip.append(el('span', {class: 'strip-more', text: tn('nap_other_tabs', t.tabs.length - hits.filter(Boolean).length)}));
 	return strip;
 }
 
@@ -514,7 +538,7 @@ function groupHeader(id, name, date, entries, {action = null, actionLabel = '', 
 	var collapsed = COLLAPSED.includes(id) && !isFiltering();
 	var h = el('div', {class: `grp-h${due ? ' due' : ''}`},
 		el('h2', {class: 'time-name'},
-			el('button', {class: 'grp-toggle', type: 'button', 'data-act': 'collapse', 'data-group': id, 'aria-expanded': String(!collapsed), 'data-fk': `collapse|${id}`, title: collapsed ? 'Show this group' : 'Hide this group'},
+			el('button', {class: 'grp-toggle', type: 'button', 'data-act': 'collapse', 'data-group': id, 'aria-expanded': String(!collapsed), 'data-fk': `collapse|${id}`, title: collapsed ? t('nap_group_show') : t('nap_group_hide')},
 				el('span', {text: name}), date ? el('small', {text: date}) : null, el('span', {class: 'n', text: entries.length}), icon(collapsed ? 'expand' : 'collapse', 'chev'))));
 	if (action && !collapsed) h.append(el('button', {class: 'act time-action', type: 'button', 'data-act': action, 'data-group': id, 'data-ids': entries.map(t => t.id).join(','), 'data-fk': `${action}|${id}`},
 		icon(action === 'clear' ? 'close' : 'sun'), el('span', {text: actionLabel})));
@@ -522,11 +546,11 @@ function groupHeader(id, name, date, entries, {action = null, actionLabel = '', 
 }
 
 function buildGroup(id, entries, words, now) {
-	var group = el('section', {class: `time-group grp ${id}`, id, 'aria-label': GROUP_NAMES[id]});
-	var date = id === 'today' ? dayjs(now).format('ddd D MMM') : id === 'tomorrow' ? dayjs(now).add(1, 'd').format('ddd D MMM') : id === 'due' ? 'missed while the browser was closed' : '';
+	var group = el('section', {class: `time-group grp ${id}`, id, 'aria-label': groupName(id)});
+	var date = id === 'today' ? dayjs(now).format(t('nap_fmt_day')) : id === 'tomorrow' ? dayjs(now).add(1, 'd').format(t('nap_fmt_day')) : id === 'due' ? t('nap_due_note') : '';
 	var n = entries.length;
 	var action = id === 'due' || n > 1 ? 'all' : null;
-	group.append(groupHeader(id, GROUP_NAMES[id], date, entries, {action, actionLabel: id === 'due' && n === 1 ? 'Open it now' : `Open all ${n}`, due: id === 'due'}));
+	group.append(groupHeader(id, groupName(id), date, entries, {action, actionLabel: id === 'due' && n === 1 ? t('nap_open_it_now') : tn('nap_open_all', n), due: id === 'due'}));
 	var collapsed = COLLAPSED.includes(id) && !isFiltering();
 	group.classList.toggle('group-collapsed', collapsed);
 	if (collapsed) return group;
@@ -553,27 +577,27 @@ function buildGroup(id, entries, words, now) {
 
 // A row on the timeline: the time once on the left, then one card, or a stack of cards that share the minute
 function buildRow(block, {groupId, words, dayShown}) {
-	var t = block[0], key = `${groupId}:${Math.floor(t.wakeUpTime / 60000)}`;
-	var past = !t.repeat && !t.startUp && t.wakeUpTime <= Date.now();
-	var row = el('div', {class: `row${block.length > 1 ? ' blk' : ''}${t.tabs ? ' win' : ''}${past ? ' past' : ''}${t.repeat ? ' rep' : ''}${t.paused ? ' paused' : ''}`, 'data-id': block.length === 1 ? t.id : null});
+	var tab = block[0], key = `${groupId}:${Math.floor(tab.wakeUpTime / 60000)}`;
+	var past = !tab.repeat && !tab.startUp && tab.wakeUpTime <= Date.now();
+	var row = el('div', {class: `row${block.length > 1 ? ' blk' : ''}${tab.tabs ? ' win' : ''}${past ? ' past' : ''}${tab.repeat ? ' rep' : ''}${tab.paused ? ' paused' : ''}`, 'data-id': block.length === 1 ? tab.id : null});
 	var when = el('div', {class: 'when'});
-	if (t.startUp) when.append(el('span', {class: 'launch', text: t.repeat ? 'every launch' : 'next launch'}));
-	else if (t.paused) when.append(el('span', {class: 'launch', text: 'paused'}));
+	if (tab.startUp) when.append(el('span', {class: 'launch', text: tab.repeat ? t('nap_every_launch') : t('nap_next_launch')}));
+	else if (tab.paused) when.append(el('span', {class: 'launch', text: t('nap_paused')}));
 	else {
-		if (dayShown) when.append(el('span', {class: 'dd', text: dayLabel(t.wakeUpTime)}));
-		when.insertAdjacentHTML('beforeend', tmHTML(t.wakeUpTime));
+		if (dayShown) when.append(el('span', {class: 'dd', text: dayLabel(tab.wakeUpTime)}));
+		when.insertAdjacentHTML('beforeend', tmHTML(tab.wakeUpTime));
 	}
-	if (block.length > 1) when.append(el('span', {class: 'n', text: `${block.length} tabs`}));
+	if (block.length > 1) when.append(el('span', {class: 'n', text: tn('nap_n_tabs', block.length)}));
 	var base = el('div', {class: 'base'});
 	if (block.length > 1) {
 		var open = MORE.has(key) || isFiltering() || block.length <= BLOCK_SHOWN + 1;
 		var stack = el('div', {class: 'stack'});
 		(open ? block : block.slice(0, BLOCK_SHOWN)).forEach(e => stack.append(buildCard(e, {variant: 'stacked', words, showRel: false})));
-		if (!open) stack.append(el('button', {class: 'showmore', type: 'button', 'data-act': 'more', 'data-key': key, 'data-fk': `more|${key}`, text: `Show ${block.length - BLOCK_SHOWN} more`}));
+		if (!open) stack.append(el('button', {class: 'showmore', type: 'button', 'data-act': 'more', 'data-key': key, 'data-fk': `more|${key}`, text: tn('nap_show_more', block.length - BLOCK_SHOWN)}));
 		base.append(stack);
-		var rel = !past ? el('span', {class: 'rel blk-rel', text: relText(t.wakeUpTime)}) : null;
+		var rel = !past ? el('span', {class: 'rel blk-rel', text: relText(tab.wakeUpTime)}) : null;
 		if (rel) when.append(rel);
-	} else base.append(buildCard(t, {variant: 'row', words}));
+	} else base.append(buildCard(tab, {variant: 'row', words}));
 	row.append(when, el('div', {class: 'node'}), base);
 	return row;
 }
@@ -590,28 +614,28 @@ function buildTail(entries) {
 	var max = Math.max(...buckets.map(b => b.n));
 	var cal = el('div', {class: 'cal', style: `--n:${buckets.length}`, 'aria-hidden': 'true'});
 	buckets.forEach(b => {
-		var label = b.d.format(unit === 'M' ? 'MMM' : unit === 'w' ? 'D MMM' : 'D');
-		var name = unit === 'M' ? b.d.format('MMMM YYYY') : unit === 'w' ? `Week of ${b.d.format('ddd D MMM')}` : b.d.format('ddd D MMM');
-		cal.append(el('div', {class: unit === 'd' && [0, 6].includes(b.d.day()) ? 'we' : '', title: `${name}: ${b.n} tab${b.n === 1 ? '' : 's'}`},
+		var label = b.d.format(unit === 'M' ? 'MMM' : unit === 'w' ? t('nap_fmt_date') : 'D');
+		var name = unit === 'M' ? b.d.format(t('nap_fmt_month_year')) : unit === 'w' ? t('nap_week_of', b.d.format(t('nap_fmt_day'))) : b.d.format(t('nap_fmt_day'));
+		cal.append(el('div', {class: unit === 'd' && [0, 6].includes(b.d.day()) ? 'we' : '', title: tn('nap_cal_title', b.n, name)},
 			el('i', {class: b.n ? '' : 'z', style: b.n ? `height:${8 + b.n / max * 34}px` : null}), el('b', {text: label})));
 	});
-	var range = `from ${a.format(a.year() === dayjs().year() ? 'ddd D MMM' : 'D MMM YYYY')} to ${z.format(z.year() === dayjs().year() ? 'ddd D MMM' : 'D MMM YYYY')}`;
+	var day = d => d.format(d.year() === dayjs().year() ? t('nap_fmt_day') : t('nap_fmt_date_year'));
 	return el('div', {class: 'tail'},
-		el('div', {class: 'tl2'}, el('span', {html: `<b>${entries.length} tabs</b> ${esc(range)}`}),
-			el('button', {type: 'button', 'data-act': 'tail', 'aria-expanded': String(TAIL_OPEN), 'data-fk': 'tail', text: TAIL_OPEN ? 'Collapse' : 'Show all'})),
+		el('div', {class: 'tl2'}, el('span', {}, tNodes('nap_tail_summary', el('b', {text: tn('nap_n_tabs', entries.length)}), day(a), day(z))),
+			el('button', {type: 'button', 'data-act': 'tail', 'aria-expanded': String(TAIL_OPEN), 'data-fk': 'tail', text: TAIL_OPEN ? t('nap_tail_collapse') : t('nap_tail_show_all')})),
 		cal);
 }
 
 function buildHistoryGroup(entries, words) {
-	var group = el('section', {class: 'time-group grp history', id: 'history', 'aria-label': 'History'});
-	group.append(groupHeader('history', 'History', '', entries, {action: entries.length > 1 ? 'clear' : null, actionLabel: 'Clear history'}));
+	var group = el('section', {class: 'time-group grp history', id: 'history', 'aria-label': groupName('history')});
+	group.append(groupHeader('history', groupName('history'), '', entries, {action: entries.length > 1 ? 'clear' : null, actionLabel: t('nap_clear_history')}));
 	var collapsed = COLLAPSED.includes('history') && !isFiltering();
 	group.classList.toggle('group-collapsed', collapsed);
 	if (collapsed) return group;
 	historyDays(entries).forEach(d => {
 		var pages = d.rows.size;
-		group.append(el('div', {class: 'hday'}, el('h3', {}, el('span', {text: dayjs(d.day).isSame(dayjs(), 'd') ? 'Today' : dayjs(d.day).isSame(dayjs().subtract(1, 'd'), 'd') ? 'Yesterday' : dayLabel(d.day, false)}),
-			el('small', {text: `${d.count}${pages < d.count ? ` · ${pages} pages` : ''}`}))));
+		group.append(el('div', {class: 'hday'}, el('h3', {}, el('span', {text: dayjs(d.day).isSame(dayjs(), 'd') ? t('nap_day_today') : dayjs(d.day).isSame(dayjs().subtract(1, 'd'), 'd') ? t('nap_day_yesterday') : dayLabel(d.day, false)}),
+			el('small', {text: `${d.count}${pages < d.count ? ` · ${tn('nap_pages', pages)}` : ''}`}))));
 		d.rows.forEach(fold => {
 			var t = fold[0];
 			var row = el('div', {class: `row hist${t.tabs ? ' win' : ''}`, 'data-id': t.id});
@@ -626,16 +650,16 @@ function renderAside(reps, hist) {
 	var aside = document.getElementById('aside');
 	var frag = document.createDocumentFragment();
 	if (reps.length) {
-		var blk = el('section', {class: 'blk2', id: 'recurring', 'aria-label': 'Repeating'}, el('h2', {}, el('span', {text: 'Repeating'}), el('small', {text: reps.length})));
+		var blk = el('section', {class: 'blk2', id: 'recurring', 'aria-label': groupName('recurring')}, el('h2', {}, el('span', {text: groupName('recurring')}), el('small', {text: reps.length})));
 		reps.forEach(t => blk.append(buildCard(t, {variant: 'mini', showRel: false})));
 		frag.append(blk);
 	}
 	if (hist.length) {
 		var recent = hist.slice().sort((a, b) => b.opened - a.opened).slice(0, 4);
-		var hb = el('section', {class: 'blk2', 'aria-label': 'Back already'}, el('h2', {}, el('span', {text: 'Back already'}), el('small', {text: hist.length})));
+		var hb = el('section', {class: 'blk2', 'aria-label': t('nap_back_already')}, el('h2', {}, el('span', {text: t('nap_back_already')}), el('small', {text: hist.length})));
 		recent.forEach(t => hb.append(buildCard(t, {variant: 'mini', showRel: false})));
 		var small = el('p', {class: 'small', html: historyKeptHTML()});
-		small.append(' ', el('button', {type: 'button', class: 'link', 'data-act': 'see-history', 'data-fk': 'see-history', text: hist.length > recent.length ? `See all ${hist.length}` : 'See history'}));
+		small.append(' ', el('button', {type: 'button', class: 'link', 'data-act': 'see-history', 'data-fk': 'see-history', text: hist.length > recent.length ? tn('nap_see_all', hist.length) : t('nap_see_history')}));
 		hb.append(small);
 		frag.append(hb);
 	}
@@ -645,9 +669,9 @@ function renderAside(reps, hist) {
 function buildNoResults() {
 	var p = el('div', {class: 'no-results', id: 'no-tabs'});
 	if (SEARCH_QUERY) {
-		p.append(el('p', {text: `No snoozed tabs match “${SEARCH_QUERY}”.`}), el('button', {type: 'button', class: 'link', 'data-act': 'clear-search', 'data-fk': 'clear-search', text: 'Clear search'}));
+		p.append(el('p', {text: t('nap_no_match', SEARCH_QUERY)}), el('button', {type: 'button', class: 'link', 'data-act': 'clear-search', 'data-fk': 'clear-search', text: t('nap_clear_search')}));
 	} else {
-		p.append(el('p', {text: 'Nothing here matches these filters.'}), el('button', {type: 'button', class: 'link', 'data-act': 'clear-filters', 'data-fk': 'clear-filters', text: 'Show everything'}));
+		p.append(el('p', {text: t('nap_no_filter_match')}), el('button', {type: 'button', class: 'link', 'data-act': 'clear-filters', 'data-fk': 'clear-filters', text: t('nap_show_everything')}));
 	}
 	return p;
 }
@@ -655,13 +679,13 @@ function buildNoResults() {
 function renderEmpty() {
 	var railBox = document.getElementById('empty-rail');
 	var target = dayjs().add(1, 'd').startOf('d').hour(9).valueOf();
-	var rail = buildRail({tabs: [], target, label: 'Your next tab', width: Math.min(640, Math.max(railBox.clientWidth || 640, 260))});
+	var rail = buildRail({tabs: [], target, label: t('nap_empty_flag'), width: Math.min(640, Math.max(railBox.clientWidth || 640, 260))});
 	railBox.replaceChildren(rail);
 	var firefox = getBrowser() === 'firefox';
 	var steps = [
-		[firefox ? 'Find Back at 9' : 'Pin Back at 9', firefox ? 'If you can\'t see its icon, open the Extensions menu (the puzzle piece) in the toolbar.' : 'Click the puzzle piece in the toolbar, then the pin next to Back at 9.'],
-		['Snooze a tab', 'Click the Back at 9 icon and pick a time.'],
-		['Or right-click', 'Right-click any page or link and choose Snooze.']];
+		firefox ? [t('nap_step_find'), t('nap_step_find_text')] : [t('nap_step_pin'), t('nap_step_pin_text')],
+		[t('nap_step_snooze'), t('nap_step_snooze_text')],
+		[t('nap_step_menu'), t('nap_step_menu_text')]];
 	document.getElementById('steps').replaceChildren(...steps.map(([b, s]) => el('div', {}, el('b', {text: b}), s)));
 }
 
@@ -790,8 +814,8 @@ async function toggleGroup(id) {
 function reveal(ids) {
 	var entries = ids.map(findTab).filter(Boolean);
 	if (!entries.length) return;
-	var words = getSearchWords(SEARCH_QUERY);
-	if (isFiltering() && !entries.some(t => matchesFilter(t) && searchEntry(t, words))) {
+	var words = napSearchWords(SEARCH_QUERY);
+	if (isFiltering() && !entries.some(e => matchesFilter(e) && matchesSearch(e, words))) {
 		SEARCH_QUERY = '';
 		document.getElementById('search').value = '';
 		Object.assign(FILTER, {type: null, site: null});
@@ -818,8 +842,8 @@ function reveal(ids) {
 }
 
 /*	MENU 	*/
-function openMenu(button, t) {
-	if (!t) return;
+function openMenu(button, tab) {
+	if (!tab) return;
 	closeOverflows();
 	var menu = document.getElementById('menu');
 	var item = (label, path, fn) => {
@@ -828,9 +852,9 @@ function openMenu(button, t) {
 		return b;
 	};
 	var items = [
-		item('Edit time', 'choices/custom', _ => openPopupModal(t.id, 'edit', imageMissing(button))),
-		item('Duplicate with a new time', 'snooze-again', _ => openPopupModal(t.id, 'clone', imageMissing(button)))];
-	if (t.repeat) items.push(t.paused ? item('Resume repeating', 'repeat', _ => togglePause(t, 'resume')) : item('Pause repeating', 'repeat', _ => togglePause(t, 'pause')));
+		item(t('nap_menu_edit'), 'choices/custom', _ => openPopupModal(tab.id, 'edit', imageMissing(button))),
+		item(t('nap_menu_duplicate'), 'snooze-again', _ => openPopupModal(tab.id, 'clone', imageMissing(button)))];
+	if (tab.repeat) items.push(tab.paused ? item(t('nap_menu_resume'), 'repeat', _ => togglePause(tab, 'resume')) : item(t('nap_menu_pause'), 'repeat', _ => togglePause(tab, 'pause')));
 	menu.replaceChildren(...items);
 	menu.classList.remove('hidden');
 	button.setAttribute('aria-expanded', 'true');
@@ -882,7 +906,7 @@ function openPopupModal(tabId, type, imgMissing) {
 	overlay._returnFocus = from && from.dataset ? from.dataset.fk : null;
 	var iframe = document.createElement('iframe');
 	iframe.setAttribute('tabIndex', '-1');
-	iframe.title = type === 'clone' ? 'Duplicate with a new time' : 'Change the time';
+	iframe.title = type === 'clone' ? t('nap_menu_duplicate') : t('nap_change_time');
 	iframe.src = './popup.html?type=' + type + '&tabId=' + tabId + (imgMissing ? '&noImg=true' : '');
 	iframe.setAttribute('scrolling', 'no');
 	overlay.append(iframe);
@@ -959,7 +983,7 @@ async function sendTabsToHistory(ids) {
 }
 
 async function removeTabsFromHistory(ids) {
-	if (!ids || !ids.length || (ids.length > 1 && !confirm(`Remove ${ids.length} tabs from history?\nYou can't undo this.`))) return;
+	if (!ids || !ids.length || (ids.length > 1 && !confirm(tn('nap_confirm_erase', ids.length)))) return;
 	var tabs = CACHED_TABS.filter(t => !ids.includes(t.id));
 	sendMessage({logOptions: ['delete', ids]});
 	await saveTabs(tabs);
@@ -972,7 +996,7 @@ async function checkForUpdates() {
 	var p = await new Promise(r => chrome.storage.local.get(['updated'], r));
 	if (!p || !p.updated) return;
 	var banner = document.getElementById('updated');
-	banner.querySelector('#v').textContent = ` to version ${chrome.runtime.getManifest().version}`;
+	banner.querySelector('#updated-what').textContent = t('nap_updated_to', chrome.runtime.getManifest().version);
 	banner.classList.remove('hidden');
 	document.getElementById('updated-close').addEventListener('click', closeChangelog);
 	document.addEventListener('keyup', closeChangelog);

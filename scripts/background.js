@@ -122,13 +122,13 @@ async function buildContextMenus(cachedMenus) {
 		await chrome.contextMenus.create({
 			id: cm[0], 
 			contexts: contexts, 
-			title: `Snooze ${menuLabel(choices[cm[0]], true)}`, 
+			title: t('bg_menu_snooze_choice', menuLabel(choices[cm[0]], true)), 
 			documentUrlPatterns: ['<all_urls>'],
 			...(getBrowser() === 'firefox') ? {icons: {32: `../icons/choices/${choices[cm[0]].icon || cm[0]}.svg`}} : {}
 		});
 	} else {
 		await chrome.contextMenus.removeAll();
-		await chrome.contextMenus.create({id: 'backat9', contexts: contexts, title: 'Snooze', documentUrlPatterns: ['<all_urls>']})
+		await chrome.contextMenus.create({id: 'backat9', contexts: contexts, title: t('bg_menu_snooze'), documentUrlPatterns: ['<all_urls>']})
 		for (var o of cm) await chrome.contextMenus.create({
 			parentId: 'backat9',
 			id: o, 
@@ -147,7 +147,7 @@ if (chrome.commands) chrome.commands.onCommand.addListener(async (command, tab) 
 	if (command.startsWith('custom-')) {
 		var customIds = Object.entries(await getChoices()).filter(([id, c]) => c.custom).map(([id]) => id);
 		var n = parseInt(command.replace('custom-', ''));
-		if (!customIds[n - 1]) return createNotification(null, `There's no custom option ${n}`, 'icons/ext-icon-128.png', `Add one in Back at 9's settings, under Snooze options.`, true);
+		if (!customIds[n - 1]) return createNotification(null, t('bg_no_custom_option', n), 'icons/ext-icon-128.png', t('bg_no_custom_option_help'), true);
 		command = customIds[n - 1];
 	}
 	tab = tab || await getTabsInWindow(true);
@@ -173,21 +173,22 @@ async function getOmniboxMatches(text) {
 	// snoozed ones first, soonest first, then history, most recent first
 	entries.sort((a, b) => (!!a.opened - !!b.opened) || (a.opened ? b.opened - a.opened : a.wakeUpTime - b.wakeUpTime));
 	var matches = [], seen = new Set();
-	for (var t of entries) {
-		var label = t.opened ? `came back ${dayjs(t.opened).format('ddd D MMM')}` : t.paused ? 'paused' : (t.startUp || (t.repeat && t.repeat.type === 'startup')) ? `back when ${getBrowserName()} starts` : `back ${formatWhen(t.wakeUpTime)}`;
-		var pages = t.tabs ? t.tabs.filter((lt, i) => words.some(w => getSearchIndex(t).tabs[i].includes(w))) : [t];
+	for (var e of entries) {
+		var label = e.opened ? t('bg_omni_came_back', dayjs(e.opened).format(t('core_fmt_day_date'))) : e.paused ? t('bg_omni_paused') : (e.startUp || (e.repeat && e.repeat.type === 'startup')) ? t('bg_omni_back_at_startup', getBrowserName()) : t('bg_omni_back', formatWhen(e.wakeUpTime));
+		var pages = e.tabs ? e.tabs.filter((lt, i) => words.some(w => getSearchIndex(e).tabs[i].includes(w))) : [e];
 		// a window found only by its dates or state: list its tabs
-		if (t.tabs && !pages.length) pages = t.tabs;
+		if (e.tabs && !pages.length) pages = e.tabs;
 		for (var page of pages) {
 			if (!page.url || seen.has(page.url)) continue;
 			seen.add(page.url);
-			matches.push({page, label: t.tabs ? `${label}, in ${t.title}` : label});
+			matches.push({page, label: e.tabs ? t('bg_omni_in_window', label, e.title) : label});
 		}
 	}
 	return matches;
 }
 async function omniboxInputChanged(text, suggest) {
-	chrome.omnibox.setDefaultSuggestion({description: getBrowser() === 'firefox' ? `Search snoozed tabs for "${text}"` : `Search snoozed tabs for <match>${escapeXml(text)}</match>`});
+	// Chrome and Edge: the words typed in <match>, in the sentence written as markup
+	chrome.omnibox.setDefaultSuggestion({description: getBrowser() === 'firefox' ? t('bg_omni_search_quoted', text) : escapeXml(t('bg_omni_search', '\uE000')).replace('\uE000', `<match>${escapeXml(text)}</match>`)});
 	await fetchHourFormat();
 	var words = getSearchWords(text);
 	var matches = (await getOmniboxMatches(text)).slice(0, OMNIBOX_MAX);
@@ -221,13 +222,13 @@ async function snoozeInBackground(item, tab) {
 	// for a page, a tab (Firefox's tab menu) or a keyboard shortcut use the tab's own address; pageUrl isn't always that tab's
 	var url = isHref ? item.linkUrl : (tab && tab.url) || item.pageUrl;
 	if (!isValid({url})) return isHref
-		? createNotification(null, 'This link can\'t be snoozed', 'icons/ext-icon-128.png', 'Only web addresses can be snoozed. Try a link to a normal website.', true)
-		: createNotification(null, 'This page can\'t be snoozed', 'icons/ext-icon-128.png', 'Browser pages like Settings stay open. Try a normal website.', true);
+		? createNotification(null, t('bg_cant_snooze_link'), 'icons/ext-icon-128.png', t('bg_cant_snooze_link_help'), true)
+		: createNotification(null, t('bg_cant_snooze_page'), 'icons/ext-icon-128.png', t('bg_cant_snooze_page_help'), true);
 
 	var snoozeTime = c && c.time;
 	if (c && ['weekend', 'monday', 'week', 'month'].includes(item.menuItemId)) snoozeTime = await getTimeWithModifier(item.menuItemId);
 	if (!snoozeTime || c.disabled || dayjs().isAfter(dayjs(snoozeTime))) {
-		return createNotification(null, 'That time has passed', 'icons/ext-icon-128.png', `${c && c.name ? `${sayLabel(c.name)} was earlier today. ` : ''}Choose a later time.`, true);
+		return createNotification(null, t('bg_time_passed'), 'icons/ext-icon-128.png', c && c.name ? t('bg_time_passed_choice', sayLabel(c.name)) : t('bg_time_passed_help'), true);
 	}
 	// add attributes
 	var startUp = item.menuItemId === 'startup' ? true : undefined;
@@ -243,9 +244,8 @@ async function snoozeInBackground(item, tab) {
 	var snoozed = await snoozeTab(item.menuItemId === 'startup' ? 'startup' : snoozeTime.valueOf(), assembledTab);
 	
 	await fetchHourFormat();	// the background never loads the 12/24-hour setting otherwise
-	var until = startUp ? `the next time ${getBrowserName()} starts` : formatWhen(wakeUpTime);
 	var what = !isHref ? (tab.title || getBetterUrl(url)) : `${title || getBetterUrl(url)}${getSite(url) && title ? ` · ${getSite(url)}` : ''}`;
-	createNotification(snoozed.tabDBId, `Snoozed until ${until}`, 'icons/ext-icon-128.png', what);
+	createNotification(snoozed.tabDBId, startUp ? t('bg_snoozed_until_startup', getBrowserName()) : t('bg_snoozed_until', formatWhen(wakeUpTime)), 'icons/ext-icon-128.png', what);
 
 	if (!isHref) await chrome.tabs.remove(tab.id);
 	await sendMessage({updateDash: true});
@@ -333,7 +333,7 @@ chrome.runtime.onInstalled.addListener(async details => {
 	if (details && details.reason && details.reason == 'update' && details.previousVersion && details.previousVersion != chrome.runtime.getManifest().version) {
 		if (chrome.runtime.getManifest().version.search(/^\d{1,3}(\.\d{1,3}){1,2}$/) !== 0) return;		// skip if minor version
 		await new Promise(r => chrome.storage.local.set({'updated': true}, r));
-		if (chrome.notifications) createNotification(null, 'Back at 9 has been updated', 'icons/ext-icon-128.png', 'See what\'s new.', true);
+		if (chrome.notifications) createNotification(null, t('bg_updated'), 'icons/ext-icon-128.png', t('bg_updated_help'), true);
 	}
 });
 chrome.runtime.onStartup.addListener(_ => { checkToolbarTheme(); init(true) });

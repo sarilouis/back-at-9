@@ -11,12 +11,12 @@
 <body>
 	<div class="pop">
 		<header class="pop-h">
-			<h1 id="what-title" class="q">Snooze what?</h1>
-			<div id="targets" class="seg" role="group" aria-label="What to snooze">
-				<button type="button" id="tab" class="target disabled" aria-pressed="false">This tab<span class="kbd sk">T</span></button>
-				<button type="button" id="window" class="target disabled" aria-pressed="false">Window<span class="kbd sk">W</span></button>
-				<button type="button" id="selection" class="target disabled" aria-pressed="false">Selected<span class="kbd sk">S</span></button>
-				<button type="button" id="group" class="target disabled hidden" aria-pressed="false">Group</button>
+			<h1 id="what-title" class="q" data-i18n="popup_what">Snooze what?</h1>
+			<div id="targets" class="seg" role="group" aria-label="What to snooze" data-i18n-aria-label="popup_what_label">
+				<button type="button" id="tab" class="target disabled" aria-pressed="false"><span data-i18n="popup_target_tab">This tab</span><span class="kbd sk">T</span></button>
+				<button type="button" id="window" class="target disabled" aria-pressed="false"><span data-i18n="popup_target_window">Window</span><span class="kbd sk">W</span></button>
+				<button type="button" id="selection" class="target disabled" aria-pressed="false"><span data-i18n="popup_target_selection">Selected</span><span class="kbd sk">S</span></button>
+				<button type="button" id="group" class="target disabled hidden" aria-pressed="false" data-i18n="popup_target_group">Group</button>
 			</div>
 		</header>
 
@@ -28,19 +28,19 @@
 		</div>
 
 		<div class="pop-rail" id="pop-rail" aria-hidden="true"></div>
-		<div class="pop-q2"><h2 id="when-title">When?</h2><p class="pop-note" id="pop-note" aria-live="polite"></p></div>
+		<div class="pop-q2"><h2 id="when-title" data-i18n="popup_when">When?</h2><p class="pop-note" id="pop-note" aria-live="polite"></p></div>
 
 		<div class="section choices">
 			<div class="form-overlay" role="dialog" aria-labelledby="overlay-title">
 				<div class="overlay-head">
-					<h3 id="overlay-title">Choose your own time</h3>
-					<button type="button" class="overlay-close-btn ibtn" aria-label="Close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
+					<h3 id="overlay-title" data-i18n="popup_custom_title">Choose your own time</h3>
+					<button type="button" class="overlay-close-btn ibtn" aria-label="Close" data-i18n-aria-label="popup_close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
 				</div>
 				<div class="repeat-container hidden">
 					<div class="repeat-section">
 						<div class="repeat-interval-picker seg">
-							<button type="button" data-type="weekly" class="repeat-interval active">Weekly</button>
-							<button type="button" data-type="monthly" class="repeat-interval">Monthly</button>
+							<button type="button" data-type="weekly" class="repeat-interval active" data-i18n="popup_weekly">Weekly</button>
+							<button type="button" data-type="monthly" class="repeat-interval" data-i18n="popup_monthly">Monthly</button>
 						</div>
 						<div class="repeat-week-wrapper r-section"><div></div></div>
 						<div class="repeat-month-wrapper r-section hidden"><div id="monthly"></div></div>
@@ -49,14 +49,14 @@
 						<div id="repeat-time"></div>
 						<div class="quick-actions">
 							<div class="actions three">
-								<button type="button" class="action" data-value="morning">Morning</button>
-								<button type="button" class="action" data-value="now">Now</button>
-								<button type="button" class="action" data-value="evening">Evening</button>
+								<button type="button" class="action" data-value="morning" data-i18n="popup_morning">Morning</button>
+								<button type="button" class="action" data-value="now" data-i18n="popup_now">Now</button>
+								<button type="button" class="action" data-value="evening" data-i18n="popup_evening">Evening</button>
 							</div>
 						</div>
-						<div class="reset-container"><button type="button" class="reset-action">Reset</button></div>
+						<div class="reset-container"><button type="button" class="reset-action" data-i18n="popup_reset">Reset</button></div>
 						<div class="next">
-							<h4>First back</h4>
+							<h4 data-i18n="popup_first_back">First back</h4>
 							<div id="next-wakeup">–</div>
 						</div>
 					</div>
@@ -66,23 +66,23 @@
 					<div id="time"></div>
 					<div class="quick-actions">
 						<div class="actions">
-							<button type="button" class="action" data-value="5">+5 min</button>
-							<button type="button" class="action" data-value="60">+1 hr</button>
-							<button type="button" class="action" data-value="1440">+1 day</button>
-							<button type="button" class="action" data-value="-5">−5 min</button>
-							<button type="button" class="action" data-value="-60">−1 hr</button>
-							<button type="button" class="action" data-value="-1440">−1 day</button>
+							<button type="button" class="action" data-value="5" data-i18n="popup_add_5_min">+5 min</button>
+							<button type="button" class="action" data-value="60" data-i18n="popup_add_1_hr">+1 hr</button>
+							<button type="button" class="action" data-value="1440" data-i18n="popup_add_1_day">+1 day</button>
+							<button type="button" class="action" data-value="-5" data-i18n="popup_sub_5_min">−5 min</button>
+							<button type="button" class="action" data-value="-60" data-i18n="popup_sub_1_hr">−1 hr</button>
+							<button type="button" class="action" data-value="-1440" data-i18n="popup_sub_1_day">−1 day</button>
 						</div>
 					</div>
-					<div class="reset-container"><button type="button" class="reset-action">Reset to now</button></div>
+					<div class="reset-container"><button type="button" class="reset-action" data-i18n="popup_reset_now">Reset to now</button></div>
 				</div>
 			</div>
 		</div>
 
 		<div class="section special-choices">
-			<label class="repeat-choice" title="Repeat (R)">
+			<label class="repeat-choice" title="Repeat (R)" data-i18n-title="popup_repeat_title">
 				<i class="ic" style="--i:url(../icons/repeat.svg)"></i>
-				<span>Repeat</span>
+				<span data-i18n="popup_repeat">Repeat</span>
 				<input id="repeat" type="checkbox" role="switch" tabindex="0">
 				<span class="sw-t" aria-hidden="true"></span>
 			</label>
@@ -90,30 +90,30 @@
 
 		<footer class="footer">
 			<span class="glyph" aria-hidden="true"></span>
-			<button type="button" class="nap-room-btn" data-href="/html/nap-room.html">Snoozed tabs</button>
+			<button type="button" class="nap-room-btn" data-href="/html/nap-room.html" data-i18n="popup_snoozed_tabs">Snoozed tabs</button>
 			<span class="upcoming" data-today=""></span>
 			<span class="sp"></span>
-			<button type="button" class="keyboard show ibtn" aria-label="Keyboard shortcuts" aria-describedby="shortcuts"><i class="ic" style="--i:url(../icons/keyboard.svg)"></i></button>
-			<button type="button" class="settings ibtn" data-href="/html/settings.html" aria-label="Settings" title="Settings"><i class="ic" style="--i:url(../icons/settings.svg)"></i></button>
+			<button type="button" class="keyboard show ibtn" aria-label="Keyboard shortcuts" data-i18n-aria-label="popup_shortcuts" aria-describedby="shortcuts"><i class="ic" style="--i:url(../icons/keyboard.svg)"></i></button>
+			<button type="button" class="settings ibtn" data-href="/html/settings.html" aria-label="Settings" title="Settings" data-i18n-aria-label="popup_settings" data-i18n-title="popup_settings"><i class="ic" style="--i:url(../icons/settings.svg)"></i></button>
 			<div class="shortcut-overlay" id="shortcuts" role="tooltip">
 				<div class="shortcuts">
-					<span><span class="kbd">0</span>–<span class="kbd">9</span></span><span>Pick an option</span>
-					<span><span class="kbd">Enter</span> <span class="kbd">Space</span></span><span>Snooze with it</span>
-					<span><span class="kbd">↑</span> <span class="kbd">↓</span></span><span>Morning, evening or current time</span>
-					<span><span class="kbd">C</span></span><span>Choose your own time</span>
-					<span><span class="kbd">R</span></span><span>Repeat</span>
-					<span><span class="kbd">T</span> <span class="kbd">W</span> <span class="kbd">S</span></span><span>This tab, window, selected</span>
+					<span><span class="kbd">0</span>–<span class="kbd">9</span></span><span data-i18n="popup_key_pick">Pick an option</span>
+					<span><span class="kbd">Enter</span> <span class="kbd">Space</span></span><span data-i18n="popup_key_snooze">Snooze with it</span>
+					<span><span class="kbd">↑</span> <span class="kbd">↓</span></span><span data-i18n="popup_key_time_of_day">Morning, evening or current time</span>
+					<span><span class="kbd">C</span></span><span data-i18n="popup_key_custom">Choose your own time</span>
+					<span><span class="kbd">R</span></span><span data-i18n="popup_key_repeat">Repeat</span>
+					<span><span class="kbd">T</span> <span class="kbd">W</span> <span class="kbd">S</span></span><span data-i18n="popup_key_targets">This tab, window, selected</span>
 				</div>
 			</div>
 		</footer>
 
 		<div class="pop-done" id="pop-done" aria-live="assertive" hidden>
-			<div class="what"><span id="done-verb">Snoozed</span><div class="chip tab-shape"><img id="done-favicon" src="../icons/unknown.svg" alt=""><span id="done-title"></span></div></div>
-			<div class="lab">Back</div>
+			<div class="what"><span id="done-verb" data-i18n="popup_done_snoozed">Snoozed</span><div class="chip tab-shape"><img id="done-favicon" src="../icons/unknown.svg" alt=""><span id="done-title"></span></div></div>
+			<div class="lab" data-i18n="popup_done_back">Back</div>
 			<div class="day" id="done-day"></div>
 			<div class="big tm" id="done-time"></div>
 			<div class="done-rail" id="done-rail"></div>
-			<div class="close"><span id="done-close">Closing this tab</span><span class="bar"><i></i></span></div>
+			<div class="close"><span id="done-close" data-i18n="popup_closing_tab">Closing this tab</span><span class="bar"><i></i></span></div>
 		</div>
 	</div>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>

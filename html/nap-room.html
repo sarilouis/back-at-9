@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>snoozed tabs | back at 9</title>
+	<title data-i18n="nap_page_title">snoozed tabs | back at 9</title>
 	<link rel="icon" type="image/png" sizes="96x96" href="../icons/ext-icon-128.png">
 	<link rel="stylesheet" href="../styles/common.css" />
 	<link rel="stylesheet" href="../styles/nap-room.css" />
@@ -14,71 +14,71 @@
 			<a class="brand" href="#" id="brand"><span class="glyph" aria-hidden="true"></span><span class="name">Back at 9</span></a>
 			<label class="search" id="search-box">
 				<i class="ic" style="--i:url(../icons/search.svg)" aria-hidden="true"></i>
-				<input id="search" autocomplete="off" type="search" placeholder="Search snoozed tabs" aria-label="Search snoozed tabs">
+				<input id="search" autocomplete="off" type="search" placeholder="Search snoozed tabs" aria-label="Search snoozed tabs" data-i18n-placeholder="nap_search" data-i18n-aria-label="nap_search">
 				<span class="kbd" aria-hidden="true">/</span>
 			</label>
-			<nav class="pages" aria-label="Pages">
-				<a href="nap-room.html" title="Snoozed tabs" aria-current="page"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span>Snoozed tabs</span></a>
-				<a href="settings.html" title="Settings"><i class="ic" style="--i:url(../icons/settings.svg)" aria-hidden="true"></i><span>Settings</span></a>
+			<nav class="pages" aria-label="Pages" data-i18n-aria-label="nap_nav_label">
+				<a href="nap-room.html" title="Snoozed tabs" data-i18n-title="nap_nav_snoozed" aria-current="page"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span data-i18n="nap_nav_snoozed">Snoozed tabs</span></a>
+				<a href="settings.html" title="Settings" data-i18n-title="nap_nav_settings"><i class="ic" style="--i:url(../icons/settings.svg)" aria-hidden="true"></i><span data-i18n="nap_nav_settings">Settings</span></a>
 			</nav>
 		</div>
 	</header>
 
 	<div class="updated hidden" id="updated" role="status">
 		<div class="updated-in">
-			<span><b>Back at 9 has been updated<span id="v"></span>.</b> See the <a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md">changelog</a> for what's new.</span>
-			<button class="ibtn" type="button" id="updated-close" aria-label="Close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
+			<span data-i18n-nodes="nap_updated_more"><b id="updated-what" data-i18n="nap_updated">Back at 9 has been updated.</b> See the <a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md" data-i18n="nap_updated_changelog">changelog</a> for what's new.</span>
+			<button class="ibtn" type="button" id="updated-close" aria-label="Close" data-i18n-aria-label="nap_close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
 		</div>
 	</div>
 
 	<main class="page" id="page">
-		<section class="nap-head" id="nap-head" aria-label="Summary">
+		<section class="nap-head" id="nap-head" aria-label="Summary" data-i18n-aria-label="nap_summary_label">
 			<div class="next-wrap">
-				<div class="lab" id="next-lab">Next back</div>
+				<div class="lab" id="next-lab" data-i18n="nap_next_back">Next back</div>
 				<div class="next" id="next"></div>
 			</div>
 			<div class="stats" id="stats"></div>
 		</section>
 
-		<div class="nap-ov" id="overview" aria-label="Overview of when your tabs come back"></div>
+		<div class="nap-ov" id="overview" aria-label="Overview of when your tabs come back" data-i18n-aria-label="nap_overview_label"></div>
 
-		<div class="filters" id="filters" role="toolbar" aria-label="Filters">
-			<button class="fl filter" type="button" data-filter="sleeping" aria-pressed="false">Snoozed <small></small></button>
-			<button class="fl filter" type="button" data-filter="repeating" aria-pressed="false">Repeating <small></small></button>
-			<button class="fl filter" type="button" data-filter="windows" aria-pressed="false">Windows <small></small></button>
-			<button class="fl filter" type="button" data-filter="history" aria-pressed="false">History <small></small></button>
-			<button class="fl filter site-filter on hidden" type="button" title="Show everything again"><img class="fav" alt=""><span></span><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i></button>
-			<span class="hint" id="site-hint">Click a site's icon to see only that site</span>
+		<div class="filters" id="filters" role="toolbar" aria-label="Filters" data-i18n-aria-label="nap_filters_label">
+			<button class="fl filter" type="button" data-filter="sleeping" aria-pressed="false"><span data-i18n="nap_filter_sleeping">Snoozed</span> <small></small></button>
+			<button class="fl filter" type="button" data-filter="repeating" aria-pressed="false"><span data-i18n="nap_filter_repeating">Repeating</span> <small></small></button>
+			<button class="fl filter" type="button" data-filter="windows" aria-pressed="false"><span data-i18n="nap_filter_windows">Windows</span> <small></small></button>
+			<button class="fl filter" type="button" data-filter="history" aria-pressed="false"><span data-i18n="nap_filter_history">History</span> <small></small></button>
+			<button class="fl filter site-filter on hidden" type="button" title="Show everything again" data-i18n-title="nap_site_filter_clear"><img class="fav" alt=""><span></span><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i></button>
+			<span class="hint" id="site-hint" data-i18n="nap_site_hint">Click a site's icon to see only that site</span>
 			<span class="sp"></span>
 			<span class="count" id="count" aria-live="polite"></span>
-			<div class="seg density" id="density" role="group" aria-label="Row size">
-				<button type="button" data-density="comfortable" aria-pressed="true">Comfortable</button>
-				<button type="button" data-density="compact" aria-pressed="false">Compact</button>
+			<div class="seg density" id="density" role="group" aria-label="Row size" data-i18n-aria-label="nap_density_label">
+				<button type="button" data-density="comfortable" aria-pressed="true" data-i18n="nap_density_comfortable">Comfortable</button>
+				<button type="button" data-density="compact" aria-pressed="false" data-i18n="nap_density_compact">Compact</button>
 			</div>
 		</div>
 
 		<div class="nap-cols" id="cols">
 			<div class="tl" id="time-container"></div>
-			<aside class="aside" id="aside" aria-label="Repeating and history"></aside>
+			<aside class="aside" id="aside" aria-label="Repeating and history" data-i18n-aria-label="nap_aside_label"></aside>
 		</div>
 
 		<div class="empty hidden" id="empty">
 			<div class="empty-rail" id="empty-rail" aria-hidden="true"></div>
-			<h1>Nothing snoozed</h1>
-			<p>Snooze a tab and it lines up here, in the order it comes back.</p>
+			<h1 data-i18n="nap_empty_title">Nothing snoozed</h1>
+			<p data-i18n="nap_empty_text">Snooze a tab and it lines up here, in the order it comes back.</p>
 			<div class="steps instructions" id="steps"></div>
 		</div>
 
 		<footer class="nap-foot">
-			<p id="api-message" class="hidden">Tabs come back at their time, or as soon as your browser is open again.</p>
-			<p id="history-message" class="hidden">History is kept <a id="historyHref" href="./settings.html#history">-</a> after a tab comes back.</p>
-			<p class="keys"><span class="kbd">/</span> search <span class="kbd">&darr;</span> <span class="kbd">&uarr;</span> move <span class="kbd">Esc</span> clear</p>
+			<p id="api-message" class="hidden" data-i18n="nap_api_message">Tabs come back at their time, or as soon as your browser is open again.</p>
+			<p id="history-message" class="hidden"></p>
+			<p class="keys" data-i18n-nodes="nap_keys"><span class="kbd">/</span> search <span class="kbd">&darr;</span> <span class="kbd">&uarr;</span> move <span class="kbd">Esc</span> clear</p>
 		</footer>
 	</main>
 
-	<div class="menu hidden" id="menu" role="menu" aria-label="More actions"></div>
+	<div class="menu hidden" id="menu" role="menu" aria-label="More actions" data-i18n-aria-label="nap_more_actions"></div>
 	<div class="overlay overflow-overlay"></div>
-	<div class="overlay popup-overlay" role="dialog" aria-modal="true" aria-label="Change the time"></div>
+	<div class="overlay popup-overlay" role="dialog" aria-modal="true" aria-label="Change the time" data-i18n-aria-label="nap_change_time"></div>
 
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
 	<script type="text/javascript" src="../scripts/BSF.min.js"></script>

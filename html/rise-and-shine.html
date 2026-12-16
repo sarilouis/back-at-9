@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="icon" type="image/png" sizes="96x96" href="../icons/ext-icon-128.png">
-	<title>back on time | back at 9</title>
+	<title data-i18n="rise_page_title">back on time | back at 9</title>
 	<link rel="stylesheet" href="../styles/common.css" />
 	<style type="text/css">
 		.rise {max-width: 1000px; margin: 0 auto; padding: 48px 56px 64px}
@@ -42,7 +42,7 @@
 		.tab.gone {opacity: .55}
 
 		.foot {display: flex; gap: 12px; margin-top: 40px; align-items: center; flex-wrap: wrap}
-		.foot span {font-size: 14px; color: var(--ink2); margin-left: 8px}
+		.foot > span {font-size: 14px; color: var(--ink2); margin-left: 8px}
 
 		@media (max-width: 720px) {
 			.rise {padding: 28px 20px 40px}
@@ -59,9 +59,9 @@
 	<main class="rise">
 		<div class="top">
 			<div class="brand"><span class="glyph" aria-hidden="true"></span>Back at 9</div>
-			<button type="button" class="btn ghost nap-room"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i>Open Snoozed tabs</button>
+			<button type="button" class="btn ghost nap-room"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span data-i18n="rise_open_snoozed_tabs">Open Snoozed tabs</span></button>
 		</div>
-		<h1 id="headline">Back on time.</h1>
+		<h1 id="headline" data-i18n="rise_back_on_time">Back on time.</h1>
 		<p class="lede" id="when"></p>
 		<div class="span" aria-hidden="true">
 			<div class="ln"></div><div class="run"></div>
@@ -72,8 +72,8 @@
 		<h2 id="count"></h2>
 		<div class="tab-list" role="list"></div>
 		<div class="foot">
-			<button type="button" class="btn" id="close-page"><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i>Close this page</button>
-			<span>Click a tab to go to it; this page then closes on its own.</span>
+			<button type="button" class="btn" id="close-page"><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i><span data-i18n="rise_close_page">Close this page</span></button>
+			<span data-i18n="rise_click_a_tab">Click a tab to go to it; this page then closes on its own.</span>
 		</div>
 	</main>
 

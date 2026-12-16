@@ -1,8 +1,9 @@
 {
-	"name": "Back at 9 - Snooze Tabs & Windows for later",
-	"short_name": "Back at 9",
-	"description": "Declutter your browser: snooze tabs and windows until you need them. A simple tab manager for too many tabs.",
+	"name": "__MSG_extName__",
+	"short_name": "__MSG_extShortName__",
+	"description": "__MSG_extDescription__",
 	"version": "3.0.0",
+	"default_locale": "en",
 	
 	"icons": {
 		"128": "icons/ext-icon-128.png",
@@ -51,55 +52,55 @@
 	},
 	"commands": {
 		"_execute_action": {
-            "description": "Open the Back at 9 popup"
+            "description": "__MSG_command_execute_action__"
         },
 		"nap-room": {
-			"description": "Open Snoozed tabs"
+			"description": "__MSG_command_nap_room__"
 		},
 		"startup": {
-			"description": "Snooze on next startup"
+			"description": "__MSG_command_startup__"
 		},
 		"in-an-hour": {
-			"description": "Snooze in one hour"
+			"description": "__MSG_command_in_an_hour__"
 		},
 		"today-morning": {
-			"description": "Snooze this morning"
+			"description": "__MSG_command_today_morning__"
 		},
 		"today-evening": {
-			"description": "Snooze this evening"
+			"description": "__MSG_command_today_evening__"
 		},
 		"tom-morning": {
-			"description": "Snooze tomorrow morning"
+			"description": "__MSG_command_tom_morning__"
 		},
 		"tom-evening": {
-			"description": "Snooze tomorrow evening"
+			"description": "__MSG_command_tom_evening__"
 		},
 		"weekend": {
-			"description": "Snooze Saturday"
+			"description": "__MSG_command_weekend__"
 		},
 		"monday": {
-			"description": "Snooze next Monday"
+			"description": "__MSG_command_monday__"
 		},
 		"week": {
-			"description": "Snooze next week"
+			"description": "__MSG_command_week__"
 		},
 		"month": {
-			"description": "Snooze next month"
+			"description": "__MSG_command_month__"
 		},
 		"custom-1": {
-			"description": "Snooze with custom option 1"
+			"description": "__MSG_command_custom_1__"
 		},
 		"custom-2": {
-			"description": "Snooze with custom option 2"
+			"description": "__MSG_command_custom_2__"
 		},
 		"custom-3": {
-			"description": "Snooze with custom option 3"
+			"description": "__MSG_command_custom_3__"
 		},
 		"custom-4": {
-			"description": "Snooze with custom option 4"
+			"description": "__MSG_command_custom_4__"
 		},
 		"custom-5": {
-			"description": "Snooze with custom option 5"
+			"description": "__MSG_command_custom_5__"
 		}
 	}
 }

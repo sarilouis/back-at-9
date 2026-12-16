@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>settings | back at 9</title>
+	<title data-i18n="settings_page_title">settings | back at 9</title>
 	<link rel="icon" type="image/png" sizes="96x96" href="../icons/ext-icon-128.png">
 	<link rel="stylesheet" href="../styles/common.css" />
 	<link rel="stylesheet" href="../styles/settings.css" />
@@ -14,46 +14,46 @@
 			<a class="brand" href="#" id="brand"><span class="glyph" aria-hidden="true"></span><span class="name">Back at 9</span></a>
 			<label class="search" id="search-box">
 				<i class="ic" style="--i:url(../icons/search.svg)" aria-hidden="true"></i>
-				<input id="search" autocomplete="off" type="search" placeholder="Search settings" aria-label="Search settings" aria-controls="settings-main">
+				<input id="search" autocomplete="off" type="search" placeholder="Search settings" aria-label="Search settings" data-i18n-placeholder="settings_search" data-i18n-aria-label="settings_search" aria-controls="settings-main">
 				<span class="kbd" aria-hidden="true">/</span>
 			</label>
-			<nav class="pages" aria-label="Pages">
-				<a href="nap-room.html" title="Snoozed tabs"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span>Snoozed tabs</span></a>
-				<a href="settings.html" title="Settings" aria-current="page"><i class="ic" style="--i:url(../icons/settings.svg)" aria-hidden="true"></i><span>Settings</span></a>
+			<nav class="pages" aria-label="Pages" data-i18n-aria-label="settings_nav_pages">
+				<a href="nap-room.html" title="Snoozed tabs" data-i18n-title="settings_snoozed_tabs"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span data-i18n="settings_snoozed_tabs">Snoozed tabs</span></a>
+				<a href="settings.html" title="Settings" data-i18n-title="settings_settings" aria-current="page"><i class="ic" style="--i:url(../icons/settings.svg)" aria-hidden="true"></i><span data-i18n="settings_settings">Settings</span></a>
 			</nav>
 		</div>
 	</header>
 
 	<div class="layout">
-		<nav class="side" aria-label="Settings sections">
-			<a href="#your-day" class="on">Your day</a>
-			<a href="#appearance">Appearance</a>
-			<a href="#notifications-section">Coming back</a>
-			<a href="#popup-section">The popup</a>
-			<a href="#snooze-options">Snooze options</a>
-			<a href="#right-click">Right-click menu</a>
-			<a href="#shortcut">Keyboard shortcuts</a>
-			<a href="#sync">Sync</a>
-			<a href="#data">History and data</a>
-			<a href="#about">About</a>
+		<nav class="side" aria-label="Settings sections" data-i18n-aria-label="settings_sections">
+			<a href="#your-day" class="on" data-i18n="settings_sec_day">Your day</a>
+			<a href="#appearance" data-i18n="settings_sec_appearance">Appearance</a>
+			<a href="#notifications-section" data-i18n="settings_sec_coming_back">Coming back</a>
+			<a href="#popup-section" data-i18n="settings_sec_popup">The popup</a>
+			<a href="#snooze-options" data-i18n="settings_sec_options">Snooze options</a>
+			<a href="#right-click" data-i18n="settings_sec_menu">Right-click menu</a>
+			<a href="#shortcut" data-i18n="settings_sec_shortcuts">Keyboard shortcuts</a>
+			<a href="#sync" data-i18n="settings_sec_sync">Sync</a>
+			<a href="#data" data-i18n="settings_sec_data">History and data</a>
+			<a href="#about" data-i18n="settings_sec_about">About</a>
 		</nav>
 
 		<main class="settings-container" id="settings-main">
 			<p class="no-results" hidden role="status"></p>
-			<section id="your-day" aria-labelledby="h-day" data-keywords="time hours wake">
-				<h2 id="h-day">Your day</h2>
-				<p class="sh2">“Morning” and “evening” in every snooze option mean these two times. Drag them along the day, or pick them below.</p>
+			<section id="your-day" aria-labelledby="h-day" data-i18n-keywords="settings_kw_day">
+				<h2 id="h-day" data-i18n="settings_sec_day">Your day</h2>
+				<p class="sh2" data-i18n="settings_day_intro">“Morning” and “evening” in every snooze option mean these two times. Drag them along the day, or pick them below.</p>
 				<div class="day" aria-hidden="true">
 					<div class="day-track"></div>
 					<div class="day-span"></div>
 					<div class="day-hours"></div>
-					<div class="day-handle" data-which="morning"><div class="t"><small>Morning</small><span class="tm"></span></div><span class="k"></span></div>
-					<div class="day-handle" data-which="evening"><div class="t"><small>Evening</small><span class="tm"></span></div><span class="k"></span></div>
+					<div class="day-handle" data-which="morning"><div class="t"><small data-i18n="settings_morning">Morning</small><span class="tm"></span></div><span class="k"></span></div>
+					<div class="day-handle" data-which="evening"><div class="t"><small data-i18n="settings_evening">Evening</small><span class="tm"></span></div><span class="k"></span></div>
 				</div>
 				<div class="f">
-					<label for="morning_h">Morning<span>Used by This morning, Tomorrow morning and Every morning.</span></label>
-					<div class="time-pick" role="group" aria-label="Morning time">
-						<select class="am-pm" id="morning_h" aria-label="Morning hour">
+					<label for="morning_h" data-i18n-text="settings_morning">Morning<span data-i18n="settings_morning_hint">Used by This morning, Tomorrow morning and Every morning.</span></label>
+					<div class="time-pick" role="group" aria-label="Morning time" data-i18n-aria-label="settings_morning_time">
+						<select class="am-pm" id="morning_h" aria-label="Morning hour" data-i18n-aria-label="settings_morning_hour">
 							<option value="0">12</option>
 							<option value="1">1</option>
 							<option value="2">2</option>
@@ -68,7 +68,7 @@
 							<option value="11">11</option>
 						</select>
 						<span class="seperator" aria-hidden="true">:</span>
-						<select class="am-pm" id="morning_m" aria-label="Morning minutes">
+						<select class="am-pm" id="morning_m" aria-label="Morning minutes" data-i18n-aria-label="settings_morning_minutes">
 							<option value="0" selected>00</option>
 							<option value="5">05</option>
 							<option value="10">10</option>
@@ -86,9 +86,9 @@
 					</div>
 				</div>
 				<div class="f">
-					<label for="evening_h">Evening<span class="evening-hint">Used by This evening, Tomorrow evening and Every evening.</span></label>
-					<div class="time-pick" role="group" aria-label="Evening time">
-						<select class="am-pm" id="evening_h" aria-label="Evening hour">
+					<label for="evening_h" data-i18n-text="settings_evening">Evening<span class="evening-hint"></span></label>
+					<div class="time-pick" role="group" aria-label="Evening time" data-i18n-aria-label="settings_evening_time">
+						<select class="am-pm" id="evening_h" aria-label="Evening hour" data-i18n-aria-label="settings_evening_hour">
 							<option value="12">12</option>
 							<option value="13">1</option>
 							<option value="14">2</option>
@@ -103,7 +103,7 @@
 							<option value="23">11</option>
 						</select>
 						<span class="seperator" aria-hidden="true">:</span>
-						<select class="am-pm" id="evening_m" aria-label="Evening minutes">
+						<select class="am-pm" id="evening_m" aria-label="Evening minutes" data-i18n-aria-label="settings_evening_minutes">
 							<option value="0" selected>00</option>
 							<option value="5">05</option>
 							<option value="10">10</option>
@@ -123,33 +123,33 @@
 			</section>
 
 			<section id="appearance" aria-labelledby="h-appearance">
-				<h2 id="h-appearance">Appearance</h2>
+				<h2 id="h-appearance" data-i18n="settings_sec_appearance">Appearance</h2>
 				<div class="f">
-					<label id="l-theme" data-keywords="dark mode light colour color">Theme<span>System follows your computer’s dark mode when a page opens.</span></label>
+					<label id="l-theme" data-i18n-keywords="settings_kw_theme" data-i18n-text="settings_theme">Theme<span data-i18n="settings_theme_hint">System follows your computer’s dark mode when a page opens.</span></label>
 					<div class="seg" role="group" aria-labelledby="l-theme" data-for="theme">
-						<button type="button" data-value="light">Light</button>
-						<button type="button" data-value="dark">Dark</button>
-						<button type="button" data-value="system">System</button>
+						<button type="button" data-value="light" data-i18n="settings_theme_light">Light</button>
+						<button type="button" data-value="dark" data-i18n="settings_theme_dark">Dark</button>
+						<button type="button" data-value="system" data-i18n="settings_theme_system">System</button>
 					</div>
 					<select class="direct" id="theme" hidden>
-						<option value="light" selected>Light</option>
-						<option value="dark">Dark</option>
-						<option value="system">System</option>
+						<option value="light" selected data-i18n="settings_theme_light">Light</option>
+						<option value="dark" data-i18n="settings_theme_dark">Dark</option>
+						<option value="system" data-i18n="settings_theme_system">System</option>
 					</select>
 				</div>
 				<div class="f">
-					<label id="l-hourFormat" data-keywords="clock am pm 24h 12h">Time format</label>
+					<label id="l-hourFormat" data-i18n-keywords="settings_kw_hour_format" data-i18n="settings_time_format">Time format</label>
 					<div class="seg" role="group" aria-labelledby="l-hourFormat" data-for="hourFormat">
-						<button type="button" data-value="12">12-hour</button>
-						<button type="button" data-value="24">24-hour</button>
+						<button type="button" data-value="12" data-i18n="settings_12_hour">12-hour</button>
+						<button type="button" data-value="24" data-i18n="settings_24_hour">24-hour</button>
 					</div>
 					<select class="direct" id="hourFormat" hidden>
-						<option value="12" selected>12-hour</option>
-						<option value="24">24-hour</option>
+						<option value="12" selected data-i18n="settings_12_hour">12-hour</option>
+						<option value="24" data-i18n="settings_24_hour">24-hour</option>
 					</select>
 				</div>
 				<div class="f">
-					<label for="weekStart">Week starts on<span>Where “This week” and “Next week” begin. “Saturday” and “Next Monday” always mean the coming one.</span></label>
+					<label for="weekStart" data-i18n-text="settings_week_start">Week starts on<span data-i18n="settings_week_start_hint">Where “This week” and “Next week” begin. “Saturday” and “Next Monday” always mean the coming one.</span></label>
 					<select class="direct" id="weekStart">
 						<option value="0">Sunday</option>
 						<option value="1">Monday</option>
@@ -163,178 +163,178 @@
 			</section>
 
 			<section id="notifications-section" aria-labelledby="h-notifications">
-				<h2 id="h-notifications">Coming back</h2>
+				<h2 id="h-notifications" data-i18n="settings_sec_coming_back">Coming back</h2>
 				<div class="f">
-					<label id="l-comeBack">Where tabs come back<span>When they come back by themselves. If the window they came from has closed, or the browser has restarted, they open in the window you’re using.</span></label>
+					<label id="l-comeBack" data-i18n-text="settings_come_back">Where tabs come back<span data-i18n="settings_come_back_hint">When they come back by themselves. If the window they came from has closed, or the browser has restarted, they open in the window you’re using.</span></label>
 					<div class="seg" role="group" aria-labelledby="l-comeBack" data-for="comeBack">
-						<button type="button" data-value="same">Where they came from</button>
-						<button type="button" data-value="current">The window you’re using</button>
-						<button type="button" data-value="new">A new window</button>
+						<button type="button" data-value="same" data-i18n="settings_come_back_same">Where they came from</button>
+						<button type="button" data-value="current" data-i18n="settings_come_back_current">The window you’re using</button>
+						<button type="button" data-value="new" data-i18n="settings_come_back_new">A new window</button>
 					</div>
 					<select class="direct" id="comeBack" hidden>
-						<option value="same" selected>Where they came from</option>
-						<option value="current">The window you’re using</option>
-						<option value="new">A new window</option>
+						<option value="same" selected data-i18n="settings_come_back_same">Where they came from</option>
+						<option value="current" data-i18n="settings_come_back_current">The window you’re using</option>
+						<option value="new" data-i18n="settings_come_back_new">A new window</option>
 					</select>
 				</div>
 				<div class="f">
-					<label id="l-notifications" data-keywords="notifications sound alert chime">When a tab comes back<span>A notification names the tab and when you snoozed it.</span></label>
+					<label id="l-notifications" data-i18n-keywords="settings_kw_notifications" data-i18n-text="settings_notifications">When a tab comes back<span data-i18n="settings_notifications_hint">A notification names the tab and when you snoozed it.</span></label>
 					<div class="f-controls">
-						<button type="button" class="btn ghost" id="play-chime"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>Play chime</button>
+						<button type="button" class="btn ghost" id="play-chime" data-i18n-text="settings_play_chime"><svg class="ic play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>Play chime</button>
 						<div class="seg" role="group" aria-labelledby="l-notifications" data-for="notifications">
-							<button type="button" data-value="sound">With sound</button>
-							<button type="button" data-value="on">Silent</button>
-							<button type="button" data-value="off">Off</button>
+							<button type="button" data-value="sound" data-i18n="settings_notify_sound">With sound</button>
+							<button type="button" data-value="on" data-i18n="settings_notify_silent">Silent</button>
+							<button type="button" data-value="off" data-i18n="settings_off">Off</button>
 						</div>
 					</div>
 					<select class="direct" id="notifications" hidden>
-						<option value="sound">With sound</option>
-						<option value="on" selected>Silent</option>
-						<option value="off">Off</option>
+						<option value="sound" data-i18n="settings_notify_sound">With sound</option>
+						<option value="on" selected data-i18n="settings_notify_silent">Silent</option>
+						<option value="off" data-i18n="settings_off">Off</option>
 					</select>
 				</div>
 				<div class="f">
-					<label id="l-badge" data-keywords="badge count">Number on the toolbar icon</label>
+					<label id="l-badge" data-i18n-keywords="settings_kw_badge" data-i18n="settings_badge">Number on the toolbar icon</label>
 					<div class="seg" role="group" aria-labelledby="l-badge" data-for="badge">
-						<button type="button" data-value="disabled">None</button>
-						<button type="button" data-value="today">Back today</button>
-						<button type="button" data-value="all">All snoozed</button>
+						<button type="button" data-value="disabled" data-i18n="settings_badge_none">None</button>
+						<button type="button" data-value="today" data-i18n="settings_badge_today">Back today</button>
+						<button type="button" data-value="all" data-i18n="settings_badge_all">All snoozed</button>
 					</div>
 					<select class="direct" id="badge" hidden>
-						<option value="disabled">None</option>
-						<option value="today" selected>Back today</option>
-						<option value="all">All snoozed</option>
+						<option value="disabled" data-i18n="settings_badge_none">None</option>
+						<option value="today" selected data-i18n="settings_badge_today">Back today</option>
+						<option value="all" data-i18n="settings_badge_all">All snoozed</option>
 					</select>
 				</div>
 			</section>
 
 			<section id="popup-section" aria-labelledby="h-popup">
-				<h2 id="h-popup">The popup</h2>
+				<h2 id="h-popup" data-i18n="settings_sec_popup">The popup</h2>
 				<div class="f">
-					<label id="l-closeDelay">Close the popup after snoozing<span>You can close it yourself at any time; the snooze is already saved.</span></label>
+					<label id="l-closeDelay" data-i18n-text="settings_close_delay">Close the popup after snoozing<span data-i18n="settings_close_delay_hint">You can close it yourself at any time; the snooze is already saved.</span></label>
 					<div class="seg" role="group" aria-labelledby="l-closeDelay" data-for="closeDelay">
-						<button type="button" data-value="1">At once</button>
-						<button type="button" data-value="1000">After 1 s</button>
-						<button type="button" data-value="2000">After 2 s</button>
+						<button type="button" data-value="1" data-i18n="settings_close_now">At once</button>
+						<button type="button" data-value="1000" data-i18n="settings_close_1s">After 1 s</button>
+						<button type="button" data-value="2000" data-i18n="settings_close_2s">After 2 s</button>
 					</div>
 					<select class="direct" id="closeDelay" hidden>
-						<option value="1">At once</option>
-						<option value="1000" selected>After 1 s</option>
-						<option value="2000">After 2 s</option>
+						<option value="1" data-i18n="settings_close_now">At once</option>
+						<option value="1000" selected data-i18n="settings_close_1s">After 1 s</option>
+						<option value="2000" data-i18n="settings_close_2s">After 2 s</option>
 					</select>
 				</div>
 			</section>
 
 			<section id="snooze-options" aria-labelledby="h-options">
-				<h2 id="h-options">Snooze options</h2>
-				<p class="sh2">Choose which options the popup shows and in what order, and add your own. The first ten shown get the number keys 0 to 9.</p>
+				<h2 id="h-options" data-i18n="settings_sec_options">Snooze options</h2>
+				<p class="sh2" data-i18n="settings_options_intro">Choose which options the popup shows and in what order, and add your own. The first ten shown get the number keys 0 to 9.</p>
 				<div class="option-editor">
 					<div class="option-list"></div>
-					<div class="option-footer"><span class="option-count"></span> <button type="button" class="link option-reset">Reset to the original ten</button></div>
+					<div class="option-footer"><span class="option-count"></span> <button type="button" class="link option-reset" data-i18n="settings_options_reset">Reset to the original ten</button></div>
 					<div class="option-form"></div>
 				</div>
 			</section>
 
-			<section id="right-click" aria-labelledby="h-right-click" data-keywords="context menu">
-				<h2 id="h-right-click">Right-click menu</h2>
-				<p class="sh2">Choose which times appear when you right-click a link, or anywhere else on a page<span class="ff-tab"></span>.</p>
+			<section id="right-click" aria-labelledby="h-right-click" data-i18n-keywords="settings_kw_menu">
+				<h2 id="h-right-click" data-i18n="settings_sec_menu">Right-click menu</h2>
+				<p class="sh2 menu-intro" data-i18n="settings_menu_intro">Choose which times appear when you right-click a link, or anywhere else on a page.</p>
 				<div id="contextMenu" class="checks">
-					<div class="ck"><input type="checkbox" id="startup"><label for="startup"><span>On next startup</span></label></div>
-					<div class="ck"><input type="checkbox" id="in-an-hour"><label for="in-an-hour"><span>In one hour</span><span class="tm" data-time="in-an-hour"></span></label></div>
-					<div class="ck"><input type="checkbox" id="today-morning"><label for="today-morning"><span>This morning</span><span class="tm" data-time="today-morning"></span></label></div>
-					<div class="ck"><input type="checkbox" id="today-evening"><label for="today-evening"><span>This evening</span><span class="tm" data-time="today-evening"></span></label></div>
-					<div class="ck"><input type="checkbox" id="tom-morning"><label for="tom-morning"><span>Tomorrow morning</span><span class="tm" data-time="tom-morning"></span></label></div>
-					<div class="ck"><input type="checkbox" id="tom-evening"><label for="tom-evening"><span>Tomorrow evening</span><span class="tm" data-time="tom-evening"></span></label></div>
-					<div class="ck"><input type="checkbox" id="weekend"><label for="weekend"><span>Saturday</span></label>
-						<select class="popup" id="popup_weekend" aria-label="Saturday, time of day">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current time</option>
+					<div class="ck"><input type="checkbox" id="startup"><label for="startup"><span></span></label></div>
+					<div class="ck"><input type="checkbox" id="in-an-hour"><label for="in-an-hour"><span></span><span class="tm" data-time="in-an-hour"></span></label></div>
+					<div class="ck"><input type="checkbox" id="today-morning"><label for="today-morning"><span></span><span class="tm" data-time="today-morning"></span></label></div>
+					<div class="ck"><input type="checkbox" id="today-evening"><label for="today-evening"><span></span><span class="tm" data-time="today-evening"></span></label></div>
+					<div class="ck"><input type="checkbox" id="tom-morning"><label for="tom-morning"><span></span><span class="tm" data-time="tom-morning"></span></label></div>
+					<div class="ck"><input type="checkbox" id="tom-evening"><label for="tom-evening"><span></span><span class="tm" data-time="tom-evening"></span></label></div>
+					<div class="ck"><input type="checkbox" id="weekend"><label for="weekend"><span></span></label>
+						<select class="popup" id="popup_weekend">
+							<option value="morning" data-i18n="settings_morning">Morning</option>
+							<option value="evening" data-i18n="settings_evening">Evening</option>
+							<option value="now" data-i18n="settings_current_time">Current time</option>
 						</select>
 					</div>
-					<div class="ck"><input type="checkbox" id="monday"><label for="monday"><span>Next Monday</span></label>
-						<select class="popup" id="popup_monday" aria-label="Next Monday, time of day">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current time</option>
+					<div class="ck"><input type="checkbox" id="monday"><label for="monday"><span></span></label>
+						<select class="popup" id="popup_monday">
+							<option value="morning" data-i18n="settings_morning">Morning</option>
+							<option value="evening" data-i18n="settings_evening">Evening</option>
+							<option value="now" data-i18n="settings_current_time">Current time</option>
 						</select>
 					</div>
-					<div class="ck"><input type="checkbox" id="week"><label for="week"><span>Next week</span></label>
-						<select class="popup" id="popup_week" aria-label="Next week, time of day">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current time</option>
+					<div class="ck"><input type="checkbox" id="week"><label for="week"><span></span></label>
+						<select class="popup" id="popup_week">
+							<option value="morning" data-i18n="settings_morning">Morning</option>
+							<option value="evening" data-i18n="settings_evening">Evening</option>
+							<option value="now" data-i18n="settings_current_time">Current time</option>
 						</select>
 					</div>
-					<div class="ck"><input type="checkbox" id="month"><label for="month"><span>Next month</span></label>
-						<select class="popup" id="popup_month" aria-label="Next month, time of day">
-							<option value="morning">Morning</option>
-							<option value="evening">Evening</option>
-							<option value="now">Current time</option>
+					<div class="ck"><input type="checkbox" id="month"><label for="month"><span></span></label>
+						<select class="popup" id="popup_month">
+							<option value="morning" data-i18n="settings_morning">Morning</option>
+							<option value="evening" data-i18n="settings_evening">Evening</option>
+							<option value="now" data-i18n="settings_current_time">Current time</option>
 						</select>
 					</div>
 				</div>
 			</section>
 
-			<section id="shortcut" aria-labelledby="h-shortcut" data-keywords="hotkeys keybindings">
-				<h2 id="h-shortcut">Keyboard shortcuts</h2>
+			<section id="shortcut" aria-labelledby="h-shortcut" data-i18n-keywords="settings_kw_shortcuts">
+				<h2 id="h-shortcut" data-i18n="settings_sec_shortcuts">Keyboard shortcuts</h2>
 				<div class="firefox-info hidden">
-					<p class="sh2">Firefox sets extension shortcuts on its own page:</p>
+					<p class="sh2" data-i18n="settings_ff_intro">Firefox sets extension shortcuts on its own page:</p>
 					<ol>
-						<li>Open <code tabindex="0" role="button" title="Copy">about:addons</code> in a new tab (click it to copy).</li>
-						<li>Click the gear icon at the top right and choose <strong>Manage Extension Shortcuts</strong>.</li>
-						<li>Set the keys you want.</li>
+						<li data-i18n-nodes="settings_ff_step_open">Open <code tabindex="0" role="button" title="Copy" data-i18n-title="settings_copy">about:addons</code> in a new tab (click it to copy).</li>
+						<li data-i18n-nodes="settings_ff_step_menu">Click the gear icon at the top right and choose <strong data-i18n="settings_ff_manage">Manage Extension Shortcuts</strong>.</li>
+						<li data-i18n="settings_ff_step_keys">Set the keys you want.</li>
 					</ol>
 				</div>
-				<p class="sh2 chrome-info hidden">Set them on <a href="#" data-href="chrome://extensions/shortcuts">the extension shortcuts page</a>. None is set until you choose one.</p>
-				<p class="sh2 safari-info hidden">Safari doesn’t let extensions have keyboard shortcuts.</p>
+				<p class="sh2 chrome-info hidden" data-i18n-nodes="settings_chrome_shortcuts">Set them on <a href="#" data-href="chrome://extensions/shortcuts">chrome://extensions/shortcuts</a>. None is set until you choose one.</p>
+				<p class="sh2 safari-info hidden" data-i18n="settings_safari_shortcuts">Safari doesn’t let extensions have keyboard shortcuts.</p>
 				<div class="shortcuts">
 					<table class="kt"><tbody class="bindings"></tbody></table>
 				</div>
 			</section>
 
-			<section id="sync" aria-labelledby="h-sync" data-keywords="devices account cloud">
-				<h2 id="h-sync">Sync</h2>
-				<p class="sh2 sync-unavailable" hidden>Safari doesn’t sync extensions’ data between devices, so Back at 9 can’t sync here. Export and import move your snoozed tabs instead.</p>
+			<section id="sync" aria-labelledby="h-sync" data-i18n-keywords="settings_kw_sync">
+				<h2 id="h-sync" data-i18n="settings_sec_sync">Sync</h2>
+				<p class="sh2 sync-unavailable" hidden data-i18n="settings_sync_unavailable">Safari doesn’t sync extensions’ data between devices, so Back at 9 can’t sync here. Export and import move your snoozed tabs instead.</p>
 				<div class="f sync-switch">
-					<label id="l-syncOn">Sync snoozed tabs across devices<span class="sync-how"></span><span>Turn it on in each browser that should share them. Snoozes from private windows and your history stay on each device.</span></label>
+					<label id="l-syncOn" data-i18n-text="settings_sync_on">Sync snoozed tabs across devices<span class="sync-how"></span><span data-i18n="settings_sync_on_hint">Turn it on in each browser that should share them. Snoozes from private windows and your history stay on each device.</span></label>
 					<div class="seg" role="group" aria-labelledby="l-syncOn" data-for="syncOn">
-						<button type="button" data-value="off">Off</button>
-						<button type="button" data-value="on">On</button>
+						<button type="button" data-value="off" data-i18n="settings_off">Off</button>
+						<button type="button" data-value="on" data-i18n="settings_on">On</button>
 					</div>
 					<select id="syncOn" data-local hidden>
-						<option value="off" selected>Off</option>
-						<option value="on">On</option>
+						<option value="off" selected data-i18n="settings_off">Off</option>
+						<option value="on" data-i18n="settings_on">On</option>
 					</select>
 				</div>
 				<div class="f sync-on" hidden>
-					<label id="l-syncWake">Bring tabs back on<span>The device you’re using: the one you used most recently. If you aren’t at any of them, a tab waits for the first one you use. All your devices: each one opens it.</span></label>
+					<label id="l-syncWake" data-i18n-text="settings_sync_wake">Bring tabs back on<span data-i18n="settings_sync_wake_hint">The device you’re using: the one you used most recently. If you aren’t at any of them, a tab waits for the first one you use. All your devices: each one opens it.</span></label>
 					<div class="seg" role="group" aria-labelledby="l-syncWake" data-for="syncWake">
-						<button type="button" data-value="active">The device I’m using</button>
-						<button type="button" data-value="all">All my devices</button>
+						<button type="button" data-value="active" data-i18n="settings_sync_wake_active">The device I’m using</button>
+						<button type="button" data-value="all" data-i18n="settings_sync_wake_all">All my devices</button>
 					</div>
 					<select class="direct" id="syncWake" hidden>
-						<option value="active" selected>The device I’m using</option>
-						<option value="all">All my devices</option>
+						<option value="active" selected data-i18n="settings_sync_wake_active">The device I’m using</option>
+						<option value="all" data-i18n="settings_sync_wake_all">All my devices</option>
 					</select>
 				</div>
 				<div class="f sync-on" hidden>
-					<label for="deviceName">This device’s name<span>Your other devices show it next to the snoozes made here.</span></label>
+					<label for="deviceName" data-i18n-text="settings_device_name">This device’s name<span data-i18n="settings_device_name_hint">Your other devices show it next to the snoozes made here.</span></label>
 					<input type="text" id="deviceName" maxlength="40" spellcheck="false" autocomplete="off">
 				</div>
 				<div class="f sync-on" hidden>
-					<label>Synced<span id="sync-status"></span><span class="sync-meter" aria-hidden="true"><span></span></span><span id="sync-devices"></span></label>
+					<label data-i18n-text="settings_synced">Synced<span id="sync-status"></span><span class="sync-meter" aria-hidden="true"><span></span></span><span id="sync-devices"></span></label>
 				</div>
 				<div class="f sync-on" hidden>
-					<label>Remove synced data<span>Turns sync off here and removes Back at 9’s data from your browser account. Your snoozed tabs stay on this device. Devices that still have sync on put theirs back.</span></label>
-					<button type="button" class="btn ghost danger" id="sync-remove">Turn off and remove</button>
+					<label data-i18n-text="settings_sync_remove">Remove synced data<span data-i18n="settings_sync_remove_hint">Turns sync off here and removes Back at 9’s data from your browser account. Your snoozed tabs stay on this device. Devices that still have sync on put theirs back.</span></label>
+					<button type="button" class="btn ghost danger" id="sync-remove" data-i18n="settings_sync_remove_button">Turn off and remove</button>
 				</div>
 			</section>
 
 			<section id="data" aria-labelledby="h-data">
-				<h2 id="h-data">History and data</h2>
+				<h2 id="h-data" data-i18n="settings_sec_data">History and data</h2>
 				<div class="f">
-					<label for="history" data-keywords="delete clear forget">Remove tabs from history<span>Counted from when they come back. This is Back at 9’s own history; your browser history isn’t touched.</span></label>
+					<label for="history" data-i18n-keywords="settings_kw_history" data-i18n-text="settings_history">Remove tabs from history<span data-i18n="settings_history_hint">Counted from when they come back. This is Back at 9’s own history; your browser history isn’t touched.</span></label>
 					<select class="direct" id="history">
 						<option value="1">After 24 hours</option>
 						<option value="2">After 48 hours</option>
@@ -349,113 +349,113 @@
 					</select>
 				</div>
 				<div class="f" id="manage-data">
-					<label>Your snoozed tabs and settings<span>Export a file you can keep, or import one into another browser. You’ll see what a file holds before anything changes, and importing never deletes anything. You can also drop a file anywhere on this page.</span><span class="note">Coming from Snoozz? Export your tabs there, turn Snoozz off, then import the file here. Keyboard shortcuts don’t come with the file, so set them again under Keyboard shortcuts.</span></label>
+					<label data-i18n-text="settings_manage">Your snoozed tabs and settings<span data-i18n="settings_manage_hint">Export a file you can keep, or import one into another browser. You’ll see what a file holds before anything changes, and importing never deletes anything. You can also drop a file anywhere on this page.</span><span class="note" data-i18n="settings_manage_snoozz">Coming from Snoozz? Export your tabs there, turn Snoozz off, then import the file here. Keyboard shortcuts don’t come with the file, so set them again under Keyboard shortcuts.</span></label>
 					<div class="f-controls">
 						<input type="file" accept=".json,.txt,.html,.htm,application/json,text/plain,text/html" id="import_hidden" hidden>
-						<button type="button" id="import" class="btn ghost"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
-						<button type="button" id="export" class="btn ghost"><i class="ic" style="--i:url(../icons/export.svg)" aria-hidden="true"></i>Export</button>
+						<button type="button" id="import" class="btn ghost" data-i18n-text="settings_import"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
+						<button type="button" id="export" class="btn ghost" data-i18n-text="settings_export"><i class="ic" style="--i:url(../icons/export.svg)" aria-hidden="true"></i>Export</button>
 					</div>
 				</div>
 				<div class="f">
-					<label>Snooze a list of links<span>Paste addresses, or a page of links such as a bookmarks export, and choose when they come back.</span></label>
-					<button type="button" id="paste-addresses" class="btn ghost"><i class="ic" style="--i:url(../icons/url.svg)" aria-hidden="true"></i>Paste links</button>
+					<label data-i18n-text="settings_paste">Snooze a list of links<span data-i18n="settings_paste_hint">Paste addresses, or a page of links such as a bookmarks export, and choose when they come back.</span></label>
+					<button type="button" id="paste-addresses" class="btn ghost" data-i18n-text="settings_paste_button"><i class="ic" style="--i:url(../icons/url.svg)" aria-hidden="true"></i>Paste links</button>
 				</div>
 				<div class="f">
-					<label id="l-backup" data-keywords="download save">Automatic backups<span>Saves your snoozed tabs, history and settings to <strong>Downloads › Back at 9 backups</strong>, and keeps the 5 newest. Turning this on asks your browser for permission to save downloads.</span><span id="backup-status"></span></label>
+					<label id="l-backup" data-i18n-keywords="settings_kw_backup" data-i18n-text="settings_backup">Automatic backups<span data-i18n-nodes="settings_backup_hint">Saves your snoozed tabs, history and settings to <strong data-i18n="settings_backup_where">Downloads › Back at 9 backups</strong>, and keeps the 5 newest. Turning this on asks your browser for permission to save downloads.</span><span id="backup-status"></span></label>
 					<div class="seg" role="group" aria-labelledby="l-backup" data-for="backup">
-						<button type="button" data-value="off">Off</button>
-						<button type="button" data-value="daily">Daily</button>
-						<button type="button" data-value="weekly">Weekly</button>
+						<button type="button" data-value="off" data-i18n="settings_off">Off</button>
+						<button type="button" data-value="daily" data-i18n="settings_backup_daily">Daily</button>
+						<button type="button" data-value="weekly" data-i18n="settings_backup_weekly">Weekly</button>
 					</div>
 					<select class="direct" id="backup" hidden>
-						<option value="off" selected>Off</option>
-						<option value="daily">Daily</option>
-						<option value="weekly">Weekly</option>
+						<option value="off" selected data-i18n="settings_off">Off</option>
+						<option value="daily" data-i18n="settings_backup_daily">Daily</option>
+						<option value="weekly" data-i18n="settings_backup_weekly">Weekly</option>
 					</select>
 				</div>
 				<div class="f">
-					<label>Privacy<span>Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser, unless you turn on Sync, which shares them through your browser account’s own sync. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).</span></label>
+					<label data-i18n-text="settings_privacy">Privacy<span data-i18n="settings_privacy_hint">Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser, unless you turn on Sync, which shares them through your browser account’s own sync. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).</span></label>
 				</div>
 				<div class="f">
-					<label data-keywords="defaults restore">Reset settings<span>Puts every setting back to its default, and the snooze options back to the original ten. Snoozed tabs stay.</span></label>
-					<button type="button" class="btn ghost danger" id="reset">Reset</button>
+					<label data-i18n-keywords="settings_kw_reset" data-i18n-text="settings_reset">Reset settings<span data-i18n="settings_reset_hint">Puts every setting back to its default, and the snooze options back to the original ten. Snoozed tabs stay.</span></label>
+					<button type="button" class="btn ghost danger" id="reset" data-i18n="settings_reset_button">Reset</button>
 				</div>
 			</section>
 
-			<footer id="about" class="about-container" aria-label="About">
+			<footer id="about" class="about-container" aria-label="About" data-i18n-aria-label="settings_sec_about">
 				<p id="version"></p>
 				<div class="links">
 					<a target="_blank" href="https://github.com/sarilouis/back-at-9">GitHub</a>
-					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md">Changelog</a>
-					<a target="_blank" href="https://github.com/sarilouis/back-at-9/issues">Report a bug</a>
-					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/PRIVACY.md">Privacy policy</a>
-					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/LICENSE">Licence</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/changelog.md" data-i18n="settings_changelog">Changelog</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/issues" data-i18n="settings_report_bug">Report a bug</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/docs/PRIVACY.md" data-i18n="settings_privacy_policy">Privacy policy</a>
+					<a target="_blank" href="https://github.com/sarilouis/back-at-9/blob/main/LICENSE" data-i18n="settings_licence">Licence</a>
 				</div>
-				<p class="me">Based on <a target="_blank" href="https://github.com/rohanb10/snoozz-tab-snoozing">Snoozz</a> by Rohan Bhansali.</p>
+				<p class="me" data-i18n-nodes="settings_based_on">Based on <a target="_blank" href="https://github.com/rohanb10/snoozz-tab-snoozing">Snoozz</a> by Rohan Bhansali.</p>
 			</footer>
 		</main>
 	</div>
 
 	<div class="toast-zone" role="status" aria-live="polite">
-		<div class="copied">Copied to clipboard</div>
+		<div class="copied" data-i18n="settings_copied">Copied to clipboard</div>
 		<div class="import-success"></div>
-		<div class="import-fail">That file couldn’t be imported. Choose a Back at 9 export file.</div>
+		<div class="import-fail" data-i18n="settings_import_fail">That file couldn’t be imported. Choose a Back at 9 export file.</div>
 	</div>
-	<div class="drop-hint" aria-hidden="true"><div><i class="ic" style="--i:url(../icons/import.svg)"></i>Drop the file to import it</div></div>
+	<div class="drop-hint" aria-hidden="true"><div data-i18n-text="settings_drop"><i class="ic" style="--i:url(../icons/import.svg)"></i>Drop the file to import it</div></div>
 
 	<dialog id="export-dialog" aria-labelledby="export-title">
-		<h3 id="export-title">Export</h3>
-		<p class="sh2">Choose what goes in the file.</p>
+		<h3 id="export-title" data-i18n="settings_export">Export</h3>
+		<p class="sh2" data-i18n="settings_export_choose">Choose what goes in the file.</p>
 		<div class="dialog-checks">
-			<div class="ck"><input type="checkbox" id="export-sleeping" checked><label for="export-sleeping"><span>Snoozed tabs</span><span class="count"></span></label></div>
-			<div class="ck"><input type="checkbox" id="export-history"><label for="export-history"><span>History</span><span class="count"></span></label></div>
-			<div class="ck"><input type="checkbox" id="export-settings" checked><label for="export-settings"><span>Settings</span></label></div>
+			<div class="ck"><input type="checkbox" id="export-sleeping" checked><label for="export-sleeping"><span data-i18n="settings_snoozed_tabs">Snoozed tabs</span><span class="count"></span></label></div>
+			<div class="ck"><input type="checkbox" id="export-history"><label for="export-history"><span data-i18n="settings_history_tabs">History</span><span class="count"></span></label></div>
+			<div class="ck"><input type="checkbox" id="export-settings" checked><label for="export-settings"><span data-i18n="settings_settings">Settings</span></label></div>
 		</div>
 		<div class="dialog-row">
-			<div class="seg" role="radiogroup" aria-label="File type">
-				<button type="button" role="radio" data-value="json" id="export-json" aria-checked="true">Backup file</button>
-				<button type="button" role="radio" data-value="html" id="export-html" aria-checked="false">Readable list</button>
+			<div class="seg" role="radiogroup" aria-label="File type" data-i18n-aria-label="settings_file_type">
+				<button type="button" role="radio" data-value="json" id="export-json" aria-checked="true" data-i18n="settings_backup_file">Backup file</button>
+				<button type="button" role="radio" data-value="html" id="export-html" aria-checked="false" data-i18n="settings_readable_list">Readable list</button>
 			</div>
 			<p class="hint export-hint"></p>
 		</div>
 		<div class="dialog-buttons">
-			<button type="button" class="btn cancel">Cancel</button>
-			<button type="button" class="btn primary" id="export-go"><i class="ic" style="--i:url(../icons/export.svg)" aria-hidden="true"></i>Export</button>
+			<button type="button" class="btn cancel" data-i18n="settings_cancel">Cancel</button>
+			<button type="button" class="btn primary" id="export-go" data-i18n-text="settings_export"><i class="ic" style="--i:url(../icons/export.svg)" aria-hidden="true"></i>Export</button>
 		</div>
 	</dialog>
 
 	<dialog id="import-dialog" aria-labelledby="import-title">
-		<h3 id="import-title">Import <span class="file-name"></span></h3>
+		<h3 id="import-title" data-i18n-nodes="settings_import_title">Import <span class="file-name"></span></h3>
 		<p class="sh2 source"></p>
 		<ul class="summary"></ul>
-		<p class="hint from-snoozz" hidden>If this file is from Snoozz, turn Snoozz off before you import, or both will bring these tabs back. Your keyboard shortcuts aren’t in the file: set them again under Keyboard shortcuts afterwards.</p>
+		<p class="hint from-snoozz" hidden data-i18n="settings_import_from_snoozz">If this file is from Snoozz, turn Snoozz off before you import, or both will bring these tabs back. Your keyboard shortcuts aren’t in the file: set them again under Keyboard shortcuts afterwards.</p>
 		<div class="dialog-group overdue">
 			<p class="overdue-text"></p>
-			<div class="ck"><input type="radio" name="import-overdue" id="overdue-hour" value="hour" checked><label for="overdue-hour"><span>Bring them back in an hour</span></label></div>
-			<div class="ck"><input type="radio" name="import-overdue" id="overdue-spread" value="spread"><label for="overdue-spread"><span>Bring them back one at a time, every 10 minutes</span></label></div>
-			<div class="ck"><input type="radio" name="import-overdue" id="overdue-now" value="now"><label for="overdue-now"><span>Open them now</span></label></div>
+			<div class="ck"><input type="radio" name="import-overdue" id="overdue-hour" value="hour" checked><label for="overdue-hour"><span data-i18n="settings_overdue_hour">Bring them back in an hour</span></label></div>
+			<div class="ck"><input type="radio" name="import-overdue" id="overdue-spread" value="spread"><label for="overdue-spread"><span data-i18n="settings_overdue_spread">Bring them back one at a time, every 10 minutes</span></label></div>
+			<div class="ck"><input type="radio" name="import-overdue" id="overdue-now" value="now"><label for="overdue-now"><span data-i18n="settings_overdue_now">Open them now</span></label></div>
 		</div>
 		<div class="dialog-group settings-choice">
-			<div class="ck"><input type="checkbox" id="import-settings"><label for="import-settings"><span>Replace my settings with the ones in this file</span></label></div>
+			<div class="ck"><input type="checkbox" id="import-settings"><label for="import-settings"><span data-i18n="settings_import_settings">Replace my settings with the ones in this file</span></label></div>
 		</div>
 		<div class="dialog-buttons">
-			<button type="button" class="btn cancel">Cancel</button>
-			<button type="button" class="btn primary" id="import-go"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
+			<button type="button" class="btn cancel" data-i18n="settings_cancel">Cancel</button>
+			<button type="button" class="btn primary" id="import-go" data-i18n-text="settings_import"><i class="ic" style="--i:url(../icons/import.svg)" aria-hidden="true"></i>Import</button>
 		</div>
 	</dialog>
 
 	<dialog id="addresses-dialog" aria-labelledby="addresses-title">
-		<h3 id="addresses-title">Snooze a list of links</h3>
-		<p class="sh2">Paste addresses, one per line, or a page of links such as a bookmarks export.</p>
-		<textarea id="addresses-text" rows="7" spellcheck="false" placeholder="https://example.com/article" aria-label="Addresses"></textarea>
+		<h3 id="addresses-title" data-i18n="settings_paste">Snooze a list of links</h3>
+		<p class="sh2" data-i18n="settings_addresses_intro">Paste addresses, one per line, or a page of links such as a bookmarks export.</p>
+		<textarea id="addresses-text" rows="7" spellcheck="false" placeholder="https://example.com/article" aria-label="Addresses" data-i18n-aria-label="settings_addresses"></textarea>
 		<p class="hint addresses-count"></p>
 		<div class="dialog-group">
-			<div class="dialog-row"><label for="addresses-when">Back</label><select id="addresses-when"></select></div>
-			<div class="ck together"><input type="checkbox" id="addresses-together"><label for="addresses-together"><span>Keep them together and bring them back as one window</span></label></div>
+			<div class="dialog-row"><label for="addresses-when" data-i18n="settings_addresses_when">Back</label><select id="addresses-when"></select></div>
+			<div class="ck together"><input type="checkbox" id="addresses-together"><label for="addresses-together"><span data-i18n="settings_addresses_together">Keep them together and bring them back as one window</span></label></div>
 		</div>
 		<div class="dialog-buttons">
-			<button type="button" class="btn cancel">Cancel</button>
-			<button type="button" class="btn primary" id="addresses-go">Snooze</button>
+			<button type="button" class="btn cancel" data-i18n="settings_cancel">Cancel</button>
+			<button type="button" class="btn primary" id="addresses-go" data-i18n="settings_snooze">Snooze</button>
 		</div>
 	</dialog>
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>
