@@ -85,7 +85,7 @@ test('labels: tab counts, groups, ordinals, evenings, spoken labels', () => {
 	assert.equal(ext.getTabCountLabel([1, 2]), '2 tabs');
 	assert.equal(ext.getGroupLabel({title: '3 tabs from 2 websites', tabs: [1, 2, 3]}), '3 tabs from 2 websites');
 	assert.equal(ext.getGroupLabel({title: '1 selected tab from 1 website', tabs: [1]}), '1 tab from 1 website');
-	assert.equal(ext.getGroupLabel({title: 'Research', tabs: [1, 2]}), '2 tabs · Research');
+	assert.equal(ext.getGroupLabel({title: 'Research', tabs: [1, 2]}), '2 tabs · \u2068Research\u2069', 'the name is isolated, so it keeps its own direction');
 	assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 101, 111].map(ext.getOrdinal),
 		['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '22nd', '23rd', '101st', '111th']);
 	assert.equal(ext.getEveningLabel(18), 'This Evening');

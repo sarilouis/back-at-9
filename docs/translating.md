@@ -2,6 +2,14 @@
 
 Back at 9 uses the browsers' own extension translations (`chrome.i18n`), so the same files work in Chrome, Edge and Firefox. The browser picks the language from its own language setting; anything a translation leaves out is shown in English.
 
+## Languages
+
+English (the original), Arabic, Chinese (Simplified and Traditional), Dutch, French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Vietnamese. Spanish-speaking Latin America gets the Spanish, which avoids Spain-only words; Portugal falls back to English.
+
+The translations were written with Claude, not by native speakers. Corrections are welcome: edit the language's `messages.json` and open a pull request. The store listing for each language is in `store/listings/<code>.md`, to paste into Edge Add-ons and Firefox Add-ons.
+
+A new install also takes its clock (12 or 24 hours) and the first day of the week from the browser's language; both can be changed in Settings.
+
 ## Adding a language
 
 1. Copy `_locales/en/messages.json` to `_locales/<code>/messages.json`, where `<code>` is the language as the browsers name it: `de`, `fr`, `pt_BR`, `zh_CN`… ([Chrome's list](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales)). Use an underscore, not a hyphen.
@@ -15,8 +23,8 @@ Back at 9 uses the browsers' own extension translations (`chrome.i18n`), so the 
 - **Date and time patterns.** Messages whose description says "Day.js format pattern" are patterns, not text: `ddd` is a short weekday, `D` the day of the month, `MMM` a short month, `h:mm a` a 12-hour time, `HH:mm` a 24-hour one. Reorder them for your language (`D MMM`, `MMM D`…). Text in `[brackets]` is printed as it is. Day and month names come from the browser in your language, so you don't translate them.
 - **Back at 9** is the name. Keep it as it is.
 - A literal dollar sign is written `$$`.
-- Right-to-left languages (Arabic, Hebrew, Persian, Urdu) get `dir="rtl"` on every page; the layout hasn't been checked in right to left yet.
-- The store listings (`store/`) aren't part of `_locales`; the name and the short description in `extName` and `extDescription` are what the browsers show on their extensions pages.
+- Right-to-left languages (Arabic, Hebrew, Persian, Urdu) get `dir="rtl"` on every page, and the pages mirror. Time axes (the rail, the day ruler in Settings, the Back on time timeline) stay left to right.
+- The store listing goes in `store/listings/<code>.md` (see an existing one). Its name and Edge summary are the same as `extName` and `extDescription`, which the browsers show on their extensions pages.
 
 ## Checks
 

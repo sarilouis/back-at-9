@@ -645,7 +645,7 @@ function buildReadableExport(tabs) {
 body{--ink:#14228A;--ink2:#4F5A8C;--rule:#E1E5F4;--rail:#3352F2;--paper:#fff;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:46em;margin:40px auto;padding:0 20px;color:var(--ink);background:var(--paper)}
 h1{font-size:22px;letter-spacing:-.02em;margin:0}h1+p{color:var(--ink2);font-size:13.5px;margin:2px 0 0}
 h2{font-size:17px;margin:32px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}h2 span{color:var(--ink2);font-weight:400}
-ul{padding-left:1.2em;margin:0}li{margin:6px 0}ul ul li{margin:2px 0}a{color:var(--rail);text-underline-offset:.18em}
+ul{padding-inline-start:1.2em;margin:0}li{margin:6px 0}ul ul li{margin:2px 0}a{color:var(--rail);text-underline-offset:.18em}
 .when{display:block;color:var(--ink2);font-size:12.5px}ul ul .when{display:inline}
 @media (prefers-color-scheme:dark){body{--ink:#E6EAFF;--ink2:#A3ACD9;--rule:#20285A;--rail:#7F95FF;--paper:#0B0F26}}
 </style></head><body>

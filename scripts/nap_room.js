@@ -187,9 +187,9 @@ var GENERATED_TITLE = /^\d+ (selected )?tabs? from \d+ (different )?websites?$/i
 function displayTitle(tab) {
 	if (tab.tabs && tab.tabs.length && (!tab.title || GENERATED_TITLE.test(tab.title))) {
 		var first = cleanTitle(tab.tabs[0]);
-		return tab.tabs.length > 1 ? tn('nap_title_and_more', tab.tabs.length - 1, first) : first;
+		return tab.tabs.length > 1 ? tn('nap_title_and_more', tab.tabs.length - 1, isolate(first)) : isolate(first);
 	}
-	return cleanTitle(tab);
+	return isolate(cleanTitle(tab));
 }
 function siteCount(tabs) {
 	return new Set(tabs.map(lt => getSite(lt.url)).filter(Boolean)).size;
@@ -862,7 +862,9 @@ function openMenu(button, tab) {
 	var r = button.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
 	var top = r.bottom + 6 + mh > window.innerHeight ? r.top - mh - 6 : r.bottom + 6;
 	menu.style.top = Math.max(8, top) + 'px';
-	menu.style.left = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8)) + 'px';
+	// lined up with the button's end: its right edge, or its left edge right to left
+	var rtl = getComputedStyle(button).direction === 'rtl';
+	menu.style.left = Math.max(8, Math.min(rtl ? r.left : r.right - mw, window.innerWidth - mw - 8)) + 'px';
 	items[0].focus();
 	menu.onkeydown = e => {
 		var list = Array.from(menu.querySelectorAll('[role="menuitem"]')), i = list.indexOf(document.activeElement);

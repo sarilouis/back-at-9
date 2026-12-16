@@ -61,7 +61,11 @@ class LocalesTest(unittest.TestCase):
 				self.assertRegex(key, r'^\w+$', where)
 				self.assertIsInstance(entry.get('message'), str, where)
 				named = set(n.lower() for n in re.findall(r'\$(\w+)\$', entry['message']))
-				self.assertEqual(named, set(placeholders(entry)), f'{where}: placeholders used and defined differ')
+				if locale != 'en' and key.rpartition('_')[2] in PLURAL:
+					# a plural form may leave out the number ("one" written as a word)
+					self.assertLessEqual(named, set(placeholders(entry)), f'{where}: uses a placeholder it does not define')
+				else:
+					self.assertEqual(named, set(placeholders(entry)), f'{where}: placeholders used and defined differ')
 				for p in entry.get('placeholders', {}).values():
 					self.assertRegex(p['content'], r'^\$\d$', where)
 

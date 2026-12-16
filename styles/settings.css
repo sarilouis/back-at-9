@@ -75,14 +75,18 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
-	padding: 26px 0 26px 12px;	/* the menu's words line up with the name in the bar */
+	padding-block: 26px;
+	padding-inline: 12px 0;	/* the menu's words line up with the name in the bar */
 	max-height: calc(100vh - 63px);
 	overflow-y: auto;
 }
 .side a {
 	font-size: 15px;
 	padding: 7px 12px;
-	border-radius: 8px 0 0 8px;
+	border-start-start-radius: 8px;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+	border-end-start-radius: 8px;
 	text-decoration: none;
 	color: var(--ink2);
 }
@@ -96,10 +100,13 @@ body {
 	font-weight: 550;
 	box-shadow: inset -2px 0 0 var(--rail);
 }
+[dir="rtl"] .side a.on {
+	box-shadow: inset 2px 0 0 var(--rail);
+}
 .settings-container {
 	min-width: 0;
 	padding: 8px 40px 48px;
-	border-left: 1px solid var(--rule);
+	border-inline-start: 1px solid var(--rule);
 }
 .settings-container > section {
 	padding: 28px 0;
@@ -174,7 +181,7 @@ select {
 	-moz-appearance: none;
 	appearance: none;
 	min-width: 0;
-	padding-right: 30px;
+	padding-inline-end: 30px;
 	background: var(--wash) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%234F5A8C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") right 10px center / 12px no-repeat;
 	border-color: transparent;
 	cursor: pointer;
@@ -182,6 +189,9 @@ select {
 }
 body.dark select {
 	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23A3ACD9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+[dir="rtl"] select {
+	background-position: left 10px center;
 }
 select:hover {
 	border-color: var(--rule2);
@@ -213,7 +223,8 @@ select:hover {
 }
 .sync-meter > span {
 	position: absolute;
-	inset: 0 auto 0 0;
+	inset-block: 0;
+	inset-inline: 0 auto;
 	width: var(--used, 0%);
 	min-width: 2px;
 	border-radius: 3px;
@@ -243,7 +254,7 @@ select:hover {
 .am-pm-label {
 	font-size: 13px;
 	color: var(--ink2);
-	margin-left: 4px;
+	margin-inline-start: 4px;
 	width: 2em;
 }
 .day {
@@ -252,6 +263,14 @@ select:hover {
 	margin: 10px 12px 10px;
 	touch-action: none;
 	user-select: none;
+}
+/* a time axis: midnight on the left in every language, as on the rail (settings.js places it all from the left) */
+[dir="rtl"] .day {
+	direction: ltr;
+}
+/* its hours and the times on the handles still read right to left */
+[dir="rtl"] :is(.day .h, .day-handle .t) {
+	direction: rtl;
 }
 .day-track {
 	position: absolute;
@@ -373,7 +392,7 @@ select:hover {
 .option-row .tag {
 	font-size: 11.5px;
 	font-weight: 600;
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	padding: 1px 7px;
 	border-radius: 6px 6px 0 0;
 	background: var(--rail-soft);
@@ -515,7 +534,7 @@ button.link {
 	min-width: 0;
 }
 .ck label .tm {
-	margin-left: auto;
+	margin-inline-start: auto;
 	font-size: 12.5px;
 	color: var(--ink2);
 }
@@ -550,7 +569,7 @@ button.link {
 .ck input[type="checkbox"]:checked::after {
 	content: '';
 	position: absolute;
-	left: 5px;
+	inset-inline-start: 5px;
 	top: 2px;
 	width: 4px;
 	height: 8px;
@@ -576,11 +595,11 @@ button.link {
 	border-top: 0;
 }
 .kt td:last-child {
-	text-align: right;
+	text-align: end;
 	white-space: nowrap;
 }
 .kt .kbd {
-	margin-left: 4px;
+	margin-inline-start: 4px;
 }
 .kt .unset {
 	color: var(--ink3);
@@ -588,7 +607,7 @@ button.link {
 }
 #shortcut ol {
 	margin: 0 0 14px;
-	padding-left: 1.3em;
+	padding-inline-start: 1.3em;
 	font-size: 14.5px;
 	color: var(--ink2);
 }
@@ -631,7 +650,7 @@ code:hover {
 /* ---------------------------------------------------------------- toasts */
 .toast-zone {
 	position: fixed;
-	right: 20px;
+	inset-inline-end: 20px;
 	bottom: 20px;
 	z-index: 20;
 	display: flex;
@@ -671,7 +690,7 @@ code:hover {
 		display: none;
 	}
 	.settings-container {
-		border-left: 0;
+		border-inline-start: 0;
 		padding: 4px 20px 40px;
 	}
 	.checks {
@@ -698,7 +717,7 @@ code:hover {
 		flex-wrap: wrap;
 	}
 	.option-actions {
-		margin-left: auto;
+		margin-inline-start: auto;
 	}
 }
 
@@ -747,7 +766,8 @@ dialog .hint {
 }
 dialog .summary {
 	margin: 0;
-	padding: 10px 14px 10px 30px;
+	padding-block: 10px;
+	padding-inline: 30px 14px;
 	border-radius: var(--r-md);
 	background: var(--wash);
 	font-size: 14.5px;
@@ -759,7 +779,7 @@ dialog .summary li + li {
 	border-bottom: 0;
 }
 .dialog-checks .count {
-	margin-left: auto;
+	margin-inline-start: auto;
 	font-size: 13px;
 	color: var(--ink2);
 	font-variant-numeric: tabular-nums;
@@ -776,7 +796,7 @@ dialog .summary li + li {
 .dialog-row > label {
 	display: inline-block;
 	font-weight: 500;
-	margin-right: 12px;
+	margin-inline-end: 12px;
 }
 .dialog-group {
 	margin-top: 16px;

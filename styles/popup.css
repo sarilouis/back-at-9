@@ -25,7 +25,8 @@ button {
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	padding: 8px 12px 0 18px;
+	padding-block: 8px 0;
+	padding-inline: 18px 12px;
 }
 .pop-h .q {
 	font-size: 16px;
@@ -94,7 +95,7 @@ button {
 	min-width: 0;
 	max-width: 360px;
 	height: 36px;
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	padding: 0 12px;
 	font-size: 14.5px;
 	color: var(--ink);
@@ -119,6 +120,10 @@ button {
 	text-overflow: ellipsis;
 	min-width: 0;
 }
+/* a page's title reads in its own direction (not a window's, which adds words in the page's language) */
+[dir="rtl"] .chip:not(.group) span {
+	unicode-bidi: plaintext;
+}
 body.unsnoozable .pop-strip .chip {
 	color: var(--ink2);
 }
@@ -134,7 +139,7 @@ body.unsnoozable .pop-strip .chip {
 .pop-note {
 	flex: 1;
 	min-width: 0;
-	text-align: right;
+	text-align: end;
 	font-size: 13px;
 	line-height: 20px;
 	color: var(--ink2);
@@ -148,7 +153,7 @@ body.unsnoozable .pop-strip .chip {
 }
 body.unsnoozable .pop-note {
 	white-space: normal;
-	text-align: left;
+	text-align: start;
 	color: var(--ink);
 }
 
@@ -244,7 +249,7 @@ body.dark .choice.focused .label, body.dark .choice:focus-visible .label {
 }
 .choice .time {
 	font-size: 13.5px;
-	text-align: right;
+	text-align: end;
 	color: var(--ink2);
 }
 .choice.focused .time, .choice:focus-visible .time {
@@ -254,7 +259,7 @@ body.dark .choice.focused .label, body.dark .choice:focus-visible .label {
 	display: inline-block;
 	width: 1.9em;
 	font-size: .8em;
-	text-align: left;
+	text-align: start;
 }
 /* how many tabs already wait at that exact time */
 .cnt {
@@ -297,7 +302,8 @@ body.custom-open .choice {
 .choice select.mod {
 	min-height: 0;
 	height: 22px;
-	padding: 0 15px 0 6px;
+	padding-block: 0;
+	padding-inline: 6px 15px;
 	border: 0;
 	border-radius: 6px;
 	field-sizing: content;
@@ -314,6 +320,9 @@ body.custom-open .choice {
 }
 body.dark .choice select.mod {
 	background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'><path d='M2.5 3.8 5 6.3l2.5-2.5' fill='none' stroke='%23A3ACD9' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+[dir="rtl"] .choice select.mod {
+	background-position: left 2px center;
 }
 .choice select.mod:hover, .choice.focused select.mod {
 	background-color: var(--chip-hi);
@@ -343,7 +352,8 @@ body.custom-open .section.special-choices {
 	align-items: center;
 	gap: 9px;
 	height: 36px;
-	padding: 0 10px 0 12px;
+	padding-block: 0;
+	padding-inline: 12px 10px;
 	border-radius: 10px;
 	background: var(--wash);
 	box-shadow: inset 0 0 0 1px var(--rule);
@@ -369,7 +379,7 @@ body.dark .custom-choice:hover, body.dark .custom-choice.really-focused, body.da
 	color: var(--rail);
 }
 .custom-choice .kbd {
-	margin-left: auto;
+	margin-inline-start: auto;
 	width: 22px;
 	height: 22px;
 	border-color: var(--rail-soft);
@@ -461,7 +471,7 @@ body.dark .custom-choice:hover, body.dark .custom-choice.really-focused, body.da
 	flex: none;
 	width: 32px;
 	height: 18px;
-	margin-left: auto;
+	margin-inline-start: auto;
 	border-radius: 9px;
 	background: var(--rule2);
 	transition: background .2s;
@@ -469,20 +479,20 @@ body.dark .custom-choice:hover, body.dark .custom-choice.really-focused, body.da
 .sw-t::after {
 	content: '';
 	position: absolute;
-	left: 2px;
+	inset-inline-start: 2px;
 	top: 2px;
 	width: 14px;
 	height: 14px;
 	border-radius: 50%;
 	background: #fff;
 	box-shadow: 0 1px 2px rgba(20, 34, 138, .3);
-	transition: left .2s var(--ease);
+	transition: inset-inline-start .2s var(--ease);
 }
 .repeat-choice input:checked ~ .sw-t {
 	background: var(--rail);
 }
 .repeat-choice input:checked ~ .sw-t::after {
-	left: 16px;
+	inset-inline-start: 16px;
 }
 body.dark .repeat-choice input:checked ~ .sw-t::after {
 	background: var(--paper);
@@ -600,7 +610,8 @@ body.dark .repeat-interval-picker > button.active {
 	display: flex;
 	align-items: center;
 	height: 30px;
-	padding: 0 8px 0 32px;
+	padding-block: 0;
+	padding-inline: 32px 8px;
 	border-radius: 7px;
 	font-size: 13px;
 	cursor: pointer;
@@ -611,7 +622,7 @@ body.dark .repeat-interval-picker > button.active {
 .day-choice span::before {
 	content: '';
 	position: absolute;
-	left: 9px;
+	inset-inline-start: 9px;
 	top: 8px;
 	width: 14px;
 	height: 14px;
@@ -627,7 +638,7 @@ body.dark .repeat-interval-picker > button.active {
 .day-choice span.active::after {
 	content: '';
 	position: absolute;
-	left: 14px;
+	inset-inline-start: 14px;
 	top: 10px;
 	width: 4px;
 	height: 8px;
@@ -707,7 +718,8 @@ body.dark .repeat-interval-picker > button.active {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	padding: 4px 10px 4px 18px;
+	padding-block: 4px;
+	padding-inline: 18px 10px;
 	border-top: 1px solid var(--rule);
 	font-size: 14.5px;
 }
@@ -764,7 +776,7 @@ body.dark .repeat-interval-picker > button.active {
 .shortcut-overlay {
 	display: none;
 	position: absolute;
-	right: 10px;
+	inset-inline-end: 10px;
 	bottom: calc(100% + 6px);
 	z-index: 4;
 	padding: 10px 12px;
@@ -827,7 +839,7 @@ body.show-shortcuts .shortcut-overlay {
 	height: 34px;
 	min-width: 0;
 	max-width: 260px;
-	margin-left: 8px;
+	margin-inline-start: 8px;
 	padding: 0 12px;
 	color: var(--ink);
 	font-size: 13.5px;
@@ -857,7 +869,7 @@ body.show-shortcuts .shortcut-overlay {
 	font-size: .26em;
 	color: var(--rail);
 	letter-spacing: 0;
-	margin-left: .3em;
+	margin-inline-start: .3em;
 }
 .pop-done .done-rail {
 	margin-top: 26px;
@@ -885,7 +897,10 @@ body.show-shortcuts .shortcut-overlay {
 	transform-origin: 0 0;
 	transform: scaleX(0);
 }
-/* the tab on its way to the rail */
+[dir="rtl"] .pop-done .bar i {
+	transform-origin: 100% 0;
+}
+/* the tab on its way to the rail, placed by popup.js from the left */
 .flyer {
 	position: absolute;
 	left: 0;

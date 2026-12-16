@@ -18,6 +18,8 @@
 		.rise .lede b {color: var(--ink); font-weight: 550}
 
 		.span {position: relative; height: 104px; margin: 40px 0 8px}
+		[dir="rtl"] .span {direction: ltr}	/* from and back: a time axis, left to right in every language */
+		[dir="rtl"] .span :is(.pt, .mid) {direction: rtl}	/* whose words still read right to left */
 		.span .ln {position: absolute; left: 0; right: 0; top: 74px; height: 2px; background: var(--rail-soft)}
 		.span .run {position: absolute; left: 8%; right: 8%; top: 73px; height: 4px; background: var(--rail); border-radius: 2px}
 		.span .pt {position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap}
@@ -31,18 +33,20 @@
 
 		.rise h2 {font-size: 17px; font-weight: 600; margin: 40px 0 18px}
 		.tab-list {display: grid; grid-template-columns: 1fr 1fr; gap: 18px 34px; padding: 0 10px}
-		.tab {--tab: var(--chip); --foot: 10px; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border: 0; width: 100%; text-align: left; cursor: pointer; color: var(--ink)}
+		.tab {--tab: var(--chip); --foot: 10px; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border: 0; width: 100%; text-align: start; cursor: pointer; color: var(--ink)}
 		.tab:hover, .tab:focus-visible {--tab: var(--chip-hi)}
 		.tab:focus-visible {outline-offset: 3px}
 		.tab .fav {width: 18px; height: 18px; flex: none; border-radius: 3px}
 		.tab .txt {min-width: 0; flex: 1}
 		.tab .tab-title {display: block; font-weight: 500; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+		[dir="rtl"] .tab .tab-title {unicode-bidi: plaintext; text-align: right}	/* a page's title reads in its own direction */
 		.tab .site {display: block; font-size: 13.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
 		.tab .go {width: 16px; height: 16px; color: var(--rail)}
+		[dir="rtl"] .tab .go {transform: scaleX(-1)}
 		.tab.gone {opacity: .55}
 
 		.foot {display: flex; gap: 12px; margin-top: 40px; align-items: center; flex-wrap: wrap}
-		.foot > span {font-size: 14px; color: var(--ink2); margin-left: 8px}
+		.foot > span {font-size: 14px; color: var(--ink2); margin-inline-start: 8px}
 
 		@media (max-width: 720px) {
 			.rise {padding: 28px 20px 40px}

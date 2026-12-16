@@ -36,6 +36,8 @@ function tNodes(key, ...nodes) {
 	});
 	return frag;
 }
+// A page's title inside a sentence keeps its own direction (an English title in Arabic, a Hebrew one in English)
+var isolate = s => `\u2068${s}\u2069`;
 // Text to put inside an HTML template: translations are text, never markup
 var escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 // The words written into a page's HTML: data-i18n="…" sets the text; data-i18n-title, -placeholder, -aria-label and
@@ -238,7 +240,7 @@ function applyWeekStart(n) {
 	n = parseInt(n);
 	dayjs.Ls[dayjs.locale()].weekStart = n >= 0 && n <= 6 ? n : 0;
 }
-var WEEK_START_READY = getOptions('weekStart').then(applyWeekStart, _ => applyWeekStart(0));
+var WEEK_START_READY = getOptions('weekStart').then(n => applyWeekStart(n ?? localWeekStart()), _ => applyWeekStart(localWeekStart()));
 chrome.storage.onChanged.addListener(changes => {
 	if (changes.snoozedOptions && changes.snoozedOptions.newValue) applyWeekStart(changes.snoozedOptions.newValue.weekStart);
 });
@@ -271,7 +273,7 @@ function showDrawnPage() {
 var HOUR_FORMAT = 12;
 async function fetchHourFormat() {
 	var t = await getOptions('hourFormat');
-	HOUR_FORMAT = t && [24, 12].includes(t) ? t : 12;
+	HOUR_FORMAT = t && [24, 12].includes(t) ? t : localHourFormat();
 }
 
 async function updateBadge(cachedTabs, cachedBadge) {
@@ -334,7 +336,7 @@ function getGroupLabel(entry) {
 	var title = entry.title || '';
 	if (/^\d+ (selected )?tabs? from /.test(title)) return title.replace(' selected tab', ' tab');
 	if (title && entry.tabs && [getWindowTitle(entry.tabs), getWindowTitle(entry.tabs, true)].includes(title)) return getWindowTitle(entry.tabs);
-	return t('core_group_renamed', getTabCountLabel(entry.tabs), title);
+	return t('core_group_renamed', getTabCountLabel(entry.tabs), isolate(title));
 }
 async function notifyBack(entry, title) {
 	await fetchHourFormat();	// the background never loads the 12/24-hour setting otherwise
@@ -389,7 +391,7 @@ async function openTab(tab, windowId, automatic = false, batch = null) {
 	}
 	if (windowId) await chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId});
 	if (!automatic) return;
-	await notifyBack(tab, t('core_notify_back', tab.title || getBetterUrl(tab.url)));
+	await notifyBack(tab, t('core_notify_back', isolate(tab.title || getBetterUrl(tab.url))));
 }
 
 async function openSelection(sel, automatic = false, batch = null) {
@@ -898,10 +900,18 @@ var SIZES = {
 	object: o => !o ? 0 : Object.keys(o).reduce((total, key) => calcObjectSize(key) + calcObjectSize(o[key]) + total, 0)
 }
 
+// The clock and the first day of the week people expect in the browser's language, for a new install (Settings changes both)
+function localHourFormat() {
+	try { return /h2[34]/.test(new Intl.DateTimeFormat(LOCALE, {hour: 'numeric'}).resolvedOptions().hourCycle) ? 24 : 12 } catch (e) { return 12 }
+}
+function localWeekStart() {
+	try { var l = new Intl.Locale(LOCALE), w = l.getWeekInfo ? l.getWeekInfo() : l.weekInfo; return w && w.firstDay ? w.firstDay % 7 : 0 } catch (e) { return 0 }
+}
+
 const DEFAULT_OPTIONS = {
 	morning: [9, 0],
 	evening: [18, 0],
-	hourFormat: 12,
+	hourFormat: localHourFormat(),
 	theme: 'light',
 	notifications: 'on',
 	history: 30,
@@ -909,7 +919,7 @@ const DEFAULT_OPTIONS = {
 	closeDelay: 1000,
 	comeBack: 'same',
 	napCollapsed: [],
-	weekStart: 0,
+	weekStart: localWeekStart(),
 	popup: {weekend: 'morning', monday: 'morning', week: 'morning', month: 'morning'},
 	contextMenu: ['startup', 'in-an-hour', 'today-evening', 'tom-morning', 'weekend'],
 	backup: 'off',

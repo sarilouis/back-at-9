@@ -27,7 +27,8 @@ body.dark {
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	padding: 6px 18px 6px 24px;
+	padding-block: 6px;
+	padding-inline: 24px 18px;
 }
 .updated b {
 	color: var(--ink);
@@ -97,7 +98,7 @@ body.dark {
 	gap: 24px;
 	font-size: 13.5px;
 	color: var(--ink2);
-	text-align: right;
+	text-align: end;
 }
 .stats b {
 	display: block;
@@ -169,7 +170,7 @@ body.dark {
 .filters .hint {
 	font-size: 13.5px;
 	color: var(--ink3);
-	margin-left: 6px;
+	margin-inline-start: 6px;
 }
 .filters .sp {
 	flex: 1;
@@ -192,12 +193,13 @@ body.dark {
 	grid-template-columns: minmax(0, 1fr);
 }
 .tl {
-	padding: 6px 24px 28px 16px;
-	border-right: 1px solid var(--rule);
+	padding-block: 6px 28px;
+	padding-inline: 16px 24px;
+	border-inline-end: 1px solid var(--rule);
 	min-width: 0;
 }
 .nap-cols.one .tl {
-	border-right: 0;
+	border-inline-end: 0;
 }
 
 /* ---------------------------------------------------------------- groups */
@@ -224,7 +226,7 @@ body.dark {
 	font-weight: 600;
 	letter-spacing: -.015em;
 	cursor: pointer;
-	text-align: left;
+	text-align: start;
 }
 .grp-toggle small {
 	font-weight: 400;
@@ -287,8 +289,9 @@ body.dark {
 	position: relative;
 }
 .row .when {
-	text-align: right;
-	padding: 0 4px 10px 0;
+	text-align: end;
+	padding-block: 0 10px;
+	padding-inline: 0 4px;
 	min-width: 0;
 }
 .row .when .dd {
@@ -317,7 +320,7 @@ body.dark {
 .row .node::before {
 	content: '';
 	position: absolute;
-	left: 12px;
+	inset-inline-start: 12px;
 	top: 0;
 	bottom: 0;
 	width: 2px;
@@ -326,7 +329,7 @@ body.dark {
 .row .node::after {
 	content: '';
 	position: absolute;
-	left: 8px;
+	inset-inline-start: 8px;
 	bottom: 11px;
 	width: 10px;
 	height: 10px;
@@ -336,9 +339,10 @@ body.dark {
 }
 .row .base {
 	position: relative;
-	padding: 6px 0 0 10px;
+	padding-block: 6px 0;
+	padding-inline: 10px 0;
 	border-bottom: 2px solid var(--rail-soft);
-	margin-left: -13px;
+	margin-inline-start: -13px;
 	min-width: 0;
 }
 .row.past .when .tm, .row.past .when .tm i, .row.past .when .dd {
@@ -361,7 +365,8 @@ body.dark {
 	min-width: 0;
 }
 .card.tab-shape {
-	margin: 0 10px 0 12px;
+	margin-block: 0;
+	margin-inline: 12px 10px;
 }
 .card-h {
 	position: relative;
@@ -369,7 +374,8 @@ body.dark {
 	align-items: center;
 	gap: 11px;
 	height: 50px;
-	padding: 0 6px 0 13px;
+	padding-block: 0;
+	padding-inline: 13px 6px;
 	min-width: 0;
 }
 .card:hover, .card:focus-within, .card.kf {
@@ -415,11 +421,17 @@ body.dark {
 	text-overflow: ellipsis;
 	text-decoration: none;
 }
+/* a page's title reads in its own direction: an English title on an Arabic page keeps its "?" at the end.
+   Not a window's title (a button), which adds words in the page's language. */
+[dir="rtl"] a.tab-name {
+	unicode-bidi: plaintext;
+	text-align: right;
+}
 button.tab-name {
 	padding: 0;
 	border: 0;
 	background: none;
-	text-align: left;
+	text-align: start;
 	cursor: pointer;
 }
 .tab-name:hover {
@@ -450,7 +462,7 @@ button.tab-name {
 	font-stretch: 87.5%;
 	color: var(--ink2);
 	white-space: nowrap;
-	padding-right: 6px;
+	padding-inline-end: 6px;
 }
 .cnt {
 	font: 500 11.5px/1 var(--mono);
@@ -463,7 +475,7 @@ button.tab-name {
 /* actions show on hover or focus, over the relative time */
 .acts {
 	position: absolute;
-	right: 4px;
+	inset-inline-end: 4px;
 	top: 50%;
 	transform: translateY(-50%);
 	display: flex;
@@ -473,6 +485,9 @@ button.tab-name {
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity .12s;
+}
+[dir="rtl"] .acts {
+	box-shadow: 14px 0 10px -4px var(--tab);
 }
 .card-h:hover .acts, .card-h:focus-within .acts, .card.kf > .card-h .acts {
 	opacity: 1;
@@ -490,7 +505,7 @@ button.tab-name {
 	height: 18px;
 }
 @media (hover: none) {
-	.acts {
+	.acts, [dir="rtl"] .acts {
 		position: static;
 		transform: none;
 		opacity: 1;
@@ -565,7 +580,8 @@ button.tab-name {
 	align-items: start;
 }
 .blk .when {
-	padding: 12px 4px 0 0;
+	padding-block: 12px 0;
+	padding-inline: 0 4px;
 }
 .blk .when .n {
 	display: block;
@@ -586,7 +602,8 @@ button.tab-name {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
-	margin: 0 10px 0 12px;
+	margin-block: 0;
+	margin-inline: 12px 10px;
 }
 .stack .card.tab-shape {
 	margin: 0;
@@ -613,8 +630,9 @@ button.tab-name {
 	color: var(--rail);
 	font-size: 13.5px;
 	cursor: pointer;
-	padding: 2px 0 6px 13px;
-	text-align: left;
+	padding-block: 2px 6px;
+	padding-inline: 13px 0;
+	text-align: start;
 }
 .showmore:hover, .link:hover {
 	text-decoration: underline;
@@ -629,8 +647,8 @@ button.tab-name {
 	height: 26px;
 }
 .nowline .tm {
-	text-align: right;
-	padding-right: 4px;
+	text-align: end;
+	padding-inline-end: 4px;
 	font-size: 12px;
 	color: var(--now);
 }
@@ -644,7 +662,7 @@ button.tab-name {
 .nowline .dot::before {
 	content: '';
 	position: absolute;
-	left: 12px;
+	inset-inline-start: 12px;
 	top: 0;
 	bottom: 0;
 	width: 2px;
@@ -653,7 +671,7 @@ button.tab-name {
 .nowline .dot::after {
 	content: '';
 	position: absolute;
-	left: 7px;
+	inset-inline-start: 7px;
 	top: 7px;
 	width: 12px;
 	height: 12px;
@@ -664,12 +682,16 @@ button.tab-name {
 .nowline .ln {
 	height: 2px;
 	background: linear-gradient(90deg, var(--now), transparent);
-	margin-left: -6px;
+	margin-inline-start: -6px;
+}
+[dir="rtl"] .nowline .ln {
+	background: linear-gradient(270deg, var(--now), transparent);
 }
 
 /* Later, folded into a counted calendar strip */
 .tail {
-	margin: 6px 10px 4px calc(var(--when) + 38px);
+	margin-block: 6px 4px;
+	margin-inline: calc(var(--when) + 38px) 10px;
 	background: var(--wash);
 	border-radius: 12px;
 	padding: 14px 16px;
@@ -695,12 +717,19 @@ button.tab-name {
 	font-size: 13.5px;
 	white-space: nowrap;
 }
+/* the days run left to right in every language, like the rail above */
 .tail .cal {
 	display: grid;
 	grid-template-columns: repeat(var(--n), minmax(0, 1fr));
 	gap: 3px;
 	align-items: end;
 	height: 62px;
+}
+[dir="rtl"] .tail .cal {
+	direction: ltr;
+}
+[dir="rtl"] .tail .cal > div {
+	direction: rtl;
 }
 .tail .cal div {
 	display: flex;
@@ -742,7 +771,7 @@ button.tab-name {
 .hday h3 {
 	grid-column: 3;
 	margin: 0 0 4px;
-	padding-left: 12px;
+	padding-inline-start: 12px;
 	font-size: 16px;
 	font-weight: 600;
 }
@@ -750,14 +779,15 @@ button.tab-name {
 	font-weight: 400;
 	color: var(--ink2);
 	font-size: 13.5px;
-	margin-left: 6px;
+	margin-inline-start: 6px;
 }
 .row.hist {
 	align-items: center;
 	min-height: 34px;
 }
 .row.hist .when {
-	padding: 0 4px 0 0;
+	padding-block: 0;
+	padding-inline: 0 4px;
 }
 .row.hist .when .tm {
 	font-size: 13.5px;
@@ -773,7 +803,7 @@ button.tab-name {
 .row.hist .base {
 	border: 0;
 	padding: 0;
-	margin-left: 0;
+	margin-inline-start: 0;
 }
 .card.card-hist {
 	border-radius: 8px;
@@ -785,7 +815,8 @@ button.tab-name {
 .card.card-hist .card-h {
 	height: 34px;
 	gap: 10px;
-	padding: 0 6px 0 10px;
+	padding-block: 0;
+	padding-inline: 10px 6px;
 }
 .card.card-hist .fav {
 	width: 16px;
@@ -804,13 +835,14 @@ button.tab-name {
 }
 .card.card-hist .meta {
 	flex: none;
-	margin-left: auto;
-	padding-right: 6px;
+	margin-inline-start: auto;
+	padding-inline-end: 6px;
 	font-size: 12.5px;
 	color: var(--ink2);
 }
 .card.card-hist .win-strip {
-	padding: 2px 10px 6px 36px;
+	padding-block: 2px 6px;
+	padding-inline: 36px 10px;
 }
 .card.card-hist .little-tab {
 	--tab: var(--chip);
@@ -863,12 +895,13 @@ button.tab-name {
 	opacity: .55;
 }
 .card.card-mini .acts {
-	right: 0;
+	inset-inline-end: 0;
 }
 .card.card-mini .win-strip {
 	grid-template-columns: minmax(0, 1fr);
 	gap: 2px;
-	padding: 0 0 8px 26px;
+	padding-block: 0 8px;
+	padding-inline: 26px 0;
 }
 .card.card-mini .little-tab {
 	--tab: var(--wash);
@@ -890,7 +923,8 @@ button.tab-name {
 
 /* ---------------------------------------------------------------- no results, empty */
 .no-results {
-	padding: 30px 0 10px calc(var(--when) + 38px);
+	padding-block: 30px 10px;
+	padding-inline: calc(var(--when) + 38px) 0;
 	color: var(--ink2);
 	font-size: 16px;
 }
@@ -939,7 +973,7 @@ button.tab-name {
 }
 .empty .steps div {
 	width: 250px;
-	text-align: left;
+	text-align: start;
 	background: var(--wash);
 	border-radius: var(--r-md);
 	padding: 14px 16px;
@@ -965,16 +999,16 @@ button.tab-name {
 	color: var(--ink2);
 }
 .nap-foot .keys {
-	margin-left: auto;
+	margin-inline-start: auto;
 	display: flex;
 	align-items: center;
 	gap: 5px;
 }
 .nap-foot .keys .kbd {
-	margin-left: 6px;
+	margin-inline-start: 6px;
 }
 .nap-foot .keys .kbd + .kbd {
-	margin-left: 0;
+	margin-inline-start: 0;
 }
 
 /* ---------------------------------------------------------------- compact density (default above 25 snoozed) */
@@ -1001,7 +1035,7 @@ button.tab-name {
 	bottom: 7px;
 	width: 8px;
 	height: 8px;
-	left: 9px;
+	inset-inline-start: 9px;
 }
 .compact .row .base {
 	padding-top: 4px;
@@ -1047,7 +1081,7 @@ button.tab-name {
 	background: none;
 	color: var(--ink);
 	font-size: 14.5px;
-	text-align: left;
+	text-align: start;
 	cursor: pointer;
 }
 .menu [role="menuitem"]:hover, .menu [role="menuitem"]:focus {
@@ -1115,7 +1149,7 @@ button.tab-name {
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.tl {
-		border-right: 0;
+		border-inline-end: 0;
 	}
 	.aside {
 		border-top: 1px solid var(--rule);
@@ -1136,7 +1170,7 @@ button.tab-name {
 		align-items: start;
 	}
 	.stats {
-		text-align: left;
+		text-align: start;
 	}
 	.next > .tm {
 		font-size: 44px;
@@ -1148,8 +1182,8 @@ button.tab-name {
 		font-size: 17px;
 	}
 	.tl {
-		padding-left: 8px;
-		padding-right: 14px;
+		padding-inline-start: 8px;
+		padding-inline-end: 14px;
 	}
 }
 @media (max-width: 600px) {
@@ -1157,12 +1191,12 @@ button.tab-name {
 		display: none;
 	}
 	.nap-head, .filters, .nap-foot {
-		padding-left: 14px;
-		padding-right: 14px;
+		padding-inline-start: 14px;
+		padding-inline-end: 14px;
 	}
 	.nap-ov {
-		margin-left: 14px;
-		margin-right: 14px;
+		margin-inline-start: 14px;
+		margin-inline-end: 14px;
 	}
 	.rel {
 		display: none;
