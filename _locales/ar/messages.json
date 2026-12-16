@@ -1,0 +1,6790 @@
+{
+	"extName": {
+		"message": "Back at 9 - تأجيل علامات التبويب والنوافذ إلى وقت لاحق"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "رتّب متصفحك: أجّل علامات التبويب والنوافذ حتى تحتاج إليها. مدير بسيط لعلامات التبويب لمن يفتح الكثير منها."
+	},
+	"command_execute_action": {
+		"message": "فتح النافذة المنبثقة لـ Back at 9"
+	},
+	"command_nap_room": {
+		"message": "فتح علامات التبويب المؤجلة"
+	},
+	"command_startup": {
+		"message": "تأجيل حتى بدء التشغيل التالي"
+	},
+	"command_in_an_hour": {
+		"message": "تأجيل لمدة ساعة"
+	},
+	"command_today_morning": {
+		"message": "تأجيل حتى هذا الصباح"
+	},
+	"command_today_evening": {
+		"message": "تأجيل حتى هذا المساء"
+	},
+	"command_tom_morning": {
+		"message": "تأجيل حتى صباح الغد"
+	},
+	"command_tom_evening": {
+		"message": "تأجيل حتى مساء الغد"
+	},
+	"command_weekend": {
+		"message": "تأجيل حتى السبت"
+	},
+	"command_monday": {
+		"message": "تأجيل حتى الإثنين القادم"
+	},
+	"command_week": {
+		"message": "تأجيل حتى الأسبوع القادم"
+	},
+	"command_month": {
+		"message": "تأجيل حتى الشهر القادم"
+	},
+	"command_custom_1": {
+		"message": "تأجيل بالخيار المخصص 1"
+	},
+	"command_custom_2": {
+		"message": "تأجيل بالخيار المخصص 2"
+	},
+	"command_custom_3": {
+		"message": "تأجيل بالخيار المخصص 3"
+	},
+	"command_custom_4": {
+		"message": "تأجيل بالخيار المخصص 4"
+	},
+	"command_custom_5": {
+		"message": "تأجيل بالخيار المخصص 5"
+	},
+	"ordinal": {
+		"message": "$N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "ar"
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "ddd D MMM"
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"core_fmt_day_month": {
+		"message": "ddd، D MMM"
+	},
+	"core_day_today": {
+		"message": "اليوم"
+	},
+	"core_day_yesterday": {
+		"message": "أمس"
+	},
+	"core_day_tomorrow": {
+		"message": "غدًا"
+	},
+	"core_today": {
+		"message": "اليوم"
+	},
+	"core_tomorrow": {
+		"message": "غدًا"
+	},
+	"core_when": {
+		"message": "$DAY$ الساعة $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_zero": {
+		"message": "$COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_one": {
+		"message": "علامة تبويب واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_two": {
+		"message": "علامتا تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_few": {
+		"message": "$COUNT$ علامات تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_many": {
+		"message": "$COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_zero": {
+		"message": "$COUNT$ علامة تبويب محددة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_one": {
+		"message": "علامة تبويب محددة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_two": {
+		"message": "علامتا تبويب محددتان",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_few": {
+		"message": "$COUNT$ علامات تبويب محددة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_many": {
+		"message": "$COUNT$ علامة تبويب محددة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ علامة تبويب محددة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_zero": {
+		"message": "$COUNT$ موقع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_one": {
+		"message": "موقع واحد",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_two": {
+		"message": "موقعين مختلفين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_few": {
+		"message": "$COUNT$ مواقع مختلفة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_many": {
+		"message": "$COUNT$ موقعًا مختلفًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ موقع مختلف",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ من $SITES$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "عادت: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "عادت النافذة: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "أُجّلت $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "أُجّلت $WHEN$ على $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "عند بدء التشغيل التالي"
+	},
+	"core_choice_in_an_hour": {
+		"message": "بعد ساعة"
+	},
+	"core_choice_this_morning": {
+		"message": "هذا الصباح"
+	},
+	"core_choice_this_afternoon": {
+		"message": "بعد ظهر اليوم"
+	},
+	"core_choice_this_evening": {
+		"message": "هذا المساء"
+	},
+	"core_choice_tonight": {
+		"message": "الليلة"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "صباح الغد"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "بعد ظهر الغد"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "مساء الغد"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "ليلة الغد"
+	},
+	"core_choice_saturday": {
+		"message": "السبت"
+	},
+	"core_choice_next_monday": {
+		"message": "الإثنين القادم"
+	},
+	"core_choice_next_week": {
+		"message": "الأسبوع القادم"
+	},
+	"core_choice_next_month": {
+		"message": "الشهر القادم"
+	},
+	"core_repeat_startup": {
+		"message": "عند كل بدء تشغيل للمتصفح"
+	},
+	"core_repeat_hourly": {
+		"message": "كل ساعة"
+	},
+	"core_repeat_daily": {
+		"message": "كل يوم في هذا الوقت"
+	},
+	"core_repeat_every_morning": {
+		"message": "كل صباح"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "كل يوم بعد الظهر"
+	},
+	"core_repeat_every_evening": {
+		"message": "كل مساء"
+	},
+	"core_repeat_every_night": {
+		"message": "كل ليلة"
+	},
+	"core_repeat_monthly": {
+		"message": "كل شهر"
+	},
+	"core_repeat_custom": {
+		"message": "كل $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "يوم $DAY$ من الشهر",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "كل أحد"
+	},
+	"core_sundays_at": {
+		"message": "أيام الأحد الساعة"
+	},
+	"core_every_monday": {
+		"message": "كل إثنين"
+	},
+	"core_mondays_at": {
+		"message": "أيام الإثنين الساعة"
+	},
+	"core_every_tuesday": {
+		"message": "كل ثلاثاء"
+	},
+	"core_tuesdays_at": {
+		"message": "أيام الثلاثاء الساعة"
+	},
+	"core_every_wednesday": {
+		"message": "كل أربعاء"
+	},
+	"core_wednesdays_at": {
+		"message": "أيام الأربعاء الساعة"
+	},
+	"core_every_thursday": {
+		"message": "كل خميس"
+	},
+	"core_thursdays_at": {
+		"message": "أيام الخميس الساعة"
+	},
+	"core_every_friday": {
+		"message": "كل جمعة"
+	},
+	"core_fridays_at": {
+		"message": "أيام الجمعة الساعة"
+	},
+	"core_every_saturday": {
+		"message": "كل سبت"
+	},
+	"core_saturdays_at": {
+		"message": "أيام السبت الساعة"
+	},
+	"core_starts_at": {
+		"message": "يبدأ الساعة"
+	},
+	"core_starts_today_at": {
+		"message": "يبدأ اليوم الساعة"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "يبدأ غدًا الساعة"
+	},
+	"core_delay_minutes_zero": {
+		"message": "$COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_one": {
+		"message": "دقيقة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_two": {
+		"message": "دقيقتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_few": {
+		"message": "$COUNT$ دقائق",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_many": {
+		"message": "$COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_zero": {
+		"message": "بعد $COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_one": {
+		"message": "بعد دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_two": {
+		"message": "بعد دقيقتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_few": {
+		"message": "بعد $COUNT$ دقائق",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_many": {
+		"message": "بعد $COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "بعد $COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_zero": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_one": {
+		"message": "ساعة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_two": {
+		"message": "ساعتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_few": {
+		"message": "$COUNT$ ساعات",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_many": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_zero": {
+		"message": "بعد $COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_one": {
+		"message": "بعد ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_two": {
+		"message": "بعد ساعتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_few": {
+		"message": "بعد $COUNT$ ساعات",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_many": {
+		"message": "بعد $COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "بعد $COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_zero": {
+		"message": "$COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_one": {
+		"message": "يوم واحد",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_two": {
+		"message": "يومين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_few": {
+		"message": "$COUNT$ أيام",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_many": {
+		"message": "$COUNT$ يومًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_zero": {
+		"message": "بعد $COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_one": {
+		"message": "بعد يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_two": {
+		"message": "بعد يومين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_few": {
+		"message": "بعد $COUNT$ أيام",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_many": {
+		"message": "بعد $COUNT$ يومًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "بعد $COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_zero": {
+		"message": "$COUNT$ أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_one": {
+		"message": "أسبوع واحد",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_two": {
+		"message": "أسبوعين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_few": {
+		"message": "$COUNT$ أسابيع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_many": {
+		"message": "$COUNT$ أسبوعًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_zero": {
+		"message": "بعد $COUNT$ أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_one": {
+		"message": "بعد أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_two": {
+		"message": "بعد أسبوعين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_few": {
+		"message": "بعد $COUNT$ أسابيع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_many": {
+		"message": "بعد $COUNT$ أسبوعًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "بعد $COUNT$ أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_zero": {
+		"message": "$COUNT$ شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_one": {
+		"message": "شهر واحد",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_two": {
+		"message": "شهرين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_few": {
+		"message": "$COUNT$ أشهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_many": {
+		"message": "$COUNT$ شهرًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_zero": {
+		"message": "بعد $COUNT$ شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_one": {
+		"message": "بعد شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_two": {
+		"message": "بعد شهرين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_few": {
+		"message": "بعد $COUNT$ أشهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_many": {
+		"message": "بعد $COUNT$ شهرًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "بعد $COUNT$ شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$ صباحًا",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$ بعد الظهر",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$ مساءً",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$ ليلًا",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "مؤجلة, مؤجل, تأجيل, منتظرة"
+	},
+	"core_search_due": {
+		"message": "مستحقة, حان وقتها, متأخرة"
+	},
+	"core_search_recurring": {
+		"message": "متكررة, تكرار, يتكرر, كل"
+	},
+	"core_search_paused": {
+		"message": "متوقفة مؤقتًا, إيقاف مؤقت, متوقف"
+	},
+	"core_search_startup": {
+		"message": "بدء التشغيل, تشغيل, بدء, إقلاع"
+	},
+	"core_search_history": {
+		"message": "السجل, سجل, عادت, رجعت"
+	},
+	"core_search_removed": {
+		"message": "محذوفة, حذف, أزيلت, إزالة"
+	},
+	"core_search_early": {
+		"message": "مبكرًا, مبكرة, يدويًا"
+	},
+	"core_search_on_time": {
+		"message": "في الموعد, في وقتها"
+	},
+	"core_search_window": {
+		"message": "نافذة, نوافذ"
+	},
+	"core_search_selection": {
+		"message": "تحديد, محددة"
+	},
+	"core_search_last_week": {
+		"message": "الأسبوع الماضي"
+	},
+	"core_search_yesterday": {
+		"message": "أمس, البارحة"
+	},
+	"core_search_today": {
+		"message": "اليوم"
+	},
+	"core_search_tomorrow": {
+		"message": "غدًا, غدا, الغد"
+	},
+	"core_search_this_week": {
+		"message": "هذا الأسبوع"
+	},
+	"core_search_next_week": {
+		"message": "الأسبوع القادم"
+	},
+	"core_search_later": {
+		"message": "لاحقًا, لاحقا, فيما بعد"
+	},
+	"bg_menu_snooze": {
+		"message": "تأجيل"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "تأجيل: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "لا يوجد خيار مخصص رقم $NUMBER$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "أضِفه من إعدادات Back at 9، ضمن «خيارات التأجيل»."
+	},
+	"bg_cant_snooze_link": {
+		"message": "لا يمكن تأجيل هذا الرابط"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "يمكن تأجيل عناوين الويب فقط. جرّب رابطًا إلى موقع ويب عادي."
+	},
+	"bg_cant_snooze_page": {
+		"message": "لا يمكن تأجيل هذه الصفحة"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "صفحات المتصفح مثل الإعدادات تبقى مفتوحة. جرّب موقع ويب عاديًا."
+	},
+	"bg_time_passed": {
+		"message": "مضى هذا الوقت"
+	},
+	"bg_time_passed_choice": {
+		"message": "كان «$OPTION$» في وقت سابق اليوم. اختر وقتًا لاحقًا.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "اختر وقتًا لاحقًا."
+	},
+	"bg_snoozed_until": {
+		"message": "تم التأجيل حتى $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "تم التأجيل حتى بدء تشغيل $BROWSER$ في المرة القادمة",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "تم تحديث Back at 9"
+	},
+	"bg_updated_help": {
+		"message": "اطّلع على الجديد."
+	},
+	"bg_omni_search": {
+		"message": "البحث في علامات التبويب المؤجلة عن $QUERY$",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "البحث في علامات التبويب المؤجلة عن «$QUERY$»",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "عادت $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "متوقفة مؤقتًا"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "تعود عند بدء تشغيل $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "تعود $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$، في $WINDOW$",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ على $OS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "عادت في موعدها | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "فتح علامات التبويب المؤجلة"
+	},
+	"rise_back_on_time": {
+		"message": "عادت في موعدها."
+	},
+	"rise_back_early": {
+		"message": "عادت مبكرًا."
+	},
+	"rise_back_late": {
+		"message": "عادت."
+	},
+	"rise_when": {
+		"message": "أُجّلت $SNOOZED$، وعادت $BACK$، بعد $DURATION$.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "أُجّلت $SNOOZED$، وعادت $BACK$، بعد $DURATION$. كان موعدها $DUE$، بينما كان $BROWSER$ مغلقًا أو في وضع السكون.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "عند بدء تشغيل $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "أُجّلت $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "عادت $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_zero": {
+		"message": "$COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_one": {
+		"message": "يوم واحد",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_two": {
+		"message": "يومين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_few": {
+		"message": "$COUNT$ أيام",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_many": {
+		"message": "$COUNT$ يومًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_zero": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_one": {
+		"message": "ساعة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_two": {
+		"message": "ساعتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_few": {
+		"message": "$COUNT$ ساعات",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_many": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_zero": {
+		"message": "$COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_one": {
+		"message": "دقيقة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_two": {
+		"message": "دقيقتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_few": {
+		"message": "$COUNT$ دقائق",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_many": {
+		"message": "$COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ دقيقة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_zero": {
+		"message": "$COUNT$ ي",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_one": {
+		"message": "$COUNT$ ي",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_two": {
+		"message": "$COUNT$ ي",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_few": {
+		"message": "$COUNT$ ي",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_many": {
+		"message": "$COUNT$ ي",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ ي",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_zero": {
+		"message": "$COUNT$ س",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_one": {
+		"message": "$COUNT$ س",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_two": {
+		"message": "$COUNT$ س",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_few": {
+		"message": "$COUNT$ س",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_many": {
+		"message": "$COUNT$ س",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ س",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_zero": {
+		"message": "$COUNT$ د",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_one": {
+		"message": "$COUNT$ د",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_two": {
+		"message": "$COUNT$ د",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_few": {
+		"message": "$COUNT$ د",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_many": {
+		"message": "$COUNT$ د",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ د",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ و$SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "أقل من دقيقة"
+	},
+	"rise_under_a_minute_short": {
+		"message": "أقل من د"
+	},
+	"rise_tabs_back_zero": {
+		"message": "عادت $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_one": {
+		"message": "عادت علامة تبويب واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_two": {
+		"message": "عادت علامتا تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_few": {
+		"message": "عادت $COUNT$ علامات تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_many": {
+		"message": "عادت $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_other": {
+		"message": "عادت $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "الانتقال إلى $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "إغلاق هذه الصفحة"
+	},
+	"rise_click_a_tab": {
+		"message": "انقر على علامة تبويب للانتقال إليها، وستُغلق هذه الصفحة تلقائيًا."
+	},
+	"popup_what": {
+		"message": "ماذا تريد أن تؤجّل؟"
+	},
+	"popup_what_label": {
+		"message": "ما الذي سيُؤجَّل"
+	},
+	"popup_target_tab": {
+		"message": "هذه العلامة"
+	},
+	"popup_target_window": {
+		"message": "النافذة"
+	},
+	"popup_target_selection": {
+		"message": "المحددة"
+	},
+	"popup_target_group": {
+		"message": "المجموعة"
+	},
+	"popup_when": {
+		"message": "متى؟"
+	},
+	"popup_custom_title": {
+		"message": "اختر الوقت بنفسك"
+	},
+	"popup_custom_title_repeat": {
+		"message": "كرّر وفق جدولك الخاص"
+	},
+	"popup_close": {
+		"message": "إغلاق"
+	},
+	"popup_weekly": {
+		"message": "أسبوعيًا"
+	},
+	"popup_monthly": {
+		"message": "شهريًا"
+	},
+	"popup_morning": {
+		"message": "الصباح"
+	},
+	"popup_evening": {
+		"message": "المساء"
+	},
+	"popup_now": {
+		"message": "الآن"
+	},
+	"popup_current_time": {
+		"message": "الوقت الحالي"
+	},
+	"popup_time_of_day": {
+		"message": "وقت اليوم"
+	},
+	"popup_reset": {
+		"message": "إعادة تعيين"
+	},
+	"popup_reset_now": {
+		"message": "العودة إلى الآن"
+	},
+	"popup_first_back": {
+		"message": "أول عودة"
+	},
+	"popup_add_5_min": {
+		"message": "+5 د"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 س"
+	},
+	"popup_add_1_day": {
+		"message": "+1 يوم"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 د"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 س"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 يوم"
+	},
+	"popup_repeat": {
+		"message": "تكرار"
+	},
+	"popup_repeat_title": {
+		"message": "تكرار (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "علامات التبويب المؤجلة"
+	},
+	"popup_shortcuts": {
+		"message": "اختصارات لوحة المفاتيح"
+	},
+	"popup_settings": {
+		"message": "الإعدادات"
+	},
+	"popup_key_pick": {
+		"message": "اختيار خيار"
+	},
+	"popup_key_snooze": {
+		"message": "التأجيل به"
+	},
+	"popup_key_time_of_day": {
+		"message": "الصباح أو المساء أو الوقت الحالي"
+	},
+	"popup_key_custom": {
+		"message": "اختيار الوقت بنفسك"
+	},
+	"popup_key_repeat": {
+		"message": "تكرار"
+	},
+	"popup_key_targets": {
+		"message": "هذه العلامة، النافذة، المحددة"
+	},
+	"popup_done_snoozed": {
+		"message": "تم التأجيل"
+	},
+	"popup_done_copied": {
+		"message": "تم النسخ"
+	},
+	"popup_done_moved": {
+		"message": "تم النقل"
+	},
+	"popup_done_back": {
+		"message": "تعود"
+	},
+	"popup_closing_tab": {
+		"message": "جارٍ إغلاق علامة التبويب هذه"
+	},
+	"popup_closing_window": {
+		"message": "جارٍ إغلاق هذه النافذة"
+	},
+	"popup_closing_tabs_zero": {
+		"message": "جارٍ إغلاق $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_one": {
+		"message": "جارٍ إغلاق علامة تبويب واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_two": {
+		"message": "جارٍ إغلاق علامتي تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_few": {
+		"message": "جارٍ إغلاق $COUNT$ علامات تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_many": {
+		"message": "جارٍ إغلاق $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_other": {
+		"message": "جارٍ إغلاق $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "العودة إلى علامات التبويب المؤجلة"
+	},
+	"popup_done_startup": {
+		"message": "عند بدء تشغيل $BROWSER$ في المرة القادمة",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$، أول مرة $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$، أول مرة اليوم",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_zero": {
+		"message": "$COUNT$ تعود اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_one": {
+		"message": "$COUNT$ تعود اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_two": {
+		"message": "$COUNT$ تعودان اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_few": {
+		"message": "$COUNT$ تعود اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_many": {
+		"message": "$COUNT$ تعود اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ تعود اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "تأجيل نسخة"
+	},
+	"popup_edit_move": {
+		"message": "تغيير موعد العودة"
+	},
+	"popup_today": {
+		"message": "اليوم"
+	},
+	"popup_tomorrow": {
+		"message": "غدًا"
+	},
+	"popup_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd D MMM"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd D MMM YYYY"
+	},
+	"popup_fmt_date": {
+		"message": "D MMM"
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a"
+	},
+	"popup_at_time": {
+		"message": "الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ الساعة $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "أول عودة $DAY$ الساعة $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "أول عودة اليوم الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "أول عودة غدًا الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "بدء التشغيل التالي"
+	},
+	"popup_every_startup": {
+		"message": "كل بدء تشغيل"
+	},
+	"popup_cant_repeat": {
+		"message": "لا يتكرر"
+	},
+	"popup_already_at_time_zero": {
+		"message": "$COUNT$ تعود بالفعل في هذا الوقت",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_one": {
+		"message": "$COUNT$ تعود بالفعل في هذا الوقت",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_two": {
+		"message": "$COUNT$ تعودان بالفعل في هذا الوقت",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_few": {
+		"message": "$COUNT$ تعود بالفعل في هذا الوقت",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_many": {
+		"message": "$COUNT$ تعود بالفعل في هذا الوقت",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_other": {
+		"message": "$COUNT$ تعود بالفعل في هذا الوقت",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "مضى"
+	},
+	"popup_note_startup": {
+		"message": "تُفتح عند بدء تشغيل $BROWSER$ في المرة القادمة",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "تُفتح عند بدء تشغيل $BROWSER$ في المرة القادمة، مع $OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_zero": {
+		"message": "$COUNT$ أخرى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_one": {
+		"message": "علامة أخرى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_two": {
+		"message": "علامتين أخريين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_few": {
+		"message": "$COUNT$ علامات أخرى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_many": {
+		"message": "$COUNT$ علامة أخرى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "$COUNT$ علامة أخرى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "تعود مع $OTHERS$ الساعة $TIME$",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_zero": {
+		"message": "$COUNT$ في ذلك اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_one": {
+		"message": "$COUNT$ في ذلك اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_two": {
+		"message": "$COUNT$ في ذلك اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_few": {
+		"message": "$COUNT$ في ذلك اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_many": {
+		"message": "$COUNT$ في ذلك اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ في ذلك اليوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_zero": {
+		"message": "تعود $COUNT$ علامة أخرى في ذلك اليوم، ولا شيء الساعة $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_one": {
+		"message": "تعود علامة أخرى في ذلك اليوم، ولا شيء الساعة $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_two": {
+		"message": "تعود علامتان أخريان في ذلك اليوم، ولا شيء الساعة $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_few": {
+		"message": "تعود $COUNT$ علامات أخرى في ذلك اليوم، ولا شيء الساعة $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_many": {
+		"message": "تعود $COUNT$ علامة أخرى في ذلك اليوم، ولا شيء الساعة $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "تعود $COUNT$ علامة أخرى في ذلك اليوم، ولا شيء الساعة $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "هذه الصفحة"
+	},
+	"popup_unsnoozable": {
+		"message": "لا يمكن تأجيل هذه الصفحة. صفحات المتصفح مثل الإعدادات تبقى مفتوحة؛ جرّب موقع ويب عاديًا."
+	},
+	"popup_cant_snooze": {
+		"message": "لا يمكن تأجيل هذه الصفحة"
+	},
+	"popup_choose_time": {
+		"message": "اختيار وقت"
+	},
+	"popup_choose_schedule": {
+		"message": "اختيار جدول"
+	},
+	"popup_snooze": {
+		"message": "تأجيل"
+	},
+	"popup_pick_days": {
+		"message": "اختر الأيام"
+	},
+	"popup_pick_dates": {
+		"message": "اختر التواريخ"
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$ كل أسبوع",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_zero": {
+		"message": "$COUNT$ يوم كل أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_one": {
+		"message": "يوم واحد كل أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_two": {
+		"message": "يومان كل أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_few": {
+		"message": "$COUNT$ أيام كل أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_many": {
+		"message": "$COUNT$ يومًا كل أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ يوم كل أسبوع",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "يوم $DATE$ من كل شهر",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_zero": {
+		"message": "$COUNT$ يوم كل شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_one": {
+		"message": "يوم واحد كل شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_two": {
+		"message": "يومان كل شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_few": {
+		"message": "$COUNT$ أيام كل شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_many": {
+		"message": "$COUNT$ يومًا كل شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ يوم كل شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "مرّر للزيادة"
+	},
+	"popup_picker_toggle": {
+		"message": "انقر للتبديل"
+	},
+	"popup_picker_year": {
+		"message": "السنة"
+	},
+	"popup_picker_month": {
+		"message": "الشهر"
+	},
+	"popup_picker_hour": {
+		"message": "الساعة"
+	},
+	"popup_picker_minute": {
+		"message": "الدقيقة"
+	},
+	"nap_page_title": {
+		"message": "علامات التبويب المؤجلة | back at 9"
+	},
+	"nap_search": {
+		"message": "البحث في علامات التبويب المؤجلة"
+	},
+	"nap_nav_label": {
+		"message": "الصفحات"
+	},
+	"nap_nav_snoozed": {
+		"message": "علامات التبويب المؤجلة"
+	},
+	"nap_nav_settings": {
+		"message": "الإعدادات"
+	},
+	"nap_updated": {
+		"message": "تم تحديث Back at 9."
+	},
+	"nap_updated_to": {
+		"message": "تم تحديث Back at 9 إلى الإصدار $VERSION$.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ راجع $CHANGELOG$ لمعرفة الجديد.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "سجل التغييرات"
+	},
+	"nap_close": {
+		"message": "إغلاق"
+	},
+	"nap_summary_label": {
+		"message": "ملخص"
+	},
+	"nap_next_back": {
+		"message": "التالية"
+	},
+	"nap_next_tomorrow": {
+		"message": "غدًا"
+	},
+	"nap_next_startup_title": {
+		"message": "عند بدء تشغيل $BROWSER$ في المرة القادمة",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "لا تنتظر سوى علامات التبويب المضبوطة على بدء التشغيل التالي"
+	},
+	"nap_next_none": {
+		"message": "لا شيء مؤجل الآن"
+	},
+	"nap_next_none_text": {
+		"message": "تصطف علامات التبويب التي تؤجلها هنا، بترتيب عودتها"
+	},
+	"nap_stat_due_zero": {
+		"message": "حان وقتها"
+	},
+	"nap_stat_due_one": {
+		"message": "حان وقتها"
+	},
+	"nap_stat_due_two": {
+		"message": "حان وقتهما"
+	},
+	"nap_stat_due_few": {
+		"message": "حان وقتها"
+	},
+	"nap_stat_due_many": {
+		"message": "حان وقتها"
+	},
+	"nap_stat_due_other": {
+		"message": "حان وقتها"
+	},
+	"nap_stat_snoozed_zero": {
+		"message": "مؤجلة"
+	},
+	"nap_stat_snoozed_one": {
+		"message": "مؤجلة"
+	},
+	"nap_stat_snoozed_two": {
+		"message": "مؤجلتان"
+	},
+	"nap_stat_snoozed_few": {
+		"message": "مؤجلة"
+	},
+	"nap_stat_snoozed_many": {
+		"message": "مؤجلة"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "مؤجلة"
+	},
+	"nap_stat_back_today_zero": {
+		"message": "تعود اليوم"
+	},
+	"nap_stat_back_today_one": {
+		"message": "تعود اليوم"
+	},
+	"nap_stat_back_today_two": {
+		"message": "تعودان اليوم"
+	},
+	"nap_stat_back_today_few": {
+		"message": "تعود اليوم"
+	},
+	"nap_stat_back_today_many": {
+		"message": "تعود اليوم"
+	},
+	"nap_stat_back_today_other": {
+		"message": "تعود اليوم"
+	},
+	"nap_stat_history_zero": {
+		"message": "في السجل"
+	},
+	"nap_stat_history_one": {
+		"message": "في السجل"
+	},
+	"nap_stat_history_two": {
+		"message": "في السجل"
+	},
+	"nap_stat_history_few": {
+		"message": "في السجل"
+	},
+	"nap_stat_history_many": {
+		"message": "في السجل"
+	},
+	"nap_stat_history_other": {
+		"message": "في السجل"
+	},
+	"nap_overview_label": {
+		"message": "نظرة عامة على مواعيد عودة علامات التبويب"
+	},
+	"nap_filters_label": {
+		"message": "عوامل التصفية"
+	},
+	"nap_filter_sleeping": {
+		"message": "مؤجلة"
+	},
+	"nap_filter_repeating": {
+		"message": "متكررة"
+	},
+	"nap_filter_windows": {
+		"message": "نوافذ"
+	},
+	"nap_filter_history": {
+		"message": "السجل"
+	},
+	"nap_site_filter_clear": {
+		"message": "عرض كل شيء مجددًا"
+	},
+	"nap_site_filter_label": {
+		"message": "يُعرض $SITE$ فقط. عرض كل شيء مجددًا",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "انقر على أيقونة موقع لعرض ذلك الموقع فقط"
+	},
+	"nap_site_only": {
+		"message": "عرض كل ما هو من $SITE$",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "عرض $SHOWN$ من $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "حجم الصف"
+	},
+	"nap_density_comfortable": {
+		"message": "مريح"
+	},
+	"nap_density_compact": {
+		"message": "مضغوط"
+	},
+	"nap_aside_label": {
+		"message": "المتكررة والسجل"
+	},
+	"nap_empty_title": {
+		"message": "لا شيء مؤجل"
+	},
+	"nap_empty_text": {
+		"message": "أجّل علامة تبويب وستظهر هنا، بترتيب عودتها."
+	},
+	"nap_empty_flag": {
+		"message": "علامتك التالية"
+	},
+	"nap_step_pin": {
+		"message": "ثبّت Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "انقر على قطعة الأحجية في شريط الأدوات، ثم على الدبوس بجانب Back at 9."
+	},
+	"nap_step_find": {
+		"message": "اعثر على Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "إذا لم تجد أيقونته، فافتح قائمة الإضافات (قطعة الأحجية) في شريط الأدوات."
+	},
+	"nap_step_snooze": {
+		"message": "أجّل علامة تبويب"
+	},
+	"nap_step_snooze_text": {
+		"message": "انقر على أيقونة Back at 9 واختر وقتًا."
+	},
+	"nap_step_menu": {
+		"message": "أو انقر بزر الماوس الأيمن"
+	},
+	"nap_step_menu_text": {
+		"message": "انقر بزر الماوس الأيمن على أي صفحة أو رابط واختر «تأجيل»."
+	},
+	"nap_api_message": {
+		"message": "تعود علامات التبويب في موعدها، أو فور فتح متصفحك من جديد."
+	},
+	"nap_history_days_zero": {
+		"message": "يُحتفظ بالسجل لمدة $N$ يوم.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_one": {
+		"message": "يُحتفظ بالسجل لمدة يوم واحد.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_two": {
+		"message": "يُحتفظ بالسجل لمدة يومين.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_few": {
+		"message": "يُحتفظ بالسجل لمدة $N$ أيام.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_many": {
+		"message": "يُحتفظ بالسجل لمدة $N$ يومًا.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_other": {
+		"message": "يُحتفظ بالسجل لمدة $N$ يوم.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "يُحتفظ بالسجل حتى تحذفه."
+	},
+	"nap_history_change": {
+		"message": "تغيير"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ بحث $DOWN$ $UP$ تنقّل $ESC$ مسح",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "إجراءات أخرى"
+	},
+	"nap_change_time": {
+		"message": "تغيير الوقت"
+	},
+	"nap_group_due": {
+		"message": "حان وقتها"
+	},
+	"nap_group_next_startup": {
+		"message": "بدء التشغيل التالي"
+	},
+	"nap_group_today": {
+		"message": "اليوم"
+	},
+	"nap_group_tomorrow": {
+		"message": "غدًا"
+	},
+	"nap_group_this_week": {
+		"message": "هذا الأسبوع"
+	},
+	"nap_group_next_week": {
+		"message": "الأسبوع القادم"
+	},
+	"nap_group_later": {
+		"message": "لاحقًا"
+	},
+	"nap_group_recurring": {
+		"message": "متكررة"
+	},
+	"nap_group_history": {
+		"message": "السجل"
+	},
+	"nap_group_show": {
+		"message": "إظهار هذه المجموعة"
+	},
+	"nap_group_hide": {
+		"message": "إخفاء هذه المجموعة"
+	},
+	"nap_due_note": {
+		"message": "فاتت أثناء إغلاق المتصفح"
+	},
+	"nap_open_it_now": {
+		"message": "فتحها الآن"
+	},
+	"nap_open_all_zero": {
+		"message": "فتح الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_one": {
+		"message": "فتح الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_two": {
+		"message": "فتح الاثنتين",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_few": {
+		"message": "فتح الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_many": {
+		"message": "فتح الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_other": {
+		"message": "فتح الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "مسح السجل"
+	},
+	"nap_day_today": {
+		"message": "اليوم"
+	},
+	"nap_day_yesterday": {
+		"message": "أمس"
+	},
+	"nap_pages_zero": {
+		"message": "$N$ صفحة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_one": {
+		"message": "صفحة واحدة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_two": {
+		"message": "صفحتان",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_few": {
+		"message": "$N$ صفحات",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_many": {
+		"message": "$N$ صفحة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_other": {
+		"message": "$N$ صفحة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "عادت بالفعل"
+	},
+	"nap_see_all_zero": {
+		"message": "عرض الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_one": {
+		"message": "عرض الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_two": {
+		"message": "عرض الاثنتين",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_few": {
+		"message": "عرض الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_many": {
+		"message": "عرض الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_other": {
+		"message": "عرض الكل ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "عرض السجل"
+	},
+	"nap_no_match": {
+		"message": "لا توجد علامات تبويب مؤجلة تطابق «$QUERY$».",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "مسح البحث"
+	},
+	"nap_no_filter_match": {
+		"message": "لا شيء هنا يطابق عوامل التصفية هذه."
+	},
+	"nap_show_everything": {
+		"message": "عرض كل شيء"
+	},
+	"nap_kind_window": {
+		"message": "نافذة"
+	},
+	"nap_kind_selection": {
+		"message": "تحديد"
+	},
+	"nap_tabs_from_sites_zero": {
+		"message": "$N$ علامة تبويب من $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_one": {
+		"message": "علامة تبويب واحدة من $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_two": {
+		"message": "علامتا تبويب من $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_few": {
+		"message": "$N$ علامات تبويب من $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_many": {
+		"message": "$N$ علامة تبويب من $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ علامة تبويب من $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_zero": {
+		"message": "$N$ موقع",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_one": {
+		"message": "موقع واحد",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_two": {
+		"message": "موقعين",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_few": {
+		"message": "$N$ مواقع",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_many": {
+		"message": "$N$ موقعًا",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ موقع",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "أُجّلت $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "عُدّلت $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "غير متزامنة"
+	},
+	"nap_from_device": {
+		"message": "من $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "اليوم الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "أمس الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ الساعة $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "الآن"
+	},
+	"nap_rel_in": {
+		"message": "بعد $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "حان وقتها قبل $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_zero": {
+		"message": "$N$ د",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_one": {
+		"message": "$N$ د",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_two": {
+		"message": "$N$ د",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_few": {
+		"message": "$N$ د",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_many": {
+		"message": "$N$ د",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ د",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_zero": {
+		"message": "$N$ س",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_one": {
+		"message": "$N$ س",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_two": {
+		"message": "$N$ س",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_few": {
+		"message": "$N$ س",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_many": {
+		"message": "$N$ س",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ س",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ س $M$ د",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_zero": {
+		"message": "$N$ يوم",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_one": {
+		"message": "يوم واحد",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_two": {
+		"message": "يومين",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_few": {
+		"message": "$N$ أيام",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_many": {
+		"message": "$N$ يومًا",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ يوم",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a"
+	},
+	"nap_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd D"
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"nap_fmt_date": {
+		"message": "D MMM"
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY"
+	},
+	"nap_days_sun": {
+		"message": "أيام الأحد"
+	},
+	"nap_days_mon": {
+		"message": "أيام الإثنين"
+	},
+	"nap_days_tue": {
+		"message": "أيام الثلاثاء"
+	},
+	"nap_days_wed": {
+		"message": "أيام الأربعاء"
+	},
+	"nap_days_thu": {
+		"message": "أيام الخميس"
+	},
+	"nap_days_fri": {
+		"message": "أيام الجمعة"
+	},
+	"nap_days_sat": {
+		"message": "أيام السبت"
+	},
+	"nap_repeat_launch": {
+		"message": "عند كل تشغيل"
+	},
+	"nap_repeat_hourly": {
+		"message": "كل ساعة عند الدقيقة $MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "كل يوم الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "كل صباح الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "كل مساء الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "أيام العمل الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "عطلات نهاية الأسبوع الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ الساعة $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "شهريًا في يوم $DAYS$ الساعة $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "متكررة الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "متوقفة مؤقتًا"
+	},
+	"nap_next_startup": {
+		"message": "التالية عند بدء التشغيل"
+	},
+	"nap_next_at": {
+		"message": "التالية الساعة $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "التالية $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "التالية اليوم"
+	},
+	"nap_every_launch": {
+		"message": "كل تشغيل"
+	},
+	"nap_next_launch": {
+		"message": "التشغيل التالي"
+	},
+	"nap_untitled": {
+		"message": "بلا عنوان"
+	},
+	"nap_title_and_more_zero": {
+		"message": "$TITLE$ و$N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_one": {
+		"message": "$TITLE$ وواحدة أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_two": {
+		"message": "$TITLE$ واثنتان أخريان",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_few": {
+		"message": "$TITLE$ و$N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_many": {
+		"message": "$TITLE$ و$N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ و$N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "إظهار علامات التبويب"
+	},
+	"nap_hide_tabs": {
+		"message": "إخفاء علامات التبويب"
+	},
+	"nap_show_its_tabs_zero": {
+		"message": "إظهار علامات تبويبها ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_one": {
+		"message": "إظهار علامة تبويبها الوحيدة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_two": {
+		"message": "إظهار علامتي تبويبها",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_few": {
+		"message": "إظهار علامات تبويبها الـ $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_many": {
+		"message": "إظهار علامات تبويبها الـ $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_other": {
+		"message": "إظهار علامات تبويبها الـ $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_zero": {
+		"message": "إخفاء علامات تبويبها ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_one": {
+		"message": "إخفاء علامة تبويبها الوحيدة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_two": {
+		"message": "إخفاء علامتي تبويبها",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_few": {
+		"message": "إخفاء علامات تبويبها الـ $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_many": {
+		"message": "إخفاء علامات تبويبها الـ $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "إخفاء علامات تبويبها الـ $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "تُفتح دون إلغاء تأجيلها"
+	},
+	"nap_other_tabs_zero": {
+		"message": "$N$ علامة تبويب أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_one": {
+		"message": "علامة تبويب أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_two": {
+		"message": "علامتا تبويب أخريان",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_few": {
+		"message": "$N$ علامات تبويب أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_many": {
+		"message": "$N$ علامة تبويب أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_other": {
+		"message": "$N$ علامة تبويب أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "عادت"
+	},
+	"nap_hist_early": {
+		"message": "فُتحت مبكرًا"
+	},
+	"nap_hist_removed": {
+		"message": "أُزيلت"
+	},
+	"nap_hist_times_zero": {
+		"message": "عادت $N$ مرة، آخرها الساعة $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_one": {
+		"message": "عادت مرة واحدة، الساعة $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_two": {
+		"message": "عادت مرتين، آخرهما الساعة $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_few": {
+		"message": "عادت $N$ مرات، آخرها الساعة $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_many": {
+		"message": "عادت $N$ مرة، آخرها الساعة $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_other": {
+		"message": "عادت $N$ مرة، آخرها الساعة $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "عادت $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "فُتحت مبكرًا $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "أُزيلت $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "التأجيل مرة أخرى"
+	},
+	"nap_act_erase": {
+		"message": "إزالة من السجل"
+	},
+	"nap_act_erase_these_zero": {
+		"message": "إزالة هذه الـ $N$ من السجل",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_one": {
+		"message": "إزالة هذه من السجل",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_two": {
+		"message": "إزالة هاتين من السجل",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_few": {
+		"message": "إزالة هذه الـ $N$ من السجل",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_many": {
+		"message": "إزالة هذه الـ $N$ من السجل",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_other": {
+		"message": "إزالة هذه الـ $N$ من السجل",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "فتح الآن"
+	},
+	"nap_act_open_repeating": {
+		"message": "فتح الآن (يستمر التكرار)"
+	},
+	"nap_act_remove": {
+		"message": "إزالة (تنتقل إلى السجل)"
+	},
+	"nap_menu_edit": {
+		"message": "تعديل الوقت"
+	},
+	"nap_menu_duplicate": {
+		"message": "تكرار بوقت جديد"
+	},
+	"nap_menu_pause": {
+		"message": "إيقاف التكرار مؤقتًا"
+	},
+	"nap_menu_resume": {
+		"message": "استئناف التكرار"
+	},
+	"nap_n_tabs_zero": {
+		"message": "$N$ علامة تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_one": {
+		"message": "علامة تبويب واحدة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_two": {
+		"message": "علامتا تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_few": {
+		"message": "$N$ علامات تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_many": {
+		"message": "$N$ علامة تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ علامة تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_zero": {
+		"message": "عرض $N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_one": {
+		"message": "عرض واحدة أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_two": {
+		"message": "عرض اثنتين أخريين",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_few": {
+		"message": "عرض $N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_many": {
+		"message": "عرض $N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "عرض $N$ أخرى",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ من $FROM$ إلى $TO$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "عرض الكل"
+	},
+	"nap_tail_collapse": {
+		"message": "طي"
+	},
+	"nap_week_of": {
+		"message": "أسبوع $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_zero": {
+		"message": "$NAME$: $N$ علامة تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_one": {
+		"message": "$NAME$: علامة تبويب واحدة",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_two": {
+		"message": "$NAME$: علامتا تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_few": {
+		"message": "$NAME$: $N$ علامات تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_many": {
+		"message": "$NAME$: $N$ علامة تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ علامة تبويب",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_zero": {
+		"message": "هل تريد إزالة $N$ علامة تبويب من السجل؟\nلا يمكن التراجع عن ذلك.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_one": {
+		"message": "هل تريد إزالة علامة تبويب واحدة من السجل؟\nلا يمكن التراجع عن ذلك.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_two": {
+		"message": "هل تريد إزالة علامتي تبويب من السجل؟\nلا يمكن التراجع عن ذلك.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_few": {
+		"message": "هل تريد إزالة $N$ علامات تبويب من السجل؟\nلا يمكن التراجع عن ذلك.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_many": {
+		"message": "هل تريد إزالة $N$ علامة تبويب من السجل؟\nلا يمكن التراجع عن ذلك.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "هل تريد إزالة $N$ علامة تبويب من السجل؟\nلا يمكن التراجع عن ذلك.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "اليوم"
+	},
+	"rail_tomorrow": {
+		"message": "غدًا"
+	},
+	"rail_this_week": {
+		"message": "هذا الأسبوع"
+	},
+	"rail_this_week_short": {
+		"message": "الأسبوع"
+	},
+	"rail_next_week": {
+		"message": "الأسبوع القادم"
+	},
+	"rail_next_week_short": {
+		"message": "القادم"
+	},
+	"rail_later": {
+		"message": "لاحقًا"
+	},
+	"rail_now": {
+		"message": "الآن"
+	},
+	"rail_on_startup": {
+		"message": "عند بدء التشغيل"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$، $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"settings_page_title": {
+		"message": "الإعدادات | back at 9"
+	},
+	"settings_search": {
+		"message": "البحث في الإعدادات"
+	},
+	"settings_nav_pages": {
+		"message": "الصفحات"
+	},
+	"settings_snoozed_tabs": {
+		"message": "علامات التبويب المؤجلة"
+	},
+	"settings_settings": {
+		"message": "الإعدادات"
+	},
+	"settings_sections": {
+		"message": "أقسام الإعدادات"
+	},
+	"settings_sec_day": {
+		"message": "يومك"
+	},
+	"settings_sec_appearance": {
+		"message": "المظهر"
+	},
+	"settings_sec_coming_back": {
+		"message": "العودة"
+	},
+	"settings_sec_popup": {
+		"message": "النافذة المنبثقة"
+	},
+	"settings_sec_options": {
+		"message": "خيارات التأجيل"
+	},
+	"settings_sec_menu": {
+		"message": "قائمة النقر بزر الماوس الأيمن"
+	},
+	"settings_sec_shortcuts": {
+		"message": "اختصارات لوحة المفاتيح"
+	},
+	"settings_sec_sync": {
+		"message": "المزامنة"
+	},
+	"settings_sec_data": {
+		"message": "السجل والبيانات"
+	},
+	"settings_sec_about": {
+		"message": "حول"
+	},
+	"settings_kw_day": {
+		"message": "وقت ساعات استيقاظ صباح مساء"
+	},
+	"settings_kw_theme": {
+		"message": "الوضع الداكن فاتح داكن ألوان لون سمة"
+	},
+	"settings_kw_hour_format": {
+		"message": "ساعة صباحًا مساءً ص م 24 12"
+	},
+	"settings_kw_notifications": {
+		"message": "إشعارات صوت تنبيه رنين"
+	},
+	"settings_kw_badge": {
+		"message": "شارة عدد رقم"
+	},
+	"settings_kw_menu": {
+		"message": "قائمة السياق النقر الأيمن"
+	},
+	"settings_kw_shortcuts": {
+		"message": "مفاتيح الاختصار اختصارات"
+	},
+	"settings_kw_sync": {
+		"message": "أجهزة حساب سحابة مزامنة"
+	},
+	"settings_kw_history": {
+		"message": "حذف مسح نسيان إزالة"
+	},
+	"settings_kw_backup": {
+		"message": "تنزيل حفظ نسخ احتياطي"
+	},
+	"settings_kw_reset": {
+		"message": "الافتراضية استعادة إعادة تعيين"
+	},
+	"settings_search_none": {
+		"message": "لا توجد إعدادات تطابق «$QUERY$».",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "«الصباح» و«المساء» في كل خيارات التأجيل يعنيان هذين الوقتين. اسحبهما على امتداد اليوم، أو اخترهما أدناه."
+	},
+	"settings_morning": {
+		"message": "الصباح"
+	},
+	"settings_evening": {
+		"message": "المساء"
+	},
+	"settings_morning_hint": {
+		"message": "يُستخدم في «هذا الصباح» و«صباح الغد» و«كل صباح»."
+	},
+	"settings_evening_hint": {
+		"message": "عند $TIME$ تسمّيه النافذة المنبثقة «$LABEL$». قبل $AFTERNOON$ تقول «بعد الظهر»، ومن $NIGHT$ «الليلة».",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "وقت الصباح"
+	},
+	"settings_morning_hour": {
+		"message": "ساعة الصباح"
+	},
+	"settings_morning_minutes": {
+		"message": "دقائق الصباح"
+	},
+	"settings_evening_time": {
+		"message": "وقت المساء"
+	},
+	"settings_evening_hour": {
+		"message": "ساعة المساء"
+	},
+	"settings_evening_minutes": {
+		"message": "دقائق المساء"
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "h a"
+	},
+	"settings_theme": {
+		"message": "السمة"
+	},
+	"settings_theme_hint": {
+		"message": "«النظام» يتبع الوضع الداكن في جهازك عند فتح الصفحة."
+	},
+	"settings_theme_light": {
+		"message": "فاتحة"
+	},
+	"settings_theme_dark": {
+		"message": "داكنة"
+	},
+	"settings_theme_system": {
+		"message": "النظام"
+	},
+	"settings_time_format": {
+		"message": "تنسيق الوقت"
+	},
+	"settings_12_hour": {
+		"message": "12 ساعة"
+	},
+	"settings_24_hour": {
+		"message": "24 ساعة"
+	},
+	"settings_week_start": {
+		"message": "يبدأ الأسبوع يوم"
+	},
+	"settings_week_start_hint": {
+		"message": "حيث يبدأ «هذا الأسبوع» و«الأسبوع القادم». «السبت» و«الإثنين القادم» يعنيان دائمًا اليوم القادم منهما."
+	},
+	"settings_come_back": {
+		"message": "مكان عودة علامات التبويب"
+	},
+	"settings_come_back_hint": {
+		"message": "عندما تعود من تلقاء نفسها. إذا أُغلقت النافذة التي جاءت منها، أو أُعيد تشغيل المتصفح، فإنها تُفتح في النافذة التي تستخدمها."
+	},
+	"settings_come_back_same": {
+		"message": "حيث كانت"
+	},
+	"settings_come_back_current": {
+		"message": "النافذة التي تستخدمها"
+	},
+	"settings_come_back_new": {
+		"message": "نافذة جديدة"
+	},
+	"settings_notifications": {
+		"message": "عند عودة علامة تبويب"
+	},
+	"settings_notifications_hint": {
+		"message": "يذكر الإشعار علامة التبويب ومتى أجّلتها."
+	},
+	"settings_play_chime": {
+		"message": "تشغيل الرنين"
+	},
+	"settings_notify_sound": {
+		"message": "مع صوت"
+	},
+	"settings_notify_silent": {
+		"message": "صامت"
+	},
+	"settings_off": {
+		"message": "إيقاف"
+	},
+	"settings_on": {
+		"message": "تشغيل"
+	},
+	"settings_badge": {
+		"message": "الرقم على أيقونة شريط الأدوات"
+	},
+	"settings_badge_none": {
+		"message": "بلا"
+	},
+	"settings_badge_today": {
+		"message": "تعود اليوم"
+	},
+	"settings_badge_all": {
+		"message": "كل المؤجلة"
+	},
+	"settings_close_delay": {
+		"message": "إغلاق النافذة المنبثقة بعد التأجيل"
+	},
+	"settings_close_delay_hint": {
+		"message": "يمكنك إغلاقها بنفسك في أي وقت؛ فالتأجيل محفوظ بالفعل."
+	},
+	"settings_close_now": {
+		"message": "فورًا"
+	},
+	"settings_close_1s": {
+		"message": "بعد 1 ث"
+	},
+	"settings_close_2s": {
+		"message": "بعد 2 ث"
+	},
+	"settings_options_intro": {
+		"message": "اختر الخيارات التي تعرضها النافذة المنبثقة وترتيبها، وأضف خياراتك الخاصة. تحصل أول عشرة خيارات معروضة على مفاتيح الأرقام من 0 إلى 9."
+	},
+	"settings_options_reset": {
+		"message": "العودة إلى الخيارات العشرة الأصلية"
+	},
+	"settings_options_reset_confirm": {
+		"message": "هل تريد عرض الخيارات العشرة الأصلية بترتيبها الأصلي؟"
+	},
+	"settings_options_reset_custom_zero": {
+		"message": "سيتم حذف $COUNT$ خيار مخصص.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_one": {
+		"message": "سيتم حذف خيارك المخصص.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_two": {
+		"message": "سيتم حذف خياريك المخصصين.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_few": {
+		"message": "سيتم حذف خياراتك المخصصة الـ $COUNT$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_many": {
+		"message": "سيتم حذف $COUNT$ خيارًا مخصصًا.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_other": {
+		"message": "سيتم حذف $COUNT$ خيار مخصص.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "مدمج"
+	},
+	"settings_option_custom": {
+		"message": "مخصص"
+	},
+	"settings_option_hidden": {
+		"message": "مخفي من النافذة المنبثقة"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$، في وقت الصباح",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$، في وقت المساء",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$، $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "نقل $NAME$ لأعلى",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "نقل $NAME$ لأسفل",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "إظهار"
+	},
+	"settings_option_hide": {
+		"message": "إخفاء"
+	},
+	"settings_option_show_named": {
+		"message": "إظهار $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "إخفاء $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "تعديل"
+	},
+	"settings_option_edit_named": {
+		"message": "تعديل $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "حذف"
+	},
+	"settings_option_delete_named": {
+		"message": "حذف $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "هل تريد حذف الخيار «$NAME$»؟",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "تتسع النافذة المنبثقة لعشرة خيارات. أخفِ واحدًا أولًا."
+	},
+	"settings_option_no_key": {
+		"message": "بلا مفتاح رقم"
+	},
+	"settings_option_key": {
+		"message": "مفتاح الرقم $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "استُخدم $USED$ من $MAX$ من مفاتيح الأرقام.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "إضافة خيار"
+	},
+	"settings_form_edit_title": {
+		"message": "تعديل الخيار"
+	},
+	"settings_form_kind": {
+		"message": "نوع الخيار"
+	},
+	"settings_form_delay": {
+		"message": "مدة"
+	},
+	"settings_form_day": {
+		"message": "يوم ووقت"
+	},
+	"settings_form_in": {
+		"message": "بعد $AMOUNT$ $UNIT$",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "العدد"
+	},
+	"settings_form_unit": {
+		"message": "الوحدة"
+	},
+	"settings_unit_minutes": {
+		"message": "دقائق"
+	},
+	"settings_unit_hours": {
+		"message": "ساعات"
+	},
+	"settings_unit_days": {
+		"message": "أيام"
+	},
+	"settings_unit_weeks": {
+		"message": "أسابيع"
+	},
+	"settings_unit_months": {
+		"message": "أشهر"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ في $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "اليوم"
+	},
+	"settings_form_time": {
+		"message": "الوقت"
+	},
+	"settings_form_morning": {
+		"message": "وقت الصباح"
+	},
+	"settings_form_evening": {
+		"message": "وقت المساء"
+	},
+	"settings_form_set": {
+		"message": "وقت محدد"
+	},
+	"settings_form_clock": {
+		"message": "الوقت المحدد"
+	},
+	"settings_form_label": {
+		"message": "الاسم $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "إضافة"
+	},
+	"settings_form_save": {
+		"message": "حفظ التغييرات"
+	},
+	"settings_form_bad_amount": {
+		"message": "أدخل عددًا صحيحًا من 1 إلى 999."
+	},
+	"settings_form_no_time": {
+		"message": "أدخل وقتًا."
+	},
+	"settings_form_full": {
+		"message": "تتسع النافذة المنبثقة لعشرة خيارات. أخفِ واحدًا، ثم أضف هذا الخيار."
+	},
+	"settings_menu_intro": {
+		"message": "اختر الأوقات التي تظهر عند النقر بزر الماوس الأيمن على رابط، أو في أي مكان آخر من الصفحة."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "اختر الأوقات التي تظهر عند النقر بزر الماوس الأيمن على رابط، أو في أي مكان آخر من الصفحة، أو على علامة تبويب."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$، وقت اليوم",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "الوقت الحالي"
+	},
+	"settings_ff_intro": {
+		"message": "يضبط Firefox اختصارات الإضافات في صفحته الخاصة:"
+	},
+	"settings_ff_step_open": {
+		"message": "افتح $ADDRESS$ في علامة تبويب جديدة (انقر عليه لنسخه).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "نسخ"
+	},
+	"settings_ff_step_menu": {
+		"message": "انقر على أيقونة الترس في أعلى اليسار واختر $MENU$.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "إدارة اختصارات الامتدادات"
+	},
+	"settings_ff_step_keys": {
+		"message": "اضبط المفاتيح التي تريدها."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "اضبطها في $PAGE$. لا يُضبط أي اختصار حتى تختاره.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "لا يسمح Safari للإضافات باختصارات لوحة المفاتيح."
+	},
+	"settings_key_popup": {
+		"message": "فتح النافذة المنبثقة"
+	},
+	"settings_key_snoozed": {
+		"message": "فتح علامات التبويب المؤجلة"
+	},
+	"settings_key_custom": {
+		"message": "التأجيل بالخيار المخصص $NUMBER$: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "التأجيل بالخيار المخصص $NUMBER$ (غير موجود بعد)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "تأجيل: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "غير مضبوط"
+	},
+	"settings_sync_unavailable": {
+		"message": "لا يزامن Safari بيانات الإضافات بين الأجهزة، لذا لا يمكن لـ Back at 9 المزامنة هنا. استخدم التصدير والاستيراد لنقل علامات التبويب المؤجلة بدلًا من ذلك."
+	},
+	"settings_sync_on": {
+		"message": "مزامنة علامات التبويب المؤجلة بين الأجهزة"
+	},
+	"settings_sync_on_hint": {
+		"message": "فعّلها في كل متصفح تريد أن يشاركها. تبقى التأجيلات من النوافذ الخاصة وسجلك على كل جهاز."
+	},
+	"settings_sync_how_chrome": {
+		"message": "تستخدم مزامنة Chrome نفسها، مثل الإشارات المرجعية: سجّل الدخول إلى Chrome مع تفعيل المزامنة، وتحديد «الإضافات». لا يُرسل شيء إلى Back at 9."
+	},
+	"settings_sync_how_edge": {
+		"message": "تستخدم مزامنة Edge نفسها، مثل المفضلة: سجّل الدخول إلى Edge مع تفعيل المزامنة، وتحديد «الملحقات». لا يُرسل شيء إلى Back at 9."
+	},
+	"settings_sync_how_firefox": {
+		"message": "تستخدم مزامنة Firefox نفسها، مثل الإشارات المرجعية: سجّل الدخول إلى حساب Mozilla، مع تحديد «الإضافات» في إعدادات المزامنة في Firefox. لا يُرسل شيء إلى Back at 9."
+	},
+	"settings_sync_wake": {
+		"message": "إعادة علامات التبويب على"
+	},
+	"settings_sync_wake_hint": {
+		"message": "الجهاز الذي تستخدمه: آخر جهاز استخدمته. إذا لم تكن على أي منها، تنتظر علامة التبويب أول جهاز تستخدمه. كل أجهزتك: يفتحها كل جهاز."
+	},
+	"settings_sync_wake_active": {
+		"message": "الجهاز الذي أستخدمه"
+	},
+	"settings_sync_wake_all": {
+		"message": "كل أجهزتي"
+	},
+	"settings_device_name": {
+		"message": "اسم هذا الجهاز"
+	},
+	"settings_device_name_hint": {
+		"message": "تعرضه أجهزتك الأخرى بجانب التأجيلات التي تمت هنا."
+	},
+	"settings_synced": {
+		"message": "تمت المزامنة"
+	},
+	"settings_sync_last_today": {
+		"message": "آخر مزامنة اليوم الساعة $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "آخر مزامنة $DATE$ الساعة $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM"
+	},
+	"settings_sync_syncing": {
+		"message": "جارٍ المزامنة…"
+	},
+	"settings_sync_used": {
+		"message": "$USED$ ك.ب من أصل $TOTAL$ ك.ب يسمح بها متصفحك لـ Back at 9.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_zero": {
+		"message": "$COUNT$ تأجيل لا يتسع، ويبقى على هذا الجهاز. حذف التأجيلات القديمة يوفّر مساحة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_one": {
+		"message": "تأجيل واحد لا يتسع، ويبقى على هذا الجهاز. حذف التأجيلات القديمة يوفّر مساحة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_two": {
+		"message": "تأجيلان لا يتسعان، ويبقيان على هذا الجهاز. حذف التأجيلات القديمة يوفّر مساحة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_few": {
+		"message": "$COUNT$ تأجيلات لا تتسع، وتبقى على هذا الجهاز. حذف التأجيلات القديمة يوفّر مساحة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_many": {
+		"message": "$COUNT$ تأجيلًا لا تتسع، وتبقى على هذا الجهاز. حذف التأجيلات القديمة يوفّر مساحة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ تأجيل لا تتسع، وتبقى على هذا الجهاز. حذف التأجيلات القديمة يوفّر مساحة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "لم تنجح المحاولة الأخيرة ($ERROR$). سيحاول Back at 9 مجددًا خلال بضع دقائق.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "تتم المزامنة أيضًا مع: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (آخر استخدام $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "جهاز آخر"
+	},
+	"settings_sync_alone": {
+		"message": "لم يُزامن أي جهاز آخر بعد. فعّل المزامنة في متصفحاتك الأخرى."
+	},
+	"settings_sync_remove": {
+		"message": "إزالة البيانات المتزامنة"
+	},
+	"settings_sync_remove_hint": {
+		"message": "يوقف المزامنة هنا ويزيل بيانات Back at 9 من حساب متصفحك. تبقى علامات التبويب المؤجلة على هذا الجهاز. الأجهزة التي لا تزال المزامنة فيها مفعّلة تعيد بياناتها."
+	},
+	"settings_sync_remove_button": {
+		"message": "إيقاف وإزالة"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "هل تريد إيقاف المزامنة وإزالة بيانات Back at 9 من حساب متصفحك؟\nتبقى علامات التبويب المؤجلة على هذا الجهاز."
+	},
+	"settings_sync_removed": {
+		"message": "المزامنة متوقفة، وأُزيلت البيانات المتزامنة."
+	},
+	"settings_history": {
+		"message": "إزالة علامات التبويب من السجل"
+	},
+	"settings_history_hint": {
+		"message": "تُحسب المدة من وقت عودتها. هذا سجل Back at 9 الخاص؛ ولا يُمس سجل متصفحك."
+	},
+	"settings_history_after": {
+		"message": "بعد $PERIOD$",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "أبدًا"
+	},
+	"settings_hours_zero": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_one": {
+		"message": "ساعة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_two": {
+		"message": "ساعتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_few": {
+		"message": "$COUNT$ ساعات",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_many": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ ساعة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_zero": {
+		"message": "$COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_one": {
+		"message": "يوم واحد",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_two": {
+		"message": "يومين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_few": {
+		"message": "$COUNT$ أيام",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_many": {
+		"message": "$COUNT$ يومًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ يوم",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_zero": {
+		"message": "$COUNT$ شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_one": {
+		"message": "شهر واحد",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_two": {
+		"message": "شهرين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_few": {
+		"message": "$COUNT$ أشهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_many": {
+		"message": "$COUNT$ شهرًا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ شهر",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_zero": {
+		"message": "$COUNT$ سنة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_one": {
+		"message": "سنة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_two": {
+		"message": "سنتين",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_few": {
+		"message": "$COUNT$ سنوات",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_many": {
+		"message": "$COUNT$ سنة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ سنة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_zero": {
+		"message": "سيؤدي هذا إلى إزالة $COUNT$ علامة تبويب من سجل Back at 9 الآن. هل تريد التغيير على أي حال؟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_one": {
+		"message": "سيؤدي هذا إلى إزالة علامة تبويب واحدة من سجل Back at 9 الآن. هل تريد التغيير على أي حال؟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_two": {
+		"message": "سيؤدي هذا إلى إزالة علامتي تبويب من سجل Back at 9 الآن. هل تريد التغيير على أي حال؟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_few": {
+		"message": "سيؤدي هذا إلى إزالة $COUNT$ علامات تبويب من سجل Back at 9 الآن. هل تريد التغيير على أي حال؟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_many": {
+		"message": "سيؤدي هذا إلى إزالة $COUNT$ علامة تبويب من سجل Back at 9 الآن. هل تريد التغيير على أي حال؟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "سيؤدي هذا إلى إزالة $COUNT$ علامة تبويب من سجل Back at 9 الآن. هل تريد التغيير على أي حال؟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "علامات التبويب المؤجلة والإعدادات"
+	},
+	"settings_manage_hint": {
+		"message": "صدّر ملفًا تحتفظ به، أو استورده في متصفح آخر. سترى محتوى الملف قبل أي تغيير، والاستيراد لا يحذف أي شيء أبدًا. يمكنك أيضًا إفلات ملف في أي مكان من هذه الصفحة."
+	},
+	"settings_manage_snoozz": {
+		"message": "قادم من Snoozz؟ صدّر علامات التبويب من هناك، وأوقف Snoozz، ثم استورد الملف هنا. لا تُنقل اختصارات لوحة المفاتيح مع الملف، فاضبطها مجددًا ضمن «اختصارات لوحة المفاتيح»."
+	},
+	"settings_import": {
+		"message": "استيراد"
+	},
+	"settings_export": {
+		"message": "تصدير"
+	},
+	"settings_paste": {
+		"message": "تأجيل قائمة روابط"
+	},
+	"settings_paste_hint": {
+		"message": "الصق عناوين، أو صفحة روابط مثل ملف تصدير للإشارات المرجعية، واختر متى تعود."
+	},
+	"settings_paste_button": {
+		"message": "لصق الروابط"
+	},
+	"settings_backup": {
+		"message": "النسخ الاحتياطي التلقائي"
+	},
+	"settings_backup_hint": {
+		"message": "يحفظ علامات التبويب المؤجلة والسجل والإعدادات في $FOLDER$، ويحتفظ بأحدث 5 نسخ. يطلب تفعيله من متصفحك إذنًا لحفظ التنزيلات.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "التنزيلات › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "يوميًا"
+	},
+	"settings_backup_weekly": {
+		"message": "أسبوعيًا"
+	},
+	"settings_backup_last": {
+		"message": "آخر نسخة احتياطية $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY[، الساعة] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "نسخ احتياطي الآن"
+	},
+	"settings_backup_saved": {
+		"message": "حُفظت نسخة احتياطية في التنزيلات › $FOLDER$.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "تعذّر على Back at 9 حفظ نسخة احتياطية."
+	},
+	"settings_privacy": {
+		"message": "الخصوصية"
+	},
+	"settings_privacy_hint": {
+		"message": "لا يجمع Back at 9 أي بيانات. تبقى علامات التبويب المؤجلة والإعدادات في هذا المتصفح، إلا إذا فعّلت المزامنة، التي تشاركها عبر مزامنة حساب متصفحك نفسه. في Chrome وEdge تأتي أيقونات المواقع من المتصفح نفسه؛ وفي Firefox تأتي من خدمة أيقونات المواقع من Google، التي ترى نطاق كل موقع مؤجل (لا العنوان الكامل)."
+	},
+	"settings_reset": {
+		"message": "إعادة تعيين الإعدادات"
+	},
+	"settings_reset_hint": {
+		"message": "يعيد كل إعداد إلى قيمته الافتراضية، وخيارات التأجيل إلى الخيارات العشرة الأصلية. تبقى علامات التبويب المؤجلة."
+	},
+	"settings_reset_button": {
+		"message": "إعادة تعيين"
+	},
+	"settings_reset_confirm": {
+		"message": "هل تريد إعادة كل إعداد إلى قيمته الافتراضية؟ ستُحذف خيارات التأجيل المخصصة. تبقى علامات التبويب المؤجلة.\nلا يمكن التراجع عن ذلك."
+	},
+	"settings_version": {
+		"message": "Back at 9، الإصدار $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "سجل التغييرات"
+	},
+	"settings_report_bug": {
+		"message": "الإبلاغ عن خطأ"
+	},
+	"settings_privacy_policy": {
+		"message": "سياسة الخصوصية"
+	},
+	"settings_licence": {
+		"message": "الترخيص"
+	},
+	"settings_based_on": {
+		"message": "مبني على $LINK$ من Rohan Bhansali.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "تم النسخ إلى الحافظة"
+	},
+	"settings_import_fail": {
+		"message": "تعذّر استيراد هذا الملف. اختر ملف تصدير من Back at 9."
+	},
+	"settings_drop": {
+		"message": "أفلت الملف لاستيراده"
+	},
+	"settings_export_choose": {
+		"message": "اختر ما يدخل في الملف."
+	},
+	"settings_history_tabs": {
+		"message": "السجل"
+	},
+	"settings_file_type": {
+		"message": "نوع الملف"
+	},
+	"settings_backup_file": {
+		"message": "ملف نسخ احتياطي"
+	},
+	"settings_readable_list": {
+		"message": "قائمة مقروءة"
+	},
+	"settings_export_list_hint": {
+		"message": "صفحة روابط تُفتح في أي متصفح، ويمكن استيرادها مجددًا كقائمة روابط. لا تتضمن الإعدادات."
+	},
+	"settings_export_file_hint": {
+		"message": "ملف ‎.json يمكنك استيراده مجددًا، هنا أو في متصفح آخر."
+	},
+	"settings_cancel": {
+		"message": "إلغاء"
+	},
+	"settings_list_title": {
+		"message": "علامات تبويب Back at 9، $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "dddd، D MMMM YYYY[، الساعة] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "صُدّرت $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "المؤجلة"
+	},
+	"settings_list_none": {
+		"message": "لا توجد علامات تبويب."
+	},
+	"settings_list_came_back": {
+		"message": "عادت $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "تعود عند بدء تشغيل $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "تعود عند بدء تشغيل $BROWSER$، متكررة",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "تعود $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "تعود $WHEN$، متكررة",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "تعود $WHEN$ (متوقفة مؤقتًا)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "تعود $WHEN$، متكررة (متوقفة مؤقتًا)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "استيراد $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "صُدّر $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "إذا كان هذا الملف من Snoozz، فأوقف Snoozz قبل الاستيراد، وإلا فستعيد الإضافتان علامات التبويب هذه. اختصارات لوحة المفاتيح ليست في الملف: اضبطها مجددًا ضمن «اختصارات لوحة المفاتيح» بعد ذلك."
+	},
+	"settings_overdue_hour": {
+		"message": "إعادتها بعد ساعة"
+	},
+	"settings_overdue_spread": {
+		"message": "إعادتها واحدة تلو الأخرى، كل 10 دقائق"
+	},
+	"settings_overdue_now": {
+		"message": "فتحها الآن"
+	},
+	"settings_import_settings": {
+		"message": "استبدال إعداداتي بالإعدادات الموجودة في هذا الملف"
+	},
+	"settings_import_overdue_zero": {
+		"message": "$COUNT$ علامة تبويب مؤجلة كان يجب أن تعود بالفعل.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_one": {
+		"message": "علامة تبويب مؤجلة واحدة كان يجب أن تعود بالفعل.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_two": {
+		"message": "علامتا تبويب مؤجلتان كان يجب أن تعودا بالفعل.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_few": {
+		"message": "$COUNT$ علامات تبويب مؤجلة كان يجب أن تعود بالفعل.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_many": {
+		"message": "$COUNT$ علامة تبويب مؤجلة كان يجب أن تعود بالفعل.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ علامة تبويب مؤجلة كان يجب أن تعود بالفعل.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_zero": {
+		"message": "$COUNT$ علامة تبويب مؤجلة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_one": {
+		"message": "علامة تبويب مؤجلة واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_two": {
+		"message": "علامتا تبويب مؤجلتان",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_few": {
+		"message": "$COUNT$ علامات تبويب مؤجلة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_many": {
+		"message": "$COUNT$ علامة تبويب مؤجلة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ علامة تبويب مؤجلة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_zero": {
+		"message": "$COUNT$ علامة تبويب للسجل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_one": {
+		"message": "علامة تبويب واحدة للسجل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_two": {
+		"message": "علامتا تبويب للسجل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_few": {
+		"message": "$COUNT$ علامات تبويب للسجل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_many": {
+		"message": "$COUNT$ علامة تبويب للسجل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ علامة تبويب للسجل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "ستُضاف $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "ستُضاف $SNOOZED$ و$HISTORY$",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_zero": {
+		"message": "$COUNT$ علامة تبويب أحدث من النسخة الموجودة هنا، ستُحدَّث",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_one": {
+		"message": "علامة تبويب واحدة أحدث من النسخة الموجودة هنا، ستُحدَّث",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_two": {
+		"message": "علامتا تبويب أحدث من النسخة الموجودة هنا، ستُحدَّثان",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_few": {
+		"message": "$COUNT$ علامات تبويب أحدث من النسخة الموجودة هنا، ستُحدَّث",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_many": {
+		"message": "$COUNT$ علامة تبويب أحدث من النسخة الموجودة هنا، ستُحدَّث",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ علامة تبويب أحدث من النسخة الموجودة هنا، ستُحدَّث",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_zero": {
+		"message": "$COUNT$ علامة تبويب موجودة هنا بالفعل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_one": {
+		"message": "علامة تبويب واحدة موجودة هنا بالفعل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_two": {
+		"message": "علامتا تبويب موجودتان هنا بالفعل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_few": {
+		"message": "$COUNT$ علامات تبويب موجودة هنا بالفعل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_many": {
+		"message": "$COUNT$ علامة تبويب موجودة هنا بالفعل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ علامة تبويب موجودة هنا بالفعل",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_zero": {
+		"message": "$COUNT$ علامة تبويب في السجل أقدم من $PERIOD$، سيزيلها إعداد السجل لديك، لذا لن تُضاف",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_one": {
+		"message": "علامة تبويب واحدة في السجل أقدم من $PERIOD$، سيزيلها إعداد السجل لديك، لذا لن تُضاف",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_two": {
+		"message": "علامتا تبويب في السجل أقدم من $PERIOD$، سيزيلهما إعداد السجل لديك، لذا لن تُضافا",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_few": {
+		"message": "$COUNT$ علامات تبويب في السجل أقدم من $PERIOD$، سيزيلها إعداد السجل لديك، لذا لن تُضاف",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_many": {
+		"message": "$COUNT$ علامة تبويب في السجل أقدم من $PERIOD$، سيزيلها إعداد السجل لديك، لذا لن تُضاف",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ علامة تبويب في السجل أقدم من $PERIOD$، سيزيلها إعداد السجل لديك، لذا لن تُضاف",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_zero": {
+		"message": "$COUNT$ عنصر لا يمكن استخدامه في هذا المتصفح، سيُتخطى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_one": {
+		"message": "عنصر واحد لا يمكن استخدامه في هذا المتصفح، سيُتخطى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_two": {
+		"message": "عنصران لا يمكن استخدامهما في هذا المتصفح، سيُتخطيان",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_few": {
+		"message": "$COUNT$ عناصر لا يمكن استخدامها في هذا المتصفح، ستُتخطى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_many": {
+		"message": "$COUNT$ عنصرًا لا يمكن استخدامها في هذا المتصفح، ستُتخطى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ عنصر لا يمكن استخدامها في هذا المتصفح، ستُتخطى",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "لا توجد علامات تبويب"
+	},
+	"settings_import_unreadable": {
+		"message": "تعذّر على Back at 9 قراءة $FILE$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: هذا ليس ملف تصدير من Back at 9.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: هذا الملف من إصدار أحدث من Back at 9. حدّث Back at 9، ثم حاول مجددًا.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: الملف فارغ.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "لا يحتوي $FILE$ على علامات تبويب مؤجلة أو عناوين ويب.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "حدث خطأ أثناء استيراد $FILE$. ربما لم يُستورد شيء.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_zero": {
+		"message": "أُضيفت $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_one": {
+		"message": "أُضيفت علامة تبويب واحدة",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_two": {
+		"message": "أُضيفت علامتا تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_few": {
+		"message": "أُضيفت $COUNT$ علامات تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_many": {
+		"message": "أُضيفت $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "أُضيفت $COUNT$ علامة تبويب",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "حُدّثت $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "استُبدلت إعداداتك"
+	},
+	"settings_import_nothing_new": {
+		"message": "لا جديد للاستيراد"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ و$SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$ و$SECOND$ و$THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ إذا كنت تستخدم اختصارات لوحة المفاتيح في Snoozz، فاضبطها مجددًا ضمن «اختصارات لوحة المفاتيح».",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "الصق العناوين، عنوانًا في كل سطر، أو صفحة روابط مثل ملف تصدير للإشارات المرجعية."
+	},
+	"settings_addresses": {
+		"message": "العناوين"
+	},
+	"settings_addresses_when": {
+		"message": "تعود"
+	},
+	"settings_addresses_together": {
+		"message": "إبقاؤها معًا وإعادتها في نافذة واحدة"
+	},
+	"settings_snooze": {
+		"message": "تأجيل"
+	},
+	"settings_addresses_none": {
+		"message": "لا توجد عناوين ويب بعد."
+	},
+	"settings_addresses_choose": {
+		"message": "اختر متى تعود."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd، D MMMM[، الساعة] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_zero": {
+		"message": "$COUNT$ عنوان، تعود $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_one": {
+		"message": "عنوان واحد، يعود $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_two": {
+		"message": "عنوانان، يعودان $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_few": {
+		"message": "$COUNT$ عناوين، تعود $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_many": {
+		"message": "$COUNT$ عنوانًا، تعود $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ عنوان، تعود $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_zero": {
+		"message": "$COUNT$ عنوان، تعود عند بدء تشغيل $BROWSER$ في المرة القادمة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_one": {
+		"message": "عنوان واحد، يعود عند بدء تشغيل $BROWSER$ في المرة القادمة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_two": {
+		"message": "عنوانان، يعودان عند بدء تشغيل $BROWSER$ في المرة القادمة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_few": {
+		"message": "$COUNT$ عناوين، تعود عند بدء تشغيل $BROWSER$ في المرة القادمة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_many": {
+		"message": "$COUNT$ عنوانًا، تعود عند بدء تشغيل $BROWSER$ في المرة القادمة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ عنوان، تعود عند بدء تشغيل $BROWSER$ في المرة القادمة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_zero": {
+		"message": "تم تأجيل $COUNT$ عنوان.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_one": {
+		"message": "تم تأجيل عنوان واحد.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_two": {
+		"message": "تم تأجيل عنوانين.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_few": {
+		"message": "تم تأجيل $COUNT$ عناوين.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_many": {
+		"message": "تم تأجيل $COUNT$ عنوانًا.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "تم تأجيل $COUNT$ عنوان.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_zero": {
+		"message": "تم تأجيل $COUNT$ عنوان في نافذة واحدة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_one": {
+		"message": "تم تأجيل عنوان واحد في نافذة واحدة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_two": {
+		"message": "تم تأجيل عنوانين في نافذة واحدة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_few": {
+		"message": "تم تأجيل $COUNT$ عناوين في نافذة واحدة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_many": {
+		"message": "تم تأجيل $COUNT$ عنوانًا في نافذة واحدة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "تم تأجيل $COUNT$ عنوان في نافذة واحدة.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

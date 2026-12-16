@@ -1,0 +1,3600 @@
+{
+	"extName": {
+		"message": "Back at 9 - 延後分頁和視窗，晚點再看"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "整理你的瀏覽器：把分頁和視窗延後，需要時再自動開啟。簡單好用的分頁管理工具，告別開太多分頁。"
+	},
+	"command_execute_action": {
+		"message": "開啟 Back at 9 彈出式視窗"
+	},
+	"command_nap_room": {
+		"message": "開啟「已延後的分頁」"
+	},
+	"command_startup": {
+		"message": "延後到下次啟動"
+	},
+	"command_in_an_hour": {
+		"message": "延後一小時"
+	},
+	"command_today_morning": {
+		"message": "延後到今天早上"
+	},
+	"command_today_evening": {
+		"message": "延後到今天晚上"
+	},
+	"command_tom_morning": {
+		"message": "延後到明天早上"
+	},
+	"command_tom_evening": {
+		"message": "延後到明天晚上"
+	},
+	"command_weekend": {
+		"message": "延後到週六"
+	},
+	"command_monday": {
+		"message": "延後到下週一"
+	},
+	"command_week": {
+		"message": "延後到下週"
+	},
+	"command_month": {
+		"message": "延後到下個月"
+	},
+	"command_custom_1": {
+		"message": "使用自訂選項 1 延後"
+	},
+	"command_custom_2": {
+		"message": "使用自訂選項 2 延後"
+	},
+	"command_custom_3": {
+		"message": "使用自訂選項 3 延後"
+	},
+	"command_custom_4": {
+		"message": "使用自訂選項 4 延後"
+	},
+	"command_custom_5": {
+		"message": "使用自訂選項 5 延後"
+	},
+	"ordinal": {
+		"message": "$N$日",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "zh_TW"
+	},
+	"core_fmt_clock_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_hour_12": {
+		"message": "A h[點]"
+	},
+	"core_fmt_day_date": {
+		"message": "M[月]D[日] ddd"
+	},
+	"core_fmt_day_date_year": {
+		"message": "YYYY[年]M[月]D[日] ddd"
+	},
+	"core_fmt_day_month": {
+		"message": "M[月]D[日] ddd"
+	},
+	"core_day_today": {
+		"message": "今天"
+	},
+	"core_day_yesterday": {
+		"message": "昨天"
+	},
+	"core_day_tomorrow": {
+		"message": "明天"
+	},
+	"core_today": {
+		"message": "今天"
+	},
+	"core_tomorrow": {
+		"message": "明天"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ 個分頁",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ 個選取的分頁",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ 個不同網站",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "來自 $SITES$ 的 $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "已回來：$TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "視窗已回來：$TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "延後於 $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "延後於 $WHEN$ · $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "下次啟動時"
+	},
+	"core_choice_in_an_hour": {
+		"message": "一小時後"
+	},
+	"core_choice_this_morning": {
+		"message": "今天早上"
+	},
+	"core_choice_this_afternoon": {
+		"message": "今天下午"
+	},
+	"core_choice_this_evening": {
+		"message": "今天晚上"
+	},
+	"core_choice_tonight": {
+		"message": "今晚"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "明天早上"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "明天下午"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "明天晚上"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "明晚"
+	},
+	"core_choice_saturday": {
+		"message": "週六"
+	},
+	"core_choice_next_monday": {
+		"message": "下週一"
+	},
+	"core_choice_next_week": {
+		"message": "下週"
+	},
+	"core_choice_next_month": {
+		"message": "下個月"
+	},
+	"core_repeat_startup": {
+		"message": "每次啟動瀏覽器時"
+	},
+	"core_repeat_hourly": {
+		"message": "每小時"
+	},
+	"core_repeat_daily": {
+		"message": "每天此時"
+	},
+	"core_repeat_every_morning": {
+		"message": "每天早上"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "每天下午"
+	},
+	"core_repeat_every_evening": {
+		"message": "每天晚上"
+	},
+	"core_repeat_every_night": {
+		"message": "每晚"
+	},
+	"core_repeat_monthly": {
+		"message": "每月"
+	},
+	"core_repeat_custom": {
+		"message": "每$OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "每月$DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "每週日"
+	},
+	"core_sundays_at": {
+		"message": "每週日"
+	},
+	"core_every_monday": {
+		"message": "每週一"
+	},
+	"core_mondays_at": {
+		"message": "每週一"
+	},
+	"core_every_tuesday": {
+		"message": "每週二"
+	},
+	"core_tuesdays_at": {
+		"message": "每週二"
+	},
+	"core_every_wednesday": {
+		"message": "每週三"
+	},
+	"core_wednesdays_at": {
+		"message": "每週三"
+	},
+	"core_every_thursday": {
+		"message": "每週四"
+	},
+	"core_thursdays_at": {
+		"message": "每週四"
+	},
+	"core_every_friday": {
+		"message": "每週五"
+	},
+	"core_fridays_at": {
+		"message": "每週五"
+	},
+	"core_every_saturday": {
+		"message": "每週六"
+	},
+	"core_saturdays_at": {
+		"message": "每週六"
+	},
+	"core_starts_at": {
+		"message": "開始於"
+	},
+	"core_starts_today_at": {
+		"message": "今天開始於"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "明天開始於"
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ 分鐘",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "$COUNT$ 分鐘後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ 小時",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "$COUNT$ 小時後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "$COUNT$ 天後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ 週",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "$COUNT$ 週後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ 個月",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "$COUNT$ 個月後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$早上",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$下午",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$晚上",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$深夜",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "已延後, 延後, 等待中, 晚點"
+	},
+	"core_search_due": {
+		"message": "到期, 已到期, 待開啟"
+	},
+	"core_search_recurring": {
+		"message": "重複, 重複延後, 循環, 每"
+	},
+	"core_search_paused": {
+		"message": "已暫停, 暫停"
+	},
+	"core_search_startup": {
+		"message": "啟動, 開啟, 下次啟動"
+	},
+	"core_search_history": {
+		"message": "記錄, 歷史記錄, 回來, 已回來"
+	},
+	"core_search_removed": {
+		"message": "已移除, 移除, 已刪除, 刪除"
+	},
+	"core_search_early": {
+		"message": "提前, 手動"
+	},
+	"core_search_on_time": {
+		"message": "準時, 按時"
+	},
+	"core_search_window": {
+		"message": "視窗"
+	},
+	"core_search_selection": {
+		"message": "選取, 已選取, 選取的分頁"
+	},
+	"core_search_last_week": {
+		"message": "上週"
+	},
+	"core_search_yesterday": {
+		"message": "昨天"
+	},
+	"core_search_today": {
+		"message": "今天"
+	},
+	"core_search_tomorrow": {
+		"message": "明天"
+	},
+	"core_search_this_week": {
+		"message": "本週, 這週"
+	},
+	"core_search_next_week": {
+		"message": "下週"
+	},
+	"core_search_later": {
+		"message": "以後, 晚點, 更晚"
+	},
+	"bg_menu_snooze": {
+		"message": "延後"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "延後到$OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "沒有自訂選項 $NUMBER$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "請在 Back at 9 設定的「延後選項」中新增。"
+	},
+	"bg_cant_snooze_link": {
+		"message": "無法延後這個連結"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "只能延後網址。請試試一般網站的連結。"
+	},
+	"bg_cant_snooze_page": {
+		"message": "無法延後這個網頁"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "「設定」等瀏覽器網頁會保持開啟。請試試一般網站。"
+	},
+	"bg_time_passed": {
+		"message": "這個時間已經過了"
+	},
+	"bg_time_passed_choice": {
+		"message": "「$OPTION$」是今天稍早的時間。請選擇更晚的時間。",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "請選擇更晚的時間。"
+	},
+	"bg_snoozed_until": {
+		"message": "已延後到 $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "已延後到下次啟動 $BROWSER$ 時",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 已更新"
+	},
+	"bg_updated_help": {
+		"message": "查看新功能。"
+	},
+	"bg_omni_search": {
+		"message": "在已延後的分頁中搜尋 $QUERY$",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "在已延後的分頁中搜尋「$QUERY$」",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "$DATE$ 回來",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "已暫停"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "$BROWSER$ 啟動時回來",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "$WHEN$ 回來",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$，在「$WINDOW$」中",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$OS$ 上的 $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "準時回來 | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "開啟「已延後的分頁」"
+	},
+	"rise_back_on_time": {
+		"message": "準時回來了。"
+	},
+	"rise_back_early": {
+		"message": "提前回來了。"
+	},
+	"rise_back_late": {
+		"message": "回來了。"
+	},
+	"rise_when": {
+		"message": "$SNOOZED$ 延後，$BACK$ 回來，相隔 $DURATION$。",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "$SNOOZED$ 延後，$BACK$ 回來，相隔 $DURATION$。原定 $DUE$ 回來，當時 $BROWSER$ 已關閉或處於睡眠狀態。",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "$BROWSER$ 啟動時",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "$DAY$ 延後",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "$DAY$ 回來",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ 小時",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ 分鐘",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$時",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$分",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "不到一分鐘"
+	},
+	"rise_under_a_minute_short": {
+		"message": "不到1分"
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ 個分頁已回來",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "前往 $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "關閉這個網頁"
+	},
+	"rise_click_a_tab": {
+		"message": "按一下分頁即可前往，這個網頁隨後會自動關閉。"
+	},
+	"popup_what": {
+		"message": "要延後什麼？"
+	},
+	"popup_what_label": {
+		"message": "要延後的內容"
+	},
+	"popup_target_tab": {
+		"message": "這個分頁"
+	},
+	"popup_target_window": {
+		"message": "視窗"
+	},
+	"popup_target_selection": {
+		"message": "選取的"
+	},
+	"popup_target_group": {
+		"message": "群組"
+	},
+	"popup_when": {
+		"message": "何時回來？"
+	},
+	"popup_custom_title": {
+		"message": "自選時間"
+	},
+	"popup_custom_title_repeat": {
+		"message": "依自己的排程重複"
+	},
+	"popup_close": {
+		"message": "關閉"
+	},
+	"popup_weekly": {
+		"message": "每週"
+	},
+	"popup_monthly": {
+		"message": "每月"
+	},
+	"popup_morning": {
+		"message": "早上"
+	},
+	"popup_evening": {
+		"message": "晚上"
+	},
+	"popup_now": {
+		"message": "現在"
+	},
+	"popup_current_time": {
+		"message": "目前時間"
+	},
+	"popup_time_of_day": {
+		"message": "時段"
+	},
+	"popup_reset": {
+		"message": "重設"
+	},
+	"popup_reset_now": {
+		"message": "重設為現在"
+	},
+	"popup_first_back": {
+		"message": "首次回來"
+	},
+	"popup_add_5_min": {
+		"message": "+5 分"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 時"
+	},
+	"popup_add_1_day": {
+		"message": "+1 天"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 分"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 時"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 天"
+	},
+	"popup_repeat": {
+		"message": "重複"
+	},
+	"popup_repeat_title": {
+		"message": "重複 (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "已延後的分頁"
+	},
+	"popup_shortcuts": {
+		"message": "鍵盤快速鍵"
+	},
+	"popup_settings": {
+		"message": "設定"
+	},
+	"popup_key_pick": {
+		"message": "選擇選項"
+	},
+	"popup_key_snooze": {
+		"message": "用它延後"
+	},
+	"popup_key_time_of_day": {
+		"message": "早上、晚上或目前時間"
+	},
+	"popup_key_custom": {
+		"message": "自選時間"
+	},
+	"popup_key_repeat": {
+		"message": "重複"
+	},
+	"popup_key_targets": {
+		"message": "這個分頁、視窗、選取的"
+	},
+	"popup_done_snoozed": {
+		"message": "已延後"
+	},
+	"popup_done_copied": {
+		"message": "已複製"
+	},
+	"popup_done_moved": {
+		"message": "已改時間"
+	},
+	"popup_done_back": {
+		"message": "回來時間"
+	},
+	"popup_closing_tab": {
+		"message": "正在關閉這個分頁"
+	},
+	"popup_closing_window": {
+		"message": "正在關閉這個視窗"
+	},
+	"popup_closing_tabs_other": {
+		"message": "正在關閉 $COUNT$ 個分頁",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "返回已延後的分頁"
+	},
+	"popup_done_startup": {
+		"message": "下次啟動 $BROWSER$ 時",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$，首次在 $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$，今天首次",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "今天回來 $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "延後一個副本"
+	},
+	"popup_edit_move": {
+		"message": "變更回來時間"
+	},
+	"popup_today": {
+		"message": "今天"
+	},
+	"popup_tomorrow": {
+		"message": "明天"
+	},
+	"popup_fmt_day": {
+		"message": "M[月]D[日] ddd"
+	},
+	"popup_fmt_day_year": {
+		"message": "YYYY[年]M[月]D[日] ddd"
+	},
+	"popup_fmt_day_long": {
+		"message": "M[月]D[日] dddd"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "YYYY[年]M[月]D[日] dddd"
+	},
+	"popup_fmt_date": {
+		"message": "M[月]D[日]"
+	},
+	"popup_fmt_time": {
+		"message": "A h:mm"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "首次回來：$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "首次回來：今天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "首次回來：明天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "下次啟動"
+	},
+	"popup_every_startup": {
+		"message": "每次啟動"
+	},
+	"popup_cant_repeat": {
+		"message": "無法重複"
+	},
+	"popup_already_at_time_other": {
+		"message": "已有 $COUNT$ 個在這個時間回來",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "已過"
+	},
+	"popup_note_startup": {
+		"message": "下次啟動 $BROWSER$ 時開啟",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "下次啟動 $BROWSER$ 時開啟，同時還有$OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "另外 $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "與$OTHERS$一起在 $TIME$ 回來",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "當天共 $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "當天還有 $COUNT$ 個回來，但不在 $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "這個網頁"
+	},
+	"popup_unsnoozable": {
+		"message": "無法延後這個網頁。「設定」等瀏覽器網頁會保持開啟；請試試一般網站。"
+	},
+	"popup_cant_snooze": {
+		"message": "無法延後這個網頁"
+	},
+	"popup_choose_time": {
+		"message": "選擇時間"
+	},
+	"popup_choose_schedule": {
+		"message": "選擇排程"
+	},
+	"popup_snooze": {
+		"message": "延後"
+	},
+	"popup_pick_days": {
+		"message": "選擇星期幾"
+	},
+	"popup_pick_dates": {
+		"message": "選擇日期"
+	},
+	"popup_days_every_week": {
+		"message": "每週的 $DAYS$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "每週 $COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "每月$DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "每月 $COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "捲動以調整"
+	},
+	"popup_picker_toggle": {
+		"message": "按一下切換"
+	},
+	"popup_picker_year": {
+		"message": "年"
+	},
+	"popup_picker_month": {
+		"message": "月"
+	},
+	"popup_picker_hour": {
+		"message": "時"
+	},
+	"popup_picker_minute": {
+		"message": "分"
+	},
+	"nap_page_title": {
+		"message": "已延後的分頁 | back at 9"
+	},
+	"nap_search": {
+		"message": "搜尋已延後的分頁"
+	},
+	"nap_nav_label": {
+		"message": "頁面"
+	},
+	"nap_nav_snoozed": {
+		"message": "已延後的分頁"
+	},
+	"nap_nav_settings": {
+		"message": "設定"
+	},
+	"nap_updated": {
+		"message": "Back at 9 已更新。"
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 已更新至 $VERSION$ 版。",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ 查看$CHANGELOG$瞭解新功能。",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "更新記錄"
+	},
+	"nap_close": {
+		"message": "關閉"
+	},
+	"nap_summary_label": {
+		"message": "摘要"
+	},
+	"nap_next_back": {
+		"message": "下一個回來"
+	},
+	"nap_next_tomorrow": {
+		"message": "明天"
+	},
+	"nap_next_startup_title": {
+		"message": "下次啟動 $BROWSER$ 時",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "只有設為下次啟動時回來的分頁在等待"
+	},
+	"nap_next_none": {
+		"message": "目前沒有延後的內容"
+	},
+	"nap_next_none_text": {
+		"message": "延後的分頁會依回來的順序排列在這裡"
+	},
+	"nap_stat_due_other": {
+		"message": "已到期"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "已延後"
+	},
+	"nap_stat_back_today_other": {
+		"message": "今天回來"
+	},
+	"nap_stat_history_other": {
+		"message": "記錄"
+	},
+	"nap_overview_label": {
+		"message": "分頁回來時間總覽"
+	},
+	"nap_filters_label": {
+		"message": "篩選"
+	},
+	"nap_filter_sleeping": {
+		"message": "已延後"
+	},
+	"nap_filter_repeating": {
+		"message": "重複"
+	},
+	"nap_filter_windows": {
+		"message": "視窗"
+	},
+	"nap_filter_history": {
+		"message": "記錄"
+	},
+	"nap_site_filter_clear": {
+		"message": "重新顯示全部"
+	},
+	"nap_site_filter_label": {
+		"message": "只顯示 $SITE$。重新顯示全部",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "按一下網站圖示，只看該網站"
+	},
+	"nap_site_only": {
+		"message": "顯示來自 $SITE$ 的所有內容",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "顯示 $SHOWN$ / $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "列高"
+	},
+	"nap_density_comfortable": {
+		"message": "寬鬆"
+	},
+	"nap_density_compact": {
+		"message": "緊湊"
+	},
+	"nap_aside_label": {
+		"message": "重複和記錄"
+	},
+	"nap_empty_title": {
+		"message": "沒有延後的內容"
+	},
+	"nap_empty_text": {
+		"message": "延後一個分頁，它就會依回來的順序排在這裡。"
+	},
+	"nap_empty_flag": {
+		"message": "你的下一個分頁"
+	},
+	"nap_step_pin": {
+		"message": "釘選 Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "按一下工具列中的拼圖圖示，再按一下 Back at 9 旁的圖釘。"
+	},
+	"nap_step_find": {
+		"message": "找到 Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "如果看不到它的圖示，請開啟工具列中的「擴充套件」選單（拼圖圖示）。"
+	},
+	"nap_step_snooze": {
+		"message": "延後一個分頁"
+	},
+	"nap_step_snooze_text": {
+		"message": "按一下 Back at 9 圖示，然後選擇時間。"
+	},
+	"nap_step_menu": {
+		"message": "或按右鍵"
+	},
+	"nap_step_menu_text": {
+		"message": "在任何網頁或連結上按右鍵，然後選擇「延後」。"
+	},
+	"nap_api_message": {
+		"message": "分頁會準時回來，或在瀏覽器再次開啟後立即回來。"
+	},
+	"nap_history_days_other": {
+		"message": "記錄保留 $N$ 天。",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "記錄會一直保留，直到你將它移除。"
+	},
+	"nap_history_change": {
+		"message": "變更"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ 搜尋 $DOWN$ $UP$ 移動 $ESC$ 清除",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "更多動作"
+	},
+	"nap_change_time": {
+		"message": "變更時間"
+	},
+	"nap_group_due": {
+		"message": "已到期"
+	},
+	"nap_group_next_startup": {
+		"message": "下次啟動"
+	},
+	"nap_group_today": {
+		"message": "今天"
+	},
+	"nap_group_tomorrow": {
+		"message": "明天"
+	},
+	"nap_group_this_week": {
+		"message": "本週"
+	},
+	"nap_group_next_week": {
+		"message": "下週"
+	},
+	"nap_group_later": {
+		"message": "以後"
+	},
+	"nap_group_recurring": {
+		"message": "重複"
+	},
+	"nap_group_history": {
+		"message": "記錄"
+	},
+	"nap_group_show": {
+		"message": "展開這個群組"
+	},
+	"nap_group_hide": {
+		"message": "收合這個群組"
+	},
+	"nap_due_note": {
+		"message": "瀏覽器關閉期間錯過"
+	},
+	"nap_open_it_now": {
+		"message": "立即開啟"
+	},
+	"nap_open_all_other": {
+		"message": "全部開啟 ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "清除記錄"
+	},
+	"nap_day_today": {
+		"message": "今天"
+	},
+	"nap_day_yesterday": {
+		"message": "昨天"
+	},
+	"nap_pages_other": {
+		"message": "$N$ 個網頁",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "已回來"
+	},
+	"nap_see_all_other": {
+		"message": "查看全部 $N$ 個",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "查看記錄"
+	},
+	"nap_no_match": {
+		"message": "沒有符合「$QUERY$」的已延後分頁。",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "清除搜尋"
+	},
+	"nap_no_filter_match": {
+		"message": "沒有符合這些篩選條件的內容。"
+	},
+	"nap_show_everything": {
+		"message": "顯示全部"
+	},
+	"nap_kind_window": {
+		"message": "視窗"
+	},
+	"nap_kind_selection": {
+		"message": "選取的分頁"
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "來自 $SITES$ 的 $N$ 個分頁",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ 個網站",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "$WHEN$ 延後",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "$WHEN$ 編輯",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "未同步"
+	},
+	"nap_from_device": {
+		"message": "來自 $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "今天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "昨天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "現在"
+	},
+	"nap_rel_in": {
+		"message": "$DURATION$後",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "已到期 $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ 分鐘",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ 小時",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ 小時 $M$ 分鐘",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ 天",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "A h:mm"
+	},
+	"nap_fmt_day": {
+		"message": "M[月]D[日] ddd"
+	},
+	"nap_fmt_day_short": {
+		"message": "D[日] ddd"
+	},
+	"nap_fmt_day_year": {
+		"message": "YYYY[年]M[月]D[日] ddd"
+	},
+	"nap_fmt_date": {
+		"message": "M[月]D[日]"
+	},
+	"nap_fmt_date_year": {
+		"message": "YYYY[年]M[月]D[日]"
+	},
+	"nap_fmt_month_year": {
+		"message": "YYYY[年]M[月]"
+	},
+	"nap_days_sun": {
+		"message": "週日"
+	},
+	"nap_days_mon": {
+		"message": "週一"
+	},
+	"nap_days_tue": {
+		"message": "週二"
+	},
+	"nap_days_wed": {
+		"message": "週三"
+	},
+	"nap_days_thu": {
+		"message": "週四"
+	},
+	"nap_days_fri": {
+		"message": "週五"
+	},
+	"nap_days_sat": {
+		"message": "週六"
+	},
+	"nap_repeat_launch": {
+		"message": "每次啟動"
+	},
+	"nap_repeat_hourly": {
+		"message": "每小時 @ :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "每天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "每天早上 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "每天晚上 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "平日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "週末 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "每$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "每月$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "重複 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "已暫停"
+	},
+	"nap_next_startup": {
+		"message": "下次啟動"
+	},
+	"nap_next_at": {
+		"message": "下次 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "下次 $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "下次今天"
+	},
+	"nap_every_launch": {
+		"message": "每次啟動"
+	},
+	"nap_next_launch": {
+		"message": "下次啟動"
+	},
+	"nap_untitled": {
+		"message": "無標題"
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ 等 $N$ 個",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "顯示分頁"
+	},
+	"nap_hide_tabs": {
+		"message": "隱藏分頁"
+	},
+	"nap_show_its_tabs_other": {
+		"message": "顯示其中 $N$ 個分頁",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "隱藏其中 $N$ 個分頁",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "開啟網頁，但保持延後"
+	},
+	"nap_other_tabs_other": {
+		"message": "其他 $N$ 個分頁",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "已回來"
+	},
+	"nap_hist_early": {
+		"message": "已提前開啟"
+	},
+	"nap_hist_removed": {
+		"message": "已移除"
+	},
+	"nap_hist_times_other": {
+		"message": "回來 $N$ 次，最近一次 @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "$WHEN$ 回來",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "$WHEN$ 提前開啟",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "$WHEN$ 移除",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "再次延後"
+	},
+	"nap_act_erase": {
+		"message": "從記錄中移除"
+	},
+	"nap_act_erase_these_other": {
+		"message": "從記錄中移除這 $N$ 筆",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "立即開啟"
+	},
+	"nap_act_open_repeating": {
+		"message": "立即開啟（仍會重複）"
+	},
+	"nap_act_remove": {
+		"message": "移除（移至記錄）"
+	},
+	"nap_menu_edit": {
+		"message": "編輯時間"
+	},
+	"nap_menu_duplicate": {
+		"message": "複製並設定新時間"
+	},
+	"nap_menu_pause": {
+		"message": "暫停重複"
+	},
+	"nap_menu_resume": {
+		"message": "恢復重複"
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ 個分頁",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "再顯示 $N$ 個",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$FROM$ 至 $TO$ 共 $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "全部顯示"
+	},
+	"nap_tail_collapse": {
+		"message": "收合"
+	},
+	"nap_week_of": {
+		"message": "$DAY$ 那一週",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$：$N$ 個分頁",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "要從記錄中移除 $N$ 個分頁嗎？\n這個動作無法復原。",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "今天"
+	},
+	"rail_tomorrow": {
+		"message": "明天"
+	},
+	"rail_this_week": {
+		"message": "本週"
+	},
+	"rail_this_week_short": {
+		"message": "本週"
+	},
+	"rail_next_week": {
+		"message": "下週"
+	},
+	"rail_next_week_short": {
+		"message": "下週"
+	},
+	"rail_later": {
+		"message": "以後"
+	},
+	"rail_now": {
+		"message": "現在"
+	},
+	"rail_on_startup": {
+		"message": "啟動時"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "M[月]D[日] ddd"
+	},
+	"settings_page_title": {
+		"message": "設定 | back at 9"
+	},
+	"settings_search": {
+		"message": "搜尋設定"
+	},
+	"settings_nav_pages": {
+		"message": "頁面"
+	},
+	"settings_snoozed_tabs": {
+		"message": "已延後的分頁"
+	},
+	"settings_settings": {
+		"message": "設定"
+	},
+	"settings_sections": {
+		"message": "設定區段"
+	},
+	"settings_sec_day": {
+		"message": "你的一天"
+	},
+	"settings_sec_appearance": {
+		"message": "外觀"
+	},
+	"settings_sec_coming_back": {
+		"message": "回來方式"
+	},
+	"settings_sec_popup": {
+		"message": "彈出式視窗"
+	},
+	"settings_sec_options": {
+		"message": "延後選項"
+	},
+	"settings_sec_menu": {
+		"message": "右鍵選單"
+	},
+	"settings_sec_shortcuts": {
+		"message": "鍵盤快速鍵"
+	},
+	"settings_sec_sync": {
+		"message": "同步"
+	},
+	"settings_sec_data": {
+		"message": "記錄和資料"
+	},
+	"settings_sec_about": {
+		"message": "關於"
+	},
+	"settings_kw_day": {
+		"message": "時間 小時 早上 晚上 起床 time hours wake"
+	},
+	"settings_kw_theme": {
+		"message": "深色模式 淺色 暗色 顏色 主題 dark mode light color"
+	},
+	"settings_kw_hour_format": {
+		"message": "時鐘 上午 下午 24小時 12小時 clock am pm 24h 12h"
+	},
+	"settings_kw_notifications": {
+		"message": "通知 聲音 提醒 提示音 notifications sound alert chime"
+	},
+	"settings_kw_badge": {
+		"message": "徽章 數字 計數 badge count"
+	},
+	"settings_kw_menu": {
+		"message": "內容選單 右鍵 context menu"
+	},
+	"settings_kw_shortcuts": {
+		"message": "快速鍵 快捷鍵 熱鍵 按鍵 hotkeys keybindings"
+	},
+	"settings_kw_sync": {
+		"message": "裝置 帳戶 帳號 雲端 devices account cloud"
+	},
+	"settings_kw_history": {
+		"message": "刪除 清除 忘記 delete clear forget"
+	},
+	"settings_kw_backup": {
+		"message": "下載 儲存 備份 download save"
+	},
+	"settings_kw_reset": {
+		"message": "預設 還原 重設 defaults restore"
+	},
+	"settings_search_none": {
+		"message": "沒有符合「$QUERY$」的設定。",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "所有延後選項中的「早上」和「晚上」指的就是這兩個時間。沿著時間軸拖曳它們，或在下方選擇。"
+	},
+	"settings_morning": {
+		"message": "早上"
+	},
+	"settings_evening": {
+		"message": "晚上"
+	},
+	"settings_morning_hint": {
+		"message": "用於「今天早上」、「明天早上」和「每天早上」。"
+	},
+	"settings_evening_hint": {
+		"message": "設為 $TIME$ 時，彈出式視窗會顯示「$LABEL$」。早於 $AFTERNOON$ 時顯示「下午」，從 $NIGHT$ 起顯示「今晚」。",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "早上時間"
+	},
+	"settings_morning_hour": {
+		"message": "早上時間（小時）"
+	},
+	"settings_morning_minutes": {
+		"message": "早上時間（分鐘）"
+	},
+	"settings_evening_time": {
+		"message": "晚上時間"
+	},
+	"settings_evening_hour": {
+		"message": "晚上時間（小時）"
+	},
+	"settings_evening_minutes": {
+		"message": "晚上時間（分鐘）"
+	},
+	"settings_fmt_clock": {
+		"message": "A h:mm"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "Ah[點]"
+	},
+	"settings_theme": {
+		"message": "主題"
+	},
+	"settings_theme_hint": {
+		"message": "「系統」會在網頁開啟時跟隨電腦的深色模式設定。"
+	},
+	"settings_theme_light": {
+		"message": "淺色"
+	},
+	"settings_theme_dark": {
+		"message": "深色"
+	},
+	"settings_theme_system": {
+		"message": "系統"
+	},
+	"settings_time_format": {
+		"message": "時間格式"
+	},
+	"settings_12_hour": {
+		"message": "12 小時制"
+	},
+	"settings_24_hour": {
+		"message": "24 小時制"
+	},
+	"settings_week_start": {
+		"message": "每週開始於"
+	},
+	"settings_week_start_hint": {
+		"message": "決定「本週」和「下週」從哪天開始。「週六」和「下週一」一律指即將到來的那一天。"
+	},
+	"settings_come_back": {
+		"message": "分頁在哪裡回來"
+	},
+	"settings_come_back_hint": {
+		"message": "指分頁按時自動回來時。如果原本的視窗已關閉，或瀏覽器已重新啟動，分頁會在你正在使用的視窗中開啟。"
+	},
+	"settings_come_back_same": {
+		"message": "原本的位置"
+	},
+	"settings_come_back_current": {
+		"message": "正在使用的視窗"
+	},
+	"settings_come_back_new": {
+		"message": "新視窗"
+	},
+	"settings_notifications": {
+		"message": "分頁回來時"
+	},
+	"settings_notifications_hint": {
+		"message": "通知會顯示分頁名稱和你延後它的時間。"
+	},
+	"settings_play_chime": {
+		"message": "播放提示音"
+	},
+	"settings_notify_sound": {
+		"message": "有聲音"
+	},
+	"settings_notify_silent": {
+		"message": "靜音"
+	},
+	"settings_off": {
+		"message": "關閉"
+	},
+	"settings_on": {
+		"message": "開啟"
+	},
+	"settings_badge": {
+		"message": "工具列圖示上的數字"
+	},
+	"settings_badge_none": {
+		"message": "不顯示"
+	},
+	"settings_badge_today": {
+		"message": "今天回來"
+	},
+	"settings_badge_all": {
+		"message": "全部已延後"
+	},
+	"settings_close_delay": {
+		"message": "延後後關閉彈出式視窗"
+	},
+	"settings_close_delay_hint": {
+		"message": "你隨時可以自己關閉它，延後已經儲存。"
+	},
+	"settings_close_now": {
+		"message": "立即"
+	},
+	"settings_close_1s": {
+		"message": "1 秒後"
+	},
+	"settings_close_2s": {
+		"message": "2 秒後"
+	},
+	"settings_options_intro": {
+		"message": "選擇彈出式視窗要顯示哪些選項及其順序，也可以新增你自己的選項。顯示的前十個選項對應數字鍵 0 到 9。"
+	},
+	"settings_options_reset": {
+		"message": "還原為原本的十個"
+	},
+	"settings_options_reset_confirm": {
+		"message": "要依原本的順序顯示原本的十個選項嗎？"
+	},
+	"settings_options_reset_custom_other": {
+		"message": "你的 $COUNT$ 個自訂選項將會刪除。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "內建"
+	},
+	"settings_option_custom": {
+		"message": "自訂"
+	},
+	"settings_option_hidden": {
+		"message": "不在彈出式視窗中顯示"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$，早上時間",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$，晚上時間",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$，$TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "上移「$NAME$」",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "下移「$NAME$」",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "顯示"
+	},
+	"settings_option_hide": {
+		"message": "隱藏"
+	},
+	"settings_option_show_named": {
+		"message": "顯示「$NAME$」",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "隱藏「$NAME$」",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "編輯"
+	},
+	"settings_option_edit_named": {
+		"message": "編輯「$NAME$」",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "刪除"
+	},
+	"settings_option_delete_named": {
+		"message": "刪除「$NAME$」",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "要刪除選項「$NAME$」嗎？",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "彈出式視窗最多顯示十個選項。請先隱藏一個。"
+	},
+	"settings_option_no_key": {
+		"message": "沒有數字鍵"
+	},
+	"settings_option_key": {
+		"message": "數字鍵 $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "已使用 $USED$ / $MAX$ 個數字鍵。",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "新增選項"
+	},
+	"settings_form_edit_title": {
+		"message": "編輯選項"
+	},
+	"settings_form_kind": {
+		"message": "選項類型"
+	},
+	"settings_form_delay": {
+		"message": "間隔"
+	},
+	"settings_form_day": {
+		"message": "日期和時間"
+	},
+	"settings_form_in": {
+		"message": "$AMOUNT$ $UNIT$後",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "數量"
+	},
+	"settings_form_unit": {
+		"message": "單位"
+	},
+	"settings_unit_minutes": {
+		"message": "分鐘"
+	},
+	"settings_unit_hours": {
+		"message": "小時"
+	},
+	"settings_unit_days": {
+		"message": "天"
+	},
+	"settings_unit_weeks": {
+		"message": "週"
+	},
+	"settings_unit_months": {
+		"message": "個月"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ 的 $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "星期"
+	},
+	"settings_form_time": {
+		"message": "時間"
+	},
+	"settings_form_morning": {
+		"message": "早上時間"
+	},
+	"settings_form_evening": {
+		"message": "晚上時間"
+	},
+	"settings_form_set": {
+		"message": "指定時間"
+	},
+	"settings_form_clock": {
+		"message": "指定時間"
+	},
+	"settings_form_label": {
+		"message": "名稱 $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "新增"
+	},
+	"settings_form_save": {
+		"message": "儲存變更"
+	},
+	"settings_form_bad_amount": {
+		"message": "請輸入 1 到 999 之間的整數。"
+	},
+	"settings_form_no_time": {
+		"message": "請輸入時間。"
+	},
+	"settings_form_full": {
+		"message": "彈出式視窗最多顯示十個選項。請先隱藏一個，再新增這個選項。"
+	},
+	"settings_menu_intro": {
+		"message": "選擇在連結或網頁其他位置按右鍵時要顯示哪些時間。"
+	},
+	"settings_menu_intro_firefox": {
+		"message": "選擇在連結、網頁其他位置或分頁上按右鍵時要顯示哪些時間。"
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$，時段",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "目前時間"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox 在它自己的頁面設定擴充套件快速鍵："
+	},
+	"settings_ff_step_open": {
+		"message": "在新分頁中開啟 $ADDRESS$（按一下即可複製）。",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "複製"
+	},
+	"settings_ff_step_menu": {
+		"message": "按一下右上角的齒輪圖示，然後選擇 $MENU$。",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "管理擴充套件快速鍵"
+	},
+	"settings_ff_step_keys": {
+		"message": "設定你想要的按鍵。"
+	},
+	"settings_chrome_shortcuts": {
+		"message": "請在 $PAGE$ 設定。在你選擇之前，不會設定任何快速鍵。",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari 不允許擴充功能使用鍵盤快速鍵。"
+	},
+	"settings_key_popup": {
+		"message": "開啟彈出式視窗"
+	},
+	"settings_key_snoozed": {
+		"message": "開啟「已延後的分頁」"
+	},
+	"settings_key_custom": {
+		"message": "使用自訂選項 $NUMBER$ 延後：$NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "使用自訂選項 $NUMBER$ 延後（尚未新增）",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "延後：$NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "未設定"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari 不會在裝置之間同步擴充功能的資料，因此 Back at 9 無法在這裡同步。你可以改用匯出和匯入來轉移已延後的分頁。"
+	},
+	"settings_sync_on": {
+		"message": "在裝置之間同步已延後的分頁"
+	},
+	"settings_sync_on_hint": {
+		"message": "在每個要共用的瀏覽器中開啟。無痕視窗中的延後內容和你的記錄會保留在各自的裝置上。"
+	},
+	"settings_sync_how_chrome": {
+		"message": "使用 Chrome 本身的同步功能，就像你的書籤一樣：登入 Chrome 並開啟同步功能，同時勾選「擴充功能」。不會傳送任何資料給 Back at 9。"
+	},
+	"settings_sync_how_edge": {
+		"message": "使用 Edge 本身的同步功能，就像你的我的最愛一樣：登入 Edge 並開啟同步，同時勾選「擴充功能」。不會傳送任何資料給 Back at 9。"
+	},
+	"settings_sync_how_firefox": {
+		"message": "使用 Firefox 本身的同步功能，就像你的書籤一樣：登入你的 Mozilla 帳號，並在 Firefox 的同步設定中勾選「附加元件」。不會傳送任何資料給 Back at 9。"
+	},
+	"settings_sync_wake": {
+		"message": "讓分頁回來的裝置"
+	},
+	"settings_sync_wake_hint": {
+		"message": "正在使用的裝置：最近使用的那一台。如果你目前沒有使用任何裝置，分頁會等到你使用的第一台裝置上開啟。我的所有裝置：每台裝置都會開啟。"
+	},
+	"settings_sync_wake_active": {
+		"message": "我正在使用的裝置"
+	},
+	"settings_sync_wake_all": {
+		"message": "我的所有裝置"
+	},
+	"settings_device_name": {
+		"message": "這台裝置的名稱"
+	},
+	"settings_device_name_hint": {
+		"message": "你的其他裝置會在這裡延後的內容旁顯示這個名稱。"
+	},
+	"settings_synced": {
+		"message": "已同步"
+	},
+	"settings_sync_last_today": {
+		"message": "上次同步：今天 @ $TIME$。",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "上次同步：$DATE$ @ $TIME$。",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "M[月]D[日]"
+	},
+	"settings_sync_syncing": {
+		"message": "正在同步…"
+	},
+	"settings_sync_used": {
+		"message": "已使用瀏覽器分配給 Back at 9 的 $TOTAL$ KB 中的 $USED$ KB。",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "有 $COUNT$ 項延後內容超出空間，只保留在這台裝置上。移除舊的延後內容可以騰出空間。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "上次同步失敗（$ERROR$）。Back at 9 會在幾分鐘後重試。",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "同時同步的裝置：$DEVICES$。",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$（上次使用：$WHEN$）",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "另一台裝置"
+	},
+	"settings_sync_alone": {
+		"message": "還沒有其他裝置同步過。請在你的其他瀏覽器中開啟同步。"
+	},
+	"settings_sync_remove": {
+		"message": "移除已同步的資料"
+	},
+	"settings_sync_remove_hint": {
+		"message": "在這裡關閉同步，並從你的瀏覽器帳戶中移除 Back at 9 的資料。已延後的分頁會保留在這台裝置上。仍開啟同步的裝置會重新上傳它們的資料。"
+	},
+	"settings_sync_remove_button": {
+		"message": "關閉並移除"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "要關閉同步，並從你的瀏覽器帳戶中移除 Back at 9 的資料嗎？\n已延後的分頁會保留在這台裝置上。"
+	},
+	"settings_sync_removed": {
+		"message": "同步已關閉，已同步的資料已移除。"
+	},
+	"settings_history": {
+		"message": "從記錄中移除分頁"
+	},
+	"settings_history_hint": {
+		"message": "從分頁回來時開始計算。這是 Back at 9 本身的記錄，不會影響瀏覽器的瀏覽記錄。"
+	},
+	"settings_history_after": {
+		"message": "$PERIOD$後",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "永不"
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ 小時",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ 個月",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ 年",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "這會立即從 Back at 9 記錄中移除 $COUNT$ 個分頁。仍要變更嗎？",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "已延後的分頁和設定"
+	},
+	"settings_manage_hint": {
+		"message": "匯出一個可以保存的檔案，或將檔案匯入其他瀏覽器。在任何變更生效前，你都會先看到檔案內容，而且匯入絕不會刪除任何東西。你也可以把檔案拖放到這個頁面的任何位置。"
+	},
+	"settings_manage_snoozz": {
+		"message": "從 Snoozz 轉移過來嗎？先在 Snoozz 中匯出分頁，關閉 Snoozz，再到這裡匯入檔案。鍵盤快速鍵不會隨檔案匯入，請在「鍵盤快速鍵」中重新設定。"
+	},
+	"settings_import": {
+		"message": "匯入"
+	},
+	"settings_export": {
+		"message": "匯出"
+	},
+	"settings_paste": {
+		"message": "延後一組連結"
+	},
+	"settings_paste_hint": {
+		"message": "貼上網址，或一個連結網頁（例如匯出的書籤），然後選擇它們何時回來。"
+	},
+	"settings_paste_button": {
+		"message": "貼上連結"
+	},
+	"settings_backup": {
+		"message": "自動備份"
+	},
+	"settings_backup_hint": {
+		"message": "將已延後的分頁、記錄和設定儲存到 $FOLDER$，並保留最新的 5 份。開啟後，瀏覽器會要求儲存下載內容的權限。",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "下載 › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "每天"
+	},
+	"settings_backup_weekly": {
+		"message": "每週"
+	},
+	"settings_backup_last": {
+		"message": "上次備份：$WHEN$。",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "YYYY[年]M[月]D[日] [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "立即備份"
+	},
+	"settings_backup_saved": {
+		"message": "已將備份儲存到「下載 › $FOLDER$」。",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 無法儲存備份。"
+	},
+	"settings_privacy": {
+		"message": "隱私權"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 不會收集任何資料。已延後的分頁和設定會保存在這個瀏覽器中，除非你開啟「同步」，這時它們會透過瀏覽器帳戶本身的同步功能共用。在 Chrome 和 Edge 中，網站圖示來自瀏覽器本身；在 Firefox 中，網站圖示來自 Google 的網站圖示服務，該服務會看到每個已延後網站的網域（而不是完整網址）。"
+	},
+	"settings_reset": {
+		"message": "重設設定"
+	},
+	"settings_reset_hint": {
+		"message": "將所有設定還原為預設值，並將延後選項還原為原本的十個。已延後的分頁會保留。"
+	},
+	"settings_reset_button": {
+		"message": "重設"
+	},
+	"settings_reset_confirm": {
+		"message": "要將所有設定還原為預設值嗎？自訂延後選項會被刪除。已延後的分頁會保留。\n這個動作無法復原。"
+	},
+	"settings_version": {
+		"message": "Back at 9，版本 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "更新記錄"
+	},
+	"settings_report_bug": {
+		"message": "回報問題"
+	},
+	"settings_privacy_policy": {
+		"message": "隱私權政策"
+	},
+	"settings_licence": {
+		"message": "授權條款"
+	},
+	"settings_based_on": {
+		"message": "以 Rohan Bhansali 開發的 $LINK$ 為基礎。",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "已複製到剪貼簿"
+	},
+	"settings_import_fail": {
+		"message": "無法匯入這個檔案。請選擇 Back at 9 匯出的檔案。"
+	},
+	"settings_drop": {
+		"message": "放開即可匯入檔案"
+	},
+	"settings_export_choose": {
+		"message": "選擇要放進檔案的內容。"
+	},
+	"settings_history_tabs": {
+		"message": "記錄"
+	},
+	"settings_file_type": {
+		"message": "檔案類型"
+	},
+	"settings_backup_file": {
+		"message": "備份檔案"
+	},
+	"settings_readable_list": {
+		"message": "易讀清單"
+	},
+	"settings_export_list_hint": {
+		"message": "一個可在任何瀏覽器中開啟的連結網頁，之後也可以當作連結清單重新匯入。不包含設定。"
+	},
+	"settings_export_file_hint": {
+		"message": "一個 .json 檔案，可以在這裡或其他瀏覽器中重新匯入。"
+	},
+	"settings_cancel": {
+		"message": "取消"
+	},
+	"settings_list_title": {
+		"message": "Back at 9 分頁，$DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "YYYY[年]M[月]D[日]"
+	},
+	"settings_fmt_full": {
+		"message": "YYYY[年]M[月]D[日] dddd [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "匯出於 $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "已延後"
+	},
+	"settings_list_none": {
+		"message": "沒有分頁。"
+	},
+	"settings_list_came_back": {
+		"message": "$WHEN$ 回來",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "$BROWSER$ 啟動時回來",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "$BROWSER$ 啟動時回來，重複",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "$WHEN$ 回來",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "$WHEN$ 回來，重複",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "$WHEN$ 回來（已暫停）",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "$WHEN$ 回來，重複（已暫停）",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "匯入 $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "匯出於 $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "如果這個檔案來自 Snoozz，請在匯入前關閉 Snoozz，否則兩者都會讓這些分頁回來。鍵盤快速鍵不在檔案中：匯入後請在「鍵盤快速鍵」中重新設定。"
+	},
+	"settings_overdue_hour": {
+		"message": "一小時後讓它們回來"
+	},
+	"settings_overdue_spread": {
+		"message": "每隔 10 分鐘讓它們逐一回來"
+	},
+	"settings_overdue_now": {
+		"message": "立即開啟"
+	},
+	"settings_import_settings": {
+		"message": "用這個檔案中的設定取代我的設定"
+	},
+	"settings_import_overdue_other": {
+		"message": "有 $COUNT$ 個已延後的分頁應該已經回來了。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ 個已延後的分頁",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ 個記錄中的分頁",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "將新增 $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "將新增 $SNOOZED$ 和 $HISTORY$",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ 個分頁比這裡的版本新，將會更新",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ 個分頁已存在",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ 個記錄中的分頁早於 $PERIOD$，會被你的記錄設定移除，因此不會新增",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ 個項目無法在這個瀏覽器中使用，將會略過",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "沒有分頁"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 無法讀取 $FILE$。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$：這不是 Back at 9 匯出的檔案。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$：這個檔案來自較新版本的 Back at 9。請更新 Back at 9 後再試一次。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$：檔案是空的。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ 中沒有已延後的分頁或網址。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "匯入 $FILE$ 時發生錯誤。可能沒有匯入任何內容。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "新增了 $COUNT$ 個分頁",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "更新了 $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "取代了你的設定"
+	},
+	"settings_import_nothing_new": {
+		"message": "沒有可匯入的新內容"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$，並$SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$、$SECOND$，並$THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$：$RESULT$。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ 如果你在 Snoozz 中使用過鍵盤快速鍵，請在「鍵盤快速鍵」中重新設定。",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "貼上網址（每行一個），或一個連結網頁（例如匯出的書籤）。"
+	},
+	"settings_addresses": {
+		"message": "網址"
+	},
+	"settings_addresses_when": {
+		"message": "回來時間"
+	},
+	"settings_addresses_together": {
+		"message": "放在一起，以一個視窗回來"
+	},
+	"settings_snooze": {
+		"message": "延後"
+	},
+	"settings_addresses_none": {
+		"message": "還沒有網址。"
+	},
+	"settings_addresses_choose": {
+		"message": "選擇它們何時回來。"
+	},
+	"settings_fmt_day_when": {
+		"message": "M[月]D[日] dddd [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ 個網址，$WHEN$ 回來。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ 個網址，下次啟動 $BROWSER$ 時回來。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "已延後 $COUNT$ 個網址。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "已將 $COUNT$ 個網址以一個視窗延後。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

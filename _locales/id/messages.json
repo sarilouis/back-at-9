@@ -1,0 +1,3600 @@
+{
+	"extName": {
+		"message": "Back at 9 - Tunda tab & jendela untuk nanti"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "Rapikan browser Anda: tunda tab dan jendela sampai Anda membutuhkannya. Pengelola tab sederhana untuk tab yang terlalu banyak."
+	},
+	"command_execute_action": {
+		"message": "Buka popup Back at 9"
+	},
+	"command_nap_room": {
+		"message": "Buka Tab yang ditunda"
+	},
+	"command_startup": {
+		"message": "Tunda sampai browser dibuka lagi"
+	},
+	"command_in_an_hour": {
+		"message": "Tunda satu jam"
+	},
+	"command_today_morning": {
+		"message": "Tunda sampai pagi ini"
+	},
+	"command_today_evening": {
+		"message": "Tunda sampai nanti sore"
+	},
+	"command_tom_morning": {
+		"message": "Tunda sampai besok pagi"
+	},
+	"command_tom_evening": {
+		"message": "Tunda sampai besok sore"
+	},
+	"command_weekend": {
+		"message": "Tunda sampai Sabtu"
+	},
+	"command_monday": {
+		"message": "Tunda sampai Senin depan"
+	},
+	"command_week": {
+		"message": "Tunda sampai minggu depan"
+	},
+	"command_month": {
+		"message": "Tunda sampai bulan depan"
+	},
+	"command_custom_1": {
+		"message": "Tunda dengan opsi kustom 1"
+	},
+	"command_custom_2": {
+		"message": "Tunda dengan opsi kustom 2"
+	},
+	"command_custom_3": {
+		"message": "Tunda dengan opsi kustom 3"
+	},
+	"command_custom_4": {
+		"message": "Tunda dengan opsi kustom 4"
+	},
+	"command_custom_5": {
+		"message": "Tunda dengan opsi kustom 5"
+	},
+	"ordinal": {
+		"message": "$N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "id"
+	},
+	"core_fmt_clock_12": {
+		"message": "h.mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH.mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h.mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "ddd, D MMM"
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"core_fmt_day_month": {
+		"message": "ddd, D MMM"
+	},
+	"core_day_today": {
+		"message": "hari ini"
+	},
+	"core_day_yesterday": {
+		"message": "kemarin"
+	},
+	"core_day_tomorrow": {
+		"message": "besok"
+	},
+	"core_today": {
+		"message": "Hari ini"
+	},
+	"core_tomorrow": {
+		"message": "Besok"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ tab",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ tab terpilih",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ situs",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ dari $SITES$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Kembali: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Jendela kembali: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Ditunda $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Ditunda $WHEN$ di $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "Saat browser dibuka lagi"
+	},
+	"core_choice_in_an_hour": {
+		"message": "Satu jam lagi"
+	},
+	"core_choice_this_morning": {
+		"message": "Pagi ini"
+	},
+	"core_choice_this_afternoon": {
+		"message": "Nanti siang"
+	},
+	"core_choice_this_evening": {
+		"message": "Nanti sore"
+	},
+	"core_choice_tonight": {
+		"message": "Nanti malam"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Besok pagi"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Besok siang"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Besok sore"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Besok malam"
+	},
+	"core_choice_saturday": {
+		"message": "Sabtu"
+	},
+	"core_choice_next_monday": {
+		"message": "Senin depan"
+	},
+	"core_choice_next_week": {
+		"message": "Minggu depan"
+	},
+	"core_choice_next_month": {
+		"message": "Bulan depan"
+	},
+	"core_repeat_startup": {
+		"message": "Setiap browser dibuka"
+	},
+	"core_repeat_hourly": {
+		"message": "Setiap jam"
+	},
+	"core_repeat_daily": {
+		"message": "Setiap hari, jam ini"
+	},
+	"core_repeat_every_morning": {
+		"message": "Setiap pagi"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Setiap siang"
+	},
+	"core_repeat_every_evening": {
+		"message": "Setiap sore"
+	},
+	"core_repeat_every_night": {
+		"message": "Setiap malam"
+	},
+	"core_repeat_monthly": {
+		"message": "Setiap bulan"
+	},
+	"core_repeat_custom": {
+		"message": "Setiap $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "Tanggal $DAY$ setiap bulan",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Setiap Minggu"
+	},
+	"core_sundays_at": {
+		"message": "Setiap Minggu pukul"
+	},
+	"core_every_monday": {
+		"message": "Setiap Senin"
+	},
+	"core_mondays_at": {
+		"message": "Setiap Senin pukul"
+	},
+	"core_every_tuesday": {
+		"message": "Setiap Selasa"
+	},
+	"core_tuesdays_at": {
+		"message": "Setiap Selasa pukul"
+	},
+	"core_every_wednesday": {
+		"message": "Setiap Rabu"
+	},
+	"core_wednesdays_at": {
+		"message": "Setiap Rabu pukul"
+	},
+	"core_every_thursday": {
+		"message": "Setiap Kamis"
+	},
+	"core_thursdays_at": {
+		"message": "Setiap Kamis pukul"
+	},
+	"core_every_friday": {
+		"message": "Setiap Jumat"
+	},
+	"core_fridays_at": {
+		"message": "Setiap Jumat pukul"
+	},
+	"core_every_saturday": {
+		"message": "Setiap Sabtu"
+	},
+	"core_saturdays_at": {
+		"message": "Setiap Sabtu pukul"
+	},
+	"core_starts_at": {
+		"message": "Mulai pukul"
+	},
+	"core_starts_today_at": {
+		"message": "Mulai hari ini pukul"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Mulai besok pukul"
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ menit",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "$COUNT$ menit lagi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ jam",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "$COUNT$ jam lagi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ hari",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "$COUNT$ hari lagi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ minggu",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "$COUNT$ minggu lagi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ bulan",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "$COUNT$ bulan lagi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$ pagi",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$ siang",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$ sore",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$ malam",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "ditunda, tunda, tertunda, menunggu, tidur"
+	},
+	"core_search_due": {
+		"message": "jatuh tempo, terlewat, sudah waktunya"
+	},
+	"core_search_recurring": {
+		"message": "berulang, ulangi, ulang, setiap, rutin"
+	},
+	"core_search_paused": {
+		"message": "dijeda, jeda"
+	},
+	"core_search_startup": {
+		"message": "browser dibuka, mulai, dibuka, startup"
+	},
+	"core_search_history": {
+		"message": "riwayat, kembali, sudah kembali, bangun"
+	},
+	"core_search_removed": {
+		"message": "dihapus, hapus"
+	},
+	"core_search_early": {
+		"message": "lebih awal, manual"
+	},
+	"core_search_on_time": {
+		"message": "tepat waktu"
+	},
+	"core_search_window": {
+		"message": "jendela"
+	},
+	"core_search_selection": {
+		"message": "pilihan, terpilih"
+	},
+	"core_search_last_week": {
+		"message": "minggu lalu"
+	},
+	"core_search_yesterday": {
+		"message": "kemarin"
+	},
+	"core_search_today": {
+		"message": "hari ini"
+	},
+	"core_search_tomorrow": {
+		"message": "besok"
+	},
+	"core_search_this_week": {
+		"message": "minggu ini"
+	},
+	"core_search_next_week": {
+		"message": "minggu depan"
+	},
+	"core_search_later": {
+		"message": "nanti, lain kali"
+	},
+	"bg_menu_snooze": {
+		"message": "Tunda"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Tunda: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "Tidak ada opsi kustom $NUMBER$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Tambahkan di pengaturan Back at 9, di bagian Opsi tunda."
+	},
+	"bg_cant_snooze_link": {
+		"message": "Link ini tidak bisa ditunda"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Hanya alamat web yang bisa ditunda. Coba link ke situs biasa."
+	},
+	"bg_cant_snooze_page": {
+		"message": "Halaman ini tidak bisa ditunda"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Halaman browser seperti Pengaturan tetap terbuka. Coba situs biasa."
+	},
+	"bg_time_passed": {
+		"message": "Waktu itu sudah lewat"
+	},
+	"bg_time_passed_choice": {
+		"message": "$OPTION$ sudah lewat hari ini. Pilih waktu yang lebih nanti.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Pilih waktu yang lebih nanti."
+	},
+	"bg_snoozed_until": {
+		"message": "Ditunda sampai $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Ditunda sampai $BROWSER$ dibuka lagi",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 telah diperbarui"
+	},
+	"bg_updated_help": {
+		"message": "Lihat yang baru."
+	},
+	"bg_omni_search": {
+		"message": "Cari $QUERY$ di tab yang ditunda",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Cari \"$QUERY$\" di tab yang ditunda",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "kembali $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "dijeda"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "kembali saat $BROWSER$ dibuka",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "kembali $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, di $WINDOW$",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ di $OS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "kembali tepat waktu | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Buka Tab yang ditunda"
+	},
+	"rise_back_on_time": {
+		"message": "Kembali tepat waktu."
+	},
+	"rise_back_early": {
+		"message": "Kembali lebih awal."
+	},
+	"rise_back_late": {
+		"message": "Kembali."
+	},
+	"rise_when": {
+		"message": "Ditunda $SNOOZED$, kembali $BACK$, $DURATION$ kemudian.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Ditunda $SNOOZED$, kembali $BACK$, $DURATION$ kemudian. Seharusnya kembali $DUE$, saat $BROWSER$ tertutup atau dalam mode tidur.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "saat $BROWSER$ dibuka",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Ditunda $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Kembali $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ hari",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ jam",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ menit",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ hr",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ j",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ mnt",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "kurang dari semenit"
+	},
+	"rise_under_a_minute_short": {
+		"message": "< 1 mnt"
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ tab kembali",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Buka $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Tutup halaman ini"
+	},
+	"rise_click_a_tab": {
+		"message": "Klik tab untuk membukanya; halaman ini lalu tertutup sendiri."
+	},
+	"popup_what": {
+		"message": "Tunda apa?"
+	},
+	"popup_what_label": {
+		"message": "Yang akan ditunda"
+	},
+	"popup_target_tab": {
+		"message": "Tab ini"
+	},
+	"popup_target_window": {
+		"message": "Jendela"
+	},
+	"popup_target_selection": {
+		"message": "Terpilih"
+	},
+	"popup_target_group": {
+		"message": "Grup"
+	},
+	"popup_when": {
+		"message": "Kapan?"
+	},
+	"popup_custom_title": {
+		"message": "Pilih waktu sendiri"
+	},
+	"popup_custom_title_repeat": {
+		"message": "Ulangi dengan jadwal sendiri"
+	},
+	"popup_close": {
+		"message": "Tutup"
+	},
+	"popup_weekly": {
+		"message": "Mingguan"
+	},
+	"popup_monthly": {
+		"message": "Bulanan"
+	},
+	"popup_morning": {
+		"message": "Pagi"
+	},
+	"popup_evening": {
+		"message": "Sore"
+	},
+	"popup_now": {
+		"message": "Sekarang"
+	},
+	"popup_current_time": {
+		"message": "Jam sekarang"
+	},
+	"popup_time_of_day": {
+		"message": "Waktu"
+	},
+	"popup_reset": {
+		"message": "Reset"
+	},
+	"popup_reset_now": {
+		"message": "Kembali ke sekarang"
+	},
+	"popup_first_back": {
+		"message": "Pertama kembali"
+	},
+	"popup_add_5_min": {
+		"message": "+5 mnt"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 jam"
+	},
+	"popup_add_1_day": {
+		"message": "+1 hari"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 mnt"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 jam"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 hari"
+	},
+	"popup_repeat": {
+		"message": "Ulangi"
+	},
+	"popup_repeat_title": {
+		"message": "Ulangi (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "Tab yang ditunda"
+	},
+	"popup_shortcuts": {
+		"message": "Pintasan keyboard"
+	},
+	"popup_settings": {
+		"message": "Pengaturan"
+	},
+	"popup_key_pick": {
+		"message": "Pilih opsi"
+	},
+	"popup_key_snooze": {
+		"message": "Tunda dengan opsi itu"
+	},
+	"popup_key_time_of_day": {
+		"message": "Pagi, sore, atau jam sekarang"
+	},
+	"popup_key_custom": {
+		"message": "Pilih waktu sendiri"
+	},
+	"popup_key_repeat": {
+		"message": "Ulangi"
+	},
+	"popup_key_targets": {
+		"message": "Tab ini, jendela, terpilih"
+	},
+	"popup_done_snoozed": {
+		"message": "Ditunda"
+	},
+	"popup_done_copied": {
+		"message": "Disalin"
+	},
+	"popup_done_moved": {
+		"message": "Diubah"
+	},
+	"popup_done_back": {
+		"message": "Kembali"
+	},
+	"popup_closing_tab": {
+		"message": "Menutup tab ini"
+	},
+	"popup_closing_window": {
+		"message": "Menutup jendela ini"
+	},
+	"popup_closing_tabs_other": {
+		"message": "Menutup $COUNT$ tab",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Kembali ke tab yang ditunda"
+	},
+	"popup_done_startup": {
+		"message": "Saat $BROWSER$ dibuka lagi",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, pertama $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, pertama hari ini",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ kembali hari ini",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Tunda salinan"
+	},
+	"popup_edit_move": {
+		"message": "Ubah waktu kembalinya"
+	},
+	"popup_today": {
+		"message": "Hari ini"
+	},
+	"popup_tomorrow": {
+		"message": "Besok"
+	},
+	"popup_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd, D MMM"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd, D MMM YYYY"
+	},
+	"popup_fmt_date": {
+		"message": "D MMM"
+	},
+	"popup_fmt_time": {
+		"message": "h.mm a"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "Pertama kembali $DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "Pertama kembali hari ini @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "Pertama kembali besok @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "Saat dibuka lagi"
+	},
+	"popup_every_startup": {
+		"message": "Setiap dibuka"
+	},
+	"popup_cant_repeat": {
+		"message": "Tak bisa diulang"
+	},
+	"popup_already_at_time_other": {
+		"message": "$COUNT$ sudah kembali pada waktu ini",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "lewat"
+	},
+	"popup_note_startup": {
+		"message": "Terbuka saat $BROWSER$ dibuka lagi",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "Terbuka saat $BROWSER$ dibuka lagi, bersama $OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "$COUNT$ lainnya",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "Kembali bersama $OTHERS$ @ $TIME$",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ di hari itu",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "$COUNT$ lainnya kembali di hari itu, tidak ada @ $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "Halaman ini"
+	},
+	"popup_unsnoozable": {
+		"message": "Halaman ini tidak bisa ditunda. Halaman browser seperti Pengaturan tetap terbuka; coba situs biasa."
+	},
+	"popup_cant_snooze": {
+		"message": "Halaman ini tidak bisa ditunda"
+	},
+	"popup_choose_time": {
+		"message": "Pilih waktu"
+	},
+	"popup_choose_schedule": {
+		"message": "Pilih jadwal"
+	},
+	"popup_snooze": {
+		"message": "Tunda"
+	},
+	"popup_pick_days": {
+		"message": "Pilih hari"
+	},
+	"popup_pick_dates": {
+		"message": "Pilih tanggal"
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$ setiap minggu",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ hari setiap minggu",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "Tanggal $DATE$ setiap bulan",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ hari setiap bulan",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Gulir untuk mengubah"
+	},
+	"popup_picker_toggle": {
+		"message": "Klik untuk beralih"
+	},
+	"popup_picker_year": {
+		"message": "Tahun"
+	},
+	"popup_picker_month": {
+		"message": "Bulan"
+	},
+	"popup_picker_hour": {
+		"message": "Jam"
+	},
+	"popup_picker_minute": {
+		"message": "Menit"
+	},
+	"nap_page_title": {
+		"message": "tab yang ditunda | back at 9"
+	},
+	"nap_search": {
+		"message": "Cari tab yang ditunda"
+	},
+	"nap_nav_label": {
+		"message": "Halaman"
+	},
+	"nap_nav_snoozed": {
+		"message": "Tab yang ditunda"
+	},
+	"nap_nav_settings": {
+		"message": "Pengaturan"
+	},
+	"nap_updated": {
+		"message": "Back at 9 telah diperbarui."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 telah diperbarui ke versi $VERSION$.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ Lihat $CHANGELOG$ untuk mengetahui yang baru.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "log perubahan"
+	},
+	"nap_close": {
+		"message": "Tutup"
+	},
+	"nap_summary_label": {
+		"message": "Ringkasan"
+	},
+	"nap_next_back": {
+		"message": "Berikutnya kembali"
+	},
+	"nap_next_tomorrow": {
+		"message": "besok"
+	},
+	"nap_next_startup_title": {
+		"message": "Saat $BROWSER$ dibuka lagi",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "Hanya tab untuk saat browser dibuka lagi yang menunggu"
+	},
+	"nap_next_none": {
+		"message": "Tidak ada yang ditunda saat ini"
+	},
+	"nap_next_none_text": {
+		"message": "Tab yang Anda tunda berbaris di sini, sesuai urutan kembalinya"
+	},
+	"nap_stat_due_other": {
+		"message": "sudah waktunya"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "ditunda"
+	},
+	"nap_stat_back_today_other": {
+		"message": "kembali hari ini"
+	},
+	"nap_stat_history_other": {
+		"message": "di riwayat"
+	},
+	"nap_overview_label": {
+		"message": "Gambaran kapan tab Anda kembali"
+	},
+	"nap_filters_label": {
+		"message": "Filter"
+	},
+	"nap_filter_sleeping": {
+		"message": "Ditunda"
+	},
+	"nap_filter_repeating": {
+		"message": "Berulang"
+	},
+	"nap_filter_windows": {
+		"message": "Jendela"
+	},
+	"nap_filter_history": {
+		"message": "Riwayat"
+	},
+	"nap_site_filter_clear": {
+		"message": "Tampilkan semua lagi"
+	},
+	"nap_site_filter_label": {
+		"message": "Hanya menampilkan $SITE$. Tampilkan semua lagi",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Klik ikon situs untuk melihat situs itu saja"
+	},
+	"nap_site_only": {
+		"message": "Tampilkan semua dari $SITE$",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "Menampilkan $SHOWN$ dari $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Ukuran baris"
+	},
+	"nap_density_comfortable": {
+		"message": "Lega"
+	},
+	"nap_density_compact": {
+		"message": "Ringkas"
+	},
+	"nap_aside_label": {
+		"message": "Berulang dan riwayat"
+	},
+	"nap_empty_title": {
+		"message": "Tidak ada yang ditunda"
+	},
+	"nap_empty_text": {
+		"message": "Tunda sebuah tab dan tab itu akan berbaris di sini, sesuai urutan kembalinya."
+	},
+	"nap_empty_flag": {
+		"message": "Tab Anda berikutnya"
+	},
+	"nap_step_pin": {
+		"message": "Sematkan Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "Klik ikon kepingan puzzle di toolbar, lalu ikon pin di samping Back at 9."
+	},
+	"nap_step_find": {
+		"message": "Temukan Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "Jika ikonnya tidak terlihat, buka menu Ekstensi (kepingan puzzle) di toolbar."
+	},
+	"nap_step_snooze": {
+		"message": "Tunda sebuah tab"
+	},
+	"nap_step_snooze_text": {
+		"message": "Klik ikon Back at 9 dan pilih waktu."
+	},
+	"nap_step_menu": {
+		"message": "Atau klik kanan"
+	},
+	"nap_step_menu_text": {
+		"message": "Klik kanan halaman atau link mana saja, lalu pilih Tunda."
+	},
+	"nap_api_message": {
+		"message": "Tab kembali pada waktunya, atau segera setelah browser Anda dibuka lagi."
+	},
+	"nap_history_days_other": {
+		"message": "Riwayat disimpan selama $N$ hari.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "Riwayat disimpan sampai Anda menghapusnya."
+	},
+	"nap_history_change": {
+		"message": "Ubah"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ cari $DOWN$ $UP$ pindah $ESC$ hapus",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "Tindakan lainnya"
+	},
+	"nap_change_time": {
+		"message": "Ubah waktu"
+	},
+	"nap_group_due": {
+		"message": "Sudah waktunya"
+	},
+	"nap_group_next_startup": {
+		"message": "Saat browser dibuka lagi"
+	},
+	"nap_group_today": {
+		"message": "Hari ini"
+	},
+	"nap_group_tomorrow": {
+		"message": "Besok"
+	},
+	"nap_group_this_week": {
+		"message": "Minggu ini"
+	},
+	"nap_group_next_week": {
+		"message": "Minggu depan"
+	},
+	"nap_group_later": {
+		"message": "Nanti"
+	},
+	"nap_group_recurring": {
+		"message": "Berulang"
+	},
+	"nap_group_history": {
+		"message": "Riwayat"
+	},
+	"nap_group_show": {
+		"message": "Tampilkan grup ini"
+	},
+	"nap_group_hide": {
+		"message": "Sembunyikan grup ini"
+	},
+	"nap_due_note": {
+		"message": "terlewat saat browser tertutup"
+	},
+	"nap_open_it_now": {
+		"message": "Buka sekarang"
+	},
+	"nap_open_all_other": {
+		"message": "Buka semua ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Hapus riwayat"
+	},
+	"nap_day_today": {
+		"message": "Hari ini"
+	},
+	"nap_day_yesterday": {
+		"message": "Kemarin"
+	},
+	"nap_pages_other": {
+		"message": "$N$ halaman",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Sudah kembali"
+	},
+	"nap_see_all_other": {
+		"message": "Lihat semua ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "Lihat riwayat"
+	},
+	"nap_no_match": {
+		"message": "Tidak ada tab yang ditunda yang cocok dengan “$QUERY$”.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Hapus pencarian"
+	},
+	"nap_no_filter_match": {
+		"message": "Tidak ada yang cocok dengan filter ini."
+	},
+	"nap_show_everything": {
+		"message": "Tampilkan semua"
+	},
+	"nap_kind_window": {
+		"message": "Jendela"
+	},
+	"nap_kind_selection": {
+		"message": "Pilihan"
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ tab dari $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ situs",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "ditunda $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "diedit $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "tidak disinkronkan"
+	},
+	"nap_from_device": {
+		"message": "dari $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "hari ini @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "kemarin @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "sekarang"
+	},
+	"nap_rel_in": {
+		"message": "$DURATION$ lagi",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "terlambat $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ mnt",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ jam",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ jam $M$ mnt",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ hari",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h.mm a"
+	},
+	"nap_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd, D"
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"nap_fmt_date": {
+		"message": "D MMM"
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY"
+	},
+	"nap_days_sun": {
+		"message": "Minggu"
+	},
+	"nap_days_mon": {
+		"message": "Senin"
+	},
+	"nap_days_tue": {
+		"message": "Selasa"
+	},
+	"nap_days_wed": {
+		"message": "Rabu"
+	},
+	"nap_days_thu": {
+		"message": "Kamis"
+	},
+	"nap_days_fri": {
+		"message": "Jumat"
+	},
+	"nap_days_sat": {
+		"message": "Sabtu"
+	},
+	"nap_repeat_launch": {
+		"message": "Setiap browser dibuka"
+	},
+	"nap_repeat_hourly": {
+		"message": "Setiap jam @ :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Setiap hari @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Setiap pagi @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Setiap sore @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "Hari kerja @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "Akhir pekan @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Setiap bulan tanggal $DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Berulang @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "dijeda"
+	},
+	"nap_next_startup": {
+		"message": "saat browser dibuka lagi"
+	},
+	"nap_next_at": {
+		"message": "berikutnya @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "berikutnya $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "berikutnya hari ini"
+	},
+	"nap_every_launch": {
+		"message": "setiap dibuka"
+	},
+	"nap_next_launch": {
+		"message": "saat dibuka lagi"
+	},
+	"nap_untitled": {
+		"message": "Tanpa judul"
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ dan $N$ lainnya",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Tampilkan tab"
+	},
+	"nap_hide_tabs": {
+		"message": "Sembunyikan tab"
+	},
+	"nap_show_its_tabs_other": {
+		"message": "Tampilkan $N$ tab di dalamnya",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "Sembunyikan $N$ tab di dalamnya",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Membuka tanpa mengembalikannya"
+	},
+	"nap_other_tabs_other": {
+		"message": "$N$ tab lainnya",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "kembali"
+	},
+	"nap_hist_early": {
+		"message": "dibuka lebih awal"
+	},
+	"nap_hist_removed": {
+		"message": "dihapus"
+	},
+	"nap_hist_times_other": {
+		"message": "kembali $N$ kali, terakhir @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Kembali $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Dibuka lebih awal $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Dihapus $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Tunda lagi"
+	},
+	"nap_act_erase": {
+		"message": "Hapus dari riwayat"
+	},
+	"nap_act_erase_these_other": {
+		"message": "Hapus $N$ ini dari riwayat",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Buka sekarang"
+	},
+	"nap_act_open_repeating": {
+		"message": "Buka sekarang (tetap berulang)"
+	},
+	"nap_act_remove": {
+		"message": "Hapus (pindah ke riwayat)"
+	},
+	"nap_menu_edit": {
+		"message": "Edit waktu"
+	},
+	"nap_menu_duplicate": {
+		"message": "Duplikat dengan waktu baru"
+	},
+	"nap_menu_pause": {
+		"message": "Jeda pengulangan"
+	},
+	"nap_menu_resume": {
+		"message": "Lanjutkan pengulangan"
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ tab",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "Tampilkan $N$ lagi",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ dari $FROM$ sampai $TO$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Tampilkan semua"
+	},
+	"nap_tail_collapse": {
+		"message": "Ciutkan"
+	},
+	"nap_week_of": {
+		"message": "Minggu mulai $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ tab",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "Hapus $N$ tab dari riwayat?\nTindakan ini tidak bisa dibatalkan.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Hari ini"
+	},
+	"rail_tomorrow": {
+		"message": "Besok"
+	},
+	"rail_this_week": {
+		"message": "Minggu ini"
+	},
+	"rail_this_week_short": {
+		"message": "Mgg ini"
+	},
+	"rail_next_week": {
+		"message": "Minggu depan"
+	},
+	"rail_next_week_short": {
+		"message": "Mgg dpn"
+	},
+	"rail_later": {
+		"message": "Nanti"
+	},
+	"rail_now": {
+		"message": "Sekarang"
+	},
+	"rail_on_startup": {
+		"message": "saat browser dibuka"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"settings_page_title": {
+		"message": "pengaturan | back at 9"
+	},
+	"settings_search": {
+		"message": "Cari pengaturan"
+	},
+	"settings_nav_pages": {
+		"message": "Halaman"
+	},
+	"settings_snoozed_tabs": {
+		"message": "Tab yang ditunda"
+	},
+	"settings_settings": {
+		"message": "Pengaturan"
+	},
+	"settings_sections": {
+		"message": "Bagian pengaturan"
+	},
+	"settings_sec_day": {
+		"message": "Hari Anda"
+	},
+	"settings_sec_appearance": {
+		"message": "Tampilan"
+	},
+	"settings_sec_coming_back": {
+		"message": "Saat kembali"
+	},
+	"settings_sec_popup": {
+		"message": "Popup"
+	},
+	"settings_sec_options": {
+		"message": "Opsi tunda"
+	},
+	"settings_sec_menu": {
+		"message": "Menu klik kanan"
+	},
+	"settings_sec_shortcuts": {
+		"message": "Pintasan keyboard"
+	},
+	"settings_sec_sync": {
+		"message": "Sinkronisasi"
+	},
+	"settings_sec_data": {
+		"message": "Riwayat dan data"
+	},
+	"settings_sec_about": {
+		"message": "Tentang"
+	},
+	"settings_kw_day": {
+		"message": "waktu jam bangun pagi sore time hours wake"
+	},
+	"settings_kw_theme": {
+		"message": "mode gelap terang warna tema dark light color"
+	},
+	"settings_kw_hour_format": {
+		"message": "jam am pm 24h 12h format waktu clock"
+	},
+	"settings_kw_notifications": {
+		"message": "notifikasi suara peringatan bunyi notifications sound"
+	},
+	"settings_kw_badge": {
+		"message": "lencana jumlah angka badge count"
+	},
+	"settings_kw_menu": {
+		"message": "menu konteks klik kanan context menu"
+	},
+	"settings_kw_shortcuts": {
+		"message": "pintasan tombol keyboard hotkeys"
+	},
+	"settings_kw_sync": {
+		"message": "perangkat akun cloud sinkron sync"
+	},
+	"settings_kw_history": {
+		"message": "hapus bersihkan lupakan delete clear"
+	},
+	"settings_kw_backup": {
+		"message": "unduh simpan cadangan download backup"
+	},
+	"settings_kw_reset": {
+		"message": "default bawaan pulihkan reset"
+	},
+	"settings_search_none": {
+		"message": "Tidak ada pengaturan yang cocok dengan “$QUERY$”.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "“Pagi” dan “sore” di setiap opsi tunda berarti dua waktu ini. Geser di sepanjang hari, atau pilih di bawah."
+	},
+	"settings_morning": {
+		"message": "Pagi"
+	},
+	"settings_evening": {
+		"message": "Sore"
+	},
+	"settings_morning_hint": {
+		"message": "Dipakai oleh Pagi ini, Besok pagi, dan Setiap pagi."
+	},
+	"settings_evening_hint": {
+		"message": "Pada $TIME$ popup menyebutnya “$LABEL$”. Sebelum $AFTERNOON$ menjadi “siang”, mulai $NIGHT$ “malam”.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Waktu pagi"
+	},
+	"settings_morning_hour": {
+		"message": "Jam pagi"
+	},
+	"settings_morning_minutes": {
+		"message": "Menit pagi"
+	},
+	"settings_evening_time": {
+		"message": "Waktu sore"
+	},
+	"settings_evening_hour": {
+		"message": "Jam sore"
+	},
+	"settings_evening_minutes": {
+		"message": "Menit sore"
+	},
+	"settings_fmt_clock": {
+		"message": "h.mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "ha"
+	},
+	"settings_theme": {
+		"message": "Tema"
+	},
+	"settings_theme_hint": {
+		"message": "Sistem mengikuti mode gelap komputer Anda saat halaman dibuka."
+	},
+	"settings_theme_light": {
+		"message": "Terang"
+	},
+	"settings_theme_dark": {
+		"message": "Gelap"
+	},
+	"settings_theme_system": {
+		"message": "Sistem"
+	},
+	"settings_time_format": {
+		"message": "Format waktu"
+	},
+	"settings_12_hour": {
+		"message": "12 jam"
+	},
+	"settings_24_hour": {
+		"message": "24 jam"
+	},
+	"settings_week_start": {
+		"message": "Minggu dimulai pada"
+	},
+	"settings_week_start_hint": {
+		"message": "Awal dari “Minggu ini” dan “Minggu depan”. “Sabtu” dan “Senin depan” selalu berarti yang akan datang."
+	},
+	"settings_come_back": {
+		"message": "Tempat tab kembali"
+	},
+	"settings_come_back_hint": {
+		"message": "Saat tab kembali dengan sendirinya. Jika jendela asalnya sudah ditutup, atau browser telah dimulai ulang, tab dibuka di jendela yang sedang Anda pakai."
+	},
+	"settings_come_back_same": {
+		"message": "Di tempat asalnya"
+	},
+	"settings_come_back_current": {
+		"message": "Jendela yang sedang dipakai"
+	},
+	"settings_come_back_new": {
+		"message": "Jendela baru"
+	},
+	"settings_notifications": {
+		"message": "Saat tab kembali"
+	},
+	"settings_notifications_hint": {
+		"message": "Notifikasi menyebutkan tab dan kapan Anda menundanya."
+	},
+	"settings_play_chime": {
+		"message": "Putar bunyi"
+	},
+	"settings_notify_sound": {
+		"message": "Dengan suara"
+	},
+	"settings_notify_silent": {
+		"message": "Senyap"
+	},
+	"settings_off": {
+		"message": "Nonaktif"
+	},
+	"settings_on": {
+		"message": "Aktif"
+	},
+	"settings_badge": {
+		"message": "Angka di ikon toolbar"
+	},
+	"settings_badge_none": {
+		"message": "Tidak ada"
+	},
+	"settings_badge_today": {
+		"message": "Kembali hari ini"
+	},
+	"settings_badge_all": {
+		"message": "Semua yang ditunda"
+	},
+	"settings_close_delay": {
+		"message": "Tutup popup setelah menunda"
+	},
+	"settings_close_delay_hint": {
+		"message": "Anda bisa menutupnya sendiri kapan saja; penundaan sudah tersimpan."
+	},
+	"settings_close_now": {
+		"message": "Langsung"
+	},
+	"settings_close_1s": {
+		"message": "Setelah 1 dtk"
+	},
+	"settings_close_2s": {
+		"message": "Setelah 2 dtk"
+	},
+	"settings_options_intro": {
+		"message": "Pilih opsi yang ditampilkan popup dan urutannya, lalu tambahkan opsi Anda sendiri. Sepuluh opsi pertama yang ditampilkan mendapat tombol angka 0 sampai 9."
+	},
+	"settings_options_reset": {
+		"message": "Kembalikan sepuluh opsi asli"
+	},
+	"settings_options_reset_confirm": {
+		"message": "Tampilkan sepuluh opsi asli dalam urutan aslinya?"
+	},
+	"settings_options_reset_custom_other": {
+		"message": "$COUNT$ opsi kustom Anda akan dihapus.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Bawaan"
+	},
+	"settings_option_custom": {
+		"message": "Kustom"
+	},
+	"settings_option_hidden": {
+		"message": "Disembunyikan dari popup"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, pada waktu pagi",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, pada waktu sore",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "Pindahkan $NAME$ ke atas",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "Pindahkan $NAME$ ke bawah",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Tampilkan"
+	},
+	"settings_option_hide": {
+		"message": "Sembunyikan"
+	},
+	"settings_option_show_named": {
+		"message": "Tampilkan $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "Sembunyikan $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Edit"
+	},
+	"settings_option_edit_named": {
+		"message": "Edit $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Hapus"
+	},
+	"settings_option_delete_named": {
+		"message": "Hapus $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "Hapus opsi “$NAME$”?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "Popup hanya muat sepuluh opsi. Sembunyikan satu dulu."
+	},
+	"settings_option_no_key": {
+		"message": "Tanpa tombol angka"
+	},
+	"settings_option_key": {
+		"message": "Tombol angka $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "$USED$ dari $MAX$ tombol angka terpakai.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Tambah opsi"
+	},
+	"settings_form_edit_title": {
+		"message": "Edit opsi"
+	},
+	"settings_form_kind": {
+		"message": "Jenis opsi"
+	},
+	"settings_form_delay": {
+		"message": "Jeda waktu"
+	},
+	"settings_form_day": {
+		"message": "Hari dan jam"
+	},
+	"settings_form_in": {
+		"message": "$AMOUNT$ $UNIT$ lagi",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "Jumlah"
+	},
+	"settings_form_unit": {
+		"message": "Satuan"
+	},
+	"settings_unit_minutes": {
+		"message": "menit"
+	},
+	"settings_unit_hours": {
+		"message": "jam"
+	},
+	"settings_unit_days": {
+		"message": "hari"
+	},
+	"settings_unit_weeks": {
+		"message": "minggu"
+	},
+	"settings_unit_months": {
+		"message": "bulan"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ pada $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "Hari"
+	},
+	"settings_form_time": {
+		"message": "Waktu"
+	},
+	"settings_form_morning": {
+		"message": "waktu pagi"
+	},
+	"settings_form_evening": {
+		"message": "waktu sore"
+	},
+	"settings_form_set": {
+		"message": "jam tertentu"
+	},
+	"settings_form_clock": {
+		"message": "Jam tertentu"
+	},
+	"settings_form_label": {
+		"message": "Label $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Tambah"
+	},
+	"settings_form_save": {
+		"message": "Simpan perubahan"
+	},
+	"settings_form_bad_amount": {
+		"message": "Masukkan bilangan bulat dari 1 sampai 999."
+	},
+	"settings_form_no_time": {
+		"message": "Masukkan waktu."
+	},
+	"settings_form_full": {
+		"message": "Popup hanya muat sepuluh opsi. Sembunyikan satu, lalu tambahkan yang ini."
+	},
+	"settings_menu_intro": {
+		"message": "Pilih waktu yang muncul saat Anda mengeklik kanan link, atau di mana saja di halaman."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Pilih waktu yang muncul saat Anda mengeklik kanan link, di mana saja di halaman, atau tab."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, waktu",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Jam sekarang"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox mengatur pintasan ekstensi di halamannya sendiri:"
+	},
+	"settings_ff_step_open": {
+		"message": "Buka $ADDRESS$ di tab baru (klik untuk menyalin).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Salin"
+	},
+	"settings_ff_step_menu": {
+		"message": "Klik ikon roda gigi di kanan atas dan pilih $MENU$.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Kelola Pintasan Ekstensi"
+	},
+	"settings_ff_step_keys": {
+		"message": "Atur tombol yang Anda inginkan."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Atur di $PAGE$. Belum ada yang diatur sampai Anda memilihnya.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari tidak mengizinkan ekstensi memiliki pintasan keyboard."
+	},
+	"settings_key_popup": {
+		"message": "Buka popup"
+	},
+	"settings_key_snoozed": {
+		"message": "Buka Tab yang ditunda"
+	},
+	"settings_key_custom": {
+		"message": "Tunda dengan opsi kustom $NUMBER$: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Tunda dengan opsi kustom $NUMBER$ (belum ada)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Tunda: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Belum diatur"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari tidak menyinkronkan data ekstensi antarperangkat, jadi Back at 9 tidak bisa sinkron di sini. Gunakan ekspor dan impor untuk memindahkan tab yang ditunda."
+	},
+	"settings_sync_on": {
+		"message": "Sinkronkan tab yang ditunda antarperangkat"
+	},
+	"settings_sync_on_hint": {
+		"message": "Aktifkan di setiap browser yang perlu berbagi. Penundaan dari jendela samaran dan riwayat Anda tetap di masing-masing perangkat."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Memakai sinkronisasi Chrome sendiri, seperti bookmark Anda: login ke Chrome dengan sinkronisasi aktif dan Ekstensi dicentang. Tidak ada yang dikirim ke Back at 9."
+	},
+	"settings_sync_how_edge": {
+		"message": "Memakai sinkronisasi Edge sendiri, seperti favorit Anda: masuk ke Edge dengan sinkronisasi aktif dan Ekstensi dicentang. Tidak ada yang dikirim ke Back at 9."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Memakai sinkronisasi Firefox sendiri, seperti markah Anda: masuk ke akun Mozilla Anda, dengan Pengaya dicentang di pengaturan sinkronisasi Firefox. Tidak ada yang dikirim ke Back at 9."
+	},
+	"settings_sync_wake": {
+		"message": "Kembalikan tab di"
+	},
+	"settings_sync_wake_hint": {
+		"message": "Perangkat yang sedang Anda pakai: yang terakhir Anda gunakan. Jika Anda tidak sedang di perangkat mana pun, tab menunggu perangkat pertama yang Anda pakai. Semua perangkat Anda: setiap perangkat membukanya."
+	},
+	"settings_sync_wake_active": {
+		"message": "Perangkat yang sedang saya pakai"
+	},
+	"settings_sync_wake_all": {
+		"message": "Semua perangkat saya"
+	},
+	"settings_device_name": {
+		"message": "Nama perangkat ini"
+	},
+	"settings_device_name_hint": {
+		"message": "Perangkat Anda yang lain menampilkannya di samping penundaan yang dibuat di sini."
+	},
+	"settings_synced": {
+		"message": "Tersinkron"
+	},
+	"settings_sync_last_today": {
+		"message": "Terakhir disinkronkan hari ini @ $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Terakhir disinkronkan $DATE$ @ $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM"
+	},
+	"settings_sync_syncing": {
+		"message": "Menyinkronkan…"
+	},
+	"settings_sync_used": {
+		"message": "$USED$ KB dari $TOTAL$ KB yang diizinkan browser Anda untuk Back at 9.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ penundaan tidak muat dan tetap di perangkat ini. Menghapus penundaan lama akan memberi ruang.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "Percobaan terakhir gagal ($ERROR$). Back at 9 akan mencoba lagi dalam beberapa menit.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Juga tersinkron: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (terakhir dipakai $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "perangkat lain"
+	},
+	"settings_sync_alone": {
+		"message": "Belum ada perangkat lain yang tersinkron. Aktifkan sinkronisasi di browser Anda yang lain."
+	},
+	"settings_sync_remove": {
+		"message": "Hapus data yang disinkronkan"
+	},
+	"settings_sync_remove_hint": {
+		"message": "Menonaktifkan sinkronisasi di sini dan menghapus data Back at 9 dari akun browser Anda. Tab yang ditunda tetap di perangkat ini. Perangkat yang sinkronisasinya masih aktif akan mengembalikan datanya."
+	},
+	"settings_sync_remove_button": {
+		"message": "Nonaktifkan dan hapus"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Nonaktifkan sinkronisasi dan hapus data Back at 9 dari akun browser Anda?\nTab yang ditunda tetap di perangkat ini."
+	},
+	"settings_sync_removed": {
+		"message": "Sinkronisasi nonaktif, dan data yang disinkronkan sudah dihapus."
+	},
+	"settings_history": {
+		"message": "Hapus tab dari riwayat"
+	},
+	"settings_history_hint": {
+		"message": "Dihitung sejak tab kembali. Ini riwayat Back at 9 sendiri; riwayat browser Anda tidak disentuh."
+	},
+	"settings_history_after": {
+		"message": "Setelah $PERIOD$",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Tidak pernah"
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ jam",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ hari",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ bulan",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ tahun",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "Ini akan langsung menghapus $COUNT$ tab dari riwayat Back at 9 Anda. Tetap ubah?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Tab yang ditunda dan pengaturan Anda"
+	},
+	"settings_manage_hint": {
+		"message": "Ekspor file untuk disimpan, atau impor ke browser lain. Anda akan melihat isi file sebelum ada yang berubah, dan impor tidak pernah menghapus apa pun. Anda juga bisa melepas file di mana saja di halaman ini."
+	},
+	"settings_manage_snoozz": {
+		"message": "Pindah dari Snoozz? Ekspor tab Anda di sana, nonaktifkan Snoozz, lalu impor file-nya di sini. Pintasan keyboard tidak ikut dalam file, jadi atur lagi di Pintasan keyboard."
+	},
+	"settings_import": {
+		"message": "Impor"
+	},
+	"settings_export": {
+		"message": "Ekspor"
+	},
+	"settings_paste": {
+		"message": "Tunda daftar link"
+	},
+	"settings_paste_hint": {
+		"message": "Tempel alamat, atau halaman berisi link seperti ekspor bookmark, lalu pilih kapan semuanya kembali."
+	},
+	"settings_paste_button": {
+		"message": "Tempel link"
+	},
+	"settings_backup": {
+		"message": "Cadangan otomatis"
+	},
+	"settings_backup_hint": {
+		"message": "Menyimpan tab yang ditunda, riwayat, dan pengaturan Anda ke $FOLDER$, dan menyimpan 5 yang terbaru. Saat diaktifkan, browser akan meminta izin untuk menyimpan unduhan.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "Unduhan › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "Harian"
+	},
+	"settings_backup_weekly": {
+		"message": "Mingguan"
+	},
+	"settings_backup_last": {
+		"message": "Cadangan terakhir $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Cadangkan sekarang"
+	},
+	"settings_backup_saved": {
+		"message": "Cadangan disimpan ke Unduhan › $FOLDER$.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 tidak bisa menyimpan cadangan."
+	},
+	"settings_privacy": {
+		"message": "Privasi"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 tidak mengumpulkan data apa pun. Tab yang ditunda dan pengaturan Anda tetap di browser ini, kecuali Anda mengaktifkan Sinkronisasi, yang membagikannya melalui sinkronisasi akun browser Anda sendiri. Di Chrome dan Edge, ikon situs berasal dari browser itu sendiri; di Firefox, ikon berasal dari layanan favicon Google, yang melihat domain setiap situs yang ditunda (bukan alamat lengkapnya)."
+	},
+	"settings_reset": {
+		"message": "Reset pengaturan"
+	},
+	"settings_reset_hint": {
+		"message": "Mengembalikan semua pengaturan ke default, dan opsi tunda ke sepuluh opsi asli. Tab yang ditunda tetap ada."
+	},
+	"settings_reset_button": {
+		"message": "Reset"
+	},
+	"settings_reset_confirm": {
+		"message": "Reset semua pengaturan ke default? Opsi tunda kustom akan dihapus. Tab yang ditunda tetap ada.\nTindakan ini tidak bisa dibatalkan."
+	},
+	"settings_version": {
+		"message": "Back at 9, versi $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Log perubahan"
+	},
+	"settings_report_bug": {
+		"message": "Laporkan bug"
+	},
+	"settings_privacy_policy": {
+		"message": "Kebijakan privasi"
+	},
+	"settings_licence": {
+		"message": "Lisensi"
+	},
+	"settings_based_on": {
+		"message": "Berdasarkan $LINK$ oleh Rohan Bhansali.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Disalin ke papan klip"
+	},
+	"settings_import_fail": {
+		"message": "File itu tidak bisa diimpor. Pilih file ekspor Back at 9."
+	},
+	"settings_drop": {
+		"message": "Lepas file untuk mengimpornya"
+	},
+	"settings_export_choose": {
+		"message": "Pilih isi file."
+	},
+	"settings_history_tabs": {
+		"message": "Riwayat"
+	},
+	"settings_file_type": {
+		"message": "Jenis file"
+	},
+	"settings_backup_file": {
+		"message": "File cadangan"
+	},
+	"settings_readable_list": {
+		"message": "Daftar yang mudah dibaca"
+	},
+	"settings_export_list_hint": {
+		"message": "Halaman berisi link yang bisa dibuka di browser apa pun, dan bisa diimpor kembali sebagai daftar link. Pengaturan tidak disertakan."
+	},
+	"settings_export_file_hint": {
+		"message": "File .json yang bisa Anda impor lagi, di sini atau di browser lain."
+	},
+	"settings_cancel": {
+		"message": "Batal"
+	},
+	"settings_list_title": {
+		"message": "Tab Back at 9, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "dddd, D MMMM YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Diekspor $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Ditunda"
+	},
+	"settings_list_none": {
+		"message": "Tidak ada tab."
+	},
+	"settings_list_came_back": {
+		"message": "kembali $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "kembali saat $BROWSER$ dibuka",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "kembali saat $BROWSER$ dibuka, berulang",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "kembali $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "kembali $WHEN$, berulang",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "kembali $WHEN$ (dijeda)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "kembali $WHEN$, berulang (dijeda)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "Impor $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Diekspor $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Jika file ini dari Snoozz, nonaktifkan Snoozz sebelum mengimpor, atau keduanya akan mengembalikan tab ini. Pintasan keyboard Anda tidak ada di file: atur lagi di Pintasan keyboard setelahnya."
+	},
+	"settings_overdue_hour": {
+		"message": "Kembalikan satu jam lagi"
+	},
+	"settings_overdue_spread": {
+		"message": "Kembalikan satu per satu, setiap 10 menit"
+	},
+	"settings_overdue_now": {
+		"message": "Buka sekarang"
+	},
+	"settings_import_settings": {
+		"message": "Ganti pengaturan saya dengan yang ada di file ini"
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ tab yang ditunda seharusnya sudah kembali.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ tab yang ditunda",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ tab untuk riwayat",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "$TABS$ akan ditambahkan",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "$SNOOZED$ dan $HISTORY$ akan ditambahkan",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ tab lebih baru dari salinan di sini, akan diperbarui",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ tab sudah ada di sini",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ tab riwayat lebih lama dari $PERIOD$, yang akan dihapus oleh pengaturan riwayat Anda, jadi tidak ditambahkan",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ entri yang tidak bisa dipakai di browser ini, akan dilewati",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "Tidak ada tab"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 tidak bisa membaca $FILE$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: ini bukan file ekspor Back at 9.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: file ini dari versi Back at 9 yang lebih baru. Perbarui Back at 9, lalu coba lagi.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: file ini kosong.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ tidak berisi tab yang ditunda atau alamat web.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "Terjadi masalah saat mengimpor $FILE$. Mungkin tidak ada yang diimpor.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "menambahkan $COUNT$ tab",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "memperbarui $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "mengganti pengaturan Anda"
+	},
+	"settings_import_nothing_new": {
+		"message": "tidak ada yang baru untuk diimpor"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ dan $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$, dan $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Jika Anda memakai pintasan keyboard di Snoozz, atur lagi di Pintasan keyboard.",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Tempel alamat, satu per baris, atau halaman berisi link seperti ekspor bookmark."
+	},
+	"settings_addresses": {
+		"message": "Alamat"
+	},
+	"settings_addresses_when": {
+		"message": "Kembali"
+	},
+	"settings_addresses_together": {
+		"message": "Satukan dan kembalikan sebagai satu jendela"
+	},
+	"settings_snooze": {
+		"message": "Tunda"
+	},
+	"settings_addresses_none": {
+		"message": "Belum ada alamat web."
+	},
+	"settings_addresses_choose": {
+		"message": "Pilih kapan semuanya kembali."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd, D MMMM [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ alamat, kembali $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ alamat, kembali saat $BROWSER$ dibuka lagi.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "$COUNT$ alamat ditunda.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "$COUNT$ alamat ditunda sebagai satu jendela.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

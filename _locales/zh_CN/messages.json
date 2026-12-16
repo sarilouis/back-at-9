@@ -1,0 +1,3600 @@
+{
+	"extName": {
+		"message": "Back at 9 - 延后标签页和窗口，稍后再看"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "整理你的浏览器：把标签页和窗口延后，需要时再自动打开。简单好用的标签页管理工具，告别标签页过多。"
+	},
+	"command_execute_action": {
+		"message": "打开 Back at 9 弹出窗口"
+	},
+	"command_nap_room": {
+		"message": "打开“已延后的标签页”"
+	},
+	"command_startup": {
+		"message": "延后到下次启动"
+	},
+	"command_in_an_hour": {
+		"message": "延后一小时"
+	},
+	"command_today_morning": {
+		"message": "延后到今天上午"
+	},
+	"command_today_evening": {
+		"message": "延后到今天晚上"
+	},
+	"command_tom_morning": {
+		"message": "延后到明天上午"
+	},
+	"command_tom_evening": {
+		"message": "延后到明天晚上"
+	},
+	"command_weekend": {
+		"message": "延后到周六"
+	},
+	"command_monday": {
+		"message": "延后到下周一"
+	},
+	"command_week": {
+		"message": "延后到下周"
+	},
+	"command_month": {
+		"message": "延后到下个月"
+	},
+	"command_custom_1": {
+		"message": "使用自定义选项 1 延后"
+	},
+	"command_custom_2": {
+		"message": "使用自定义选项 2 延后"
+	},
+	"command_custom_3": {
+		"message": "使用自定义选项 3 延后"
+	},
+	"command_custom_4": {
+		"message": "使用自定义选项 4 延后"
+	},
+	"command_custom_5": {
+		"message": "使用自定义选项 5 延后"
+	},
+	"ordinal": {
+		"message": "$N$日",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "zh_CN"
+	},
+	"core_fmt_clock_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_hour_12": {
+		"message": "A h[点]"
+	},
+	"core_fmt_day_date": {
+		"message": "M[月]D[日] ddd"
+	},
+	"core_fmt_day_date_year": {
+		"message": "YYYY[年]M[月]D[日] ddd"
+	},
+	"core_fmt_day_month": {
+		"message": "M[月]D[日] ddd"
+	},
+	"core_day_today": {
+		"message": "今天"
+	},
+	"core_day_yesterday": {
+		"message": "昨天"
+	},
+	"core_day_tomorrow": {
+		"message": "明天"
+	},
+	"core_today": {
+		"message": "今天"
+	},
+	"core_tomorrow": {
+		"message": "明天"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ 个标签页",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ 个所选标签页",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ 个不同网站",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "来自 $SITES$ 的 $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "已回来：$TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "窗口已回来：$TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "延后于 $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "延后于 $WHEN$ · $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "下次启动时"
+	},
+	"core_choice_in_an_hour": {
+		"message": "一小时后"
+	},
+	"core_choice_this_morning": {
+		"message": "今天上午"
+	},
+	"core_choice_this_afternoon": {
+		"message": "今天下午"
+	},
+	"core_choice_this_evening": {
+		"message": "今天晚上"
+	},
+	"core_choice_tonight": {
+		"message": "今晚"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "明天上午"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "明天下午"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "明天晚上"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "明晚"
+	},
+	"core_choice_saturday": {
+		"message": "周六"
+	},
+	"core_choice_next_monday": {
+		"message": "下周一"
+	},
+	"core_choice_next_week": {
+		"message": "下周"
+	},
+	"core_choice_next_month": {
+		"message": "下个月"
+	},
+	"core_repeat_startup": {
+		"message": "每次启动浏览器时"
+	},
+	"core_repeat_hourly": {
+		"message": "每小时"
+	},
+	"core_repeat_daily": {
+		"message": "每天此时"
+	},
+	"core_repeat_every_morning": {
+		"message": "每天上午"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "每天下午"
+	},
+	"core_repeat_every_evening": {
+		"message": "每天晚上"
+	},
+	"core_repeat_every_night": {
+		"message": "每晚"
+	},
+	"core_repeat_monthly": {
+		"message": "每月"
+	},
+	"core_repeat_custom": {
+		"message": "每$OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "每月$DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "每周日"
+	},
+	"core_sundays_at": {
+		"message": "每周日"
+	},
+	"core_every_monday": {
+		"message": "每周一"
+	},
+	"core_mondays_at": {
+		"message": "每周一"
+	},
+	"core_every_tuesday": {
+		"message": "每周二"
+	},
+	"core_tuesdays_at": {
+		"message": "每周二"
+	},
+	"core_every_wednesday": {
+		"message": "每周三"
+	},
+	"core_wednesdays_at": {
+		"message": "每周三"
+	},
+	"core_every_thursday": {
+		"message": "每周四"
+	},
+	"core_thursdays_at": {
+		"message": "每周四"
+	},
+	"core_every_friday": {
+		"message": "每周五"
+	},
+	"core_fridays_at": {
+		"message": "每周五"
+	},
+	"core_every_saturday": {
+		"message": "每周六"
+	},
+	"core_saturdays_at": {
+		"message": "每周六"
+	},
+	"core_starts_at": {
+		"message": "开始于"
+	},
+	"core_starts_today_at": {
+		"message": "今天开始于"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "明天开始于"
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ 分钟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "$COUNT$ 分钟后",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ 小时",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "$COUNT$ 小时后",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "$COUNT$ 天后",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ 周",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "$COUNT$ 周后",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ 个月",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "$COUNT$ 个月后",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$上午",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$下午",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$晚上",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$夜里",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "已延后, 延后, 等待中, 稍后"
+	},
+	"core_search_due": {
+		"message": "到期, 已到期, 待打开"
+	},
+	"core_search_recurring": {
+		"message": "重复, 重复延后, 循环, 每"
+	},
+	"core_search_paused": {
+		"message": "已暂停, 暂停"
+	},
+	"core_search_startup": {
+		"message": "启动, 开启, 下次启动"
+	},
+	"core_search_history": {
+		"message": "历史记录, 历史, 回来, 已回来"
+	},
+	"core_search_removed": {
+		"message": "已移除, 移除, 已删除, 删除"
+	},
+	"core_search_early": {
+		"message": "提前, 手动"
+	},
+	"core_search_on_time": {
+		"message": "准时, 按时"
+	},
+	"core_search_window": {
+		"message": "窗口"
+	},
+	"core_search_selection": {
+		"message": "所选, 选中, 选择"
+	},
+	"core_search_last_week": {
+		"message": "上周"
+	},
+	"core_search_yesterday": {
+		"message": "昨天"
+	},
+	"core_search_today": {
+		"message": "今天"
+	},
+	"core_search_tomorrow": {
+		"message": "明天"
+	},
+	"core_search_this_week": {
+		"message": "本周, 这周"
+	},
+	"core_search_next_week": {
+		"message": "下周"
+	},
+	"core_search_later": {
+		"message": "以后, 稍后, 更晚"
+	},
+	"bg_menu_snooze": {
+		"message": "延后"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "延后到$OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "没有自定义选项 $NUMBER$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "请在 Back at 9 设置的“延后选项”中添加。"
+	},
+	"bg_cant_snooze_link": {
+		"message": "无法延后此链接"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "只能延后网址。请试试指向普通网站的链接。"
+	},
+	"bg_cant_snooze_page": {
+		"message": "无法延后此页面"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "“设置”等浏览器页面会保持打开。请试试普通网站。"
+	},
+	"bg_time_passed": {
+		"message": "该时间已过"
+	},
+	"bg_time_passed_choice": {
+		"message": "“$OPTION$”是今天早些时候。请选择更晚的时间。",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "请选择更晚的时间。"
+	},
+	"bg_snoozed_until": {
+		"message": "已延后到 $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "已延后到下次启动 $BROWSER$ 时",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 已更新"
+	},
+	"bg_updated_help": {
+		"message": "查看新功能。"
+	},
+	"bg_omni_search": {
+		"message": "在已延后的标签页中搜索 $QUERY$",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "在已延后的标签页中搜索“$QUERY$”",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "$DATE$ 回来",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "已暂停"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "$BROWSER$ 启动时回来",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "$WHEN$ 回来",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$，在“$WINDOW$”中",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$OS$ 上的 $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "准时回来 | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "打开“已延后的标签页”"
+	},
+	"rise_back_on_time": {
+		"message": "准时回来了。"
+	},
+	"rise_back_early": {
+		"message": "提前回来了。"
+	},
+	"rise_back_late": {
+		"message": "回来了。"
+	},
+	"rise_when": {
+		"message": "$SNOOZED$ 延后，$BACK$ 回来，相隔 $DURATION$。",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "$SNOOZED$ 延后，$BACK$ 回来，相隔 $DURATION$。原定 $DUE$ 回来，当时 $BROWSER$ 已关闭或处于睡眠状态。",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "$BROWSER$ 启动时",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "$DAY$ 延后",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "$DAY$ 回来",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ 小时",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ 分钟",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$时",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$分",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "不到一分钟"
+	},
+	"rise_under_a_minute_short": {
+		"message": "不到1分"
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ 个标签页已回来",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "转到 $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "关闭此页面"
+	},
+	"rise_click_a_tab": {
+		"message": "点击某个标签页即可转到该页，此页面随后会自动关闭。"
+	},
+	"popup_what": {
+		"message": "延后什么？"
+	},
+	"popup_what_label": {
+		"message": "要延后的内容"
+	},
+	"popup_target_tab": {
+		"message": "此标签页"
+	},
+	"popup_target_window": {
+		"message": "窗口"
+	},
+	"popup_target_selection": {
+		"message": "所选"
+	},
+	"popup_target_group": {
+		"message": "分组"
+	},
+	"popup_when": {
+		"message": "何时回来？"
+	},
+	"popup_custom_title": {
+		"message": "自选时间"
+	},
+	"popup_custom_title_repeat": {
+		"message": "按自己的安排重复"
+	},
+	"popup_close": {
+		"message": "关闭"
+	},
+	"popup_weekly": {
+		"message": "每周"
+	},
+	"popup_monthly": {
+		"message": "每月"
+	},
+	"popup_morning": {
+		"message": "上午"
+	},
+	"popup_evening": {
+		"message": "晚上"
+	},
+	"popup_now": {
+		"message": "现在"
+	},
+	"popup_current_time": {
+		"message": "当前时间"
+	},
+	"popup_time_of_day": {
+		"message": "时段"
+	},
+	"popup_reset": {
+		"message": "重置"
+	},
+	"popup_reset_now": {
+		"message": "重置为现在"
+	},
+	"popup_first_back": {
+		"message": "首次回来"
+	},
+	"popup_add_5_min": {
+		"message": "+5 分"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 时"
+	},
+	"popup_add_1_day": {
+		"message": "+1 天"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 分"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 时"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 天"
+	},
+	"popup_repeat": {
+		"message": "重复"
+	},
+	"popup_repeat_title": {
+		"message": "重复 (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "已延后的标签页"
+	},
+	"popup_shortcuts": {
+		"message": "键盘快捷键"
+	},
+	"popup_settings": {
+		"message": "设置"
+	},
+	"popup_key_pick": {
+		"message": "选择选项"
+	},
+	"popup_key_snooze": {
+		"message": "用它延后"
+	},
+	"popup_key_time_of_day": {
+		"message": "上午、晚上或当前时间"
+	},
+	"popup_key_custom": {
+		"message": "自选时间"
+	},
+	"popup_key_repeat": {
+		"message": "重复"
+	},
+	"popup_key_targets": {
+		"message": "此标签页、窗口、所选"
+	},
+	"popup_done_snoozed": {
+		"message": "已延后"
+	},
+	"popup_done_copied": {
+		"message": "已复制"
+	},
+	"popup_done_moved": {
+		"message": "已改时间"
+	},
+	"popup_done_back": {
+		"message": "回来时间"
+	},
+	"popup_closing_tab": {
+		"message": "正在关闭此标签页"
+	},
+	"popup_closing_window": {
+		"message": "正在关闭此窗口"
+	},
+	"popup_closing_tabs_other": {
+		"message": "正在关闭 $COUNT$ 个标签页",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "返回已延后的标签页"
+	},
+	"popup_done_startup": {
+		"message": "下次启动 $BROWSER$ 时",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$，首次在 $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$，今天首次",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "今天回来 $COUNT$ 个",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "延后一个副本"
+	},
+	"popup_edit_move": {
+		"message": "更改回来时间"
+	},
+	"popup_today": {
+		"message": "今天"
+	},
+	"popup_tomorrow": {
+		"message": "明天"
+	},
+	"popup_fmt_day": {
+		"message": "M[月]D[日] ddd"
+	},
+	"popup_fmt_day_year": {
+		"message": "YYYY[年]M[月]D[日] ddd"
+	},
+	"popup_fmt_day_long": {
+		"message": "M[月]D[日] dddd"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "YYYY[年]M[月]D[日] dddd"
+	},
+	"popup_fmt_date": {
+		"message": "M[月]D[日]"
+	},
+	"popup_fmt_time": {
+		"message": "A h:mm"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "首次回来：$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "首次回来：今天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "首次回来：明天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "下次启动"
+	},
+	"popup_every_startup": {
+		"message": "每次启动"
+	},
+	"popup_cant_repeat": {
+		"message": "不能重复"
+	},
+	"popup_already_at_time_other": {
+		"message": "已有 $COUNT$ 个在此时回来",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "已过"
+	},
+	"popup_note_startup": {
+		"message": "下次启动 $BROWSER$ 时打开",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "下次启动 $BROWSER$ 时打开，同时还有$OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "另外 $COUNT$ 个",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "与$OTHERS$一起在 $TIME$ 回来",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "当天共 $COUNT$ 个",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "当天还有 $COUNT$ 个回来，但不在 $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "此页面"
+	},
+	"popup_unsnoozable": {
+		"message": "无法延后此页面。“设置”等浏览器页面会保持打开；请试试普通网站。"
+	},
+	"popup_cant_snooze": {
+		"message": "无法延后此页面"
+	},
+	"popup_choose_time": {
+		"message": "选择时间"
+	},
+	"popup_choose_schedule": {
+		"message": "选择安排"
+	},
+	"popup_snooze": {
+		"message": "延后"
+	},
+	"popup_pick_days": {
+		"message": "选择星期几"
+	},
+	"popup_pick_dates": {
+		"message": "选择日期"
+	},
+	"popup_days_every_week": {
+		"message": "每周的 $DAYS$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "每周 $COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "每月$DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "每月 $COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "滚动以调整"
+	},
+	"popup_picker_toggle": {
+		"message": "点击切换"
+	},
+	"popup_picker_year": {
+		"message": "年"
+	},
+	"popup_picker_month": {
+		"message": "月"
+	},
+	"popup_picker_hour": {
+		"message": "时"
+	},
+	"popup_picker_minute": {
+		"message": "分"
+	},
+	"nap_page_title": {
+		"message": "已延后的标签页 | back at 9"
+	},
+	"nap_search": {
+		"message": "搜索已延后的标签页"
+	},
+	"nap_nav_label": {
+		"message": "页面"
+	},
+	"nap_nav_snoozed": {
+		"message": "已延后的标签页"
+	},
+	"nap_nav_settings": {
+		"message": "设置"
+	},
+	"nap_updated": {
+		"message": "Back at 9 已更新。"
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 已更新到 $VERSION$ 版。",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ 查看$CHANGELOG$了解新功能。",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "更新日志"
+	},
+	"nap_close": {
+		"message": "关闭"
+	},
+	"nap_summary_label": {
+		"message": "概览"
+	},
+	"nap_next_back": {
+		"message": "下一个回来"
+	},
+	"nap_next_tomorrow": {
+		"message": "明天"
+	},
+	"nap_next_startup_title": {
+		"message": "下次启动 $BROWSER$ 时",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "只有设为下次启动时回来的标签页在等待"
+	},
+	"nap_next_none": {
+		"message": "目前没有延后的内容"
+	},
+	"nap_next_none_text": {
+		"message": "延后的标签页会按回来的顺序排列在这里"
+	},
+	"nap_stat_due_other": {
+		"message": "已到期"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "已延后"
+	},
+	"nap_stat_back_today_other": {
+		"message": "今天回来"
+	},
+	"nap_stat_history_other": {
+		"message": "历史记录"
+	},
+	"nap_overview_label": {
+		"message": "标签页回来时间概览"
+	},
+	"nap_filters_label": {
+		"message": "筛选"
+	},
+	"nap_filter_sleeping": {
+		"message": "已延后"
+	},
+	"nap_filter_repeating": {
+		"message": "重复"
+	},
+	"nap_filter_windows": {
+		"message": "窗口"
+	},
+	"nap_filter_history": {
+		"message": "历史记录"
+	},
+	"nap_site_filter_clear": {
+		"message": "重新显示全部"
+	},
+	"nap_site_filter_label": {
+		"message": "仅显示 $SITE$。重新显示全部",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "点击网站图标，只看该网站"
+	},
+	"nap_site_only": {
+		"message": "显示来自 $SITE$ 的全部内容",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "显示 $SHOWN$ / $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "行高"
+	},
+	"nap_density_comfortable": {
+		"message": "宽松"
+	},
+	"nap_density_compact": {
+		"message": "紧凑"
+	},
+	"nap_aside_label": {
+		"message": "重复和历史记录"
+	},
+	"nap_empty_title": {
+		"message": "没有延后的内容"
+	},
+	"nap_empty_text": {
+		"message": "延后一个标签页，它就会按回来的顺序排在这里。"
+	},
+	"nap_empty_flag": {
+		"message": "你的下一个标签页"
+	},
+	"nap_step_pin": {
+		"message": "固定 Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "点击工具栏中的拼图图标，然后点击 Back at 9 旁边的图钉。"
+	},
+	"nap_step_find": {
+		"message": "找到 Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "如果看不到它的图标，请打开工具栏中的“扩展”菜单（拼图图标）。"
+	},
+	"nap_step_snooze": {
+		"message": "延后一个标签页"
+	},
+	"nap_step_snooze_text": {
+		"message": "点击 Back at 9 图标，然后选择时间。"
+	},
+	"nap_step_menu": {
+		"message": "或者右键点击"
+	},
+	"nap_step_menu_text": {
+		"message": "右键点击任意页面或链接，然后选择“延后”。"
+	},
+	"nap_api_message": {
+		"message": "标签页会按时回来，或在浏览器再次打开后立即回来。"
+	},
+	"nap_history_days_other": {
+		"message": "历史记录保留 $N$ 天。",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "历史记录会一直保留，直到你将其移除。"
+	},
+	"nap_history_change": {
+		"message": "更改"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ 搜索 $DOWN$ $UP$ 移动 $ESC$ 清除",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "更多操作"
+	},
+	"nap_change_time": {
+		"message": "更改时间"
+	},
+	"nap_group_due": {
+		"message": "已到期"
+	},
+	"nap_group_next_startup": {
+		"message": "下次启动"
+	},
+	"nap_group_today": {
+		"message": "今天"
+	},
+	"nap_group_tomorrow": {
+		"message": "明天"
+	},
+	"nap_group_this_week": {
+		"message": "本周"
+	},
+	"nap_group_next_week": {
+		"message": "下周"
+	},
+	"nap_group_later": {
+		"message": "以后"
+	},
+	"nap_group_recurring": {
+		"message": "重复"
+	},
+	"nap_group_history": {
+		"message": "历史记录"
+	},
+	"nap_group_show": {
+		"message": "展开此组"
+	},
+	"nap_group_hide": {
+		"message": "收起此组"
+	},
+	"nap_due_note": {
+		"message": "浏览器关闭期间错过"
+	},
+	"nap_open_it_now": {
+		"message": "立即打开"
+	},
+	"nap_open_all_other": {
+		"message": "全部打开 ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "清除历史记录"
+	},
+	"nap_day_today": {
+		"message": "今天"
+	},
+	"nap_day_yesterday": {
+		"message": "昨天"
+	},
+	"nap_pages_other": {
+		"message": "$N$ 个页面",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "已回来"
+	},
+	"nap_see_all_other": {
+		"message": "查看全部 $N$ 个",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "查看历史记录"
+	},
+	"nap_no_match": {
+		"message": "没有与“$QUERY$”匹配的已延后标签页。",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "清除搜索"
+	},
+	"nap_no_filter_match": {
+		"message": "没有符合这些筛选条件的内容。"
+	},
+	"nap_show_everything": {
+		"message": "显示全部"
+	},
+	"nap_kind_window": {
+		"message": "窗口"
+	},
+	"nap_kind_selection": {
+		"message": "所选标签页"
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "来自 $SITES$ 的 $N$ 个标签页",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ 个网站",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "$WHEN$ 延后",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "$WHEN$ 编辑",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "未同步"
+	},
+	"nap_from_device": {
+		"message": "来自 $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "今天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "昨天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "现在"
+	},
+	"nap_rel_in": {
+		"message": "$DURATION$后",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "已到期 $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ 分钟",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ 小时",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ 小时 $M$ 分钟",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ 天",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "A h:mm"
+	},
+	"nap_fmt_day": {
+		"message": "M[月]D[日] ddd"
+	},
+	"nap_fmt_day_short": {
+		"message": "D[日] ddd"
+	},
+	"nap_fmt_day_year": {
+		"message": "YYYY[年]M[月]D[日] ddd"
+	},
+	"nap_fmt_date": {
+		"message": "M[月]D[日]"
+	},
+	"nap_fmt_date_year": {
+		"message": "YYYY[年]M[月]D[日]"
+	},
+	"nap_fmt_month_year": {
+		"message": "YYYY[年]M[月]"
+	},
+	"nap_days_sun": {
+		"message": "周日"
+	},
+	"nap_days_mon": {
+		"message": "周一"
+	},
+	"nap_days_tue": {
+		"message": "周二"
+	},
+	"nap_days_wed": {
+		"message": "周三"
+	},
+	"nap_days_thu": {
+		"message": "周四"
+	},
+	"nap_days_fri": {
+		"message": "周五"
+	},
+	"nap_days_sat": {
+		"message": "周六"
+	},
+	"nap_repeat_launch": {
+		"message": "每次启动"
+	},
+	"nap_repeat_hourly": {
+		"message": "每小时 @ :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "每天 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "每天上午 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "每天晚上 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "工作日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "周末 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "每$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "每月$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "重复 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "已暂停"
+	},
+	"nap_next_startup": {
+		"message": "下次启动"
+	},
+	"nap_next_at": {
+		"message": "下次 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "下次 $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "下次今天"
+	},
+	"nap_every_launch": {
+		"message": "每次启动"
+	},
+	"nap_next_launch": {
+		"message": "下次启动"
+	},
+	"nap_untitled": {
+		"message": "无标题"
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ 等 $N$ 个",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "显示标签页"
+	},
+	"nap_hide_tabs": {
+		"message": "隐藏标签页"
+	},
+	"nap_show_its_tabs_other": {
+		"message": "显示其中 $N$ 个标签页",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "隐藏其中 $N$ 个标签页",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "打开页面，但保持延后"
+	},
+	"nap_other_tabs_other": {
+		"message": "其他 $N$ 个标签页",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "已回来"
+	},
+	"nap_hist_early": {
+		"message": "已提前打开"
+	},
+	"nap_hist_removed": {
+		"message": "已移除"
+	},
+	"nap_hist_times_other": {
+		"message": "回来 $N$ 次，最近一次 @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "$WHEN$ 回来",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "$WHEN$ 提前打开",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "$WHEN$ 移除",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "再次延后"
+	},
+	"nap_act_erase": {
+		"message": "从历史记录中移除"
+	},
+	"nap_act_erase_these_other": {
+		"message": "从历史记录中移除这 $N$ 条",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "立即打开"
+	},
+	"nap_act_open_repeating": {
+		"message": "立即打开（仍会重复）"
+	},
+	"nap_act_remove": {
+		"message": "移除（移到历史记录）"
+	},
+	"nap_menu_edit": {
+		"message": "编辑时间"
+	},
+	"nap_menu_duplicate": {
+		"message": "复制并设置新时间"
+	},
+	"nap_menu_pause": {
+		"message": "暂停重复"
+	},
+	"nap_menu_resume": {
+		"message": "恢复重复"
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ 个标签页",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "再显示 $N$ 个",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$FROM$ 至 $TO$ 共 $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "全部显示"
+	},
+	"nap_tail_collapse": {
+		"message": "收起"
+	},
+	"nap_week_of": {
+		"message": "$DAY$ 那一周",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$：$N$ 个标签页",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "要从历史记录中移除 $N$ 个标签页吗？\n此操作无法撤消。",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "今天"
+	},
+	"rail_tomorrow": {
+		"message": "明天"
+	},
+	"rail_this_week": {
+		"message": "本周"
+	},
+	"rail_this_week_short": {
+		"message": "本周"
+	},
+	"rail_next_week": {
+		"message": "下周"
+	},
+	"rail_next_week_short": {
+		"message": "下周"
+	},
+	"rail_later": {
+		"message": "以后"
+	},
+	"rail_now": {
+		"message": "现在"
+	},
+	"rail_on_startup": {
+		"message": "启动时"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "M[月]D[日] ddd"
+	},
+	"settings_page_title": {
+		"message": "设置 | back at 9"
+	},
+	"settings_search": {
+		"message": "搜索设置"
+	},
+	"settings_nav_pages": {
+		"message": "页面"
+	},
+	"settings_snoozed_tabs": {
+		"message": "已延后的标签页"
+	},
+	"settings_settings": {
+		"message": "设置"
+	},
+	"settings_sections": {
+		"message": "设置分区"
+	},
+	"settings_sec_day": {
+		"message": "你的一天"
+	},
+	"settings_sec_appearance": {
+		"message": "外观"
+	},
+	"settings_sec_coming_back": {
+		"message": "回来方式"
+	},
+	"settings_sec_popup": {
+		"message": "弹出窗口"
+	},
+	"settings_sec_options": {
+		"message": "延后选项"
+	},
+	"settings_sec_menu": {
+		"message": "右键菜单"
+	},
+	"settings_sec_shortcuts": {
+		"message": "键盘快捷键"
+	},
+	"settings_sec_sync": {
+		"message": "同步"
+	},
+	"settings_sec_data": {
+		"message": "历史记录和数据"
+	},
+	"settings_sec_about": {
+		"message": "关于"
+	},
+	"settings_kw_day": {
+		"message": "时间 小时 上午 晚上 早上 起床 time hours wake"
+	},
+	"settings_kw_theme": {
+		"message": "深色模式 浅色 暗色 颜色 主题 dark mode light color"
+	},
+	"settings_kw_hour_format": {
+		"message": "时钟 上午 下午 24小时 12小时 clock am pm 24h 12h"
+	},
+	"settings_kw_notifications": {
+		"message": "通知 声音 提醒 提示音 notifications sound alert chime"
+	},
+	"settings_kw_badge": {
+		"message": "徽章 角标 数字 计数 badge count"
+	},
+	"settings_kw_menu": {
+		"message": "上下文菜单 右键 context menu"
+	},
+	"settings_kw_shortcuts": {
+		"message": "快捷键 热键 按键 hotkeys keybindings"
+	},
+	"settings_kw_sync": {
+		"message": "设备 账号 云端 devices account cloud"
+	},
+	"settings_kw_history": {
+		"message": "删除 清除 忘记 delete clear forget"
+	},
+	"settings_kw_backup": {
+		"message": "下载 保存 备份 download save"
+	},
+	"settings_kw_reset": {
+		"message": "默认 恢复 还原 defaults restore"
+	},
+	"settings_search_none": {
+		"message": "没有与“$QUERY$”匹配的设置。",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "所有延后选项中的“上午”和“晚上”指的就是这两个时间。沿着时间轴拖动它们，或在下方选择。"
+	},
+	"settings_morning": {
+		"message": "上午"
+	},
+	"settings_evening": {
+		"message": "晚上"
+	},
+	"settings_morning_hint": {
+		"message": "用于“今天上午”“明天上午”和“每天上午”。"
+	},
+	"settings_evening_hint": {
+		"message": "设为 $TIME$ 时，弹出窗口显示“$LABEL$”。早于 $AFTERNOON$ 时显示“下午”，从 $NIGHT$ 起显示“今晚”。",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "上午时间"
+	},
+	"settings_morning_hour": {
+		"message": "上午时间（小时）"
+	},
+	"settings_morning_minutes": {
+		"message": "上午时间（分钟）"
+	},
+	"settings_evening_time": {
+		"message": "晚上时间"
+	},
+	"settings_evening_hour": {
+		"message": "晚上时间（小时）"
+	},
+	"settings_evening_minutes": {
+		"message": "晚上时间（分钟）"
+	},
+	"settings_fmt_clock": {
+		"message": "A h:mm"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "Ah[点]"
+	},
+	"settings_theme": {
+		"message": "主题"
+	},
+	"settings_theme_hint": {
+		"message": "“跟随系统”会在页面打开时采用电脑的深色模式设置。"
+	},
+	"settings_theme_light": {
+		"message": "浅色"
+	},
+	"settings_theme_dark": {
+		"message": "深色"
+	},
+	"settings_theme_system": {
+		"message": "跟随系统"
+	},
+	"settings_time_format": {
+		"message": "时间格式"
+	},
+	"settings_12_hour": {
+		"message": "12 小时制"
+	},
+	"settings_24_hour": {
+		"message": "24 小时制"
+	},
+	"settings_week_start": {
+		"message": "每周开始于"
+	},
+	"settings_week_start_hint": {
+		"message": "决定“本周”和“下周”从哪天开始。“周六”和“下周一”始终指即将到来的那一天。"
+	},
+	"settings_come_back": {
+		"message": "标签页在哪里回来"
+	},
+	"settings_come_back_hint": {
+		"message": "指标签页按时自动回来时。如果原来的窗口已关闭，或浏览器已重启，它们会在你正在使用的窗口中打开。"
+	},
+	"settings_come_back_same": {
+		"message": "原来的位置"
+	},
+	"settings_come_back_current": {
+		"message": "正在使用的窗口"
+	},
+	"settings_come_back_new": {
+		"message": "新窗口"
+	},
+	"settings_notifications": {
+		"message": "标签页回来时"
+	},
+	"settings_notifications_hint": {
+		"message": "通知会显示标签页名称和你延后它的时间。"
+	},
+	"settings_play_chime": {
+		"message": "播放提示音"
+	},
+	"settings_notify_sound": {
+		"message": "有声音"
+	},
+	"settings_notify_silent": {
+		"message": "静音"
+	},
+	"settings_off": {
+		"message": "关闭"
+	},
+	"settings_on": {
+		"message": "开启"
+	},
+	"settings_badge": {
+		"message": "工具栏图标上的数字"
+	},
+	"settings_badge_none": {
+		"message": "不显示"
+	},
+	"settings_badge_today": {
+		"message": "今天回来"
+	},
+	"settings_badge_all": {
+		"message": "全部已延后"
+	},
+	"settings_close_delay": {
+		"message": "延后后关闭弹出窗口"
+	},
+	"settings_close_delay_hint": {
+		"message": "你随时可以自己关闭它，延后已经保存。"
+	},
+	"settings_close_now": {
+		"message": "立即"
+	},
+	"settings_close_1s": {
+		"message": "1 秒后"
+	},
+	"settings_close_2s": {
+		"message": "2 秒后"
+	},
+	"settings_options_intro": {
+		"message": "选择弹出窗口显示哪些选项及其顺序，还可以添加你自己的选项。显示的前十个选项对应数字键 0 到 9。"
+	},
+	"settings_options_reset": {
+		"message": "恢复为原来的十个"
+	},
+	"settings_options_reset_confirm": {
+		"message": "按原来的顺序显示原来的十个选项？"
+	},
+	"settings_options_reset_custom_other": {
+		"message": "你的 $COUNT$ 个自定义选项将被删除。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "内置"
+	},
+	"settings_option_custom": {
+		"message": "自定义"
+	},
+	"settings_option_hidden": {
+		"message": "不在弹出窗口中显示"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$，上午时间",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$，晚上时间",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$，$TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "上移“$NAME$”",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "下移“$NAME$”",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "显示"
+	},
+	"settings_option_hide": {
+		"message": "隐藏"
+	},
+	"settings_option_show_named": {
+		"message": "显示“$NAME$”",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "隐藏“$NAME$”",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "编辑"
+	},
+	"settings_option_edit_named": {
+		"message": "编辑“$NAME$”",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "删除"
+	},
+	"settings_option_delete_named": {
+		"message": "删除“$NAME$”",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "要删除选项“$NAME$”吗？",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "弹出窗口最多显示十个选项。请先隐藏一个。"
+	},
+	"settings_option_no_key": {
+		"message": "无数字键"
+	},
+	"settings_option_key": {
+		"message": "数字键 $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "已使用 $USED$ / $MAX$ 个数字键。",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "添加选项"
+	},
+	"settings_form_edit_title": {
+		"message": "编辑选项"
+	},
+	"settings_form_kind": {
+		"message": "选项类型"
+	},
+	"settings_form_delay": {
+		"message": "间隔"
+	},
+	"settings_form_day": {
+		"message": "日期和时间"
+	},
+	"settings_form_in": {
+		"message": "$AMOUNT$ $UNIT$后",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "数量"
+	},
+	"settings_form_unit": {
+		"message": "单位"
+	},
+	"settings_unit_minutes": {
+		"message": "分钟"
+	},
+	"settings_unit_hours": {
+		"message": "小时"
+	},
+	"settings_unit_days": {
+		"message": "天"
+	},
+	"settings_unit_weeks": {
+		"message": "周"
+	},
+	"settings_unit_months": {
+		"message": "个月"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ 的 $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "星期"
+	},
+	"settings_form_time": {
+		"message": "时间"
+	},
+	"settings_form_morning": {
+		"message": "上午时间"
+	},
+	"settings_form_evening": {
+		"message": "晚上时间"
+	},
+	"settings_form_set": {
+		"message": "指定时间"
+	},
+	"settings_form_clock": {
+		"message": "指定时间"
+	},
+	"settings_form_label": {
+		"message": "名称 $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "添加"
+	},
+	"settings_form_save": {
+		"message": "保存更改"
+	},
+	"settings_form_bad_amount": {
+		"message": "请输入 1 到 999 之间的整数。"
+	},
+	"settings_form_no_time": {
+		"message": "请输入时间。"
+	},
+	"settings_form_full": {
+		"message": "弹出窗口最多显示十个选项。请先隐藏一个，再添加此选项。"
+	},
+	"settings_menu_intro": {
+		"message": "选择在链接或页面其他位置右键点击时显示哪些时间。"
+	},
+	"settings_menu_intro_firefox": {
+		"message": "选择在链接、页面其他位置或标签页上右键点击时显示哪些时间。"
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$，时段",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "当前时间"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox 在它自己的页面中设置扩展快捷键："
+	},
+	"settings_ff_step_open": {
+		"message": "在新标签页中打开 $ADDRESS$（点击即可复制）。",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "复制"
+	},
+	"settings_ff_step_menu": {
+		"message": "点击右上角的齿轮图标，然后选择 $MENU$。",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "管理扩展快捷键"
+	},
+	"settings_ff_step_keys": {
+		"message": "设置你想要的按键。"
+	},
+	"settings_chrome_shortcuts": {
+		"message": "在 $PAGE$ 中设置。在你选择之前，不会设置任何快捷键。",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari 不允许扩展使用键盘快捷键。"
+	},
+	"settings_key_popup": {
+		"message": "打开弹出窗口"
+	},
+	"settings_key_snoozed": {
+		"message": "打开“已延后的标签页”"
+	},
+	"settings_key_custom": {
+		"message": "使用自定义选项 $NUMBER$ 延后：$NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "使用自定义选项 $NUMBER$ 延后（尚未添加）",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "延后：$NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "未设置"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari 不会在设备之间同步扩展数据，因此 Back at 9 在这里无法同步。你可以改用导出和导入来转移已延后的标签页。"
+	},
+	"settings_sync_on": {
+		"message": "在设备之间同步已延后的标签页"
+	},
+	"settings_sync_on_hint": {
+		"message": "在每个需要共享的浏览器中开启。隐私窗口中的延后内容和你的历史记录会保留在各自的设备上。"
+	},
+	"settings_sync_how_chrome": {
+		"message": "使用 Chrome 自己的同步功能，就像你的书签一样：登录 Chrome 并开启同步，同时勾选“扩展程序”。不会向 Back at 9 发送任何数据。"
+	},
+	"settings_sync_how_edge": {
+		"message": "使用 Edge 自己的同步功能，就像你的收藏夹一样：登录 Edge 并开启同步，同时勾选“扩展”。不会向 Back at 9 发送任何数据。"
+	},
+	"settings_sync_how_firefox": {
+		"message": "使用 Firefox 自己的同步功能，就像你的书签一样：登录你的 Mozilla 账号，并在 Firefox 的同步设置中勾选“附加组件”。不会向 Back at 9 发送任何数据。"
+	},
+	"settings_sync_wake": {
+		"message": "让标签页回来的设备"
+	},
+	"settings_sync_wake_hint": {
+		"message": "正在使用的设备：最近使用的那台。如果你暂时没有使用任何设备，标签页会等到你使用的第一台设备上打开。我的所有设备：每台设备都会打开它。"
+	},
+	"settings_sync_wake_active": {
+		"message": "我正在使用的设备"
+	},
+	"settings_sync_wake_all": {
+		"message": "我的所有设备"
+	},
+	"settings_device_name": {
+		"message": "此设备的名称"
+	},
+	"settings_device_name_hint": {
+		"message": "你的其他设备会在此处延后的内容旁显示这个名称。"
+	},
+	"settings_synced": {
+		"message": "已同步"
+	},
+	"settings_sync_last_today": {
+		"message": "上次同步：今天 @ $TIME$。",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "上次同步：$DATE$ @ $TIME$。",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "M[月]D[日]"
+	},
+	"settings_sync_syncing": {
+		"message": "正在同步…"
+	},
+	"settings_sync_used": {
+		"message": "已使用浏览器分配给 Back at 9 的 $TOTAL$ KB 中的 $USED$ KB。",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "有 $COUNT$ 项延后内容超出空间，只保留在此设备上。移除旧的延后内容可以腾出空间。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "上次同步未成功（$ERROR$）。Back at 9 会在几分钟后重试。",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "同时同步的设备：$DEVICES$。",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$（上次使用：$WHEN$）",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "另一台设备"
+	},
+	"settings_sync_alone": {
+		"message": "还没有其他设备同步过。请在你的其他浏览器中开启同步。"
+	},
+	"settings_sync_remove": {
+		"message": "移除已同步的数据"
+	},
+	"settings_sync_remove_hint": {
+		"message": "在此关闭同步，并从你的浏览器账号中移除 Back at 9 的数据。已延后的标签页会保留在此设备上。仍开启同步的设备会重新上传它们的数据。"
+	},
+	"settings_sync_remove_button": {
+		"message": "关闭并移除"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "要关闭同步，并从你的浏览器账号中移除 Back at 9 的数据吗？\n已延后的标签页会保留在此设备上。"
+	},
+	"settings_sync_removed": {
+		"message": "同步已关闭，已同步的数据已移除。"
+	},
+	"settings_history": {
+		"message": "从历史记录中移除标签页"
+	},
+	"settings_history_hint": {
+		"message": "从标签页回来时开始计算。这是 Back at 9 自己的历史记录，不会影响浏览器的历史记录。"
+	},
+	"settings_history_after": {
+		"message": "$PERIOD$后",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "从不"
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ 小时",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ 天",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ 个月",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ 年",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "这会立即从 Back at 9 历史记录中移除 $COUNT$ 个标签页。仍要更改吗？",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "已延后的标签页和设置"
+	},
+	"settings_manage_hint": {
+		"message": "导出一个可以保存的文件，或将文件导入另一个浏览器。在任何更改生效前，你都会先看到文件内容，而且导入绝不会删除任何东西。你也可以把文件拖放到此页面的任意位置。"
+	},
+	"settings_manage_snoozz": {
+		"message": "从 Snoozz 迁移过来？先在 Snoozz 中导出标签页，关闭 Snoozz，然后在这里导入文件。键盘快捷键不会随文件导入，请在“键盘快捷键”中重新设置。"
+	},
+	"settings_import": {
+		"message": "导入"
+	},
+	"settings_export": {
+		"message": "导出"
+	},
+	"settings_paste": {
+		"message": "延后一组链接"
+	},
+	"settings_paste_hint": {
+		"message": "粘贴网址或一个链接页面（例如导出的书签），然后选择它们何时回来。"
+	},
+	"settings_paste_button": {
+		"message": "粘贴链接"
+	},
+	"settings_backup": {
+		"message": "自动备份"
+	},
+	"settings_backup_hint": {
+		"message": "将已延后的标签页、历史记录和设置保存到 $FOLDER$，并保留最新的 5 份。开启后，浏览器会请求保存下载内容的权限。",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "下载 › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "每天"
+	},
+	"settings_backup_weekly": {
+		"message": "每周"
+	},
+	"settings_backup_last": {
+		"message": "上次备份：$WHEN$。",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "YYYY[年]M[月]D[日] [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "立即备份"
+	},
+	"settings_backup_saved": {
+		"message": "已将备份保存到“下载 › $FOLDER$”。",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 无法保存备份。"
+	},
+	"settings_privacy": {
+		"message": "隐私"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 不收集任何数据。已延后的标签页和设置保存在此浏览器中，除非你开启“同步”，这时它们会通过浏览器账号自己的同步功能共享。在 Chrome 和 Edge 中，网站图标来自浏览器本身；在 Firefox 中，网站图标来自 Google 的网站图标服务，该服务会看到每个已延后网站的域名（而不是完整网址）。"
+	},
+	"settings_reset": {
+		"message": "重置设置"
+	},
+	"settings_reset_hint": {
+		"message": "将所有设置恢复为默认值，并将延后选项恢复为原来的十个。已延后的标签页会保留。"
+	},
+	"settings_reset_button": {
+		"message": "重置"
+	},
+	"settings_reset_confirm": {
+		"message": "要将所有设置恢复为默认值吗？自定义延后选项会被删除。已延后的标签页会保留。\n此操作无法撤消。"
+	},
+	"settings_version": {
+		"message": "Back at 9，版本 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "更新日志"
+	},
+	"settings_report_bug": {
+		"message": "报告问题"
+	},
+	"settings_privacy_policy": {
+		"message": "隐私政策"
+	},
+	"settings_licence": {
+		"message": "许可证"
+	},
+	"settings_based_on": {
+		"message": "基于 Rohan Bhansali 开发的 $LINK$。",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "已复制到剪贴板"
+	},
+	"settings_import_fail": {
+		"message": "无法导入该文件。请选择 Back at 9 导出的文件。"
+	},
+	"settings_drop": {
+		"message": "松开即可导入文件"
+	},
+	"settings_export_choose": {
+		"message": "选择要放入文件的内容。"
+	},
+	"settings_history_tabs": {
+		"message": "历史记录"
+	},
+	"settings_file_type": {
+		"message": "文件类型"
+	},
+	"settings_backup_file": {
+		"message": "备份文件"
+	},
+	"settings_readable_list": {
+		"message": "可阅读的列表"
+	},
+	"settings_export_list_hint": {
+		"message": "一个可在任何浏览器中打开的链接页面，之后也可以作为链接列表重新导入。不包含设置。"
+	},
+	"settings_export_file_hint": {
+		"message": "一个 .json 文件，可以在这里或其他浏览器中重新导入。"
+	},
+	"settings_cancel": {
+		"message": "取消"
+	},
+	"settings_list_title": {
+		"message": "Back at 9 标签页，$DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "YYYY[年]M[月]D[日]"
+	},
+	"settings_fmt_full": {
+		"message": "YYYY[年]M[月]D[日] dddd [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "导出于 $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "已延后"
+	},
+	"settings_list_none": {
+		"message": "没有标签页。"
+	},
+	"settings_list_came_back": {
+		"message": "$WHEN$ 回来",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "$BROWSER$ 启动时回来",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "$BROWSER$ 启动时回来，重复",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "$WHEN$ 回来",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "$WHEN$ 回来，重复",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "$WHEN$ 回来（已暂停）",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "$WHEN$ 回来，重复（已暂停）",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "导入 $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "导出于 $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "如果此文件来自 Snoozz，请在导入前关闭 Snoozz，否则两者都会让这些标签页回来。键盘快捷键不在文件中：导入后请在“键盘快捷键”中重新设置。"
+	},
+	"settings_overdue_hour": {
+		"message": "一小时后让它们回来"
+	},
+	"settings_overdue_spread": {
+		"message": "每隔 10 分钟让它们逐个回来"
+	},
+	"settings_overdue_now": {
+		"message": "立即打开"
+	},
+	"settings_import_settings": {
+		"message": "用此文件中的设置替换我的设置"
+	},
+	"settings_import_overdue_other": {
+		"message": "有 $COUNT$ 个已延后的标签页本应已经回来。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ 个已延后的标签页",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ 个历史记录中的标签页",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "将添加 $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "将添加 $SNOOZED$ 和 $HISTORY$",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ 个标签页比这里的版本新，将更新",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ 个标签页已存在",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ 个历史记录中的标签页早于 $PERIOD$，会被你的历史记录设置移除，因此不会添加",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ 个条目无法在此浏览器中使用，将跳过",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "没有标签页"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 无法读取 $FILE$。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$：这不是 Back at 9 导出的文件。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$：此文件来自更新版本的 Back at 9。请更新 Back at 9 后重试。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$：文件为空。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ 中没有已延后的标签页或网址。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "导入 $FILE$ 时出错。可能没有导入任何内容。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "添加了 $COUNT$ 个标签页",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "更新了 $COUNT$ 个",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "替换了你的设置"
+	},
+	"settings_import_nothing_new": {
+		"message": "没有可导入的新内容"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$，并$SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$、$SECOND$，并$THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$：$RESULT$。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ 如果你在 Snoozz 中使用过键盘快捷键，请在“键盘快捷键”中重新设置。",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "粘贴网址（每行一个），或一个链接页面（例如导出的书签）。"
+	},
+	"settings_addresses": {
+		"message": "网址"
+	},
+	"settings_addresses_when": {
+		"message": "回来时间"
+	},
+	"settings_addresses_together": {
+		"message": "放在一起，作为一个窗口回来"
+	},
+	"settings_snooze": {
+		"message": "延后"
+	},
+	"settings_addresses_none": {
+		"message": "还没有网址。"
+	},
+	"settings_addresses_choose": {
+		"message": "选择它们何时回来。"
+	},
+	"settings_fmt_day_when": {
+		"message": "M[月]D[日] dddd [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ 个网址，$WHEN$ 回来。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ 个网址，下次启动 $BROWSER$ 时回来。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "已延后 $COUNT$ 个网址。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "已将 $COUNT$ 个网址作为一个窗口延后。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

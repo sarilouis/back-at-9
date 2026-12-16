@@ -1,0 +1,5514 @@
+{
+	"extName": {
+		"message": "Back at 9 - Відкладайте вкладки й вікна на потім"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "Лад у браузері: відкладайте вкладки й вікна, доки вони не знадобляться. Простий менеджер для тих, у кого забагато вкладок."
+	},
+	"command_execute_action": {
+		"message": "Відкрити спливне вікно Back at 9"
+	},
+	"command_nap_room": {
+		"message": "Відкрити «Відкладені вкладки»"
+	},
+	"command_startup": {
+		"message": "Відкласти до наступного запуску"
+	},
+	"command_in_an_hour": {
+		"message": "Відкласти на годину"
+	},
+	"command_today_morning": {
+		"message": "Відкласти на сьогоднішній ранок"
+	},
+	"command_today_evening": {
+		"message": "Відкласти на сьогоднішній вечір"
+	},
+	"command_tom_morning": {
+		"message": "Відкласти на завтрашній ранок"
+	},
+	"command_tom_evening": {
+		"message": "Відкласти на завтрашній вечір"
+	},
+	"command_weekend": {
+		"message": "Відкласти на суботу"
+	},
+	"command_monday": {
+		"message": "Відкласти на наступний понеділок"
+	},
+	"command_week": {
+		"message": "Відкласти на тиждень"
+	},
+	"command_month": {
+		"message": "Відкласти на місяць"
+	},
+	"command_custom_1": {
+		"message": "Відкласти за власним варіантом 1"
+	},
+	"command_custom_2": {
+		"message": "Відкласти за власним варіантом 2"
+	},
+	"command_custom_3": {
+		"message": "Відкласти за власним варіантом 3"
+	},
+	"command_custom_4": {
+		"message": "Відкласти за власним варіантом 4"
+	},
+	"command_custom_5": {
+		"message": "Відкласти за власним варіантом 5"
+	},
+	"ordinal": {
+		"message": "$N$-го",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "uk"
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "ddd, D MMM"
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"core_fmt_day_month": {
+		"message": "ddd, D MMM"
+	},
+	"core_day_today": {
+		"message": "сьогодні"
+	},
+	"core_day_yesterday": {
+		"message": "учора"
+	},
+	"core_day_tomorrow": {
+		"message": "завтра"
+	},
+	"core_today": {
+		"message": "Сьогодні"
+	},
+	"core_tomorrow": {
+		"message": "Завтра"
+	},
+	"core_when": {
+		"message": "$DAY$ о $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_one": {
+		"message": "$COUNT$ вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_few": {
+		"message": "$COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_many": {
+		"message": "$COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_one": {
+		"message": "$COUNT$ вибрана вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_few": {
+		"message": "$COUNT$ вибрані вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_many": {
+		"message": "$COUNT$ вибраних вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ вибраної вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_one": {
+		"message": "$COUNT$ сайту",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_few": {
+		"message": "$COUNT$ різних сайтів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_many": {
+		"message": "$COUNT$ різних сайтів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ різних сайтів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ з $SITES$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Повернулося: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Вікно повернулося: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Відкладено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Відкладено $WHEN$ на $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "Під час наступного запуску"
+	},
+	"core_choice_in_an_hour": {
+		"message": "Через годину"
+	},
+	"core_choice_this_morning": {
+		"message": "Сьогодні вранці"
+	},
+	"core_choice_this_afternoon": {
+		"message": "Сьогодні вдень"
+	},
+	"core_choice_this_evening": {
+		"message": "Сьогодні ввечері"
+	},
+	"core_choice_tonight": {
+		"message": "Сьогодні вночі"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Завтра вранці"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Завтра вдень"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Завтра ввечері"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Завтра вночі"
+	},
+	"core_choice_saturday": {
+		"message": "У суботу"
+	},
+	"core_choice_next_monday": {
+		"message": "У понеділок"
+	},
+	"core_choice_next_week": {
+		"message": "Через тиждень"
+	},
+	"core_choice_next_month": {
+		"message": "Через місяць"
+	},
+	"core_repeat_startup": {
+		"message": "Під час кожного запуску браузера"
+	},
+	"core_repeat_hourly": {
+		"message": "Щогодини"
+	},
+	"core_repeat_daily": {
+		"message": "Щодня в цей час"
+	},
+	"core_repeat_every_morning": {
+		"message": "Щоранку"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Щодня вдень"
+	},
+	"core_repeat_every_evening": {
+		"message": "Щовечора"
+	},
+	"core_repeat_every_night": {
+		"message": "Щоночі"
+	},
+	"core_repeat_monthly": {
+		"message": "Щомісяця"
+	},
+	"core_repeat_custom": {
+		"message": "Повтор: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "$DAY$ числа щомісяця",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Щонеділі"
+	},
+	"core_sundays_at": {
+		"message": "Щонеділі о"
+	},
+	"core_every_monday": {
+		"message": "Щопонеділка"
+	},
+	"core_mondays_at": {
+		"message": "Щопонеділка о"
+	},
+	"core_every_tuesday": {
+		"message": "Щовівторка"
+	},
+	"core_tuesdays_at": {
+		"message": "Щовівторка о"
+	},
+	"core_every_wednesday": {
+		"message": "Щосереди"
+	},
+	"core_wednesdays_at": {
+		"message": "Щосереди о"
+	},
+	"core_every_thursday": {
+		"message": "Щочетверга"
+	},
+	"core_thursdays_at": {
+		"message": "Щочетверга о"
+	},
+	"core_every_friday": {
+		"message": "Щоп’ятниці"
+	},
+	"core_fridays_at": {
+		"message": "Щоп’ятниці о"
+	},
+	"core_every_saturday": {
+		"message": "Щосуботи"
+	},
+	"core_saturdays_at": {
+		"message": "Щосуботи о"
+	},
+	"core_starts_at": {
+		"message": "Початок о"
+	},
+	"core_starts_today_at": {
+		"message": "Початок сьогодні о"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Початок завтра о"
+	},
+	"core_delay_minutes_one": {
+		"message": "$COUNT$ хвилина",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_few": {
+		"message": "$COUNT$ хвилини",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_many": {
+		"message": "$COUNT$ хвилин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ хвилини",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_one": {
+		"message": "Через $COUNT$ хвилину",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_few": {
+		"message": "Через $COUNT$ хвилини",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_many": {
+		"message": "Через $COUNT$ хвилин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "Через $COUNT$ хвилини",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_one": {
+		"message": "$COUNT$ година",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_few": {
+		"message": "$COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_many": {
+		"message": "$COUNT$ годин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_one": {
+		"message": "Через $COUNT$ годину",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_few": {
+		"message": "Через $COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_many": {
+		"message": "Через $COUNT$ годин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "Через $COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_one": {
+		"message": "$COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_few": {
+		"message": "$COUNT$ дні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_many": {
+		"message": "$COUNT$ днів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_one": {
+		"message": "Через $COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_few": {
+		"message": "Через $COUNT$ дні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_many": {
+		"message": "Через $COUNT$ днів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "Через $COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_one": {
+		"message": "$COUNT$ тиждень",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_few": {
+		"message": "$COUNT$ тижні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_many": {
+		"message": "$COUNT$ тижнів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ тижня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_one": {
+		"message": "Через $COUNT$ тиждень",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_few": {
+		"message": "Через $COUNT$ тижні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_many": {
+		"message": "Через $COUNT$ тижнів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "Через $COUNT$ тижня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_one": {
+		"message": "$COUNT$ місяць",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_few": {
+		"message": "$COUNT$ місяці",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_many": {
+		"message": "$COUNT$ місяців",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ місяця",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_one": {
+		"message": "Через $COUNT$ місяць",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_few": {
+		"message": "Через $COUNT$ місяці",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_many": {
+		"message": "Через $COUNT$ місяців",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "Через $COUNT$ місяця",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$, ранок",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$, день",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$, вечір",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$, ніч",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "відкладено, відкладені, відкласти, чекають, очікують"
+	},
+	"core_search_due": {
+		"message": "час повернути, прострочено, пропущено"
+	},
+	"core_search_recurring": {
+		"message": "повтор, повторювані, повторювати, щодня, щотижня, регулярно"
+	},
+	"core_search_paused": {
+		"message": "призупинено, пауза, на паузі"
+	},
+	"core_search_startup": {
+		"message": "запуск, під час запуску, старт, відкриття браузера"
+	},
+	"core_search_history": {
+		"message": "історія, повернулося, повернулися, відкрито"
+	},
+	"core_search_removed": {
+		"message": "вилучено, видалено, вилучені"
+	},
+	"core_search_early": {
+		"message": "раніше, достроково, вручну"
+	},
+	"core_search_on_time": {
+		"message": "вчасно, за розкладом"
+	},
+	"core_search_window": {
+		"message": "вікно, вікна"
+	},
+	"core_search_selection": {
+		"message": "вибрані, виділені, вибір"
+	},
+	"core_search_last_week": {
+		"message": "минулий тиждень, минулого тижня"
+	},
+	"core_search_yesterday": {
+		"message": "учора, вчора"
+	},
+	"core_search_today": {
+		"message": "сьогодні"
+	},
+	"core_search_tomorrow": {
+		"message": "завтра"
+	},
+	"core_search_this_week": {
+		"message": "цей тиждень, цього тижня"
+	},
+	"core_search_next_week": {
+		"message": "наступний тиждень, наступного тижня"
+	},
+	"core_search_later": {
+		"message": "пізніше, потім"
+	},
+	"bg_menu_snooze": {
+		"message": "Відкласти"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Відкласти: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "Власного варіанта $NUMBER$ немає",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Додайте його в налаштуваннях Back at 9, у розділі «Варіанти відкладання»."
+	},
+	"bg_cant_snooze_link": {
+		"message": "Це посилання не можна відкласти"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Відкласти можна лише вебадреси. Спробуйте посилання на звичайний сайт."
+	},
+	"bg_cant_snooze_page": {
+		"message": "Цю сторінку не можна відкласти"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Сторінки браузера, як-от налаштування, лишаються відкритими. Спробуйте звичайний сайт."
+	},
+	"bg_time_passed": {
+		"message": "Цей час уже минув"
+	},
+	"bg_time_passed_choice": {
+		"message": "«$OPTION$» сьогодні вже минуло. Виберіть пізніший час.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Виберіть пізніший час."
+	},
+	"bg_snoozed_until": {
+		"message": "Відкладено до: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Відкладено до наступного запуску $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 оновлено"
+	},
+	"bg_updated_help": {
+		"message": "Подивіться, що нового."
+	},
+	"bg_omni_search": {
+		"message": "Шукати у відкладених вкладках: $QUERY$",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Шукати у відкладених вкладках: «$QUERY$»",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "повернулося $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "на паузі"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "повернеться під час запуску $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "повернеться $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, у вікні «$WINDOW$»",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ на $OS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "повернулося вчасно | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Відкрити «Відкладені вкладки»"
+	},
+	"rise_back_on_time": {
+		"message": "Повернулося вчасно."
+	},
+	"rise_back_early": {
+		"message": "Повернулося раніше."
+	},
+	"rise_back_late": {
+		"message": "Повернулося."
+	},
+	"rise_when": {
+		"message": "Відкладено $SNOOZED$, повернулося $BACK$, через $DURATION$.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Відкладено $SNOOZED$, повернулося $BACK$, через $DURATION$. Мало повернутися $DUE$, але $BROWSER$ був закритий або комп’ютер спав.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "під час запуску $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Відкладено $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Повернулося $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_one": {
+		"message": "$COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_few": {
+		"message": "$COUNT$ дні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_many": {
+		"message": "$COUNT$ днів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_one": {
+		"message": "$COUNT$ годину",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_few": {
+		"message": "$COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_many": {
+		"message": "$COUNT$ годин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_one": {
+		"message": "$COUNT$ хвилину",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_few": {
+		"message": "$COUNT$ хвилини",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_many": {
+		"message": "$COUNT$ хвилин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ хвилини",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_one": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_few": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_many": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_one": {
+		"message": "$COUNT$ год",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_few": {
+		"message": "$COUNT$ год",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_many": {
+		"message": "$COUNT$ год",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ год",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_one": {
+		"message": "$COUNT$ хв",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_few": {
+		"message": "$COUNT$ хв",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_many": {
+		"message": "$COUNT$ хв",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ хв",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "менше ніж хвилину"
+	},
+	"rise_under_a_minute_short": {
+		"message": "< 1 хв"
+	},
+	"rise_tabs_back_one": {
+		"message": "Повернулася $COUNT$ вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_few": {
+		"message": "Повернулися $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_many": {
+		"message": "Повернулося $COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_other": {
+		"message": "Повернулося $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Перейти до «$TITLE$»",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Закрити цю сторінку"
+	},
+	"rise_click_a_tab": {
+		"message": "Натисніть вкладку, щоб перейти до неї; ця сторінка закриється сама."
+	},
+	"popup_what": {
+		"message": "Що відкласти?"
+	},
+	"popup_what_label": {
+		"message": "Що відкласти"
+	},
+	"popup_target_tab": {
+		"message": "Цю вкладку"
+	},
+	"popup_target_window": {
+		"message": "Вікно"
+	},
+	"popup_target_selection": {
+		"message": "Вибрані"
+	},
+	"popup_target_group": {
+		"message": "Групу"
+	},
+	"popup_when": {
+		"message": "Коли?"
+	},
+	"popup_custom_title": {
+		"message": "Виберіть свій час"
+	},
+	"popup_custom_title_repeat": {
+		"message": "Повтор за власним розкладом"
+	},
+	"popup_close": {
+		"message": "Закрити"
+	},
+	"popup_weekly": {
+		"message": "Щотижня"
+	},
+	"popup_monthly": {
+		"message": "Щомісяця"
+	},
+	"popup_morning": {
+		"message": "Ранок"
+	},
+	"popup_evening": {
+		"message": "Вечір"
+	},
+	"popup_now": {
+		"message": "Зараз"
+	},
+	"popup_current_time": {
+		"message": "Поточний час"
+	},
+	"popup_time_of_day": {
+		"message": "Час доби"
+	},
+	"popup_reset": {
+		"message": "Скинути"
+	},
+	"popup_reset_now": {
+		"message": "Скинути на зараз"
+	},
+	"popup_first_back": {
+		"message": "Перше повернення"
+	},
+	"popup_add_5_min": {
+		"message": "+5 хв"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 год"
+	},
+	"popup_add_1_day": {
+		"message": "+1 день"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 хв"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 год"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 день"
+	},
+	"popup_repeat": {
+		"message": "Повтор"
+	},
+	"popup_repeat_title": {
+		"message": "Повтор (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "Відкладені вкладки"
+	},
+	"popup_shortcuts": {
+		"message": "Комбінації клавіш"
+	},
+	"popup_settings": {
+		"message": "Налаштування"
+	},
+	"popup_key_pick": {
+		"message": "Вибрати варіант"
+	},
+	"popup_key_snooze": {
+		"message": "Відкласти"
+	},
+	"popup_key_time_of_day": {
+		"message": "Ранок, вечір або поточний час"
+	},
+	"popup_key_custom": {
+		"message": "Вибрати свій час"
+	},
+	"popup_key_repeat": {
+		"message": "Повтор"
+	},
+	"popup_key_targets": {
+		"message": "Ця вкладка, вікно, вибрані"
+	},
+	"popup_done_snoozed": {
+		"message": "Відкладено"
+	},
+	"popup_done_copied": {
+		"message": "Скопійовано"
+	},
+	"popup_done_moved": {
+		"message": "Перенесено"
+	},
+	"popup_done_back": {
+		"message": "Повернеться"
+	},
+	"popup_closing_tab": {
+		"message": "Закриваємо вкладку"
+	},
+	"popup_closing_window": {
+		"message": "Закриваємо вікно"
+	},
+	"popup_closing_tabs_one": {
+		"message": "Закриваємо $COUNT$ вкладку",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_few": {
+		"message": "Закриваємо $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_many": {
+		"message": "Закриваємо $COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_other": {
+		"message": "Закриваємо $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Повертаємося до відкладених вкладок"
+	},
+	"popup_done_startup": {
+		"message": "Під час наступного запуску $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, уперше $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, уперше сьогодні",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_one": {
+		"message": "$COUNT$ повернеться сьогодні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_few": {
+		"message": "$COUNT$ повернуться сьогодні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_many": {
+		"message": "$COUNT$ повернуться сьогодні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ повернуться сьогодні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Відкласти копію"
+	},
+	"popup_edit_move": {
+		"message": "Змінити час повернення"
+	},
+	"popup_today": {
+		"message": "Сьогодні"
+	},
+	"popup_tomorrow": {
+		"message": "Завтра"
+	},
+	"popup_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd, D MMM"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd, D MMM YYYY"
+	},
+	"popup_fmt_date": {
+		"message": "D MMM"
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a"
+	},
+	"popup_at_time": {
+		"message": "о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ о $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "Уперше повернеться $DAY$ о $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "Уперше повернеться сьогодні о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "Уперше повернеться завтра о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "Під час запуску"
+	},
+	"popup_every_startup": {
+		"message": "Кожен запуск"
+	},
+	"popup_cant_repeat": {
+		"message": "Без повтору"
+	},
+	"popup_already_at_time_one": {
+		"message": "Уже $COUNT$ повертається в цей час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_few": {
+		"message": "Уже $COUNT$ повертаються в цей час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_many": {
+		"message": "Уже $COUNT$ повертаються в цей час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_other": {
+		"message": "Уже $COUNT$ повертаються в цей час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "минуло"
+	},
+	"popup_note_startup": {
+		"message": "Відкриється під час наступного запуску $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "Відкриється під час наступного запуску $BROWSER$ разом із $OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_one": {
+		"message": "ще $COUNT$ вкладкою",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_few": {
+		"message": "ще $COUNT$ вкладками",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_many": {
+		"message": "ще $COUNT$ вкладками",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "ще $COUNT$ вкладками",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "Повернеться разом із $OTHERS$ о $TIME$",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_one": {
+		"message": "$COUNT$ за цей день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_few": {
+		"message": "$COUNT$ за цей день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_many": {
+		"message": "$COUNT$ за цей день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ за цей день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_one": {
+		"message": "Цього дня повернеться ще $COUNT$, але не о $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_few": {
+		"message": "Цього дня повернуться ще $COUNT$, але не о $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_many": {
+		"message": "Цього дня повернуться ще $COUNT$, але не о $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "Цього дня повернуться ще $COUNT$, але не о $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "Ця сторінка"
+	},
+	"popup_unsnoozable": {
+		"message": "Цю сторінку не можна відкласти. Сторінки браузера, як-от налаштування, лишаються відкритими; спробуйте звичайний сайт."
+	},
+	"popup_cant_snooze": {
+		"message": "Цю сторінку не можна відкласти"
+	},
+	"popup_choose_time": {
+		"message": "Вибрати час"
+	},
+	"popup_choose_schedule": {
+		"message": "Вибрати розклад"
+	},
+	"popup_snooze": {
+		"message": "Відкласти"
+	},
+	"popup_pick_days": {
+		"message": "Виберіть дні"
+	},
+	"popup_pick_dates": {
+		"message": "Виберіть числа"
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$ щотижня",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_one": {
+		"message": "$COUNT$ день на тиждень",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_few": {
+		"message": "$COUNT$ дні на тиждень",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_many": {
+		"message": "$COUNT$ днів на тиждень",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ дня на тиждень",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "$DATE$ числа щомісяця",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_one": {
+		"message": "$COUNT$ день на місяць",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_few": {
+		"message": "$COUNT$ дні на місяць",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_many": {
+		"message": "$COUNT$ днів на місяць",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ дня на місяць",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Прокрутіть, щоб змінити"
+	},
+	"popup_picker_toggle": {
+		"message": "Натисніть, щоб перемкнути"
+	},
+	"popup_picker_year": {
+		"message": "Рік"
+	},
+	"popup_picker_month": {
+		"message": "Місяць"
+	},
+	"popup_picker_hour": {
+		"message": "Година"
+	},
+	"popup_picker_minute": {
+		"message": "Хвилина"
+	},
+	"nap_page_title": {
+		"message": "відкладені вкладки | back at 9"
+	},
+	"nap_search": {
+		"message": "Пошук у відкладених вкладках"
+	},
+	"nap_nav_label": {
+		"message": "Сторінки"
+	},
+	"nap_nav_snoozed": {
+		"message": "Відкладені вкладки"
+	},
+	"nap_nav_settings": {
+		"message": "Налаштування"
+	},
+	"nap_updated": {
+		"message": "Back at 9 оновлено."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 оновлено до версії $VERSION$.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ Що нового — у $CHANGELOG$.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "списку змін"
+	},
+	"nap_close": {
+		"message": "Закрити"
+	},
+	"nap_summary_label": {
+		"message": "Підсумок"
+	},
+	"nap_next_back": {
+		"message": "Наступною повернеться"
+	},
+	"nap_next_tomorrow": {
+		"message": "завтра"
+	},
+	"nap_next_startup_title": {
+		"message": "Під час наступного запуску $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "Чекають лише вкладки, відкладені до наступного запуску"
+	},
+	"nap_next_none": {
+		"message": "Зараз нічого не відкладено"
+	},
+	"nap_next_none_text": {
+		"message": "Відкладені вкладки шикуються тут у тому порядку, в якому повернуться"
+	},
+	"nap_stat_due_one": {
+		"message": "час повернути"
+	},
+	"nap_stat_due_few": {
+		"message": "час повернути"
+	},
+	"nap_stat_due_many": {
+		"message": "час повернути"
+	},
+	"nap_stat_due_other": {
+		"message": "час повернути"
+	},
+	"nap_stat_snoozed_one": {
+		"message": "відкладена"
+	},
+	"nap_stat_snoozed_few": {
+		"message": "відкладено"
+	},
+	"nap_stat_snoozed_many": {
+		"message": "відкладено"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "відкладено"
+	},
+	"nap_stat_back_today_one": {
+		"message": "повернеться сьогодні"
+	},
+	"nap_stat_back_today_few": {
+		"message": "повернуться сьогодні"
+	},
+	"nap_stat_back_today_many": {
+		"message": "повернуться сьогодні"
+	},
+	"nap_stat_back_today_other": {
+		"message": "повернуться сьогодні"
+	},
+	"nap_stat_history_one": {
+		"message": "в історії"
+	},
+	"nap_stat_history_few": {
+		"message": "в історії"
+	},
+	"nap_stat_history_many": {
+		"message": "в історії"
+	},
+	"nap_stat_history_other": {
+		"message": "в історії"
+	},
+	"nap_overview_label": {
+		"message": "Коли повернуться ваші вкладки"
+	},
+	"nap_filters_label": {
+		"message": "Фільтри"
+	},
+	"nap_filter_sleeping": {
+		"message": "Відкладені"
+	},
+	"nap_filter_repeating": {
+		"message": "Повторювані"
+	},
+	"nap_filter_windows": {
+		"message": "Вікна"
+	},
+	"nap_filter_history": {
+		"message": "Історія"
+	},
+	"nap_site_filter_clear": {
+		"message": "Знову показати все"
+	},
+	"nap_site_filter_label": {
+		"message": "Показано лише $SITE$. Знову показати все",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Натисніть значок сайту, щоб бачити лише його"
+	},
+	"nap_site_only": {
+		"message": "Показати все з $SITE$",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "Показано $SHOWN$ з $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Розмір рядків"
+	},
+	"nap_density_comfortable": {
+		"message": "Просторо"
+	},
+	"nap_density_compact": {
+		"message": "Компактно"
+	},
+	"nap_aside_label": {
+		"message": "Повторювані та історія"
+	},
+	"nap_empty_title": {
+		"message": "Нічого не відкладено"
+	},
+	"nap_empty_text": {
+		"message": "Відкладіть вкладку, і вона з’явиться тут — у тому порядку, в якому повернеться."
+	},
+	"nap_empty_flag": {
+		"message": "Ваша наступна вкладка"
+	},
+	"nap_step_pin": {
+		"message": "Закріпіть Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "Натисніть значок пазла на панелі інструментів, а потім шпильку біля Back at 9."
+	},
+	"nap_step_find": {
+		"message": "Знайдіть Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "Якщо значка не видно, відкрийте меню «Розширення» (значок пазла) на панелі інструментів."
+	},
+	"nap_step_snooze": {
+		"message": "Відкладіть вкладку"
+	},
+	"nap_step_snooze_text": {
+		"message": "Натисніть значок Back at 9 і виберіть час."
+	},
+	"nap_step_menu": {
+		"message": "Або правою кнопкою"
+	},
+	"nap_step_menu_text": {
+		"message": "Клацніть правою кнопкою будь-яку сторінку чи посилання й виберіть «Відкласти»."
+	},
+	"nap_api_message": {
+		"message": "Вкладки повертаються у свій час або щойно браузер знову відкриється."
+	},
+	"nap_history_days_one": {
+		"message": "Історія зберігається $N$ день.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_few": {
+		"message": "Історія зберігається $N$ дні.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_many": {
+		"message": "Історія зберігається $N$ днів.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_other": {
+		"message": "Історія зберігається $N$ дня.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "Історія зберігається, доки ви її не видалите."
+	},
+	"nap_history_change": {
+		"message": "Змінити"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ пошук $DOWN$ $UP$ переміщення $ESC$ очистити",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "Інші дії"
+	},
+	"nap_change_time": {
+		"message": "Змінити час"
+	},
+	"nap_group_due": {
+		"message": "Час повернути"
+	},
+	"nap_group_next_startup": {
+		"message": "Під час наступного запуску"
+	},
+	"nap_group_today": {
+		"message": "Сьогодні"
+	},
+	"nap_group_tomorrow": {
+		"message": "Завтра"
+	},
+	"nap_group_this_week": {
+		"message": "Цього тижня"
+	},
+	"nap_group_next_week": {
+		"message": "Наступного тижня"
+	},
+	"nap_group_later": {
+		"message": "Пізніше"
+	},
+	"nap_group_recurring": {
+		"message": "Повторювані"
+	},
+	"nap_group_history": {
+		"message": "Історія"
+	},
+	"nap_group_show": {
+		"message": "Показати групу"
+	},
+	"nap_group_hide": {
+		"message": "Сховати групу"
+	},
+	"nap_due_note": {
+		"message": "пропущено, поки браузер був закритий"
+	},
+	"nap_open_it_now": {
+		"message": "Відкрити зараз"
+	},
+	"nap_open_all_one": {
+		"message": "Відкрити всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_few": {
+		"message": "Відкрити всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_many": {
+		"message": "Відкрити всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_other": {
+		"message": "Відкрити всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Очистити історію"
+	},
+	"nap_day_today": {
+		"message": "Сьогодні"
+	},
+	"nap_day_yesterday": {
+		"message": "Учора"
+	},
+	"nap_pages_one": {
+		"message": "$N$ сторінка",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_few": {
+		"message": "$N$ сторінки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_many": {
+		"message": "$N$ сторінок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_other": {
+		"message": "$N$ сторінки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Уже повернулися"
+	},
+	"nap_see_all_one": {
+		"message": "Показати всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_few": {
+		"message": "Показати всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_many": {
+		"message": "Показати всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_other": {
+		"message": "Показати всі ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "Відкрити історію"
+	},
+	"nap_no_match": {
+		"message": "Немає відкладених вкладок за запитом «$QUERY$».",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Очистити пошук"
+	},
+	"nap_no_filter_match": {
+		"message": "Під ці фільтри нічого не підходить."
+	},
+	"nap_show_everything": {
+		"message": "Показати все"
+	},
+	"nap_kind_window": {
+		"message": "Вікно"
+	},
+	"nap_kind_selection": {
+		"message": "Вибрані"
+	},
+	"nap_tabs_from_sites_one": {
+		"message": "$N$ вкладка з $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_few": {
+		"message": "$N$ вкладки з $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_many": {
+		"message": "$N$ вкладок з $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ вкладки з $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_one": {
+		"message": "$N$ сайту",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_few": {
+		"message": "$N$ сайтів",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_many": {
+		"message": "$N$ сайтів",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ сайту",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "відкладено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "змінено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "не синхронізовано"
+	},
+	"nap_from_device": {
+		"message": "з пристрою $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "сьогодні о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "учора о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ о $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "зараз"
+	},
+	"nap_rel_in": {
+		"message": "через $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "прострочено на $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_one": {
+		"message": "$N$ хв",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_few": {
+		"message": "$N$ хв",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_many": {
+		"message": "$N$ хв",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ хв",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_one": {
+		"message": "$N$ год",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_few": {
+		"message": "$N$ год",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_many": {
+		"message": "$N$ год",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ год",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ год $M$ хв",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_one": {
+		"message": "$N$ день",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_few": {
+		"message": "$N$ дні",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_many": {
+		"message": "$N$ днів",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ дня",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a"
+	},
+	"nap_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd, D"
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"nap_fmt_date": {
+		"message": "D MMM"
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY"
+	},
+	"nap_days_sun": {
+		"message": "неділях"
+	},
+	"nap_days_mon": {
+		"message": "понеділках"
+	},
+	"nap_days_tue": {
+		"message": "вівторках"
+	},
+	"nap_days_wed": {
+		"message": "середах"
+	},
+	"nap_days_thu": {
+		"message": "четвергах"
+	},
+	"nap_days_fri": {
+		"message": "п’ятницях"
+	},
+	"nap_days_sat": {
+		"message": "суботах"
+	},
+	"nap_repeat_launch": {
+		"message": "Під час кожного запуску"
+	},
+	"nap_repeat_hourly": {
+		"message": "Щогодини о :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Щодня о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Щоранку о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Щовечора о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "У будні о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "У вихідні о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "По $DAYS$ о $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Щомісяця $DAYS$ числа о $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Повтор о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "на паузі"
+	},
+	"nap_next_startup": {
+		"message": "далі під час запуску"
+	},
+	"nap_next_at": {
+		"message": "далі о $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "далі $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "далі сьогодні"
+	},
+	"nap_every_launch": {
+		"message": "кожен запуск"
+	},
+	"nap_next_launch": {
+		"message": "під час запуску"
+	},
+	"nap_untitled": {
+		"message": "Без назви"
+	},
+	"nap_title_and_more_one": {
+		"message": "$TITLE$ і ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_few": {
+		"message": "$TITLE$ і ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_many": {
+		"message": "$TITLE$ і ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ і ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Показати вкладки"
+	},
+	"nap_hide_tabs": {
+		"message": "Сховати вкладки"
+	},
+	"nap_show_its_tabs_one": {
+		"message": "Показати $N$ вкладку",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_few": {
+		"message": "Показати $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_many": {
+		"message": "Показати $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_other": {
+		"message": "Показати $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_one": {
+		"message": "Сховати $N$ вкладку",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_few": {
+		"message": "Сховати $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_many": {
+		"message": "Сховати $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "Сховати $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Відкриється, але лишиться відкладеною"
+	},
+	"nap_other_tabs_one": {
+		"message": "Ще $N$ вкладка",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_few": {
+		"message": "Ще $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_many": {
+		"message": "Ще $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_other": {
+		"message": "Ще $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "повернулося"
+	},
+	"nap_hist_early": {
+		"message": "відкрито раніше"
+	},
+	"nap_hist_removed": {
+		"message": "вилучено"
+	},
+	"nap_hist_times_one": {
+		"message": "повернулося $N$ раз, востаннє о $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_few": {
+		"message": "повернулося $N$ рази, востаннє о $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_many": {
+		"message": "повернулося $N$ разів, востаннє о $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_other": {
+		"message": "повернулося $N$ раза, востаннє о $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Повернулося $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Відкрито раніше $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Вилучено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Відкласти знову"
+	},
+	"nap_act_erase": {
+		"message": "Вилучити з історії"
+	},
+	"nap_act_erase_these_one": {
+		"message": "Вилучити $N$ запис з історії",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_few": {
+		"message": "Вилучити ці $N$ записи з історії",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_many": {
+		"message": "Вилучити ці $N$ записів з історії",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_other": {
+		"message": "Вилучити ці $N$ запису з історії",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Відкрити зараз"
+	},
+	"nap_act_open_repeating": {
+		"message": "Відкрити зараз (повтор збережеться)"
+	},
+	"nap_act_remove": {
+		"message": "Вилучити (перейде в історію)"
+	},
+	"nap_menu_edit": {
+		"message": "Змінити час"
+	},
+	"nap_menu_duplicate": {
+		"message": "Дублювати з новим часом"
+	},
+	"nap_menu_pause": {
+		"message": "Призупинити повтор"
+	},
+	"nap_menu_resume": {
+		"message": "Відновити повтор"
+	},
+	"nap_n_tabs_one": {
+		"message": "$N$ вкладка",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_few": {
+		"message": "$N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_many": {
+		"message": "$N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_one": {
+		"message": "Показати ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_few": {
+		"message": "Показати ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_many": {
+		"message": "Показати ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "Показати ще $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ з $FROM$ по $TO$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Показати всі"
+	},
+	"nap_tail_collapse": {
+		"message": "Згорнути"
+	},
+	"nap_week_of": {
+		"message": "Тиждень від $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_one": {
+		"message": "$NAME$: $N$ вкладка",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_few": {
+		"message": "$NAME$: $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_many": {
+		"message": "$NAME$: $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_one": {
+		"message": "Вилучити $N$ вкладку з історії?\nЦю дію не можна скасувати.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_few": {
+		"message": "Вилучити $N$ вкладки з історії?\nЦю дію не можна скасувати.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_many": {
+		"message": "Вилучити $N$ вкладок з історії?\nЦю дію не можна скасувати.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "Вилучити $N$ вкладки з історії?\nЦю дію не можна скасувати.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Сьогодні"
+	},
+	"rail_tomorrow": {
+		"message": "Завтра"
+	},
+	"rail_this_week": {
+		"message": "Цей тиждень"
+	},
+	"rail_this_week_short": {
+		"message": "Тижд."
+	},
+	"rail_next_week": {
+		"message": "Наст. тиждень"
+	},
+	"rail_next_week_short": {
+		"message": "Наст."
+	},
+	"rail_later": {
+		"message": "Пізніше"
+	},
+	"rail_now": {
+		"message": "Зараз"
+	},
+	"rail_on_startup": {
+		"message": "під час запуску"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"settings_page_title": {
+		"message": "налаштування | back at 9"
+	},
+	"settings_search": {
+		"message": "Пошук у налаштуваннях"
+	},
+	"settings_nav_pages": {
+		"message": "Сторінки"
+	},
+	"settings_snoozed_tabs": {
+		"message": "Відкладені вкладки"
+	},
+	"settings_settings": {
+		"message": "Налаштування"
+	},
+	"settings_sections": {
+		"message": "Розділи налаштувань"
+	},
+	"settings_sec_day": {
+		"message": "Ваш день"
+	},
+	"settings_sec_appearance": {
+		"message": "Вигляд"
+	},
+	"settings_sec_coming_back": {
+		"message": "Повернення вкладок"
+	},
+	"settings_sec_popup": {
+		"message": "Спливне вікно"
+	},
+	"settings_sec_options": {
+		"message": "Варіанти відкладання"
+	},
+	"settings_sec_menu": {
+		"message": "Контекстне меню"
+	},
+	"settings_sec_shortcuts": {
+		"message": "Комбінації клавіш"
+	},
+	"settings_sec_sync": {
+		"message": "Синхронізація"
+	},
+	"settings_sec_data": {
+		"message": "Історія та дані"
+	},
+	"settings_sec_about": {
+		"message": "Про розширення"
+	},
+	"settings_kw_day": {
+		"message": "час години ранок вечір підйом"
+	},
+	"settings_kw_theme": {
+		"message": "темна світла тема колір оформлення"
+	},
+	"settings_kw_hour_format": {
+		"message": "годинник 24 12 формат часу am pm"
+	},
+	"settings_kw_notifications": {
+		"message": "сповіщення звук сигнал оповіщення"
+	},
+	"settings_kw_badge": {
+		"message": "значок лічильник число"
+	},
+	"settings_kw_menu": {
+		"message": "права кнопка контекстне меню"
+	},
+	"settings_kw_shortcuts": {
+		"message": "гарячі клавіші комбінації клавіш"
+	},
+	"settings_kw_sync": {
+		"message": "пристрої обліковий запис хмара синхронізація"
+	},
+	"settings_kw_history": {
+		"message": "видалити вилучити очистити забути"
+	},
+	"settings_kw_backup": {
+		"message": "резервна копія завантажити зберегти"
+	},
+	"settings_kw_reset": {
+		"message": "типові відновити скинути"
+	},
+	"settings_search_none": {
+		"message": "Нічого не знайдено за запитом «$QUERY$».",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "«Ранок» і «вечір» у всіх варіантах відкладання означають ці два моменти. Перетягніть їх на шкалі або виберіть нижче."
+	},
+	"settings_morning": {
+		"message": "Ранок"
+	},
+	"settings_evening": {
+		"message": "Вечір"
+	},
+	"settings_morning_hint": {
+		"message": "Використовується у варіантах «Сьогодні вранці», «Завтра вранці» та «Щоранку»."
+	},
+	"settings_evening_hint": {
+		"message": "О $TIME$ спливне вікно називає його «$LABEL$». До $AFTERNOON$ там буде «вдень», від $NIGHT$ — «вночі».",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Час ранку"
+	},
+	"settings_morning_hour": {
+		"message": "Година ранку"
+	},
+	"settings_morning_minutes": {
+		"message": "Хвилини ранку"
+	},
+	"settings_evening_time": {
+		"message": "Час вечора"
+	},
+	"settings_evening_hour": {
+		"message": "Година вечора"
+	},
+	"settings_evening_minutes": {
+		"message": "Хвилини вечора"
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "h a"
+	},
+	"settings_theme": {
+		"message": "Тема"
+	},
+	"settings_theme_hint": {
+		"message": "«Системна» стежить за темним режимом комп’ютера на момент відкриття сторінки."
+	},
+	"settings_theme_light": {
+		"message": "Світла"
+	},
+	"settings_theme_dark": {
+		"message": "Темна"
+	},
+	"settings_theme_system": {
+		"message": "Системна"
+	},
+	"settings_time_format": {
+		"message": "Формат часу"
+	},
+	"settings_12_hour": {
+		"message": "12 годин"
+	},
+	"settings_24_hour": {
+		"message": "24 години"
+	},
+	"settings_week_start": {
+		"message": "Перший день тижня"
+	},
+	"settings_week_start_hint": {
+		"message": "З якого дня починаються «цей тиждень» і «наступний тиждень». «У суботу» та «У понеділок» завжди означають найближчий такий день."
+	},
+	"settings_come_back": {
+		"message": "Де повертаються вкладки"
+	},
+	"settings_come_back_hint": {
+		"message": "Коли вони повертаються самі. Якщо їхнє вікно вже закрите або браузер перезапускався, вони відкриються у вікні, з яким ви працюєте."
+	},
+	"settings_come_back_same": {
+		"message": "Там, звідки вони"
+	},
+	"settings_come_back_current": {
+		"message": "У поточному вікні"
+	},
+	"settings_come_back_new": {
+		"message": "У новому вікні"
+	},
+	"settings_notifications": {
+		"message": "Коли вкладка повертається"
+	},
+	"settings_notifications_hint": {
+		"message": "Сповіщення покаже вкладку і коли ви її відклали."
+	},
+	"settings_play_chime": {
+		"message": "Відтворити сигнал"
+	},
+	"settings_notify_sound": {
+		"message": "Зі звуком"
+	},
+	"settings_notify_silent": {
+		"message": "Без звуку"
+	},
+	"settings_off": {
+		"message": "Вимк."
+	},
+	"settings_on": {
+		"message": "Увімк."
+	},
+	"settings_badge": {
+		"message": "Число на значку розширення"
+	},
+	"settings_badge_none": {
+		"message": "Немає"
+	},
+	"settings_badge_today": {
+		"message": "Повернуться сьогодні"
+	},
+	"settings_badge_all": {
+		"message": "Усі відкладені"
+	},
+	"settings_close_delay": {
+		"message": "Закривати спливне вікно після відкладання"
+	},
+	"settings_close_delay_hint": {
+		"message": "Ви можете закрити його й самі будь-коли: вкладку вже відкладено."
+	},
+	"settings_close_now": {
+		"message": "Одразу"
+	},
+	"settings_close_1s": {
+		"message": "Через 1 с"
+	},
+	"settings_close_2s": {
+		"message": "Через 2 с"
+	},
+	"settings_options_intro": {
+		"message": "Виберіть, які варіанти показувати у спливному вікні й у якому порядку, і додайте власні. Перші десять отримують клавіші від 0 до 9."
+	},
+	"settings_options_reset": {
+		"message": "Повернути початкові десять"
+	},
+	"settings_options_reset_confirm": {
+		"message": "Показати початкові десять варіантів у початковому порядку?"
+	},
+	"settings_options_reset_custom_one": {
+		"message": "Ваш $COUNT$ власний варіант буде видалено.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_few": {
+		"message": "Ваші $COUNT$ власні варіанти буде видалено.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_many": {
+		"message": "Ваші $COUNT$ власних варіантів буде видалено.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_other": {
+		"message": "Ваші $COUNT$ власного варіанта буде видалено.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Вбудований"
+	},
+	"settings_option_custom": {
+		"message": "Власний"
+	},
+	"settings_option_hidden": {
+		"message": "Приховано у спливному вікні"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, у ранковий час",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, у вечірній час",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "Перемістити «$NAME$» вище",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "Перемістити «$NAME$» нижче",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Показати"
+	},
+	"settings_option_hide": {
+		"message": "Сховати"
+	},
+	"settings_option_show_named": {
+		"message": "Показати «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "Сховати «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Змінити"
+	},
+	"settings_option_edit_named": {
+		"message": "Змінити «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Видалити"
+	},
+	"settings_option_delete_named": {
+		"message": "Видалити «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "Видалити варіант «$NAME$»?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "У спливному вікні вміщується десять варіантів. Спершу сховайте один."
+	},
+	"settings_option_no_key": {
+		"message": "Без цифрової клавіші"
+	},
+	"settings_option_key": {
+		"message": "Цифрова клавіша $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "Зайнято цифрових клавіш: $USED$ з $MAX$.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Додати варіант"
+	},
+	"settings_form_edit_title": {
+		"message": "Змінити варіант"
+	},
+	"settings_form_kind": {
+		"message": "Тип варіанта"
+	},
+	"settings_form_delay": {
+		"message": "Затримка"
+	},
+	"settings_form_day": {
+		"message": "День і час"
+	},
+	"settings_form_in": {
+		"message": "через $AMOUNT$ $UNIT$",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "Скільки"
+	},
+	"settings_form_unit": {
+		"message": "Одиниця"
+	},
+	"settings_unit_minutes": {
+		"message": "хв"
+	},
+	"settings_unit_hours": {
+		"message": "год"
+	},
+	"settings_unit_days": {
+		"message": "дн."
+	},
+	"settings_unit_weeks": {
+		"message": "тижн."
+	},
+	"settings_unit_months": {
+		"message": "міс."
+	},
+	"settings_form_at": {
+		"message": "$DAY$ о $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "День"
+	},
+	"settings_form_time": {
+		"message": "Час"
+	},
+	"settings_form_morning": {
+		"message": "ранковий час"
+	},
+	"settings_form_evening": {
+		"message": "вечірній час"
+	},
+	"settings_form_set": {
+		"message": "заданий час"
+	},
+	"settings_form_clock": {
+		"message": "Заданий час"
+	},
+	"settings_form_label": {
+		"message": "Назва $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Додати"
+	},
+	"settings_form_save": {
+		"message": "Зберегти"
+	},
+	"settings_form_bad_amount": {
+		"message": "Введіть ціле число від 1 до 999."
+	},
+	"settings_form_no_time": {
+		"message": "Введіть час."
+	},
+	"settings_form_full": {
+		"message": "У спливному вікні вміщується десять варіантів. Сховайте один, а тоді додайте цей."
+	},
+	"settings_menu_intro": {
+		"message": "Виберіть, які варіанти часу показувати, коли ви клацаєте правою кнопкою посилання чи будь-яке місце сторінки."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Виберіть, які варіанти часу показувати, коли ви клацаєте правою кнопкою посилання, будь-яке місце сторінки чи вкладку."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, час доби",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Поточний час"
+	},
+	"settings_ff_intro": {
+		"message": "У Firefox комбінації клавіш для розширень задаються на окремій сторінці:"
+	},
+	"settings_ff_step_open": {
+		"message": "Відкрийте $ADDRESS$ у новій вкладці (натисніть, щоб скопіювати).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Копіювати"
+	},
+	"settings_ff_step_menu": {
+		"message": "Натисніть значок шестерні вгорі праворуч і виберіть $MENU$.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Керувати комбінаціями клавіш розширень"
+	},
+	"settings_ff_step_keys": {
+		"message": "Задайте потрібні клавіші."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Задайте їх на сторінці $PAGE$. Доки ви їх не виберете, клавіші не призначено.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari не дозволяє розширенням мати комбінації клавіш."
+	},
+	"settings_key_popup": {
+		"message": "Відкрити спливне вікно"
+	},
+	"settings_key_snoozed": {
+		"message": "Відкрити «Відкладені вкладки»"
+	},
+	"settings_key_custom": {
+		"message": "Відкласти за власним варіантом $NUMBER$: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Відкласти за власним варіантом $NUMBER$ (поки немає)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Відкласти: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Не задано"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari не синхронізує дані розширень між пристроями, тож Back at 9 тут не синхронізується. Переносьте відкладені вкладки за допомогою експорту й імпорту."
+	},
+	"settings_sync_on": {
+		"message": "Синхронізувати відкладені вкладки між пристроями"
+	},
+	"settings_sync_on_hint": {
+		"message": "Увімкніть у кожному браузері, де вони потрібні. Вкладки, відкладені в приватних вікнах, та ваша історія лишаються на своєму пристрої."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Використовується власна синхронізація Chrome, як для закладок: увійдіть у Chrome з увімкненою синхронізацією та позначте «Розширення». До Back at 9 нічого не надсилається."
+	},
+	"settings_sync_how_edge": {
+		"message": "Використовується власна синхронізація Edge, як для вибраного: увійдіть в Edge з увімкненою синхронізацією та позначте «Розширення». До Back at 9 нічого не надсилається."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Використовується власна синхронізація Firefox, як для закладок: увійдіть в обліковий запис Mozilla та позначте «Додатки» в налаштуваннях синхронізації Firefox. До Back at 9 нічого не надсилається."
+	},
+	"settings_sync_wake": {
+		"message": "Повертати вкладки"
+	},
+	"settings_sync_wake_hint": {
+		"message": "На пристрої, яким ви користуєтеся: на тому, де ви працювали останнім. Якщо ви зараз не за жодним із них, вкладка чекатиме на перший, яким ви скористаєтеся. На всіх пристроях: кожен її відкриє."
+	},
+	"settings_sync_wake_active": {
+		"message": "На поточному пристрої"
+	},
+	"settings_sync_wake_all": {
+		"message": "На всіх пристроях"
+	},
+	"settings_device_name": {
+		"message": "Назва цього пристрою"
+	},
+	"settings_device_name_hint": {
+		"message": "Інші ваші пристрої показують її біля вкладок, відкладених тут."
+	},
+	"settings_synced": {
+		"message": "Синхронізовано"
+	},
+	"settings_sync_last_today": {
+		"message": "Остання синхронізація сьогодні о $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Остання синхронізація $DATE$ о $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM"
+	},
+	"settings_sync_syncing": {
+		"message": "Синхронізація…"
+	},
+	"settings_sync_used": {
+		"message": "Зайнято $USED$ КБ з $TOTAL$ КБ, які браузер виділяє Back at 9.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_one": {
+		"message": "$COUNT$ відкладена вкладка не вміщується й лишається на цьому пристрої. Вилучіть старі, щоб звільнити місце.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_few": {
+		"message": "$COUNT$ відкладені вкладки не вміщуються й лишаються на цьому пристрої. Вилучіть старі, щоб звільнити місце.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_many": {
+		"message": "$COUNT$ відкладених вкладок не вміщуються й лишаються на цьому пристрої. Вилучіть старі, щоб звільнити місце.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ відкладеної вкладки не вміщуються й лишаються на цьому пристрої. Вилучіть старі, щоб звільнити місце.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "Остання спроба не вдалася ($ERROR$). Back at 9 спробує знову за кілька хвилин.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Також синхронізуються: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (востаннє: $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "інший пристрій"
+	},
+	"settings_sync_alone": {
+		"message": "Інші пристрої ще не синхронізувалися. Увімкніть синхронізацію в інших браузерах."
+	},
+	"settings_sync_remove": {
+		"message": "Видалити синхронізовані дані"
+	},
+	"settings_sync_remove_hint": {
+		"message": "Вимикає синхронізацію тут і видаляє дані Back at 9 з облікового запису браузера. Відкладені вкладки лишаться на цьому пристрої. Пристрої, де синхронізацію ввімкнено, повернуть туди свої дані."
+	},
+	"settings_sync_remove_button": {
+		"message": "Вимкнути й видалити"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Вимкнути синхронізацію та видалити дані Back at 9 з облікового запису браузера?\nВідкладені вкладки лишаться на цьому пристрої."
+	},
+	"settings_sync_removed": {
+		"message": "Синхронізацію вимкнено, синхронізовані дані видалено."
+	},
+	"settings_history": {
+		"message": "Вилучати вкладки з історії"
+	},
+	"settings_history_hint": {
+		"message": "Відлік іде від моменту повернення. Це власна історія Back at 9; історія браузера не змінюється."
+	},
+	"settings_history_after": {
+		"message": "Через $PERIOD$",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Ніколи"
+	},
+	"settings_hours_one": {
+		"message": "$COUNT$ годину",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_few": {
+		"message": "$COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_many": {
+		"message": "$COUNT$ годин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ години",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_one": {
+		"message": "$COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_few": {
+		"message": "$COUNT$ дні",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_many": {
+		"message": "$COUNT$ днів",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_one": {
+		"message": "$COUNT$ місяць",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_few": {
+		"message": "$COUNT$ місяці",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_many": {
+		"message": "$COUNT$ місяців",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ місяця",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_one": {
+		"message": "$COUNT$ рік",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_few": {
+		"message": "$COUNT$ роки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_many": {
+		"message": "$COUNT$ років",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ року",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_one": {
+		"message": "З історії Back at 9 зараз буде вилучено $COUNT$ вкладку. Усе одно змінити?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_few": {
+		"message": "З історії Back at 9 зараз буде вилучено $COUNT$ вкладки. Усе одно змінити?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_many": {
+		"message": "З історії Back at 9 зараз буде вилучено $COUNT$ вкладок. Усе одно змінити?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "З історії Back at 9 зараз буде вилучено $COUNT$ вкладки. Усе одно змінити?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Ваші відкладені вкладки та налаштування"
+	},
+	"settings_manage_hint": {
+		"message": "Експортуйте файл, щоб зберегти, або імпортуйте його в інший браузер. Перш ніж щось зміниться, ви побачите, що є у файлі, а імпорт ніколи нічого не видаляє. Файл можна й просто перетягнути на цю сторінку."
+	},
+	"settings_manage_snoozz": {
+		"message": "Переходите зі Snoozz? Експортуйте там вкладки, вимкніть Snoozz і імпортуйте файл тут. Комбінації клавіш у файл не потрапляють, тож задайте їх знову в розділі «Комбінації клавіш»."
+	},
+	"settings_import": {
+		"message": "Імпорт"
+	},
+	"settings_export": {
+		"message": "Експорт"
+	},
+	"settings_paste": {
+		"message": "Відкласти список посилань"
+	},
+	"settings_paste_hint": {
+		"message": "Вставте адреси або сторінку з посиланнями, наприклад експорт закладок, і виберіть, коли вони повернуться."
+	},
+	"settings_paste_button": {
+		"message": "Вставити посилання"
+	},
+	"settings_backup": {
+		"message": "Автоматичні резервні копії"
+	},
+	"settings_backup_hint": {
+		"message": "Зберігає відкладені вкладки, історію та налаштування в $FOLDER$ і тримає 5 найновіших копій. Коли ви це ввімкнете, браузер попросить дозвіл на збереження завантажень.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "Завантаження › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "Щодня"
+	},
+	"settings_backup_weekly": {
+		"message": "Щотижня"
+	},
+	"settings_backup_last": {
+		"message": "Остання копія: $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY [о] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Створити копію зараз"
+	},
+	"settings_backup_saved": {
+		"message": "Резервну копію збережено в «Завантаження › $FOLDER$».",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 не вдалося зберегти резервну копію."
+	},
+	"settings_privacy": {
+		"message": "Конфіденційність"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 не збирає жодних даних. Відкладені вкладки та налаштування зберігаються в цьому браузері, якщо тільки ви не ввімкнете синхронізацію — тоді вони передаються через власну синхронізацію облікового запису браузера. У Chrome і Edge значки сайтів беруться із самого браузера; у Firefox — із сервісу значків Google, який бачить домен кожного відкладеного сайту (але не повну адресу)."
+	},
+	"settings_reset": {
+		"message": "Скидання налаштувань"
+	},
+	"settings_reset_hint": {
+		"message": "Повертає всі налаштування до типових, а варіанти відкладання — до початкових десяти. Відкладені вкладки лишаються."
+	},
+	"settings_reset_button": {
+		"message": "Скинути"
+	},
+	"settings_reset_confirm": {
+		"message": "Скинути всі налаштування до типових? Власні варіанти відкладання буде видалено. Відкладені вкладки лишаться.\nЦю дію не можна скасувати."
+	},
+	"settings_version": {
+		"message": "Back at 9, версія $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Список змін"
+	},
+	"settings_report_bug": {
+		"message": "Повідомити про помилку"
+	},
+	"settings_privacy_policy": {
+		"message": "Політика конфіденційності"
+	},
+	"settings_licence": {
+		"message": "Ліцензія"
+	},
+	"settings_based_on": {
+		"message": "На основі $LINK$ від Rohan Bhansali.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Скопійовано в буфер обміну"
+	},
+	"settings_import_fail": {
+		"message": "Не вдалося імпортувати цей файл. Виберіть файл експорту Back at 9."
+	},
+	"settings_drop": {
+		"message": "Відпустіть файл, щоб імпортувати його"
+	},
+	"settings_export_choose": {
+		"message": "Виберіть, що додати до файлу."
+	},
+	"settings_history_tabs": {
+		"message": "Історія"
+	},
+	"settings_file_type": {
+		"message": "Тип файлу"
+	},
+	"settings_backup_file": {
+		"message": "Резервна копія"
+	},
+	"settings_readable_list": {
+		"message": "Список для читання"
+	},
+	"settings_export_list_hint": {
+		"message": "Сторінка з посиланнями, яка відкривається в будь-якому браузері й яку можна знову імпортувати як список посилань. Налаштування не додаються."
+	},
+	"settings_export_file_hint": {
+		"message": "Файл .json, який можна знову імпортувати — тут або в іншому браузері."
+	},
+	"settings_cancel": {
+		"message": "Скасувати"
+	},
+	"settings_list_title": {
+		"message": "Вкладки Back at 9, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "dddd, D MMMM YYYY [о] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Експортовано $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Відкладені"
+	},
+	"settings_list_none": {
+		"message": "Вкладок немає."
+	},
+	"settings_list_came_back": {
+		"message": "повернулася $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "повернеться під час запуску $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "повернеться під час запуску $BROWSER$, з повтором",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "повернеться $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "повернеться $WHEN$, з повтором",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "повернеться $WHEN$ (на паузі)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "повернеться $WHEN$, з повтором (на паузі)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "Імпорт $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Експортовано $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Якщо цей файл зі Snoozz, вимкніть Snoozz перед імпортом, інакше вкладки повертатимуть обидва розширення. Комбінацій клавіш у файлі немає: після імпорту задайте їх знову в розділі «Комбінації клавіш»."
+	},
+	"settings_overdue_hour": {
+		"message": "Повернути їх за годину"
+	},
+	"settings_overdue_spread": {
+		"message": "Повертати по одній кожні 10 хвилин"
+	},
+	"settings_overdue_now": {
+		"message": "Відкрити їх зараз"
+	},
+	"settings_import_settings": {
+		"message": "Замінити мої налаштування налаштуваннями з файлу"
+	},
+	"settings_import_overdue_one": {
+		"message": "$COUNT$ відкладена вкладка вже мала повернутися.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_few": {
+		"message": "$COUNT$ відкладені вкладки вже мали повернутися.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_many": {
+		"message": "$COUNT$ відкладених вкладок уже мали повернутися.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ відкладеної вкладки вже мали повернутися.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_one": {
+		"message": "$COUNT$ відкладена вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_few": {
+		"message": "$COUNT$ відкладені вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_many": {
+		"message": "$COUNT$ відкладених вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ відкладеної вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_one": {
+		"message": "$COUNT$ вкладка для історії",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_few": {
+		"message": "$COUNT$ вкладки для історії",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_many": {
+		"message": "$COUNT$ вкладок для історії",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ вкладки для історії",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "Буде додано: $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "Буде додано: $SNOOZED$ і $HISTORY$",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_one": {
+		"message": "Буде оновлено $COUNT$ вкладку, новішу за тутешню копію",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_few": {
+		"message": "Буде оновлено $COUNT$ вкладки, новіші за тутешні копії",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_many": {
+		"message": "Буде оновлено $COUNT$ вкладок, новіших за тутешні копії",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "Буде оновлено $COUNT$ вкладки, новіші за тутешні копії",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_one": {
+		"message": "$COUNT$ вкладка вже є",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_few": {
+		"message": "$COUNT$ вкладки вже є",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_many": {
+		"message": "$COUNT$ вкладок уже є",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ вкладки вже є",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_one": {
+		"message": "$COUNT$ вкладка з історії, давніша за $PERIOD$ — ваше налаштування історії вилучило б її, тож її не буде додано",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_few": {
+		"message": "$COUNT$ вкладки з історії, давніші за $PERIOD$ — ваше налаштування історії вилучило б їх, тож їх не буде додано",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_many": {
+		"message": "$COUNT$ вкладок з історії, давніших за $PERIOD$ — ваше налаштування історії вилучило б їх, тож їх не буде додано",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ вкладки з історії, давніші за $PERIOD$ — ваше налаштування історії вилучило б їх, тож їх не буде додано",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_one": {
+		"message": "$COUNT$ запис не можна використати в цьому браузері — його буде пропущено",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_few": {
+		"message": "$COUNT$ записи не можна використати в цьому браузері — їх буде пропущено",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_many": {
+		"message": "$COUNT$ записів не можна використати в цьому браузері — їх буде пропущено",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ запису не можна використати в цьому браузері — їх буде пропущено",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "Вкладок немає"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 не вдалося прочитати $FILE$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: це не файл експорту Back at 9.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: файл створено в новішій версії Back at 9. Оновіть Back at 9 і спробуйте знову.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: файл порожній.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "У $FILE$ немає ні відкладених вкладок, ні вебадрес.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "Під час імпорту $FILE$ щось пішло не так. Можливо, нічого не імпортовано.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_one": {
+		"message": "додано $COUNT$ вкладку",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_few": {
+		"message": "додано $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_many": {
+		"message": "додано $COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "додано $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "оновлено: $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "налаштування замінено"
+	},
+	"settings_import_nothing_new": {
+		"message": "нічого нового для імпорту"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ і $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$ і $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Якщо ви користувалися комбінаціями клавіш у Snoozz, задайте їх знову в розділі «Комбінації клавіш».",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Вставте адреси, по одній у рядку, або сторінку з посиланнями, наприклад експорт закладок."
+	},
+	"settings_addresses": {
+		"message": "Адреси"
+	},
+	"settings_addresses_when": {
+		"message": "Повернути"
+	},
+	"settings_addresses_together": {
+		"message": "Тримати разом і повернути одним вікном"
+	},
+	"settings_snooze": {
+		"message": "Відкласти"
+	},
+	"settings_addresses_none": {
+		"message": "Вебадрес поки немає."
+	},
+	"settings_addresses_choose": {
+		"message": "Виберіть, коли вони повернуться."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd, D MMMM [о] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_one": {
+		"message": "$COUNT$ адреса, повернеться $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_few": {
+		"message": "$COUNT$ адреси, повернуться $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_many": {
+		"message": "$COUNT$ адрес, повернуться $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ адреси, повернуться $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_one": {
+		"message": "$COUNT$ адреса, повернеться під час наступного запуску $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_few": {
+		"message": "$COUNT$ адреси, повернуться під час наступного запуску $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_many": {
+		"message": "$COUNT$ адрес, повернуться під час наступного запуску $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ адреси, повернуться під час наступного запуску $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_one": {
+		"message": "Відкладено $COUNT$ адресу.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_few": {
+		"message": "Відкладено $COUNT$ адреси.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_many": {
+		"message": "Відкладено $COUNT$ адрес.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "Відкладено $COUNT$ адреси.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_one": {
+		"message": "Відкладено $COUNT$ адресу одним вікном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_few": {
+		"message": "Відкладено $COUNT$ адреси одним вікном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_many": {
+		"message": "Відкладено $COUNT$ адрес одним вікном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "Відкладено $COUNT$ адреси одним вікном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

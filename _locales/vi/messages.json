@@ -1,0 +1,3600 @@
+{
+	"extName": {
+		"message": "Back at 9 - Tạm ẩn thẻ & cửa sổ để xem sau"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "Dọn gọn trình duyệt: tạm ẩn thẻ và cửa sổ cho đến khi bạn cần. Trình quản lý thẻ đơn giản cho người mở quá nhiều thẻ."
+	},
+	"command_execute_action": {
+		"message": "Mở cửa sổ bật lên của Back at 9"
+	},
+	"command_nap_room": {
+		"message": "Mở Thẻ đã tạm ẩn"
+	},
+	"command_startup": {
+		"message": "Tạm ẩn đến lần mở trình duyệt sau"
+	},
+	"command_in_an_hour": {
+		"message": "Tạm ẩn một giờ"
+	},
+	"command_today_morning": {
+		"message": "Tạm ẩn đến sáng nay"
+	},
+	"command_today_evening": {
+		"message": "Tạm ẩn đến tối nay"
+	},
+	"command_tom_morning": {
+		"message": "Tạm ẩn đến sáng mai"
+	},
+	"command_tom_evening": {
+		"message": "Tạm ẩn đến tối mai"
+	},
+	"command_weekend": {
+		"message": "Tạm ẩn đến thứ Bảy"
+	},
+	"command_monday": {
+		"message": "Tạm ẩn đến thứ Hai tuần sau"
+	},
+	"command_week": {
+		"message": "Tạm ẩn đến tuần sau"
+	},
+	"command_month": {
+		"message": "Tạm ẩn đến tháng sau"
+	},
+	"command_custom_1": {
+		"message": "Tạm ẩn với tùy chọn riêng 1"
+	},
+	"command_custom_2": {
+		"message": "Tạm ẩn với tùy chọn riêng 2"
+	},
+	"command_custom_3": {
+		"message": "Tạm ẩn với tùy chọn riêng 3"
+	},
+	"command_custom_4": {
+		"message": "Tạm ẩn với tùy chọn riêng 4"
+	},
+	"command_custom_5": {
+		"message": "Tạm ẩn với tùy chọn riêng 5"
+	},
+	"ordinal": {
+		"message": "$N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "vi"
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "ddd, D/M"
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd, D/M/YYYY"
+	},
+	"core_fmt_day_month": {
+		"message": "ddd, D/M"
+	},
+	"core_day_today": {
+		"message": "hôm nay"
+	},
+	"core_day_yesterday": {
+		"message": "hôm qua"
+	},
+	"core_day_tomorrow": {
+		"message": "ngày mai"
+	},
+	"core_today": {
+		"message": "Hôm nay"
+	},
+	"core_tomorrow": {
+		"message": "Ngày mai"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ thẻ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ thẻ đã chọn",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ trang web",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ từ $SITES$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Đã quay lại: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Cửa sổ đã quay lại: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Tạm ẩn $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Tạm ẩn $WHEN$ trên $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "Lần mở trình duyệt sau"
+	},
+	"core_choice_in_an_hour": {
+		"message": "Sau một giờ"
+	},
+	"core_choice_this_morning": {
+		"message": "Sáng nay"
+	},
+	"core_choice_this_afternoon": {
+		"message": "Chiều nay"
+	},
+	"core_choice_this_evening": {
+		"message": "Tối nay"
+	},
+	"core_choice_tonight": {
+		"message": "Đêm nay"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Sáng mai"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Chiều mai"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Tối mai"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Đêm mai"
+	},
+	"core_choice_saturday": {
+		"message": "Thứ Bảy"
+	},
+	"core_choice_next_monday": {
+		"message": "Thứ Hai tuần sau"
+	},
+	"core_choice_next_week": {
+		"message": "Tuần sau"
+	},
+	"core_choice_next_month": {
+		"message": "Tháng sau"
+	},
+	"core_repeat_startup": {
+		"message": "Mỗi lần mở trình duyệt"
+	},
+	"core_repeat_hourly": {
+		"message": "Mỗi giờ"
+	},
+	"core_repeat_daily": {
+		"message": "Mỗi ngày, vào giờ này"
+	},
+	"core_repeat_every_morning": {
+		"message": "Mỗi sáng"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Mỗi chiều"
+	},
+	"core_repeat_every_evening": {
+		"message": "Mỗi tối"
+	},
+	"core_repeat_every_night": {
+		"message": "Mỗi đêm"
+	},
+	"core_repeat_monthly": {
+		"message": "Mỗi tháng"
+	},
+	"core_repeat_custom": {
+		"message": "Mỗi $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "Ngày $DAY$ hằng tháng",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Mỗi Chủ Nhật"
+	},
+	"core_sundays_at": {
+		"message": "Mỗi Chủ Nhật lúc"
+	},
+	"core_every_monday": {
+		"message": "Mỗi thứ Hai"
+	},
+	"core_mondays_at": {
+		"message": "Mỗi thứ Hai lúc"
+	},
+	"core_every_tuesday": {
+		"message": "Mỗi thứ Ba"
+	},
+	"core_tuesdays_at": {
+		"message": "Mỗi thứ Ba lúc"
+	},
+	"core_every_wednesday": {
+		"message": "Mỗi thứ Tư"
+	},
+	"core_wednesdays_at": {
+		"message": "Mỗi thứ Tư lúc"
+	},
+	"core_every_thursday": {
+		"message": "Mỗi thứ Năm"
+	},
+	"core_thursdays_at": {
+		"message": "Mỗi thứ Năm lúc"
+	},
+	"core_every_friday": {
+		"message": "Mỗi thứ Sáu"
+	},
+	"core_fridays_at": {
+		"message": "Mỗi thứ Sáu lúc"
+	},
+	"core_every_saturday": {
+		"message": "Mỗi thứ Bảy"
+	},
+	"core_saturdays_at": {
+		"message": "Mỗi thứ Bảy lúc"
+	},
+	"core_starts_at": {
+		"message": "Bắt đầu lúc"
+	},
+	"core_starts_today_at": {
+		"message": "Bắt đầu hôm nay lúc"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Bắt đầu mai lúc"
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ phút",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "Sau $COUNT$ phút",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ giờ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "Sau $COUNT$ giờ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ ngày",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "Sau $COUNT$ ngày",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ tuần",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "Sau $COUNT$ tuần",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ tháng",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "Sau $COUNT$ tháng",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "Sáng $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "Chiều $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "Tối $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "Đêm $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "tạm ẩn, đã tạm ẩn, đang chờ, ngủ"
+	},
+	"core_search_due": {
+		"message": "đến hạn, quá hạn, đã đến giờ"
+	},
+	"core_search_recurring": {
+		"message": "lặp lại, định kỳ, lặp, mỗi, hằng"
+	},
+	"core_search_paused": {
+		"message": "tạm dừng, đã tạm dừng"
+	},
+	"core_search_startup": {
+		"message": "khởi động, mở trình duyệt, khởi chạy"
+	},
+	"core_search_history": {
+		"message": "lịch sử, quay lại, đã quay lại, thức dậy"
+	},
+	"core_search_removed": {
+		"message": "đã xóa, xóa, gỡ"
+	},
+	"core_search_early": {
+		"message": "sớm, thủ công, mở sớm"
+	},
+	"core_search_on_time": {
+		"message": "đúng giờ"
+	},
+	"core_search_window": {
+		"message": "cửa sổ"
+	},
+	"core_search_selection": {
+		"message": "lựa chọn, đã chọn"
+	},
+	"core_search_last_week": {
+		"message": "tuần trước"
+	},
+	"core_search_yesterday": {
+		"message": "hôm qua"
+	},
+	"core_search_today": {
+		"message": "hôm nay"
+	},
+	"core_search_tomorrow": {
+		"message": "ngày mai, mai"
+	},
+	"core_search_this_week": {
+		"message": "tuần này"
+	},
+	"core_search_next_week": {
+		"message": "tuần sau, tuần tới"
+	},
+	"core_search_later": {
+		"message": "sau này, để sau"
+	},
+	"bg_menu_snooze": {
+		"message": "Tạm ẩn"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Tạm ẩn: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "Không có tùy chọn riêng số $NUMBER$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Hãy thêm một tùy chọn trong phần cài đặt của Back at 9, mục Tùy chọn tạm ẩn."
+	},
+	"bg_cant_snooze_link": {
+		"message": "Không thể tạm ẩn đường liên kết này"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Chỉ có thể tạm ẩn địa chỉ web. Hãy thử đường liên kết đến một trang web thông thường."
+	},
+	"bg_cant_snooze_page": {
+		"message": "Không thể tạm ẩn trang này"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Các trang của trình duyệt như Cài đặt vẫn mở. Hãy thử một trang web thông thường."
+	},
+	"bg_time_passed": {
+		"message": "Thời điểm đó đã qua"
+	},
+	"bg_time_passed_choice": {
+		"message": "$OPTION$ đã qua trong hôm nay. Hãy chọn thời điểm muộn hơn.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Hãy chọn thời điểm muộn hơn."
+	},
+	"bg_snoozed_until": {
+		"message": "Đã tạm ẩn đến $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Đã tạm ẩn đến lần tới $BROWSER$ khởi động",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 đã được cập nhật"
+	},
+	"bg_updated_help": {
+		"message": "Xem có gì mới."
+	},
+	"bg_omni_search": {
+		"message": "Tìm $QUERY$ trong thẻ đã tạm ẩn",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Tìm \"$QUERY$\" trong thẻ đã tạm ẩn",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "đã quay lại $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "đã tạm dừng"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "quay lại khi $BROWSER$ khởi động",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "quay lại $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, trong $WINDOW$",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ trên $OS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "quay lại đúng giờ | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Mở Thẻ đã tạm ẩn"
+	},
+	"rise_back_on_time": {
+		"message": "Đã quay lại đúng giờ."
+	},
+	"rise_back_early": {
+		"message": "Đã quay lại sớm."
+	},
+	"rise_back_late": {
+		"message": "Đã quay lại."
+	},
+	"rise_when": {
+		"message": "Tạm ẩn $SNOOZED$, quay lại $BACK$, sau $DURATION$.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Tạm ẩn $SNOOZED$, quay lại $BACK$, sau $DURATION$. Lẽ ra phải quay lại $DUE$, khi $BROWSER$ đang đóng hoặc máy đang ngủ.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "khi $BROWSER$ khởi động",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Tạm ẩn $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Quay lại $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ ngày",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ giờ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ phút",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ ngày",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ giờ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ phút",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "chưa đến một phút"
+	},
+	"rise_under_a_minute_short": {
+		"message": "< 1 phút"
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ thẻ đã quay lại",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Đi đến $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Đóng trang này"
+	},
+	"rise_click_a_tab": {
+		"message": "Nhấp vào một thẻ để chuyển đến thẻ đó; trang này sẽ tự đóng."
+	},
+	"popup_what": {
+		"message": "Tạm ẩn gì?"
+	},
+	"popup_what_label": {
+		"message": "Nội dung cần tạm ẩn"
+	},
+	"popup_target_tab": {
+		"message": "Thẻ này"
+	},
+	"popup_target_window": {
+		"message": "Cửa sổ"
+	},
+	"popup_target_selection": {
+		"message": "Đã chọn"
+	},
+	"popup_target_group": {
+		"message": "Nhóm"
+	},
+	"popup_when": {
+		"message": "Khi nào?"
+	},
+	"popup_custom_title": {
+		"message": "Tự chọn thời gian"
+	},
+	"popup_custom_title_repeat": {
+		"message": "Lặp lại theo lịch riêng"
+	},
+	"popup_close": {
+		"message": "Đóng"
+	},
+	"popup_weekly": {
+		"message": "Hằng tuần"
+	},
+	"popup_monthly": {
+		"message": "Hằng tháng"
+	},
+	"popup_morning": {
+		"message": "Sáng"
+	},
+	"popup_evening": {
+		"message": "Tối"
+	},
+	"popup_now": {
+		"message": "Bây giờ"
+	},
+	"popup_current_time": {
+		"message": "Giờ hiện tại"
+	},
+	"popup_time_of_day": {
+		"message": "Thời điểm trong ngày"
+	},
+	"popup_reset": {
+		"message": "Đặt lại"
+	},
+	"popup_reset_now": {
+		"message": "Về bây giờ"
+	},
+	"popup_first_back": {
+		"message": "Quay lại lần đầu"
+	},
+	"popup_add_5_min": {
+		"message": "+5 phút"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 giờ"
+	},
+	"popup_add_1_day": {
+		"message": "+1 ngày"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 phút"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 giờ"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 ngày"
+	},
+	"popup_repeat": {
+		"message": "Lặp lại"
+	},
+	"popup_repeat_title": {
+		"message": "Lặp lại (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "Thẻ đã tạm ẩn"
+	},
+	"popup_shortcuts": {
+		"message": "Phím tắt"
+	},
+	"popup_settings": {
+		"message": "Cài đặt"
+	},
+	"popup_key_pick": {
+		"message": "Chọn một tùy chọn"
+	},
+	"popup_key_snooze": {
+		"message": "Tạm ẩn với tùy chọn đó"
+	},
+	"popup_key_time_of_day": {
+		"message": "Sáng, tối hoặc giờ hiện tại"
+	},
+	"popup_key_custom": {
+		"message": "Tự chọn thời gian"
+	},
+	"popup_key_repeat": {
+		"message": "Lặp lại"
+	},
+	"popup_key_targets": {
+		"message": "Thẻ này, cửa sổ, đã chọn"
+	},
+	"popup_done_snoozed": {
+		"message": "Đã tạm ẩn"
+	},
+	"popup_done_copied": {
+		"message": "Đã sao chép"
+	},
+	"popup_done_moved": {
+		"message": "Đã đổi giờ"
+	},
+	"popup_done_back": {
+		"message": "Quay lại"
+	},
+	"popup_closing_tab": {
+		"message": "Đang đóng thẻ này"
+	},
+	"popup_closing_window": {
+		"message": "Đang đóng cửa sổ này"
+	},
+	"popup_closing_tabs_other": {
+		"message": "Đang đóng $COUNT$ thẻ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Trở về danh sách thẻ đã tạm ẩn"
+	},
+	"popup_done_startup": {
+		"message": "Lần tới $BROWSER$ khởi động",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, lần đầu $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, lần đầu hôm nay",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ quay lại hôm nay",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Tạm ẩn một bản sao"
+	},
+	"popup_edit_move": {
+		"message": "Đổi thời điểm quay lại"
+	},
+	"popup_today": {
+		"message": "Hôm nay"
+	},
+	"popup_tomorrow": {
+		"message": "Ngày mai"
+	},
+	"popup_fmt_day": {
+		"message": "ddd, D/M"
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd, D/M/YYYY"
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd, D/M"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd, D/M/YYYY"
+	},
+	"popup_fmt_date": {
+		"message": "D/M"
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "Quay lại lần đầu $DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "Quay lại lần đầu hôm nay @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "Quay lại lần đầu ngày mai @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "Lần khởi động sau"
+	},
+	"popup_every_startup": {
+		"message": "Mỗi lần khởi động"
+	},
+	"popup_cant_repeat": {
+		"message": "Không lặp lại được"
+	},
+	"popup_already_at_time_other": {
+		"message": "$COUNT$ thẻ đã quay lại vào giờ này",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "đã qua"
+	},
+	"popup_note_startup": {
+		"message": "Mở vào lần tới $BROWSER$ khởi động",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "Mở vào lần tới $BROWSER$ khởi động, cùng $OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "$COUNT$ thẻ khác",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "Quay lại cùng $OTHERS$ @ $TIME$",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ trong ngày đó",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "$COUNT$ thẻ khác quay lại trong ngày đó, không thẻ nào @ $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "Trang này"
+	},
+	"popup_unsnoozable": {
+		"message": "Không thể tạm ẩn trang này. Các trang của trình duyệt như Cài đặt vẫn mở; hãy thử một trang web thông thường."
+	},
+	"popup_cant_snooze": {
+		"message": "Không thể tạm ẩn trang này"
+	},
+	"popup_choose_time": {
+		"message": "Chọn thời gian"
+	},
+	"popup_choose_schedule": {
+		"message": "Chọn lịch"
+	},
+	"popup_snooze": {
+		"message": "Tạm ẩn"
+	},
+	"popup_pick_days": {
+		"message": "Chọn ngày trong tuần"
+	},
+	"popup_pick_dates": {
+		"message": "Chọn ngày trong tháng"
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$ hằng tuần",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ ngày mỗi tuần",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "Ngày $DATE$ hằng tháng",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ ngày mỗi tháng",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Cuộn để thay đổi"
+	},
+	"popup_picker_toggle": {
+		"message": "Nhấp để chuyển"
+	},
+	"popup_picker_year": {
+		"message": "Năm"
+	},
+	"popup_picker_month": {
+		"message": "Tháng"
+	},
+	"popup_picker_hour": {
+		"message": "Giờ"
+	},
+	"popup_picker_minute": {
+		"message": "Phút"
+	},
+	"nap_page_title": {
+		"message": "thẻ đã tạm ẩn | back at 9"
+	},
+	"nap_search": {
+		"message": "Tìm thẻ đã tạm ẩn"
+	},
+	"nap_nav_label": {
+		"message": "Trang"
+	},
+	"nap_nav_snoozed": {
+		"message": "Thẻ đã tạm ẩn"
+	},
+	"nap_nav_settings": {
+		"message": "Cài đặt"
+	},
+	"nap_updated": {
+		"message": "Back at 9 đã được cập nhật."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 đã được cập nhật lên phiên bản $VERSION$.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ Xem $CHANGELOG$ để biết có gì mới.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "nhật ký thay đổi"
+	},
+	"nap_close": {
+		"message": "Đóng"
+	},
+	"nap_summary_label": {
+		"message": "Tóm tắt"
+	},
+	"nap_next_back": {
+		"message": "Sắp quay lại"
+	},
+	"nap_next_tomorrow": {
+		"message": "ngày mai"
+	},
+	"nap_next_startup_title": {
+		"message": "Lần tới $BROWSER$ khởi động",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "Chỉ còn các thẻ chờ lần khởi động sau"
+	},
+	"nap_next_none": {
+		"message": "Hiện không có gì tạm ẩn"
+	},
+	"nap_next_none_text": {
+		"message": "Thẻ bạn tạm ẩn sẽ xếp hàng ở đây, theo thứ tự quay lại"
+	},
+	"nap_stat_due_other": {
+		"message": "đến hạn"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "đang tạm ẩn"
+	},
+	"nap_stat_back_today_other": {
+		"message": "quay lại hôm nay"
+	},
+	"nap_stat_history_other": {
+		"message": "trong lịch sử"
+	},
+	"nap_overview_label": {
+		"message": "Tổng quan thời điểm thẻ của bạn quay lại"
+	},
+	"nap_filters_label": {
+		"message": "Bộ lọc"
+	},
+	"nap_filter_sleeping": {
+		"message": "Đang tạm ẩn"
+	},
+	"nap_filter_repeating": {
+		"message": "Lặp lại"
+	},
+	"nap_filter_windows": {
+		"message": "Cửa sổ"
+	},
+	"nap_filter_history": {
+		"message": "Lịch sử"
+	},
+	"nap_site_filter_clear": {
+		"message": "Hiện lại tất cả"
+	},
+	"nap_site_filter_label": {
+		"message": "Chỉ hiện $SITE$. Hiện lại tất cả",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Nhấp vào biểu tượng của một trang web để chỉ xem trang đó"
+	},
+	"nap_site_only": {
+		"message": "Hiện mọi thứ từ $SITE$",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "Đang hiện $SHOWN$/$ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Kích thước hàng"
+	},
+	"nap_density_comfortable": {
+		"message": "Thoáng"
+	},
+	"nap_density_compact": {
+		"message": "Gọn"
+	},
+	"nap_aside_label": {
+		"message": "Lặp lại và lịch sử"
+	},
+	"nap_empty_title": {
+		"message": "Chưa có gì tạm ẩn"
+	},
+	"nap_empty_text": {
+		"message": "Hãy tạm ẩn một thẻ, thẻ đó sẽ xếp hàng ở đây theo thứ tự quay lại."
+	},
+	"nap_empty_flag": {
+		"message": "Thẻ tiếp theo của bạn"
+	},
+	"nap_step_pin": {
+		"message": "Ghim Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "Nhấp vào biểu tượng mảnh ghép trên thanh công cụ, rồi nhấp vào ghim bên cạnh Back at 9."
+	},
+	"nap_step_find": {
+		"message": "Tìm Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "Nếu không thấy biểu tượng, hãy mở trình đơn Tiện ích (mảnh ghép) trên thanh công cụ."
+	},
+	"nap_step_snooze": {
+		"message": "Tạm ẩn một thẻ"
+	},
+	"nap_step_snooze_text": {
+		"message": "Nhấp vào biểu tượng Back at 9 và chọn thời gian."
+	},
+	"nap_step_menu": {
+		"message": "Hoặc nhấp chuột phải"
+	},
+	"nap_step_menu_text": {
+		"message": "Nhấp chuột phải vào trang hoặc đường liên kết bất kỳ rồi chọn Tạm ẩn."
+	},
+	"nap_api_message": {
+		"message": "Thẻ quay lại đúng giờ, hoặc ngay khi trình duyệt được mở lại."
+	},
+	"nap_history_days_other": {
+		"message": "Lịch sử được giữ trong $N$ ngày.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "Lịch sử được giữ cho đến khi bạn xóa."
+	},
+	"nap_history_change": {
+		"message": "Thay đổi"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ tìm $DOWN$ $UP$ di chuyển $ESC$ xóa",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "Thao tác khác"
+	},
+	"nap_change_time": {
+		"message": "Đổi thời gian"
+	},
+	"nap_group_due": {
+		"message": "Đến hạn"
+	},
+	"nap_group_next_startup": {
+		"message": "Lần khởi động sau"
+	},
+	"nap_group_today": {
+		"message": "Hôm nay"
+	},
+	"nap_group_tomorrow": {
+		"message": "Ngày mai"
+	},
+	"nap_group_this_week": {
+		"message": "Tuần này"
+	},
+	"nap_group_next_week": {
+		"message": "Tuần sau"
+	},
+	"nap_group_later": {
+		"message": "Sau này"
+	},
+	"nap_group_recurring": {
+		"message": "Lặp lại"
+	},
+	"nap_group_history": {
+		"message": "Lịch sử"
+	},
+	"nap_group_show": {
+		"message": "Hiện nhóm này"
+	},
+	"nap_group_hide": {
+		"message": "Ẩn nhóm này"
+	},
+	"nap_due_note": {
+		"message": "bị lỡ khi trình duyệt đang đóng"
+	},
+	"nap_open_it_now": {
+		"message": "Mở ngay"
+	},
+	"nap_open_all_other": {
+		"message": "Mở cả $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Xóa lịch sử"
+	},
+	"nap_day_today": {
+		"message": "Hôm nay"
+	},
+	"nap_day_yesterday": {
+		"message": "Hôm qua"
+	},
+	"nap_pages_other": {
+		"message": "$N$ trang",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Đã quay lại"
+	},
+	"nap_see_all_other": {
+		"message": "Xem cả $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "Xem lịch sử"
+	},
+	"nap_no_match": {
+		"message": "Không có thẻ đã tạm ẩn nào khớp với “$QUERY$”.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Xóa tìm kiếm"
+	},
+	"nap_no_filter_match": {
+		"message": "Không có gì khớp với các bộ lọc này."
+	},
+	"nap_show_everything": {
+		"message": "Hiện tất cả"
+	},
+	"nap_kind_window": {
+		"message": "Cửa sổ"
+	},
+	"nap_kind_selection": {
+		"message": "Lựa chọn"
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ thẻ từ $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ trang web",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "tạm ẩn $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "đã sửa $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "chưa đồng bộ"
+	},
+	"nap_from_device": {
+		"message": "từ $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "hôm nay @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "hôm qua @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "bây giờ"
+	},
+	"nap_rel_in": {
+		"message": "sau $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "đến hạn $DURATION$ trước",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ phút",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ giờ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ giờ $M$ phút",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ ngày",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a"
+	},
+	"nap_fmt_day": {
+		"message": "ddd, D/M"
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd, D"
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd, D/M/YYYY"
+	},
+	"nap_fmt_date": {
+		"message": "D/M"
+	},
+	"nap_fmt_date_year": {
+		"message": "D/M/YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "[Tháng] M/YYYY"
+	},
+	"nap_days_sun": {
+		"message": "Chủ Nhật"
+	},
+	"nap_days_mon": {
+		"message": "Thứ Hai"
+	},
+	"nap_days_tue": {
+		"message": "Thứ Ba"
+	},
+	"nap_days_wed": {
+		"message": "Thứ Tư"
+	},
+	"nap_days_thu": {
+		"message": "Thứ Năm"
+	},
+	"nap_days_fri": {
+		"message": "Thứ Sáu"
+	},
+	"nap_days_sat": {
+		"message": "Thứ Bảy"
+	},
+	"nap_repeat_launch": {
+		"message": "Mỗi lần khởi động"
+	},
+	"nap_repeat_hourly": {
+		"message": "Mỗi giờ @ :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Mỗi ngày @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Mỗi sáng @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Mỗi tối @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "Ngày thường @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "Cuối tuần @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Hằng tháng vào ngày $DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Lặp lại @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "đã tạm dừng"
+	},
+	"nap_next_startup": {
+		"message": "lần khởi động sau"
+	},
+	"nap_next_at": {
+		"message": "lần tới @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "lần tới $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "lần tới hôm nay"
+	},
+	"nap_every_launch": {
+		"message": "mỗi lần khởi động"
+	},
+	"nap_next_launch": {
+		"message": "lần khởi động sau"
+	},
+	"nap_untitled": {
+		"message": "Không có tiêu đề"
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ và $N$ thẻ khác",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Hiện các thẻ"
+	},
+	"nap_hide_tabs": {
+		"message": "Ẩn các thẻ"
+	},
+	"nap_show_its_tabs_other": {
+		"message": "Hiện $N$ thẻ trong đó",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "Ẩn $N$ thẻ trong đó",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Mở mà không đưa thẻ quay lại"
+	},
+	"nap_other_tabs_other": {
+		"message": "$N$ thẻ khác",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "đã quay lại"
+	},
+	"nap_hist_early": {
+		"message": "đã mở sớm"
+	},
+	"nap_hist_removed": {
+		"message": "đã xóa"
+	},
+	"nap_hist_times_other": {
+		"message": "đã quay lại $N$ lần, lần cuối @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Đã quay lại $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Đã mở sớm $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Đã xóa $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Tạm ẩn lại"
+	},
+	"nap_act_erase": {
+		"message": "Xóa khỏi lịch sử"
+	},
+	"nap_act_erase_these_other": {
+		"message": "Xóa $N$ mục này khỏi lịch sử",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Mở ngay"
+	},
+	"nap_act_open_repeating": {
+		"message": "Mở ngay (vẫn lặp lại)"
+	},
+	"nap_act_remove": {
+		"message": "Xóa (chuyển vào lịch sử)"
+	},
+	"nap_menu_edit": {
+		"message": "Sửa thời gian"
+	},
+	"nap_menu_duplicate": {
+		"message": "Nhân bản với thời gian mới"
+	},
+	"nap_menu_pause": {
+		"message": "Tạm dừng lặp lại"
+	},
+	"nap_menu_resume": {
+		"message": "Tiếp tục lặp lại"
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ thẻ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "Hiện thêm $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ từ $FROM$ đến $TO$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Hiện tất cả"
+	},
+	"nap_tail_collapse": {
+		"message": "Thu gọn"
+	},
+	"nap_week_of": {
+		"message": "Tuần bắt đầu $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ thẻ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "Xóa $N$ thẻ khỏi lịch sử?\nBạn không thể hoàn tác thao tác này.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Hôm nay"
+	},
+	"rail_tomorrow": {
+		"message": "Ngày mai"
+	},
+	"rail_this_week": {
+		"message": "Tuần này"
+	},
+	"rail_this_week_short": {
+		"message": "Tuần"
+	},
+	"rail_next_week": {
+		"message": "Tuần sau"
+	},
+	"rail_next_week_short": {
+		"message": "Tuần sau"
+	},
+	"rail_later": {
+		"message": "Sau này"
+	},
+	"rail_now": {
+		"message": "Bây giờ"
+	},
+	"rail_on_startup": {
+		"message": "khi khởi động"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd, D/M"
+	},
+	"settings_page_title": {
+		"message": "cài đặt | back at 9"
+	},
+	"settings_search": {
+		"message": "Tìm trong cài đặt"
+	},
+	"settings_nav_pages": {
+		"message": "Trang"
+	},
+	"settings_snoozed_tabs": {
+		"message": "Thẻ đã tạm ẩn"
+	},
+	"settings_settings": {
+		"message": "Cài đặt"
+	},
+	"settings_sections": {
+		"message": "Các mục cài đặt"
+	},
+	"settings_sec_day": {
+		"message": "Ngày của bạn"
+	},
+	"settings_sec_appearance": {
+		"message": "Giao diện"
+	},
+	"settings_sec_coming_back": {
+		"message": "Khi quay lại"
+	},
+	"settings_sec_popup": {
+		"message": "Cửa sổ bật lên"
+	},
+	"settings_sec_options": {
+		"message": "Tùy chọn tạm ẩn"
+	},
+	"settings_sec_menu": {
+		"message": "Trình đơn chuột phải"
+	},
+	"settings_sec_shortcuts": {
+		"message": "Phím tắt"
+	},
+	"settings_sec_sync": {
+		"message": "Đồng bộ hóa"
+	},
+	"settings_sec_data": {
+		"message": "Lịch sử và dữ liệu"
+	},
+	"settings_sec_about": {
+		"message": "Giới thiệu"
+	},
+	"settings_kw_day": {
+		"message": "thời gian giờ thức dậy sáng tối time hours wake"
+	},
+	"settings_kw_theme": {
+		"message": "chế độ tối sáng màu chủ đề dark light color"
+	},
+	"settings_kw_hour_format": {
+		"message": "đồng hồ sa ch am pm 24h 12h định dạng giờ"
+	},
+	"settings_kw_notifications": {
+		"message": "thông báo âm thanh cảnh báo chuông"
+	},
+	"settings_kw_badge": {
+		"message": "huy hiệu số đếm badge count"
+	},
+	"settings_kw_menu": {
+		"message": "trình đơn ngữ cảnh chuột phải menu"
+	},
+	"settings_kw_shortcuts": {
+		"message": "phím tắt tổ hợp phím hotkeys"
+	},
+	"settings_kw_sync": {
+		"message": "thiết bị tài khoản đám mây đồng bộ sync"
+	},
+	"settings_kw_history": {
+		"message": "xóa dọn quên delete clear"
+	},
+	"settings_kw_backup": {
+		"message": "tải xuống lưu sao lưu download backup"
+	},
+	"settings_kw_reset": {
+		"message": "mặc định khôi phục đặt lại reset"
+	},
+	"settings_search_none": {
+		"message": "Không có cài đặt nào khớp với “$QUERY$”.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "“Sáng” và “tối” trong mọi tùy chọn tạm ẩn là hai mốc giờ này. Hãy kéo chúng dọc theo ngày, hoặc chọn bên dưới."
+	},
+	"settings_morning": {
+		"message": "Sáng"
+	},
+	"settings_evening": {
+		"message": "Tối"
+	},
+	"settings_morning_hint": {
+		"message": "Dùng cho Sáng nay, Sáng mai và Mỗi sáng."
+	},
+	"settings_evening_hint": {
+		"message": "Lúc $TIME$, cửa sổ bật lên gọi là “$LABEL$”. Trước $AFTERNOON$ sẽ là “chiều”, từ $NIGHT$ là “đêm”.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Giờ buổi sáng"
+	},
+	"settings_morning_hour": {
+		"message": "Giờ (buổi sáng)"
+	},
+	"settings_morning_minutes": {
+		"message": "Phút (buổi sáng)"
+	},
+	"settings_evening_time": {
+		"message": "Giờ buổi tối"
+	},
+	"settings_evening_hour": {
+		"message": "Giờ (buổi tối)"
+	},
+	"settings_evening_minutes": {
+		"message": "Phút (buổi tối)"
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "ha"
+	},
+	"settings_theme": {
+		"message": "Chủ đề"
+	},
+	"settings_theme_hint": {
+		"message": "Hệ thống: theo chế độ tối của máy tính khi mở trang."
+	},
+	"settings_theme_light": {
+		"message": "Sáng"
+	},
+	"settings_theme_dark": {
+		"message": "Tối"
+	},
+	"settings_theme_system": {
+		"message": "Hệ thống"
+	},
+	"settings_time_format": {
+		"message": "Định dạng giờ"
+	},
+	"settings_12_hour": {
+		"message": "12 giờ"
+	},
+	"settings_24_hour": {
+		"message": "24 giờ"
+	},
+	"settings_week_start": {
+		"message": "Tuần bắt đầu vào"
+	},
+	"settings_week_start_hint": {
+		"message": "Nơi “Tuần này” và “Tuần sau” bắt đầu. “Thứ Bảy” và “Thứ Hai tuần sau” luôn là ngày sắp tới."
+	},
+	"settings_come_back": {
+		"message": "Nơi thẻ quay lại"
+	},
+	"settings_come_back_hint": {
+		"message": "Khi thẻ tự quay lại. Nếu cửa sổ gốc đã đóng, hoặc trình duyệt đã khởi động lại, thẻ sẽ mở trong cửa sổ bạn đang dùng."
+	},
+	"settings_come_back_same": {
+		"message": "Nơi thẻ từng ở"
+	},
+	"settings_come_back_current": {
+		"message": "Cửa sổ bạn đang dùng"
+	},
+	"settings_come_back_new": {
+		"message": "Cửa sổ mới"
+	},
+	"settings_notifications": {
+		"message": "Khi thẻ quay lại"
+	},
+	"settings_notifications_hint": {
+		"message": "Thông báo cho biết tên thẻ và lúc bạn tạm ẩn thẻ."
+	},
+	"settings_play_chime": {
+		"message": "Phát chuông"
+	},
+	"settings_notify_sound": {
+		"message": "Có âm thanh"
+	},
+	"settings_notify_silent": {
+		"message": "Im lặng"
+	},
+	"settings_off": {
+		"message": "Tắt"
+	},
+	"settings_on": {
+		"message": "Bật"
+	},
+	"settings_badge": {
+		"message": "Số trên biểu tượng thanh công cụ"
+	},
+	"settings_badge_none": {
+		"message": "Không"
+	},
+	"settings_badge_today": {
+		"message": "Quay lại hôm nay"
+	},
+	"settings_badge_all": {
+		"message": "Tất cả thẻ tạm ẩn"
+	},
+	"settings_close_delay": {
+		"message": "Đóng cửa sổ bật lên sau khi tạm ẩn"
+	},
+	"settings_close_delay_hint": {
+		"message": "Bạn có thể tự đóng bất cứ lúc nào; lần tạm ẩn đã được lưu."
+	},
+	"settings_close_now": {
+		"message": "Ngay lập tức"
+	},
+	"settings_close_1s": {
+		"message": "Sau 1 giây"
+	},
+	"settings_close_2s": {
+		"message": "Sau 2 giây"
+	},
+	"settings_options_intro": {
+		"message": "Chọn các tùy chọn hiện trong cửa sổ bật lên và thứ tự của chúng, rồi thêm tùy chọn của riêng bạn. Mười tùy chọn đầu tiên được gán phím số 0 đến 9."
+	},
+	"settings_options_reset": {
+		"message": "Khôi phục mười tùy chọn gốc"
+	},
+	"settings_options_reset_confirm": {
+		"message": "Hiện mười tùy chọn gốc theo thứ tự ban đầu?"
+	},
+	"settings_options_reset_custom_other": {
+		"message": "$COUNT$ tùy chọn riêng của bạn sẽ bị xóa.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Có sẵn"
+	},
+	"settings_option_custom": {
+		"message": "Tùy chỉnh"
+	},
+	"settings_option_hidden": {
+		"message": "Ẩn khỏi cửa sổ bật lên"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, vào giờ buổi sáng",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, vào giờ buổi tối",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "Di chuyển $NAME$ lên",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "Di chuyển $NAME$ xuống",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Hiện"
+	},
+	"settings_option_hide": {
+		"message": "Ẩn"
+	},
+	"settings_option_show_named": {
+		"message": "Hiện $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "Ẩn $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Sửa"
+	},
+	"settings_option_edit_named": {
+		"message": "Sửa $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Xóa"
+	},
+	"settings_option_delete_named": {
+		"message": "Xóa $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "Xóa tùy chọn “$NAME$”?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "Cửa sổ bật lên chỉ chứa được mười tùy chọn. Hãy ẩn bớt một tùy chọn trước."
+	},
+	"settings_option_no_key": {
+		"message": "Không có phím số"
+	},
+	"settings_option_key": {
+		"message": "Phím số $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "Đã dùng $USED$/$MAX$ phím số.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Thêm tùy chọn"
+	},
+	"settings_form_edit_title": {
+		"message": "Sửa tùy chọn"
+	},
+	"settings_form_kind": {
+		"message": "Loại tùy chọn"
+	},
+	"settings_form_delay": {
+		"message": "Khoảng thời gian"
+	},
+	"settings_form_day": {
+		"message": "Ngày và giờ"
+	},
+	"settings_form_in": {
+		"message": "sau $AMOUNT$ $UNIT$",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "Số lượng"
+	},
+	"settings_form_unit": {
+		"message": "Đơn vị"
+	},
+	"settings_unit_minutes": {
+		"message": "phút"
+	},
+	"settings_unit_hours": {
+		"message": "giờ"
+	},
+	"settings_unit_days": {
+		"message": "ngày"
+	},
+	"settings_unit_weeks": {
+		"message": "tuần"
+	},
+	"settings_unit_months": {
+		"message": "tháng"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ vào $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "Ngày"
+	},
+	"settings_form_time": {
+		"message": "Giờ"
+	},
+	"settings_form_morning": {
+		"message": "giờ buổi sáng"
+	},
+	"settings_form_evening": {
+		"message": "giờ buổi tối"
+	},
+	"settings_form_set": {
+		"message": "giờ cố định"
+	},
+	"settings_form_clock": {
+		"message": "Giờ cố định"
+	},
+	"settings_form_label": {
+		"message": "Nhãn $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Thêm"
+	},
+	"settings_form_save": {
+		"message": "Lưu thay đổi"
+	},
+	"settings_form_bad_amount": {
+		"message": "Nhập một số nguyên từ 1 đến 999."
+	},
+	"settings_form_no_time": {
+		"message": "Nhập giờ."
+	},
+	"settings_form_full": {
+		"message": "Cửa sổ bật lên chỉ chứa được mười tùy chọn. Hãy ẩn bớt một tùy chọn rồi thêm tùy chọn này."
+	},
+	"settings_menu_intro": {
+		"message": "Chọn các mốc giờ xuất hiện khi bạn nhấp chuột phải vào một đường liên kết hoặc bất kỳ đâu trên trang."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Chọn các mốc giờ xuất hiện khi bạn nhấp chuột phải vào một đường liên kết, bất kỳ đâu trên trang, hoặc một thẻ."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, thời điểm trong ngày",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Giờ hiện tại"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox đặt phím tắt cho tiện ích mở rộng trên trang riêng của nó:"
+	},
+	"settings_ff_step_open": {
+		"message": "Mở $ADDRESS$ trong thẻ mới (nhấp để sao chép).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Sao chép"
+	},
+	"settings_ff_step_menu": {
+		"message": "Nhấp vào biểu tượng bánh răng ở góc trên bên phải và chọn $MENU$.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Quản lý phím tắt tiện ích mở rộng"
+	},
+	"settings_ff_step_keys": {
+		"message": "Đặt các phím bạn muốn."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Đặt phím tắt tại $PAGE$. Chưa có phím nào được đặt cho đến khi bạn chọn.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari không cho phép tiện ích có phím tắt."
+	},
+	"settings_key_popup": {
+		"message": "Mở cửa sổ bật lên"
+	},
+	"settings_key_snoozed": {
+		"message": "Mở Thẻ đã tạm ẩn"
+	},
+	"settings_key_custom": {
+		"message": "Tạm ẩn với tùy chọn riêng $NUMBER$: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Tạm ẩn với tùy chọn riêng $NUMBER$ (chưa có)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Tạm ẩn: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Chưa đặt"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari không đồng bộ dữ liệu của tiện ích giữa các thiết bị, nên Back at 9 không thể đồng bộ ở đây. Hãy dùng xuất và nhập để chuyển thẻ đã tạm ẩn."
+	},
+	"settings_sync_on": {
+		"message": "Đồng bộ thẻ đã tạm ẩn giữa các thiết bị"
+	},
+	"settings_sync_on_hint": {
+		"message": "Bật tính năng này trên từng trình duyệt cần dùng chung. Thẻ tạm ẩn từ cửa sổ ẩn danh và lịch sử của bạn vẫn ở riêng trên từng thiết bị."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Dùng tính năng đồng bộ của chính Chrome, giống như dấu trang: đăng nhập Chrome, bật đồng bộ và chọn Tiện ích. Không có gì được gửi đến Back at 9."
+	},
+	"settings_sync_how_edge": {
+		"message": "Dùng tính năng đồng bộ của chính Edge, giống như mục yêu thích: đăng nhập Edge, bật đồng bộ và chọn Tiện ích mở rộng. Không có gì được gửi đến Back at 9."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Dùng tính năng đồng bộ của chính Firefox, giống như dấu trang: đăng nhập tài khoản Mozilla, và chọn Tiện ích trong cài đặt đồng bộ của Firefox. Không có gì được gửi đến Back at 9."
+	},
+	"settings_sync_wake": {
+		"message": "Đưa thẻ quay lại trên"
+	},
+	"settings_sync_wake_hint": {
+		"message": "Thiết bị bạn đang dùng: thiết bị bạn dùng gần nhất. Nếu bạn không dùng thiết bị nào, thẻ sẽ chờ thiết bị đầu tiên bạn dùng. Tất cả thiết bị: thiết bị nào cũng mở thẻ."
+	},
+	"settings_sync_wake_active": {
+		"message": "Thiết bị tôi đang dùng"
+	},
+	"settings_sync_wake_all": {
+		"message": "Tất cả thiết bị của tôi"
+	},
+	"settings_device_name": {
+		"message": "Tên thiết bị này"
+	},
+	"settings_device_name_hint": {
+		"message": "Các thiết bị khác của bạn hiển thị tên này bên cạnh những thẻ tạm ẩn từ đây."
+	},
+	"settings_synced": {
+		"message": "Đã đồng bộ"
+	},
+	"settings_sync_last_today": {
+		"message": "Đồng bộ lần cuối hôm nay @ $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Đồng bộ lần cuối $DATE$ @ $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D/M"
+	},
+	"settings_sync_syncing": {
+		"message": "Đang đồng bộ…"
+	},
+	"settings_sync_used": {
+		"message": "$USED$ KB trên $TOTAL$ KB mà trình duyệt cho phép Back at 9 dùng.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ thẻ tạm ẩn không vừa nên vẫn ở trên thiết bị này. Xóa thẻ tạm ẩn cũ sẽ giải phóng chỗ.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "Lần thử gần nhất không thành công ($ERROR$). Back at 9 sẽ thử lại sau vài phút.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Cũng đang đồng bộ: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (dùng lần cuối $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "thiết bị khác"
+	},
+	"settings_sync_alone": {
+		"message": "Chưa có thiết bị nào khác đồng bộ. Hãy bật đồng bộ trên các trình duyệt khác của bạn."
+	},
+	"settings_sync_remove": {
+		"message": "Xóa dữ liệu đã đồng bộ"
+	},
+	"settings_sync_remove_hint": {
+		"message": "Tắt đồng bộ tại đây và xóa dữ liệu của Back at 9 khỏi tài khoản trình duyệt. Thẻ đã tạm ẩn vẫn ở trên thiết bị này. Những thiết bị vẫn bật đồng bộ sẽ đưa dữ liệu của chúng trở lại."
+	},
+	"settings_sync_remove_button": {
+		"message": "Tắt và xóa"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Tắt đồng bộ và xóa dữ liệu của Back at 9 khỏi tài khoản trình duyệt?\nThẻ đã tạm ẩn vẫn ở trên thiết bị này."
+	},
+	"settings_sync_removed": {
+		"message": "Đã tắt đồng bộ và xóa dữ liệu đã đồng bộ."
+	},
+	"settings_history": {
+		"message": "Xóa thẻ khỏi lịch sử"
+	},
+	"settings_history_hint": {
+		"message": "Tính từ lúc thẻ quay lại. Đây là lịch sử riêng của Back at 9; lịch sử trình duyệt không bị ảnh hưởng."
+	},
+	"settings_history_after": {
+		"message": "Sau $PERIOD$",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Không bao giờ"
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ giờ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ ngày",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ tháng",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ năm",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "Thao tác này sẽ xóa ngay $COUNT$ thẻ khỏi lịch sử Back at 9 của bạn. Vẫn thay đổi?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Thẻ đã tạm ẩn và cài đặt của bạn"
+	},
+	"settings_manage_hint": {
+		"message": "Xuất một tệp để lưu giữ, hoặc nhập tệp vào trình duyệt khác. Bạn sẽ thấy nội dung tệp trước khi có thay đổi, và việc nhập không bao giờ xóa gì. Bạn cũng có thể thả tệp vào bất kỳ đâu trên trang này."
+	},
+	"settings_manage_snoozz": {
+		"message": "Chuyển từ Snoozz sang? Hãy xuất thẻ ở đó, tắt Snoozz, rồi nhập tệp vào đây. Phím tắt không có trong tệp, nên hãy đặt lại trong mục Phím tắt."
+	},
+	"settings_import": {
+		"message": "Nhập"
+	},
+	"settings_export": {
+		"message": "Xuất"
+	},
+	"settings_paste": {
+		"message": "Tạm ẩn danh sách đường liên kết"
+	},
+	"settings_paste_hint": {
+		"message": "Dán địa chỉ, hoặc một trang chứa đường liên kết như tệp xuất dấu trang, rồi chọn thời điểm chúng quay lại."
+	},
+	"settings_paste_button": {
+		"message": "Dán đường liên kết"
+	},
+	"settings_backup": {
+		"message": "Sao lưu tự động"
+	},
+	"settings_backup_hint": {
+		"message": "Lưu thẻ đã tạm ẩn, lịch sử và cài đặt vào $FOLDER$, và giữ 5 bản mới nhất. Khi bật, trình duyệt sẽ xin quyền lưu tệp tải xuống.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "Tệp đã tải xuống › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "Hằng ngày"
+	},
+	"settings_backup_weekly": {
+		"message": "Hằng tuần"
+	},
+	"settings_backup_last": {
+		"message": "Sao lưu lần cuối $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D/M/YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Sao lưu ngay"
+	},
+	"settings_backup_saved": {
+		"message": "Đã lưu bản sao lưu vào Tệp đã tải xuống › $FOLDER$.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 không thể lưu bản sao lưu."
+	},
+	"settings_privacy": {
+		"message": "Quyền riêng tư"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 không thu thập bất kỳ dữ liệu nào. Thẻ đã tạm ẩn và cài đặt của bạn nằm trong trình duyệt này, trừ khi bạn bật Đồng bộ hóa, khi đó chúng được chia sẻ qua tính năng đồng bộ của tài khoản trình duyệt. Trên Chrome và Edge, biểu tượng trang web lấy từ chính trình duyệt; trên Firefox, chúng lấy từ dịch vụ favicon của Google, dịch vụ này thấy tên miền của từng trang đã tạm ẩn (không phải địa chỉ đầy đủ)."
+	},
+	"settings_reset": {
+		"message": "Đặt lại cài đặt"
+	},
+	"settings_reset_hint": {
+		"message": "Đưa mọi cài đặt về mặc định, và tùy chọn tạm ẩn về mười tùy chọn gốc. Thẻ đã tạm ẩn vẫn được giữ."
+	},
+	"settings_reset_button": {
+		"message": "Đặt lại"
+	},
+	"settings_reset_confirm": {
+		"message": "Đặt lại mọi cài đặt về mặc định? Các tùy chọn tạm ẩn riêng sẽ bị xóa. Thẻ đã tạm ẩn vẫn được giữ.\nBạn không thể hoàn tác thao tác này."
+	},
+	"settings_version": {
+		"message": "Back at 9, phiên bản $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Nhật ký thay đổi"
+	},
+	"settings_report_bug": {
+		"message": "Báo lỗi"
+	},
+	"settings_privacy_policy": {
+		"message": "Chính sách quyền riêng tư"
+	},
+	"settings_licence": {
+		"message": "Giấy phép"
+	},
+	"settings_based_on": {
+		"message": "Dựa trên $LINK$ của Rohan Bhansali.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Đã sao chép vào bảng nhớ tạm"
+	},
+	"settings_import_fail": {
+		"message": "Không thể nhập tệp đó. Hãy chọn một tệp xuất từ Back at 9."
+	},
+	"settings_drop": {
+		"message": "Thả tệp để nhập"
+	},
+	"settings_export_choose": {
+		"message": "Chọn nội dung đưa vào tệp."
+	},
+	"settings_history_tabs": {
+		"message": "Lịch sử"
+	},
+	"settings_file_type": {
+		"message": "Loại tệp"
+	},
+	"settings_backup_file": {
+		"message": "Tệp sao lưu"
+	},
+	"settings_readable_list": {
+		"message": "Danh sách dễ đọc"
+	},
+	"settings_export_list_hint": {
+		"message": "Một trang chứa đường liên kết mở được trong mọi trình duyệt, và có thể nhập lại như một danh sách đường liên kết. Không kèm cài đặt."
+	},
+	"settings_export_file_hint": {
+		"message": "Tệp .json mà bạn có thể nhập lại, tại đây hoặc trong trình duyệt khác."
+	},
+	"settings_cancel": {
+		"message": "Hủy"
+	},
+	"settings_list_title": {
+		"message": "Thẻ Back at 9, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D/M/YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "dddd, D/M/YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Đã xuất $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Đã tạm ẩn"
+	},
+	"settings_list_none": {
+		"message": "Không có thẻ nào."
+	},
+	"settings_list_came_back": {
+		"message": "đã quay lại $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "quay lại khi $BROWSER$ khởi động",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "quay lại khi $BROWSER$ khởi động, lặp lại",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "quay lại $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "quay lại $WHEN$, lặp lại",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "quay lại $WHEN$ (đã tạm dừng)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "quay lại $WHEN$, lặp lại (đã tạm dừng)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "Nhập $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Đã xuất $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Nếu tệp này từ Snoozz, hãy tắt Snoozz trước khi nhập, nếu không cả hai sẽ cùng đưa các thẻ này quay lại. Phím tắt của bạn không có trong tệp: hãy đặt lại trong mục Phím tắt sau đó."
+	},
+	"settings_overdue_hour": {
+		"message": "Đưa chúng quay lại sau một giờ"
+	},
+	"settings_overdue_spread": {
+		"message": "Đưa từng thẻ quay lại, cứ 10 phút một thẻ"
+	},
+	"settings_overdue_now": {
+		"message": "Mở chúng ngay"
+	},
+	"settings_import_settings": {
+		"message": "Thay cài đặt của tôi bằng cài đặt trong tệp này"
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ thẻ đã tạm ẩn lẽ ra đã phải quay lại.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ thẻ đã tạm ẩn",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ thẻ cho lịch sử",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "Sẽ thêm $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "Sẽ thêm $SNOOZED$ và $HISTORY$",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ thẻ mới hơn bản ở đây, sẽ được cập nhật",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ thẻ đã có ở đây",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ thẻ lịch sử cũ hơn $PERIOD$, sẽ bị cài đặt lịch sử của bạn xóa, nên sẽ không được thêm",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ mục không dùng được trong trình duyệt này, sẽ bỏ qua",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "Không có thẻ nào"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 không đọc được $FILE$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: đây không phải tệp xuất của Back at 9.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: tệp này từ phiên bản Back at 9 mới hơn. Hãy cập nhật Back at 9 rồi thử lại.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: tệp trống.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ không chứa thẻ đã tạm ẩn hay địa chỉ web nào.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "Đã xảy ra lỗi khi nhập $FILE$. Có thể chưa có gì được nhập.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "đã thêm $COUNT$ thẻ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "đã cập nhật $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "đã thay cài đặt của bạn"
+	},
+	"settings_import_nothing_new": {
+		"message": "không có gì mới để nhập"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ và $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$ và $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Nếu bạn từng dùng phím tắt trong Snoozz, hãy đặt lại trong mục Phím tắt.",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Dán địa chỉ, mỗi dòng một địa chỉ, hoặc một trang chứa đường liên kết như tệp xuất dấu trang."
+	},
+	"settings_addresses": {
+		"message": "Địa chỉ"
+	},
+	"settings_addresses_when": {
+		"message": "Quay lại"
+	},
+	"settings_addresses_together": {
+		"message": "Giữ chúng cùng nhau và đưa quay lại trong một cửa sổ"
+	},
+	"settings_snooze": {
+		"message": "Tạm ẩn"
+	},
+	"settings_addresses_none": {
+		"message": "Chưa có địa chỉ web nào."
+	},
+	"settings_addresses_choose": {
+		"message": "Chọn thời điểm chúng quay lại."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd, D/M [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ địa chỉ, quay lại $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ địa chỉ, quay lại vào lần tới $BROWSER$ khởi động.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "Đã tạm ẩn $COUNT$ địa chỉ.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "Đã tạm ẩn $COUNT$ địa chỉ thành một cửa sổ.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

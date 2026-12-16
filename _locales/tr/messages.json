@@ -1,0 +1,4238 @@
+{
+	"extName": {
+		"message": "Back at 9 - Sekmeleri ve pencereleri sonraya ertele"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "Tarayıcınızı toparlayın: sekmeleri ve pencereleri ihtiyacınız olana dek erteleyin. Çok sekmesi olanlara basit bir sekme yöneticisi."
+	},
+	"command_execute_action": {
+		"message": "Back at 9 açılır penceresini aç"
+	},
+	"command_nap_room": {
+		"message": "Ertelenen sekmeleri aç"
+	},
+	"command_startup": {
+		"message": "Bir sonraki açılışa ertele"
+	},
+	"command_in_an_hour": {
+		"message": "Bir saat ertele"
+	},
+	"command_today_morning": {
+		"message": "Bu sabaha ertele"
+	},
+	"command_today_evening": {
+		"message": "Bu akşama ertele"
+	},
+	"command_tom_morning": {
+		"message": "Yarın sabaha ertele"
+	},
+	"command_tom_evening": {
+		"message": "Yarın akşama ertele"
+	},
+	"command_weekend": {
+		"message": "Cumartesiye ertele"
+	},
+	"command_monday": {
+		"message": "Gelecek pazartesiye ertele"
+	},
+	"command_week": {
+		"message": "Gelecek haftaya ertele"
+	},
+	"command_month": {
+		"message": "Gelecek aya ertele"
+	},
+	"command_custom_1": {
+		"message": "Özel seçenek 1 ile ertele"
+	},
+	"command_custom_2": {
+		"message": "Özel seçenek 2 ile ertele"
+	},
+	"command_custom_3": {
+		"message": "Özel seçenek 3 ile ertele"
+	},
+	"command_custom_4": {
+		"message": "Özel seçenek 4 ile ertele"
+	},
+	"command_custom_5": {
+		"message": "Özel seçenek 5 ile ertele"
+	},
+	"ordinal": {
+		"message": "$N$.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "tr"
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "D MMM ddd"
+	},
+	"core_fmt_day_date_year": {
+		"message": "D MMM YYYY ddd"
+	},
+	"core_fmt_day_month": {
+		"message": "D MMM ddd"
+	},
+	"core_day_today": {
+		"message": "bugün"
+	},
+	"core_day_yesterday": {
+		"message": "dün"
+	},
+	"core_day_tomorrow": {
+		"message": "yarın"
+	},
+	"core_today": {
+		"message": "Bugün"
+	},
+	"core_tomorrow": {
+		"message": "Yarın"
+	},
+	"core_when": {
+		"message": "$DAY$ saat $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_one": {
+		"message": "$COUNT$ sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_one": {
+		"message": "$COUNT$ seçili sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ seçili sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_one": {
+		"message": "$COUNT$ siteden",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ farklı siteden",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$SITES$ $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Geri geldi: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Pencere geri geldi: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Ertelendiği zaman: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Ertelendiği zaman: $WHEN$ · $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "Bir sonraki açılışta"
+	},
+	"core_choice_in_an_hour": {
+		"message": "Bir saat sonra"
+	},
+	"core_choice_this_morning": {
+		"message": "Bu sabah"
+	},
+	"core_choice_this_afternoon": {
+		"message": "Bu öğleden sonra"
+	},
+	"core_choice_this_evening": {
+		"message": "Bu akşam"
+	},
+	"core_choice_tonight": {
+		"message": "Bu gece"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Yarın sabah"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Yarın öğleden sonra"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Yarın akşam"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Yarın gece"
+	},
+	"core_choice_saturday": {
+		"message": "Cumartesi"
+	},
+	"core_choice_next_monday": {
+		"message": "Gelecek pazartesi"
+	},
+	"core_choice_next_week": {
+		"message": "Gelecek hafta"
+	},
+	"core_choice_next_month": {
+		"message": "Gelecek ay"
+	},
+	"core_repeat_startup": {
+		"message": "Her tarayıcı açılışında"
+	},
+	"core_repeat_hourly": {
+		"message": "Her saat"
+	},
+	"core_repeat_daily": {
+		"message": "Her gün bu saatte"
+	},
+	"core_repeat_every_morning": {
+		"message": "Her sabah"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Her öğleden sonra"
+	},
+	"core_repeat_every_evening": {
+		"message": "Her akşam"
+	},
+	"core_repeat_every_night": {
+		"message": "Her gece"
+	},
+	"core_repeat_monthly": {
+		"message": "Her ay"
+	},
+	"core_repeat_custom": {
+		"message": "Her $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "Her ayın $DAY$ günü",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Her pazar"
+	},
+	"core_sundays_at": {
+		"message": "Her pazar saat"
+	},
+	"core_every_monday": {
+		"message": "Her pazartesi"
+	},
+	"core_mondays_at": {
+		"message": "Her pazartesi saat"
+	},
+	"core_every_tuesday": {
+		"message": "Her salı"
+	},
+	"core_tuesdays_at": {
+		"message": "Her salı saat"
+	},
+	"core_every_wednesday": {
+		"message": "Her çarşamba"
+	},
+	"core_wednesdays_at": {
+		"message": "Her çarşamba saat"
+	},
+	"core_every_thursday": {
+		"message": "Her perşembe"
+	},
+	"core_thursdays_at": {
+		"message": "Her perşembe saat"
+	},
+	"core_every_friday": {
+		"message": "Her cuma"
+	},
+	"core_fridays_at": {
+		"message": "Her cuma saat"
+	},
+	"core_every_saturday": {
+		"message": "Her cumartesi"
+	},
+	"core_saturdays_at": {
+		"message": "Her cumartesi saat"
+	},
+	"core_starts_at": {
+		"message": "Başlangıç: saat"
+	},
+	"core_starts_today_at": {
+		"message": "Başlangıç: bugün saat"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Başlangıç: yarın saat"
+	},
+	"core_delay_minutes_one": {
+		"message": "$COUNT$ dakika",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ dakika",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_one": {
+		"message": "$COUNT$ dakika sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "$COUNT$ dakika sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_one": {
+		"message": "$COUNT$ saat",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ saat",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_one": {
+		"message": "$COUNT$ saat sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "$COUNT$ saat sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_one": {
+		"message": "$COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_one": {
+		"message": "$COUNT$ gün sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "$COUNT$ gün sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_one": {
+		"message": "$COUNT$ hafta",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ hafta",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_one": {
+		"message": "$COUNT$ hafta sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "$COUNT$ hafta sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_one": {
+		"message": "$COUNT$ ay",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ ay",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_one": {
+		"message": "$COUNT$ ay sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "$COUNT$ ay sonra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$ sabah",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$ öğleden sonra",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$ akşam",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$ gece",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "ertelendi, ertelenen, ertele, bekleyen, uyuyan"
+	},
+	"core_search_due": {
+		"message": "zamanı geldi, gecikmiş, gecikti, kaçırılan"
+	},
+	"core_search_recurring": {
+		"message": "tekrarlanan, tekrar, tekrarla, her, düzenli"
+	},
+	"core_search_paused": {
+		"message": "duraklatıldı, duraklatılmış, durdurulan"
+	},
+	"core_search_startup": {
+		"message": "açılış, başlangıç, başlatma, tarayıcı açılınca"
+	},
+	"core_search_history": {
+		"message": "geçmiş, geri geldi, döndü, açıldı"
+	},
+	"core_search_removed": {
+		"message": "kaldırıldı, silindi, silinen"
+	},
+	"core_search_early": {
+		"message": "erken, elle, manuel"
+	},
+	"core_search_on_time": {
+		"message": "zamanında"
+	},
+	"core_search_window": {
+		"message": "pencere"
+	},
+	"core_search_selection": {
+		"message": "seçim, seçili, seçilen"
+	},
+	"core_search_last_week": {
+		"message": "geçen hafta"
+	},
+	"core_search_yesterday": {
+		"message": "dün"
+	},
+	"core_search_today": {
+		"message": "bugün"
+	},
+	"core_search_tomorrow": {
+		"message": "yarın"
+	},
+	"core_search_this_week": {
+		"message": "bu hafta"
+	},
+	"core_search_next_week": {
+		"message": "gelecek hafta, haftaya"
+	},
+	"core_search_later": {
+		"message": "daha sonra, sonra"
+	},
+	"bg_menu_snooze": {
+		"message": "Ertele"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Ertele: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "$NUMBER$ numaralı özel seçenek yok",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Back at 9 ayarlarında, Erteleme seçenekleri bölümünden bir tane ekleyin."
+	},
+	"bg_cant_snooze_link": {
+		"message": "Bu bağlantı ertelenemez"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Yalnızca web adresleri ertelenebilir. Normal bir web sitesine giden bağlantı deneyin."
+	},
+	"bg_cant_snooze_page": {
+		"message": "Bu sayfa ertelenemez"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Ayarlar gibi tarayıcı sayfaları açık kalır. Normal bir web sitesi deneyin."
+	},
+	"bg_time_passed": {
+		"message": "O saat geçti"
+	},
+	"bg_time_passed_choice": {
+		"message": "“$OPTION$” bugün daha erkendi. Daha geç bir saat seçin.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Daha geç bir saat seçin."
+	},
+	"bg_snoozed_until": {
+		"message": "Ertelendi, dönüş: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Ertelendi, $BROWSER$ yeniden açıldığında geri gelecek",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 güncellendi"
+	},
+	"bg_updated_help": {
+		"message": "Yeniliklere göz atın."
+	},
+	"bg_omni_search": {
+		"message": "Ertelenen sekmelerde ara: $QUERY$",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Ertelenen sekmelerde ara: “$QUERY$”",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "geri geldi: $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "duraklatıldı"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "$BROWSER$ açıldığında geri gelecek",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "dönüş: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, pencere: $WINDOW$",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$OS$ üzerinde $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "zamanında döndü | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Ertelenen sekmeleri aç"
+	},
+	"rise_back_on_time": {
+		"message": "Zamanında döndü."
+	},
+	"rise_back_early": {
+		"message": "Erken döndü."
+	},
+	"rise_back_late": {
+		"message": "Döndü."
+	},
+	"rise_when": {
+		"message": "Ertelendi: $SNOOZED$. Döndü: $BACK$, $DURATION$ sonra.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Ertelendi: $SNOOZED$. Döndü: $BACK$, $DURATION$ sonra. Dönüş zamanı $DUE$ idi; o sırada $BROWSER$ kapalıydı ya da uykudaydı.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "$BROWSER$ açıldığında",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Ertelendi: $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Döndü: $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_one": {
+		"message": "$COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_one": {
+		"message": "$COUNT$ saat",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ saat",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_one": {
+		"message": "$COUNT$ dakika",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ dakika",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_one": {
+		"message": "$COUNT$ g",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ g",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_one": {
+		"message": "$COUNT$ sa",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ sa",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_one": {
+		"message": "$COUNT$ dk",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ dk",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "bir dakikadan kısa süre"
+	},
+	"rise_under_a_minute_short": {
+		"message": "< 1 dk"
+	},
+	"rise_tabs_back_one": {
+		"message": "$COUNT$ sekme geri geldi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ sekme geri geldi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Şuna git: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Bu sayfayı kapat"
+	},
+	"rise_click_a_tab": {
+		"message": "Gitmek için bir sekmeye tıklayın; bu sayfa ardından kendiliğinden kapanır."
+	},
+	"popup_what": {
+		"message": "Neyi ertele?"
+	},
+	"popup_what_label": {
+		"message": "Ertelenecek öğe"
+	},
+	"popup_target_tab": {
+		"message": "Bu sekme"
+	},
+	"popup_target_window": {
+		"message": "Pencere"
+	},
+	"popup_target_selection": {
+		"message": "Seçili"
+	},
+	"popup_target_group": {
+		"message": "Grup"
+	},
+	"popup_when": {
+		"message": "Ne zaman?"
+	},
+	"popup_custom_title": {
+		"message": "Kendi zamanınızı seçin"
+	},
+	"popup_custom_title_repeat": {
+		"message": "Kendi programınıza göre tekrarla"
+	},
+	"popup_close": {
+		"message": "Kapat"
+	},
+	"popup_weekly": {
+		"message": "Haftalık"
+	},
+	"popup_monthly": {
+		"message": "Aylık"
+	},
+	"popup_morning": {
+		"message": "Sabah"
+	},
+	"popup_evening": {
+		"message": "Akşam"
+	},
+	"popup_now": {
+		"message": "Şimdi"
+	},
+	"popup_current_time": {
+		"message": "Şu anki saat"
+	},
+	"popup_time_of_day": {
+		"message": "Günün saati"
+	},
+	"popup_reset": {
+		"message": "Sıfırla"
+	},
+	"popup_reset_now": {
+		"message": "Şimdiye sıfırla"
+	},
+	"popup_first_back": {
+		"message": "İlk dönüş"
+	},
+	"popup_add_5_min": {
+		"message": "+5 dk"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 sa"
+	},
+	"popup_add_1_day": {
+		"message": "+1 gün"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 dk"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 sa"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 gün"
+	},
+	"popup_repeat": {
+		"message": "Tekrarla"
+	},
+	"popup_repeat_title": {
+		"message": "Tekrarla (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "Ertelenen sekmeler"
+	},
+	"popup_shortcuts": {
+		"message": "Klavye kısayolları"
+	},
+	"popup_settings": {
+		"message": "Ayarlar"
+	},
+	"popup_key_pick": {
+		"message": "Seçenek seç"
+	},
+	"popup_key_snooze": {
+		"message": "Bununla ertele"
+	},
+	"popup_key_time_of_day": {
+		"message": "Sabah, akşam veya şu anki saat"
+	},
+	"popup_key_custom": {
+		"message": "Kendi zamanını seç"
+	},
+	"popup_key_repeat": {
+		"message": "Tekrarla"
+	},
+	"popup_key_targets": {
+		"message": "Bu sekme, pencere, seçili"
+	},
+	"popup_done_snoozed": {
+		"message": "Ertelendi"
+	},
+	"popup_done_copied": {
+		"message": "Kopyalandı"
+	},
+	"popup_done_moved": {
+		"message": "Taşındı"
+	},
+	"popup_done_back": {
+		"message": "Dönüş"
+	},
+	"popup_closing_tab": {
+		"message": "Bu sekme kapatılıyor"
+	},
+	"popup_closing_window": {
+		"message": "Bu pencere kapatılıyor"
+	},
+	"popup_closing_tabs_one": {
+		"message": "$COUNT$ sekme kapatılıyor",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_other": {
+		"message": "$COUNT$ sekme kapatılıyor",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Ertelenen sekmelerinize dönülüyor"
+	},
+	"popup_done_startup": {
+		"message": "$BROWSER$ yeniden açıldığında",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, ilk kez $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, ilk kez bugün",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_one": {
+		"message": "Bugün $COUNT$ dönüş",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "Bugün $COUNT$ dönüş",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Bir kopyasını ertele"
+	},
+	"popup_edit_move": {
+		"message": "Dönüş zamanını değiştir"
+	},
+	"popup_today": {
+		"message": "Bugün"
+	},
+	"popup_tomorrow": {
+		"message": "Yarın"
+	},
+	"popup_fmt_day": {
+		"message": "D MMM ddd"
+	},
+	"popup_fmt_day_year": {
+		"message": "D MMM YYYY ddd"
+	},
+	"popup_fmt_day_long": {
+		"message": "D MMM dddd"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "D MMM YYYY dddd"
+	},
+	"popup_fmt_date": {
+		"message": "D MMM"
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a"
+	},
+	"popup_at_time": {
+		"message": "saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ saat $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "İlk dönüş: $DAY$ saat $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "İlk dönüş: bugün saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "İlk dönüş: yarın saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "Sonraki açılış"
+	},
+	"popup_every_startup": {
+		"message": "Her açılış"
+	},
+	"popup_cant_repeat": {
+		"message": "Tekrarlanamaz"
+	},
+	"popup_already_at_time_one": {
+		"message": "Bu saatte zaten $COUNT$ dönüş var",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_other": {
+		"message": "Bu saatte zaten $COUNT$ dönüş var",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "geçti"
+	},
+	"popup_note_startup": {
+		"message": "$BROWSER$ yeniden açıldığında açılır",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "$BROWSER$ yeniden açıldığında $OTHERS$ birlikte açılır",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_one": {
+		"message": "diğer $COUNT$ sekmeyle",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "diğer $COUNT$ sekmeyle",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "$OTHERS$ birlikte saat $TIME$ döner",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_one": {
+		"message": "o gün toplam $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "o gün toplam $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_one": {
+		"message": "O gün $COUNT$ sekme daha dönüyor, saat $TIME$ için hiç yok",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "O gün $COUNT$ sekme daha dönüyor, saat $TIME$ için hiç yok",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "Bu sayfa"
+	},
+	"popup_unsnoozable": {
+		"message": "Bu sayfa ertelenemez. Ayarlar gibi tarayıcı sayfaları açık kalır; normal bir web sitesi deneyin."
+	},
+	"popup_cant_snooze": {
+		"message": "Bu sayfa ertelenemez"
+	},
+	"popup_choose_time": {
+		"message": "Zaman seç"
+	},
+	"popup_choose_schedule": {
+		"message": "Program seç"
+	},
+	"popup_snooze": {
+		"message": "Ertele"
+	},
+	"popup_pick_days": {
+		"message": "Gün seçin"
+	},
+	"popup_pick_dates": {
+		"message": "Tarih seçin"
+	},
+	"popup_days_every_week": {
+		"message": "Her hafta $DAYS$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_one": {
+		"message": "Her hafta $COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "Her hafta $COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "Her ayın $DATE$ günü",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_one": {
+		"message": "Her ay $COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "Her ay $COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Artırmak için kaydırın"
+	},
+	"popup_picker_toggle": {
+		"message": "Değiştirmek için tıklayın"
+	},
+	"popup_picker_year": {
+		"message": "Yıl"
+	},
+	"popup_picker_month": {
+		"message": "Ay"
+	},
+	"popup_picker_hour": {
+		"message": "Saat"
+	},
+	"popup_picker_minute": {
+		"message": "Dakika"
+	},
+	"nap_page_title": {
+		"message": "ertelenen sekmeler | back at 9"
+	},
+	"nap_search": {
+		"message": "Ertelenen sekmelerde ara"
+	},
+	"nap_nav_label": {
+		"message": "Sayfalar"
+	},
+	"nap_nav_snoozed": {
+		"message": "Ertelenen sekmeler"
+	},
+	"nap_nav_settings": {
+		"message": "Ayarlar"
+	},
+	"nap_updated": {
+		"message": "Back at 9 güncellendi."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9, $VERSION$ sürümüne güncellendi.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ Yenilikler için $CHANGELOG$ sayfasına bakın.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "değişiklik günlüğü"
+	},
+	"nap_close": {
+		"message": "Kapat"
+	},
+	"nap_summary_label": {
+		"message": "Özet"
+	},
+	"nap_next_back": {
+		"message": "Sıradaki dönüş"
+	},
+	"nap_next_tomorrow": {
+		"message": "yarın"
+	},
+	"nap_next_startup_title": {
+		"message": "$BROWSER$ yeniden açıldığında",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "Yalnızca sonraki açılışa ertelenen sekmeler bekliyor"
+	},
+	"nap_next_none": {
+		"message": "Şu anda ertelenen bir şey yok"
+	},
+	"nap_next_none_text": {
+		"message": "Ertelediğiniz sekmeler, dönecekleri sırayla burada dizilir"
+	},
+	"nap_stat_due_one": {
+		"message": "zamanı geldi"
+	},
+	"nap_stat_due_other": {
+		"message": "zamanı geldi"
+	},
+	"nap_stat_snoozed_one": {
+		"message": "ertelendi"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "ertelendi"
+	},
+	"nap_stat_back_today_one": {
+		"message": "bugün dönecek"
+	},
+	"nap_stat_back_today_other": {
+		"message": "bugün dönecek"
+	},
+	"nap_stat_history_one": {
+		"message": "geçmişte"
+	},
+	"nap_stat_history_other": {
+		"message": "geçmişte"
+	},
+	"nap_overview_label": {
+		"message": "Sekmelerinizin ne zaman döneceğine genel bakış"
+	},
+	"nap_filters_label": {
+		"message": "Filtreler"
+	},
+	"nap_filter_sleeping": {
+		"message": "Ertelenen"
+	},
+	"nap_filter_repeating": {
+		"message": "Tekrarlanan"
+	},
+	"nap_filter_windows": {
+		"message": "Pencereler"
+	},
+	"nap_filter_history": {
+		"message": "Geçmiş"
+	},
+	"nap_site_filter_clear": {
+		"message": "Yeniden her şeyi göster"
+	},
+	"nap_site_filter_label": {
+		"message": "Yalnızca $SITE$ gösteriliyor. Yeniden her şeyi göster",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Yalnızca o siteyi görmek için sitenin simgesine tıklayın"
+	},
+	"nap_site_only": {
+		"message": "$SITE$ sitesindeki her şeyi göster",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "$SHOWN$ / $ALL$ gösteriliyor",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Satır boyutu"
+	},
+	"nap_density_comfortable": {
+		"message": "Rahat"
+	},
+	"nap_density_compact": {
+		"message": "Sıkı"
+	},
+	"nap_aside_label": {
+		"message": "Tekrarlanan ve geçmiş"
+	},
+	"nap_empty_title": {
+		"message": "Ertelenen bir şey yok"
+	},
+	"nap_empty_text": {
+		"message": "Bir sekme erteleyin; döneceği sıraya göre burada yerini alır."
+	},
+	"nap_empty_flag": {
+		"message": "Sıradaki sekmeniz"
+	},
+	"nap_step_pin": {
+		"message": "Back at 9'u sabitleyin"
+	},
+	"nap_step_pin_text": {
+		"message": "Araç çubuğundaki yapboz parçasına, ardından Back at 9'un yanındaki raptiyeye tıklayın."
+	},
+	"nap_step_find": {
+		"message": "Back at 9'u bulun"
+	},
+	"nap_step_find_text": {
+		"message": "Simgesini göremiyorsanız araç çubuğunda Uzantılar menüsünü (yapboz parçası) açın."
+	},
+	"nap_step_snooze": {
+		"message": "Bir sekme erteleyin"
+	},
+	"nap_step_snooze_text": {
+		"message": "Back at 9 simgesine tıklayın ve bir zaman seçin."
+	},
+	"nap_step_menu": {
+		"message": "Ya da sağ tıklayın"
+	},
+	"nap_step_menu_text": {
+		"message": "Herhangi bir sayfaya veya bağlantıya sağ tıklayıp Ertele'yi seçin."
+	},
+	"nap_api_message": {
+		"message": "Sekmeler zamanı gelince ya da tarayıcınız yeniden açılır açılmaz döner."
+	},
+	"nap_history_days_one": {
+		"message": "Geçmiş $N$ gün saklanır.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_other": {
+		"message": "Geçmiş $N$ gün saklanır.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "Geçmiş, siz kaldırana kadar saklanır."
+	},
+	"nap_history_change": {
+		"message": "Değiştir"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ ara $DOWN$ $UP$ gezin $ESC$ temizle",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "Diğer işlemler"
+	},
+	"nap_change_time": {
+		"message": "Zamanı değiştir"
+	},
+	"nap_group_due": {
+		"message": "Zamanı geldi"
+	},
+	"nap_group_next_startup": {
+		"message": "Sonraki açılış"
+	},
+	"nap_group_today": {
+		"message": "Bugün"
+	},
+	"nap_group_tomorrow": {
+		"message": "Yarın"
+	},
+	"nap_group_this_week": {
+		"message": "Bu hafta"
+	},
+	"nap_group_next_week": {
+		"message": "Gelecek hafta"
+	},
+	"nap_group_later": {
+		"message": "Daha sonra"
+	},
+	"nap_group_recurring": {
+		"message": "Tekrarlanan"
+	},
+	"nap_group_history": {
+		"message": "Geçmiş"
+	},
+	"nap_group_show": {
+		"message": "Bu grubu göster"
+	},
+	"nap_group_hide": {
+		"message": "Bu grubu gizle"
+	},
+	"nap_due_note": {
+		"message": "tarayıcı kapalıyken kaçırıldı"
+	},
+	"nap_open_it_now": {
+		"message": "Şimdi aç"
+	},
+	"nap_open_all_one": {
+		"message": "$N$ öğenin tümünü aç",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_other": {
+		"message": "$N$ öğenin tümünü aç",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Geçmişi temizle"
+	},
+	"nap_day_today": {
+		"message": "Bugün"
+	},
+	"nap_day_yesterday": {
+		"message": "Dün"
+	},
+	"nap_pages_one": {
+		"message": "$N$ sayfa",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_other": {
+		"message": "$N$ sayfa",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Dönenler"
+	},
+	"nap_see_all_one": {
+		"message": "$N$ öğenin tümünü gör",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_other": {
+		"message": "$N$ öğenin tümünü gör",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "Geçmişi gör"
+	},
+	"nap_no_match": {
+		"message": "“$QUERY$” ile eşleşen ertelenmiş sekme yok.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Aramayı temizle"
+	},
+	"nap_no_filter_match": {
+		"message": "Bu filtrelerle eşleşen bir şey yok."
+	},
+	"nap_show_everything": {
+		"message": "Her şeyi göster"
+	},
+	"nap_kind_window": {
+		"message": "Pencere"
+	},
+	"nap_kind_selection": {
+		"message": "Seçim"
+	},
+	"nap_tabs_from_sites_one": {
+		"message": "$SITES$ $N$ sekme",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$SITES$ $N$ sekme",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_one": {
+		"message": "$N$ siteden",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ siteden",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "ertelendi: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "düzenlendi: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "eşitlenmedi"
+	},
+	"nap_from_device": {
+		"message": "cihaz: $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "bugün saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "dün saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ saat $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "şimdi"
+	},
+	"nap_rel_in": {
+		"message": "$DURATION$ sonra",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "$DURATION$ gecikti",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_one": {
+		"message": "$N$ dk",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ dk",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_one": {
+		"message": "$N$ sa",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ sa",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ sa $M$ dk",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_one": {
+		"message": "$N$ gün",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ gün",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a"
+	},
+	"nap_fmt_day": {
+		"message": "D MMM ddd"
+	},
+	"nap_fmt_day_short": {
+		"message": "D ddd"
+	},
+	"nap_fmt_day_year": {
+		"message": "D MMM YYYY ddd"
+	},
+	"nap_fmt_date": {
+		"message": "D MMM"
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY"
+	},
+	"nap_days_sun": {
+		"message": "Pazar"
+	},
+	"nap_days_mon": {
+		"message": "Pazartesi"
+	},
+	"nap_days_tue": {
+		"message": "Salı"
+	},
+	"nap_days_wed": {
+		"message": "Çarşamba"
+	},
+	"nap_days_thu": {
+		"message": "Perşembe"
+	},
+	"nap_days_fri": {
+		"message": "Cuma"
+	},
+	"nap_days_sat": {
+		"message": "Cumartesi"
+	},
+	"nap_repeat_launch": {
+		"message": "Her açılışta"
+	},
+	"nap_repeat_hourly": {
+		"message": "Her saat :$MINUTE$ geçe",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Her gün saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Her sabah saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Her akşam saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "Hafta içi saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "Hafta sonu saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ günleri saat $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Her ayın $DAYS$ günü saat $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Tekrarlanan, saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "duraklatıldı"
+	},
+	"nap_next_startup": {
+		"message": "sonraki: açılışta"
+	},
+	"nap_next_at": {
+		"message": "sonraki: saat $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "sonraki: $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "sonraki: bugün"
+	},
+	"nap_every_launch": {
+		"message": "her açılışta"
+	},
+	"nap_next_launch": {
+		"message": "sonraki açılışta"
+	},
+	"nap_untitled": {
+		"message": "Başlıksız"
+	},
+	"nap_title_and_more_one": {
+		"message": "$TITLE$ ve $N$ tane daha",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ ve $N$ tane daha",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Sekmeleri göster"
+	},
+	"nap_hide_tabs": {
+		"message": "Sekmeleri gizle"
+	},
+	"nap_show_its_tabs_one": {
+		"message": "$N$ sekmesini göster",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_other": {
+		"message": "$N$ sekmesini göster",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_one": {
+		"message": "$N$ sekmesini gizle",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "$N$ sekmesini gizle",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Geri getirmeden açar"
+	},
+	"nap_other_tabs_one": {
+		"message": "$N$ sekme daha",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_other": {
+		"message": "$N$ sekme daha",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "geri geldi"
+	},
+	"nap_hist_early": {
+		"message": "erken açıldı"
+	},
+	"nap_hist_removed": {
+		"message": "kaldırıldı"
+	},
+	"nap_hist_times_one": {
+		"message": "$N$ kez geri geldi, son olarak saat $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_other": {
+		"message": "$N$ kez geri geldi, son olarak saat $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Döndü: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Erken açıldı: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Kaldırıldı: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Yeniden ertele"
+	},
+	"nap_act_erase": {
+		"message": "Geçmişten kaldır"
+	},
+	"nap_act_erase_these_one": {
+		"message": "Bu $N$ öğeyi geçmişten kaldır",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_other": {
+		"message": "Bu $N$ öğeyi geçmişten kaldır",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Şimdi aç"
+	},
+	"nap_act_open_repeating": {
+		"message": "Şimdi aç (tekrarlamaya devam eder)"
+	},
+	"nap_act_remove": {
+		"message": "Kaldır (geçmişe taşınır)"
+	},
+	"nap_menu_edit": {
+		"message": "Zamanı düzenle"
+	},
+	"nap_menu_duplicate": {
+		"message": "Yeni bir zamanla kopyala"
+	},
+	"nap_menu_pause": {
+		"message": "Tekrarı duraklat"
+	},
+	"nap_menu_resume": {
+		"message": "Tekrarı sürdür"
+	},
+	"nap_n_tabs_one": {
+		"message": "$N$ sekme",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ sekme",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_one": {
+		"message": "$N$ tane daha göster",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "$N$ tane daha göster",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$FROM$ – $TO$ arası $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Tümünü göster"
+	},
+	"nap_tail_collapse": {
+		"message": "Daralt"
+	},
+	"nap_week_of": {
+		"message": "$DAY$ haftası",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_one": {
+		"message": "$NAME$: $N$ sekme",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ sekme",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_one": {
+		"message": "$N$ sekme geçmişten kaldırılsın mı?\nBu işlem geri alınamaz.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "$N$ sekme geçmişten kaldırılsın mı?\nBu işlem geri alınamaz.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Bugün"
+	},
+	"rail_tomorrow": {
+		"message": "Yarın"
+	},
+	"rail_this_week": {
+		"message": "Bu hafta"
+	},
+	"rail_this_week_short": {
+		"message": "Hafta"
+	},
+	"rail_next_week": {
+		"message": "Gelecek hafta"
+	},
+	"rail_next_week_short": {
+		"message": "Haftaya"
+	},
+	"rail_later": {
+		"message": "Daha sonra"
+	},
+	"rail_now": {
+		"message": "Şimdi"
+	},
+	"rail_on_startup": {
+		"message": "açılışta"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "D MMM ddd"
+	},
+	"settings_page_title": {
+		"message": "ayarlar | back at 9"
+	},
+	"settings_search": {
+		"message": "Ayarlarda ara"
+	},
+	"settings_nav_pages": {
+		"message": "Sayfalar"
+	},
+	"settings_snoozed_tabs": {
+		"message": "Ertelenen sekmeler"
+	},
+	"settings_settings": {
+		"message": "Ayarlar"
+	},
+	"settings_sections": {
+		"message": "Ayar bölümleri"
+	},
+	"settings_sec_day": {
+		"message": "Gününüz"
+	},
+	"settings_sec_appearance": {
+		"message": "Görünüm"
+	},
+	"settings_sec_coming_back": {
+		"message": "Geri dönüş"
+	},
+	"settings_sec_popup": {
+		"message": "Açılır pencere"
+	},
+	"settings_sec_options": {
+		"message": "Erteleme seçenekleri"
+	},
+	"settings_sec_menu": {
+		"message": "Sağ tık menüsü"
+	},
+	"settings_sec_shortcuts": {
+		"message": "Klavye kısayolları"
+	},
+	"settings_sec_sync": {
+		"message": "Eşitleme"
+	},
+	"settings_sec_data": {
+		"message": "Geçmiş ve veriler"
+	},
+	"settings_sec_about": {
+		"message": "Hakkında"
+	},
+	"settings_kw_day": {
+		"message": "saat zaman sabah akşam uyanma"
+	},
+	"settings_kw_theme": {
+		"message": "karanlık koyu açık mod renk tema"
+	},
+	"settings_kw_hour_format": {
+		"message": "saat biçimi öö ös 24 12"
+	},
+	"settings_kw_notifications": {
+		"message": "bildirimler ses uyarı zil"
+	},
+	"settings_kw_badge": {
+		"message": "rozet sayı sayaç"
+	},
+	"settings_kw_menu": {
+		"message": "bağlam menüsü sağ tık"
+	},
+	"settings_kw_shortcuts": {
+		"message": "kısayol tuşları tuş atamaları"
+	},
+	"settings_kw_sync": {
+		"message": "cihazlar hesap bulut senkronizasyon"
+	},
+	"settings_kw_history": {
+		"message": "sil temizle unut"
+	},
+	"settings_kw_backup": {
+		"message": "yedek indir kaydet"
+	},
+	"settings_kw_reset": {
+		"message": "varsayılanlar geri yükle sıfırla"
+	},
+	"settings_search_none": {
+		"message": "“$QUERY$” ile eşleşen ayar yok.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "Tüm erteleme seçeneklerinde “sabah” ve “akşam” bu iki saati ifade eder. Bunları gün boyunca sürükleyin veya aşağıdan seçin."
+	},
+	"settings_morning": {
+		"message": "Sabah"
+	},
+	"settings_evening": {
+		"message": "Akşam"
+	},
+	"settings_morning_hint": {
+		"message": "Bu sabah, Yarın sabah ve Her sabah seçenekleri bunu kullanır."
+	},
+	"settings_evening_hint": {
+		"message": "Saat $TIME$ için açılır pencere buna “$LABEL$” der. $AFTERNOON$ öncesinde “öğleden sonra”, $NIGHT$ itibarıyla “gece” der.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Sabah saati"
+	},
+	"settings_morning_hour": {
+		"message": "Sabah saati (saat)"
+	},
+	"settings_morning_minutes": {
+		"message": "Sabah saati (dakika)"
+	},
+	"settings_evening_time": {
+		"message": "Akşam saati"
+	},
+	"settings_evening_hour": {
+		"message": "Akşam saati (saat)"
+	},
+	"settings_evening_minutes": {
+		"message": "Akşam saati (dakika)"
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "h a"
+	},
+	"settings_theme": {
+		"message": "Tema"
+	},
+	"settings_theme_hint": {
+		"message": "Sistem, sayfa açıldığında bilgisayarınızın karanlık modunu izler."
+	},
+	"settings_theme_light": {
+		"message": "Açık"
+	},
+	"settings_theme_dark": {
+		"message": "Koyu"
+	},
+	"settings_theme_system": {
+		"message": "Sistem"
+	},
+	"settings_time_format": {
+		"message": "Saat biçimi"
+	},
+	"settings_12_hour": {
+		"message": "12 saat"
+	},
+	"settings_24_hour": {
+		"message": "24 saat"
+	},
+	"settings_week_start": {
+		"message": "Haftanın ilk günü"
+	},
+	"settings_week_start_hint": {
+		"message": "“Bu hafta” ve “Gelecek hafta”nın başladığı gün. “Cumartesi” ve “Gelecek pazartesi” her zaman bir sonraki o günü ifade eder."
+	},
+	"settings_come_back": {
+		"message": "Sekmelerin döneceği yer"
+	},
+	"settings_come_back_hint": {
+		"message": "Kendiliğinden döndüklerinde geçerlidir. Geldikleri pencere kapandıysa ya da tarayıcı yeniden başladıysa, kullandığınız pencerede açılırlar."
+	},
+	"settings_come_back_same": {
+		"message": "Geldikleri yer"
+	},
+	"settings_come_back_current": {
+		"message": "Kullandığınız pencere"
+	},
+	"settings_come_back_new": {
+		"message": "Yeni pencere"
+	},
+	"settings_notifications": {
+		"message": "Bir sekme döndüğünde"
+	},
+	"settings_notifications_hint": {
+		"message": "Bildirimde sekmenin adı ve onu ne zaman ertelediğiniz yazar."
+	},
+	"settings_play_chime": {
+		"message": "Zili çal"
+	},
+	"settings_notify_sound": {
+		"message": "Sesli"
+	},
+	"settings_notify_silent": {
+		"message": "Sessiz"
+	},
+	"settings_off": {
+		"message": "Kapalı"
+	},
+	"settings_on": {
+		"message": "Açık"
+	},
+	"settings_badge": {
+		"message": "Araç çubuğu simgesindeki sayı"
+	},
+	"settings_badge_none": {
+		"message": "Yok"
+	},
+	"settings_badge_today": {
+		"message": "Bugün dönecekler"
+	},
+	"settings_badge_all": {
+		"message": "Tüm ertelenenler"
+	},
+	"settings_close_delay": {
+		"message": "Erteledikten sonra açılır pencereyi kapat"
+	},
+	"settings_close_delay_hint": {
+		"message": "İstediğiniz zaman kendiniz kapatabilirsiniz; erteleme zaten kaydedilmiştir."
+	},
+	"settings_close_now": {
+		"message": "Hemen"
+	},
+	"settings_close_1s": {
+		"message": "1 sn sonra"
+	},
+	"settings_close_2s": {
+		"message": "2 sn sonra"
+	},
+	"settings_options_intro": {
+		"message": "Açılır pencerede hangi seçeneklerin hangi sırayla görüneceğini seçin ve kendi seçeneklerinizi ekleyin. Görünen ilk on seçenek 0–9 rakam tuşlarını alır."
+	},
+	"settings_options_reset": {
+		"message": "Orijinal ona sıfırla"
+	},
+	"settings_options_reset_confirm": {
+		"message": "Orijinal on seçenek orijinal sıralarıyla gösterilsin mi?"
+	},
+	"settings_options_reset_custom_one": {
+		"message": "$COUNT$ özel seçeneğiniz silinecek.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_other": {
+		"message": "$COUNT$ özel seçeneğiniz silinecek.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Yerleşik"
+	},
+	"settings_option_custom": {
+		"message": "Özel"
+	},
+	"settings_option_hidden": {
+		"message": "Açılır pencerede gizli"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, sabah saatinde",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, akşam saatinde",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "“$NAME$” seçeneğini yukarı taşı",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "“$NAME$” seçeneğini aşağı taşı",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Göster"
+	},
+	"settings_option_hide": {
+		"message": "Gizle"
+	},
+	"settings_option_show_named": {
+		"message": "“$NAME$” seçeneğini göster",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "“$NAME$” seçeneğini gizle",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Düzenle"
+	},
+	"settings_option_edit_named": {
+		"message": "“$NAME$” seçeneğini düzenle",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Sil"
+	},
+	"settings_option_delete_named": {
+		"message": "“$NAME$” seçeneğini sil",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "“$NAME$” seçeneği silinsin mi?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "Açılır pencerede on seçeneğe yer var. Önce birini gizleyin."
+	},
+	"settings_option_no_key": {
+		"message": "Rakam tuşu yok"
+	},
+	"settings_option_key": {
+		"message": "Rakam tuşu $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "$MAX$ rakam tuşundan $USED$ tanesi kullanılıyor.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Seçenek ekle"
+	},
+	"settings_form_edit_title": {
+		"message": "Seçeneği düzenle"
+	},
+	"settings_form_kind": {
+		"message": "Seçenek türü"
+	},
+	"settings_form_delay": {
+		"message": "Süre"
+	},
+	"settings_form_day": {
+		"message": "Gün ve saat"
+	},
+	"settings_form_in": {
+		"message": "$AMOUNT$ $UNIT$ sonra",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "Miktar"
+	},
+	"settings_form_unit": {
+		"message": "Birim"
+	},
+	"settings_unit_minutes": {
+		"message": "dakika"
+	},
+	"settings_unit_hours": {
+		"message": "saat"
+	},
+	"settings_unit_days": {
+		"message": "gün"
+	},
+	"settings_unit_weeks": {
+		"message": "hafta"
+	},
+	"settings_unit_months": {
+		"message": "ay"
+	},
+	"settings_form_at": {
+		"message": "$DAY$, $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "Gün"
+	},
+	"settings_form_time": {
+		"message": "Saat"
+	},
+	"settings_form_morning": {
+		"message": "sabah saatinde"
+	},
+	"settings_form_evening": {
+		"message": "akşam saatinde"
+	},
+	"settings_form_set": {
+		"message": "belirli bir saatte"
+	},
+	"settings_form_clock": {
+		"message": "Belirli saat"
+	},
+	"settings_form_label": {
+		"message": "Etiket $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Ekle"
+	},
+	"settings_form_save": {
+		"message": "Değişiklikleri kaydet"
+	},
+	"settings_form_bad_amount": {
+		"message": "1 ile 999 arasında bir tam sayı girin."
+	},
+	"settings_form_no_time": {
+		"message": "Bir saat girin."
+	},
+	"settings_form_full": {
+		"message": "Açılır pencerede on seçeneğe yer var. Birini gizleyin, sonra bunu ekleyin."
+	},
+	"settings_menu_intro": {
+		"message": "Bir bağlantıya ya da sayfanın herhangi bir yerine sağ tıkladığınızda hangi zamanların görüneceğini seçin."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Bir bağlantıya, sayfanın herhangi bir yerine ya da bir sekmeye sağ tıkladığınızda hangi zamanların görüneceğini seçin."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, günün saati",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Şu anki saat"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox, uzantı kısayollarını kendi sayfasında ayarlar:"
+	},
+	"settings_ff_step_open": {
+		"message": "Yeni bir sekmede $ADDRESS$ adresini açın (kopyalamak için tıklayın).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Kopyala"
+	},
+	"settings_ff_step_menu": {
+		"message": "Sağ üstteki dişli simgesine tıklayın ve $MENU$ seçeneğini seçin.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Uzantı kısayollarını yönet"
+	},
+	"settings_ff_step_keys": {
+		"message": "İstediğiniz tuşları ayarlayın."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Bunları $PAGE$ sayfasında ayarlayın. Siz seçene kadar hiçbiri ayarlı değildir.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari, uzantıların klavye kısayolu kullanmasına izin vermiyor."
+	},
+	"settings_key_popup": {
+		"message": "Açılır pencereyi aç"
+	},
+	"settings_key_snoozed": {
+		"message": "Ertelenen sekmeleri aç"
+	},
+	"settings_key_custom": {
+		"message": "Özel seçenek $NUMBER$ ile ertele: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Özel seçenek $NUMBER$ ile ertele (henüz yok)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Ertele: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Ayarlanmadı"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari, uzantı verilerini cihazlar arasında eşitlemiyor; bu yüzden Back at 9 burada eşitleme yapamaz. Ertelenen sekmelerinizi taşımak için dışa ve içe aktarmayı kullanın."
+	},
+	"settings_sync_on": {
+		"message": "Ertelenen sekmeleri cihazlar arasında eşitle"
+	},
+	"settings_sync_on_hint": {
+		"message": "Bunları paylaşması gereken her tarayıcıda açın. Gizli pencerelerden yapılan ertelemeler ve geçmişiniz her cihazda ayrı kalır."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Yer işaretleriniz gibi Chrome'un kendi eşitlemesini kullanır: Chrome'da eşitleme açıkken oturum açın ve Uzantılar seçeneğini işaretleyin. Back at 9'a hiçbir şey gönderilmez."
+	},
+	"settings_sync_how_edge": {
+		"message": "Sık kullanılanlarınız gibi Edge'in kendi eşitlemesini kullanır: Edge'de eşitleme açıkken oturum açın ve Uzantılar seçeneğini işaretleyin. Back at 9'a hiçbir şey gönderilmez."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Yer imleriniz gibi Firefox'un kendi eşitlemesini kullanır: Mozilla hesabınıza giriş yapın ve Firefox'un eşitleme ayarlarında Eklentiler'i işaretleyin. Back at 9'a hiçbir şey gönderilmez."
+	},
+	"settings_sync_wake": {
+		"message": "Sekmeleri şurada geri getir"
+	},
+	"settings_sync_wake_hint": {
+		"message": "Kullandığınız cihaz: en son kullandığınız cihaz. Hiçbirinin başında değilseniz sekme, kullanacağınız ilk cihazı bekler. Tüm cihazlarınız: her biri sekmeyi açar."
+	},
+	"settings_sync_wake_active": {
+		"message": "Kullandığım cihaz"
+	},
+	"settings_sync_wake_all": {
+		"message": "Tüm cihazlarım"
+	},
+	"settings_device_name": {
+		"message": "Bu cihazın adı"
+	},
+	"settings_device_name_hint": {
+		"message": "Diğer cihazlarınız, burada yapılan ertelemelerin yanında bu adı gösterir."
+	},
+	"settings_synced": {
+		"message": "Eşitlendi"
+	},
+	"settings_sync_last_today": {
+		"message": "Son eşitleme bugün saat $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Son eşitleme $DATE$ saat $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM"
+	},
+	"settings_sync_syncing": {
+		"message": "Eşitleniyor…"
+	},
+	"settings_sync_used": {
+		"message": "Tarayıcınızın Back at 9'a ayırdığı $TOTAL$ KB'ın $USED$ KB'ı kullanılıyor.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_one": {
+		"message": "$COUNT$ erteleme sığmıyor ve bu cihazda kalıyor. Eski ertelemeleri kaldırmak yer açar.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ erteleme sığmıyor ve bu cihazda kalıyor. Eski ertelemeleri kaldırmak yer açar.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "Son deneme başarısız oldu ($ERROR$). Back at 9 birkaç dakika içinde yeniden deneyecek.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Ayrıca eşitlenen: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (son kullanım: $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "başka bir cihaz"
+	},
+	"settings_sync_alone": {
+		"message": "Henüz başka bir cihaz eşitlenmedi. Diğer tarayıcılarınızda eşitlemeyi açın."
+	},
+	"settings_sync_remove": {
+		"message": "Eşitlenen verileri kaldır"
+	},
+	"settings_sync_remove_hint": {
+		"message": "Burada eşitlemeyi kapatır ve Back at 9 verilerini tarayıcı hesabınızdan kaldırır. Ertelenen sekmeleriniz bu cihazda kalır. Eşitlemesi hâlâ açık olan cihazlar kendi verilerini geri yükler."
+	},
+	"settings_sync_remove_button": {
+		"message": "Kapat ve kaldır"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Eşitleme kapatılsın ve Back at 9 verileri tarayıcı hesabınızdan kaldırılsın mı?\nErtelenen sekmeleriniz bu cihazda kalır."
+	},
+	"settings_sync_removed": {
+		"message": "Eşitleme kapatıldı ve eşitlenen veriler kaldırıldı."
+	},
+	"settings_history": {
+		"message": "Sekmeleri geçmişten kaldır"
+	},
+	"settings_history_hint": {
+		"message": "Döndükleri andan itibaren sayılır. Bu, Back at 9'un kendi geçmişidir; tarayıcı geçmişinize dokunulmaz."
+	},
+	"settings_history_after": {
+		"message": "$PERIOD$ sonra",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Hiçbir zaman"
+	},
+	"settings_hours_one": {
+		"message": "$COUNT$ saat",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ saat",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_one": {
+		"message": "$COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ gün",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_one": {
+		"message": "$COUNT$ ay",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ ay",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_one": {
+		"message": "$COUNT$ yıl",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ yıl",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_one": {
+		"message": "Bu, Back at 9 geçmişinizden şimdi $COUNT$ sekmeyi kaldırır. Yine de değiştirilsin mi?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "Bu, Back at 9 geçmişinizden şimdi $COUNT$ sekmeyi kaldırır. Yine de değiştirilsin mi?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Ertelenen sekmeleriniz ve ayarlarınız"
+	},
+	"settings_manage_hint": {
+		"message": "Saklayabileceğiniz bir dosya dışa aktarın ya da bir dosyayı başka bir tarayıcıya içe aktarın. Bir şey değişmeden önce dosyada ne olduğunu görürsünüz ve içe aktarma hiçbir şeyi silmez. Dosyayı bu sayfanın herhangi bir yerine de bırakabilirsiniz."
+	},
+	"settings_manage_snoozz": {
+		"message": "Snoozz'dan mı geliyorsunuz? Sekmelerinizi orada dışa aktarın, Snoozz'u kapatın ve dosyayı burada içe aktarın. Klavye kısayolları dosyayla gelmez; bunları Klavye kısayolları bölümünde yeniden ayarlayın."
+	},
+	"settings_import": {
+		"message": "İçe aktar"
+	},
+	"settings_export": {
+		"message": "Dışa aktar"
+	},
+	"settings_paste": {
+		"message": "Bir bağlantı listesini ertele"
+	},
+	"settings_paste_hint": {
+		"message": "Adresleri ya da yer işareti dışa aktarımı gibi bir bağlantı sayfasını yapıştırın ve ne zaman döneceklerini seçin."
+	},
+	"settings_paste_button": {
+		"message": "Bağlantıları yapıştır"
+	},
+	"settings_backup": {
+		"message": "Otomatik yedekler"
+	},
+	"settings_backup_hint": {
+		"message": "Ertelenen sekmelerinizi, geçmişinizi ve ayarlarınızı $FOLDER$ klasörüne kaydeder ve en yeni 5 yedeği tutar. Bunu açtığınızda tarayıcınız indirmeleri kaydetmek için izin ister.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "İndirilenler › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "Günlük"
+	},
+	"settings_backup_weekly": {
+		"message": "Haftalık"
+	},
+	"settings_backup_last": {
+		"message": "Son yedek: $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY [saat] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Şimdi yedekle"
+	},
+	"settings_backup_saved": {
+		"message": "Yedek, İndirilenler › $FOLDER$ klasörüne kaydedildi.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 yedek kaydedemedi."
+	},
+	"settings_privacy": {
+		"message": "Gizlilik"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 hiçbir veri toplamaz. Ertelenen sekmeleriniz ve ayarlarınız bu tarayıcıda kalır; Eşitleme'yi açarsanız tarayıcı hesabınızın kendi eşitlemesiyle paylaşılır. Chrome ve Edge'de site simgeleri tarayıcının kendisinden gelir; Firefox'ta ise her ertelenen sitenin alan adını (tam adresini değil) gören Google'ın favicon hizmetinden gelir."
+	},
+	"settings_reset": {
+		"message": "Ayarları sıfırla"
+	},
+	"settings_reset_hint": {
+		"message": "Tüm ayarları varsayılanlarına, erteleme seçeneklerini de orijinal on seçeneğe döndürür. Ertelenen sekmeler kalır."
+	},
+	"settings_reset_button": {
+		"message": "Sıfırla"
+	},
+	"settings_reset_confirm": {
+		"message": "Tüm ayarlar varsayılanlarına sıfırlansın mı? Özel erteleme seçenekleri silinir. Ertelenen sekmeleriniz kalır.\nBu işlem geri alınamaz."
+	},
+	"settings_version": {
+		"message": "Back at 9, sürüm $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Değişiklik günlüğü"
+	},
+	"settings_report_bug": {
+		"message": "Hata bildir"
+	},
+	"settings_privacy_policy": {
+		"message": "Gizlilik politikası"
+	},
+	"settings_licence": {
+		"message": "Lisans"
+	},
+	"settings_based_on": {
+		"message": "Rohan Bhansali'nin $LINK$ uzantısına dayanır.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Panoya kopyalandı"
+	},
+	"settings_import_fail": {
+		"message": "Bu dosya içe aktarılamadı. Bir Back at 9 dışa aktarma dosyası seçin."
+	},
+	"settings_drop": {
+		"message": "İçe aktarmak için dosyayı bırakın"
+	},
+	"settings_export_choose": {
+		"message": "Dosyaya nelerin gireceğini seçin."
+	},
+	"settings_history_tabs": {
+		"message": "Geçmiş"
+	},
+	"settings_file_type": {
+		"message": "Dosya türü"
+	},
+	"settings_backup_file": {
+		"message": "Yedek dosyası"
+	},
+	"settings_readable_list": {
+		"message": "Okunabilir liste"
+	},
+	"settings_export_list_hint": {
+		"message": "Herhangi bir tarayıcıda açılan ve bağlantı listesi olarak yeniden içe aktarılabilen bir bağlantı sayfası. Ayarlar dahil edilmez."
+	},
+	"settings_export_file_hint": {
+		"message": "Burada ya da başka bir tarayıcıda yeniden içe aktarabileceğiniz bir .json dosyası."
+	},
+	"settings_cancel": {
+		"message": "İptal"
+	},
+	"settings_list_title": {
+		"message": "Back at 9 sekmeleri, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "D MMMM YYYY dddd, [saat] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Dışa aktarıldı: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Ertelenenler"
+	},
+	"settings_list_none": {
+		"message": "Sekme yok."
+	},
+	"settings_list_came_back": {
+		"message": "geri geldi: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "$BROWSER$ açıldığında geri gelir",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "$BROWSER$ her açıldığında geri gelir, tekrarlanır",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "dönüş: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "dönüş: $WHEN$, tekrarlanır",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "dönüş: $WHEN$ (duraklatıldı)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "dönüş: $WHEN$, tekrarlanır (duraklatıldı)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "İçe aktar: $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Dışa aktarıldı: $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Bu dosya Snoozz'dan geldiyse içe aktarmadan önce Snoozz'u kapatın; yoksa ikisi de bu sekmeleri geri getirir. Klavye kısayollarınız dosyada yok: ardından bunları Klavye kısayolları bölümünde yeniden ayarlayın."
+	},
+	"settings_overdue_hour": {
+		"message": "Bir saat sonra geri getir"
+	},
+	"settings_overdue_spread": {
+		"message": "10 dakikada bir, tek tek geri getir"
+	},
+	"settings_overdue_now": {
+		"message": "Şimdi aç"
+	},
+	"settings_import_settings": {
+		"message": "Ayarlarımı bu dosyadakilerle değiştir"
+	},
+	"settings_import_overdue_one": {
+		"message": "Ertelenen $COUNT$ sekmenin dönüş zamanı geçti.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_other": {
+		"message": "Ertelenen $COUNT$ sekmenin dönüş zamanı geçti.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_one": {
+		"message": "$COUNT$ ertelenen sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ ertelenen sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_one": {
+		"message": "geçmiş için $COUNT$ sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "geçmiş için $COUNT$ sekme",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "Eklenecek: $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "Eklenecek: $SNOOZED$ ve $HISTORY$",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_one": {
+		"message": "Buradaki kopyadan daha yeni $COUNT$ sekme güncellenecek",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "Buradaki kopyalardan daha yeni $COUNT$ sekme güncellenecek",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_one": {
+		"message": "$COUNT$ sekme zaten burada",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ sekme zaten burada",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_one": {
+		"message": "Geçmişteki $COUNT$ sekme $PERIOD$ süresini aştığı için geçmiş ayarınız onu kaldıracaktı; bu yüzden eklenmeyecek",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "Geçmişteki $COUNT$ sekme $PERIOD$ süresini aştığı için geçmiş ayarınız onları kaldıracaktı; bu yüzden eklenmeyecek",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_one": {
+		"message": "Bu tarayıcıda kullanılamayan $COUNT$ kayıt atlanacak",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "Bu tarayıcıda kullanılamayan $COUNT$ kayıt atlanacak",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "Sekme yok"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9, $FILE$ dosyasını okuyamadı.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: bu bir Back at 9 dışa aktarma dosyası değil.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: bu dosya Back at 9'un daha yeni bir sürümünden. Back at 9'u güncelleyip yeniden deneyin.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: dosya boş.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ dosyasında ertelenen sekme veya web adresi yok.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "$FILE$ içe aktarılırken bir sorun oldu. Hiçbir şey içe aktarılmamış olabilir.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_one": {
+		"message": "$COUNT$ sekme eklendi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "$COUNT$ sekme eklendi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "$COUNT$ sekme güncellendi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "ayarlarınız değiştirildi"
+	},
+	"settings_import_nothing_new": {
+		"message": "içe aktarılacak yeni bir şey yok"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ ve $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$ ve $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Snoozz'da klavye kısayolları kullandıysanız bunları Klavye kısayolları bölümünde yeniden ayarlayın.",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Her satıra bir adres olacak şekilde adresleri ya da yer işareti dışa aktarımı gibi bir bağlantı sayfasını yapıştırın."
+	},
+	"settings_addresses": {
+		"message": "Adresler"
+	},
+	"settings_addresses_when": {
+		"message": "Dönüş"
+	},
+	"settings_addresses_together": {
+		"message": "Bir arada tut ve tek pencere olarak geri getir"
+	},
+	"settings_snooze": {
+		"message": "Ertele"
+	},
+	"settings_addresses_none": {
+		"message": "Henüz web adresi yok."
+	},
+	"settings_addresses_choose": {
+		"message": "Ne zaman döneceklerini seçin."
+	},
+	"settings_fmt_day_when": {
+		"message": "D MMMM dddd, [saat] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_one": {
+		"message": "$COUNT$ adres, dönüş: $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ adres, dönüş: $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_one": {
+		"message": "$COUNT$ adres, $BROWSER$ yeniden açıldığında dönecek.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ adres, $BROWSER$ yeniden açıldığında dönecek.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_one": {
+		"message": "$COUNT$ adres ertelendi.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "$COUNT$ adres ertelendi.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_one": {
+		"message": "$COUNT$ adres tek pencere olarak ertelendi.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "$COUNT$ adres tek pencere olarak ertelendi.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

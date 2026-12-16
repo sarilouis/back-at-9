@@ -1,0 +1,3600 @@
+{
+	"extName": {
+		"message": "Back at 9 - 탭과 창을 스누즈하고 나중에 다시 열기"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "브라우저를 깔끔하게: 필요할 때까지 탭과 창을 스누즈하세요. 탭이 너무 많은 분을 위한 간단한 탭 관리 도구입니다."
+	},
+	"command_execute_action": {
+		"message": "Back at 9 팝업 열기"
+	},
+	"command_nap_room": {
+		"message": "스누즈한 탭 열기"
+	},
+	"command_startup": {
+		"message": "다음 시작 시까지 스누즈"
+	},
+	"command_in_an_hour": {
+		"message": "1시간 동안 스누즈"
+	},
+	"command_today_morning": {
+		"message": "오늘 아침까지 스누즈"
+	},
+	"command_today_evening": {
+		"message": "오늘 저녁까지 스누즈"
+	},
+	"command_tom_morning": {
+		"message": "내일 아침까지 스누즈"
+	},
+	"command_tom_evening": {
+		"message": "내일 저녁까지 스누즈"
+	},
+	"command_weekend": {
+		"message": "토요일까지 스누즈"
+	},
+	"command_monday": {
+		"message": "다음 월요일까지 스누즈"
+	},
+	"command_week": {
+		"message": "다음 주까지 스누즈"
+	},
+	"command_month": {
+		"message": "다음 달까지 스누즈"
+	},
+	"command_custom_1": {
+		"message": "사용자 옵션 1로 스누즈"
+	},
+	"command_custom_2": {
+		"message": "사용자 옵션 2로 스누즈"
+	},
+	"command_custom_3": {
+		"message": "사용자 옵션 3으로 스누즈"
+	},
+	"command_custom_4": {
+		"message": "사용자 옵션 4로 스누즈"
+	},
+	"command_custom_5": {
+		"message": "사용자 옵션 5로 스누즈"
+	},
+	"ordinal": {
+		"message": "$N$일",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "ko"
+	},
+	"core_fmt_clock_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_hour_12": {
+		"message": "A h[시]"
+	},
+	"core_fmt_day_date": {
+		"message": "M[월] D[일] (ddd)"
+	},
+	"core_fmt_day_date_year": {
+		"message": "YYYY[년] M[월] D[일] (ddd)"
+	},
+	"core_fmt_day_month": {
+		"message": "M[월] D[일] (ddd)"
+	},
+	"core_day_today": {
+		"message": "오늘"
+	},
+	"core_day_yesterday": {
+		"message": "어제"
+	},
+	"core_day_tomorrow": {
+		"message": "내일"
+	},
+	"core_today": {
+		"message": "오늘"
+	},
+	"core_tomorrow": {
+		"message": "내일"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "탭 $COUNT$개",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "선택한 탭 $COUNT$개",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "웹사이트 $COUNT$곳",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$SITES$의 $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "돌아옴: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "창 돌아옴: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "$WHEN$에 스누즈함",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "$WHEN$에 $SITE$에서 스누즈함",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "다음 시작 시"
+	},
+	"core_choice_in_an_hour": {
+		"message": "1시간 후"
+	},
+	"core_choice_this_morning": {
+		"message": "오늘 아침"
+	},
+	"core_choice_this_afternoon": {
+		"message": "오늘 오후"
+	},
+	"core_choice_this_evening": {
+		"message": "오늘 저녁"
+	},
+	"core_choice_tonight": {
+		"message": "오늘 밤"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "내일 아침"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "내일 오후"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "내일 저녁"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "내일 밤"
+	},
+	"core_choice_saturday": {
+		"message": "토요일"
+	},
+	"core_choice_next_monday": {
+		"message": "다음 월요일"
+	},
+	"core_choice_next_week": {
+		"message": "다음 주"
+	},
+	"core_choice_next_month": {
+		"message": "다음 달"
+	},
+	"core_repeat_startup": {
+		"message": "브라우저 시작할 때마다"
+	},
+	"core_repeat_hourly": {
+		"message": "매시간"
+	},
+	"core_repeat_daily": {
+		"message": "매일 지금 시각"
+	},
+	"core_repeat_every_morning": {
+		"message": "매일 아침"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "매일 오후"
+	},
+	"core_repeat_every_evening": {
+		"message": "매일 저녁"
+	},
+	"core_repeat_every_night": {
+		"message": "매일 밤"
+	},
+	"core_repeat_monthly": {
+		"message": "매월"
+	},
+	"core_repeat_custom": {
+		"message": "매주 $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "매월 $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "매주 일요일"
+	},
+	"core_sundays_at": {
+		"message": "매주 일요일"
+	},
+	"core_every_monday": {
+		"message": "매주 월요일"
+	},
+	"core_mondays_at": {
+		"message": "매주 월요일"
+	},
+	"core_every_tuesday": {
+		"message": "매주 화요일"
+	},
+	"core_tuesdays_at": {
+		"message": "매주 화요일"
+	},
+	"core_every_wednesday": {
+		"message": "매주 수요일"
+	},
+	"core_wednesdays_at": {
+		"message": "매주 수요일"
+	},
+	"core_every_thursday": {
+		"message": "매주 목요일"
+	},
+	"core_thursdays_at": {
+		"message": "매주 목요일"
+	},
+	"core_every_friday": {
+		"message": "매주 금요일"
+	},
+	"core_fridays_at": {
+		"message": "매주 금요일"
+	},
+	"core_every_saturday": {
+		"message": "매주 토요일"
+	},
+	"core_saturdays_at": {
+		"message": "매주 토요일"
+	},
+	"core_starts_at": {
+		"message": "시작:"
+	},
+	"core_starts_today_at": {
+		"message": "시작: 오늘"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "시작: 내일"
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$분",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "$COUNT$분 후",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$시간",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "$COUNT$시간 후",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$일",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "$COUNT$일 후",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$주",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "$COUNT$주 후",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$개월",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "$COUNT$개월 후",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$ 아침",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$ 오후",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$ 저녁",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$ 밤",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "스누즈, 스누즈함, 대기, 대기 중"
+	},
+	"core_search_due": {
+		"message": "지남, 기한, 예정 시간 지남"
+	},
+	"core_search_recurring": {
+		"message": "반복, 반복 중, 정기, 매"
+	},
+	"core_search_paused": {
+		"message": "일시 중지, 중지됨"
+	},
+	"core_search_startup": {
+		"message": "시작, 시작 시, 실행"
+	},
+	"core_search_history": {
+		"message": "기록, 돌아옴, 열림"
+	},
+	"core_search_removed": {
+		"message": "삭제, 삭제됨, 제거됨"
+	},
+	"core_search_early": {
+		"message": "일찍, 미리, 수동"
+	},
+	"core_search_on_time": {
+		"message": "제시간, 정시"
+	},
+	"core_search_window": {
+		"message": "창"
+	},
+	"core_search_selection": {
+		"message": "선택, 선택한 탭"
+	},
+	"core_search_last_week": {
+		"message": "지난주"
+	},
+	"core_search_yesterday": {
+		"message": "어제"
+	},
+	"core_search_today": {
+		"message": "오늘"
+	},
+	"core_search_tomorrow": {
+		"message": "내일"
+	},
+	"core_search_this_week": {
+		"message": "이번 주"
+	},
+	"core_search_next_week": {
+		"message": "다음 주"
+	},
+	"core_search_later": {
+		"message": "나중, 나중에, 이후"
+	},
+	"bg_menu_snooze": {
+		"message": "스누즈"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "$OPTION$까지 스누즈",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "사용자 옵션 $NUMBER$이(가) 없습니다",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Back at 9 설정의 '스누즈 옵션'에서 추가하세요."
+	},
+	"bg_cant_snooze_link": {
+		"message": "이 링크는 스누즈할 수 없습니다"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "웹 주소만 스누즈할 수 있습니다. 일반 웹사이트 링크로 시도해 보세요."
+	},
+	"bg_cant_snooze_page": {
+		"message": "이 페이지는 스누즈할 수 없습니다"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "설정 같은 브라우저 페이지는 열린 채로 유지됩니다. 일반 웹사이트로 시도해 보세요."
+	},
+	"bg_time_passed": {
+		"message": "이미 지난 시간입니다"
+	},
+	"bg_time_passed_choice": {
+		"message": "$OPTION$은(는) 오늘 이미 지났습니다. 더 늦은 시간을 선택하세요.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "더 늦은 시간을 선택하세요."
+	},
+	"bg_snoozed_until": {
+		"message": "$WHEN$까지 스누즈함",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "다음에 $BROWSER$이(가) 시작될 때까지 스누즈함",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9이 업데이트되었습니다"
+	},
+	"bg_updated_help": {
+		"message": "새로운 기능을 확인하세요."
+	},
+	"bg_omni_search": {
+		"message": "스누즈한 탭에서 $QUERY$ 검색",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "스누즈한 탭에서 \"$QUERY$\" 검색",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "$DATE$에 돌아옴",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "일시 중지됨"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "$BROWSER$ 시작 시 돌아옴",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "$WHEN$에 돌아옴",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, $WINDOW$ 안",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$OS$의 $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "제시간에 돌아옴 | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "스누즈한 탭 열기"
+	},
+	"rise_back_on_time": {
+		"message": "제시간에 돌아왔습니다."
+	},
+	"rise_back_early": {
+		"message": "일찍 돌아왔습니다."
+	},
+	"rise_back_late": {
+		"message": "돌아왔습니다."
+	},
+	"rise_when": {
+		"message": "$SNOOZED$에 스누즈, $BACK$에 돌아옴 ($DURATION$ 후).",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "$SNOOZED$에 스누즈, $BACK$에 돌아옴 ($DURATION$ 후). 원래 $DUE$에 돌아올 예정이었지만 그때 $BROWSER$이(가) 닫혀 있거나 절전 상태였습니다.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "$BROWSER$ 시작 시",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "스누즈 $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "돌아옴 $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$일",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$시간",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$분",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$일",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$시간",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$분",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "1분 미만"
+	},
+	"rise_under_a_minute_short": {
+		"message": "1분 미만"
+	},
+	"rise_tabs_back_other": {
+		"message": "탭 $COUNT$개가 돌아왔습니다",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "$TITLE$(으)로 이동",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "이 페이지 닫기"
+	},
+	"rise_click_a_tab": {
+		"message": "탭을 클릭하면 해당 탭으로 이동하고 이 페이지는 자동으로 닫힙니다."
+	},
+	"popup_what": {
+		"message": "무엇을 스누즈할까요?"
+	},
+	"popup_what_label": {
+		"message": "스누즈할 대상"
+	},
+	"popup_target_tab": {
+		"message": "이 탭"
+	},
+	"popup_target_window": {
+		"message": "창"
+	},
+	"popup_target_selection": {
+		"message": "선택한 탭"
+	},
+	"popup_target_group": {
+		"message": "그룹"
+	},
+	"popup_when": {
+		"message": "언제?"
+	},
+	"popup_custom_title": {
+		"message": "직접 시간 선택"
+	},
+	"popup_custom_title_repeat": {
+		"message": "직접 일정을 정해 반복"
+	},
+	"popup_close": {
+		"message": "닫기"
+	},
+	"popup_weekly": {
+		"message": "매주"
+	},
+	"popup_monthly": {
+		"message": "매월"
+	},
+	"popup_morning": {
+		"message": "아침"
+	},
+	"popup_evening": {
+		"message": "저녁"
+	},
+	"popup_now": {
+		"message": "지금"
+	},
+	"popup_current_time": {
+		"message": "현재 시각"
+	},
+	"popup_time_of_day": {
+		"message": "시간대"
+	},
+	"popup_reset": {
+		"message": "초기화"
+	},
+	"popup_reset_now": {
+		"message": "지금으로 초기화"
+	},
+	"popup_first_back": {
+		"message": "처음 돌아옴"
+	},
+	"popup_add_5_min": {
+		"message": "+5분"
+	},
+	"popup_add_1_hr": {
+		"message": "+1시간"
+	},
+	"popup_add_1_day": {
+		"message": "+1일"
+	},
+	"popup_sub_5_min": {
+		"message": "−5분"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1시간"
+	},
+	"popup_sub_1_day": {
+		"message": "−1일"
+	},
+	"popup_repeat": {
+		"message": "반복"
+	},
+	"popup_repeat_title": {
+		"message": "반복 (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "스누즈한 탭"
+	},
+	"popup_shortcuts": {
+		"message": "단축키"
+	},
+	"popup_settings": {
+		"message": "설정"
+	},
+	"popup_key_pick": {
+		"message": "옵션 선택"
+	},
+	"popup_key_snooze": {
+		"message": "선택한 옵션으로 스누즈"
+	},
+	"popup_key_time_of_day": {
+		"message": "아침, 저녁 또는 현재 시각"
+	},
+	"popup_key_custom": {
+		"message": "직접 시간 선택"
+	},
+	"popup_key_repeat": {
+		"message": "반복"
+	},
+	"popup_key_targets": {
+		"message": "이 탭, 창, 선택한 탭"
+	},
+	"popup_done_snoozed": {
+		"message": "스누즈함"
+	},
+	"popup_done_copied": {
+		"message": "복사함"
+	},
+	"popup_done_moved": {
+		"message": "변경함"
+	},
+	"popup_done_back": {
+		"message": "돌아옴"
+	},
+	"popup_closing_tab": {
+		"message": "이 탭을 닫는 중"
+	},
+	"popup_closing_window": {
+		"message": "이 창을 닫는 중"
+	},
+	"popup_closing_tabs_other": {
+		"message": "탭 $COUNT$개를 닫는 중",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "스누즈한 탭으로 돌아가는 중"
+	},
+	"popup_done_startup": {
+		"message": "다음에 $BROWSER$ 시작 시",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, 처음 $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, 처음 오늘",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "오늘 $COUNT$개 돌아옴",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "복사본 스누즈"
+	},
+	"popup_edit_move": {
+		"message": "돌아올 시간 변경"
+	},
+	"popup_today": {
+		"message": "오늘"
+	},
+	"popup_tomorrow": {
+		"message": "내일"
+	},
+	"popup_fmt_day": {
+		"message": "M[월] D[일] (ddd)"
+	},
+	"popup_fmt_day_year": {
+		"message": "YYYY[년] M[월] D[일] (ddd)"
+	},
+	"popup_fmt_day_long": {
+		"message": "M[월] D[일] dddd"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "YYYY[년] M[월] D[일] dddd"
+	},
+	"popup_fmt_date": {
+		"message": "M[월] D[일]"
+	},
+	"popup_fmt_time": {
+		"message": "A h:mm"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "처음 돌아옴: $DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "처음 돌아옴: 오늘 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "처음 돌아옴: 내일 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "다음 시작 시"
+	},
+	"popup_every_startup": {
+		"message": "시작할 때마다"
+	},
+	"popup_cant_repeat": {
+		"message": "반복 불가"
+	},
+	"popup_already_at_time_other": {
+		"message": "이미 $COUNT$개가 이 시간에 돌아옴",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "지남"
+	},
+	"popup_note_startup": {
+		"message": "다음에 $BROWSER$이(가) 시작될 때 열립니다",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "다음에 $BROWSER$이(가) 시작될 때 $OTHERS$와(과) 함께 열립니다",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "다른 $COUNT$개",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "$TIME$에 $OTHERS$와(과) 함께 돌아옴",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "이날 총 $COUNT$개",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "이날 다른 $COUNT$개가 돌아옴, $TIME$에는 없음",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "이 페이지"
+	},
+	"popup_unsnoozable": {
+		"message": "이 페이지는 스누즈할 수 없습니다. 설정 같은 브라우저 페이지는 열린 채로 유지됩니다. 일반 웹사이트로 시도해 보세요."
+	},
+	"popup_cant_snooze": {
+		"message": "이 페이지는 스누즈할 수 없습니다"
+	},
+	"popup_choose_time": {
+		"message": "시간 선택"
+	},
+	"popup_choose_schedule": {
+		"message": "일정 선택"
+	},
+	"popup_snooze": {
+		"message": "스누즈"
+	},
+	"popup_pick_days": {
+		"message": "요일 선택"
+	},
+	"popup_pick_dates": {
+		"message": "날짜 선택"
+	},
+	"popup_days_every_week": {
+		"message": "매주 $DAYS$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "매주 $COUNT$일",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "매월 $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "매월 $COUNT$일",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "스크롤하여 조정"
+	},
+	"popup_picker_toggle": {
+		"message": "클릭하여 전환"
+	},
+	"popup_picker_year": {
+		"message": "연도"
+	},
+	"popup_picker_month": {
+		"message": "월"
+	},
+	"popup_picker_hour": {
+		"message": "시"
+	},
+	"popup_picker_minute": {
+		"message": "분"
+	},
+	"nap_page_title": {
+		"message": "스누즈한 탭 | back at 9"
+	},
+	"nap_search": {
+		"message": "스누즈한 탭 검색"
+	},
+	"nap_nav_label": {
+		"message": "페이지"
+	},
+	"nap_nav_snoozed": {
+		"message": "스누즈한 탭"
+	},
+	"nap_nav_settings": {
+		"message": "설정"
+	},
+	"nap_updated": {
+		"message": "Back at 9이 업데이트되었습니다."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9이 버전 $VERSION$(으)로 업데이트되었습니다.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ 새로운 기능은 $CHANGELOG$에서 확인하세요.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "변경 사항"
+	},
+	"nap_close": {
+		"message": "닫기"
+	},
+	"nap_summary_label": {
+		"message": "요약"
+	},
+	"nap_next_back": {
+		"message": "다음에 돌아옴"
+	},
+	"nap_next_tomorrow": {
+		"message": "내일"
+	},
+	"nap_next_startup_title": {
+		"message": "다음에 $BROWSER$ 시작 시",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "다음 시작 시에 돌아올 탭만 대기 중입니다"
+	},
+	"nap_next_none": {
+		"message": "지금 스누즈한 탭이 없습니다"
+	},
+	"nap_next_none_text": {
+		"message": "스누즈한 탭은 돌아오는 순서대로 여기에 표시됩니다"
+	},
+	"nap_stat_due_other": {
+		"message": "시간 지남"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "스누즈 중"
+	},
+	"nap_stat_back_today_other": {
+		"message": "오늘 돌아옴"
+	},
+	"nap_stat_history_other": {
+		"message": "기록"
+	},
+	"nap_overview_label": {
+		"message": "탭이 돌아오는 시간 한눈에 보기"
+	},
+	"nap_filters_label": {
+		"message": "필터"
+	},
+	"nap_filter_sleeping": {
+		"message": "스누즈 중"
+	},
+	"nap_filter_repeating": {
+		"message": "반복"
+	},
+	"nap_filter_windows": {
+		"message": "창"
+	},
+	"nap_filter_history": {
+		"message": "기록"
+	},
+	"nap_site_filter_clear": {
+		"message": "모두 다시 표시"
+	},
+	"nap_site_filter_label": {
+		"message": "$SITE$만 표시 중. 모두 다시 표시",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "사이트 아이콘을 클릭하면 해당 사이트만 표시됩니다"
+	},
+	"nap_site_only": {
+		"message": "$SITE$의 항목 모두 보기",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "$ALL$개 중 $SHOWN$개 표시",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "행 크기"
+	},
+	"nap_density_comfortable": {
+		"message": "넓게"
+	},
+	"nap_density_compact": {
+		"message": "좁게"
+	},
+	"nap_aside_label": {
+		"message": "반복 및 기록"
+	},
+	"nap_empty_title": {
+		"message": "스누즈한 탭 없음"
+	},
+	"nap_empty_text": {
+		"message": "탭을 스누즈하면 돌아오는 순서대로 여기에 표시됩니다."
+	},
+	"nap_empty_flag": {
+		"message": "다음 탭"
+	},
+	"nap_step_pin": {
+		"message": "Back at 9 고정하기"
+	},
+	"nap_step_pin_text": {
+		"message": "도구 모음에서 퍼즐 조각을 클릭한 다음 Back at 9 옆의 핀을 클릭하세요."
+	},
+	"nap_step_find": {
+		"message": "Back at 9 찾기"
+	},
+	"nap_step_find_text": {
+		"message": "아이콘이 보이지 않으면 도구 모음에서 확장 기능 메뉴(퍼즐 조각)를 여세요."
+	},
+	"nap_step_snooze": {
+		"message": "탭 스누즈하기"
+	},
+	"nap_step_snooze_text": {
+		"message": "Back at 9 아이콘을 클릭하고 시간을 선택하세요."
+	},
+	"nap_step_menu": {
+		"message": "또는 마우스 오른쪽 버튼"
+	},
+	"nap_step_menu_text": {
+		"message": "페이지나 링크를 마우스 오른쪽 버튼으로 클릭하고 '스누즈'를 선택하세요."
+	},
+	"nap_api_message": {
+		"message": "탭은 정한 시간에, 또는 브라우저가 다시 열리는 즉시 돌아옵니다."
+	},
+	"nap_history_days_other": {
+		"message": "기록은 $N$일 동안 보관됩니다.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "기록은 직접 삭제할 때까지 보관됩니다."
+	},
+	"nap_history_change": {
+		"message": "변경"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ 검색 $DOWN$ $UP$ 이동 $ESC$ 지우기",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "추가 작업"
+	},
+	"nap_change_time": {
+		"message": "시간 변경"
+	},
+	"nap_group_due": {
+		"message": "시간 지남"
+	},
+	"nap_group_next_startup": {
+		"message": "다음 시작 시"
+	},
+	"nap_group_today": {
+		"message": "오늘"
+	},
+	"nap_group_tomorrow": {
+		"message": "내일"
+	},
+	"nap_group_this_week": {
+		"message": "이번 주"
+	},
+	"nap_group_next_week": {
+		"message": "다음 주"
+	},
+	"nap_group_later": {
+		"message": "나중"
+	},
+	"nap_group_recurring": {
+		"message": "반복"
+	},
+	"nap_group_history": {
+		"message": "기록"
+	},
+	"nap_group_show": {
+		"message": "이 그룹 펼치기"
+	},
+	"nap_group_hide": {
+		"message": "이 그룹 접기"
+	},
+	"nap_due_note": {
+		"message": "브라우저가 닫혀 있는 동안 놓침"
+	},
+	"nap_open_it_now": {
+		"message": "지금 열기"
+	},
+	"nap_open_all_other": {
+		"message": "$N$개 모두 열기",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "기록 지우기"
+	},
+	"nap_day_today": {
+		"message": "오늘"
+	},
+	"nap_day_yesterday": {
+		"message": "어제"
+	},
+	"nap_pages_other": {
+		"message": "페이지 $N$개",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "이미 돌아옴"
+	},
+	"nap_see_all_other": {
+		"message": "$N$개 모두 보기",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "기록 보기"
+	},
+	"nap_no_match": {
+		"message": "“$QUERY$”와(과) 일치하는 스누즈한 탭이 없습니다.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "검색 지우기"
+	},
+	"nap_no_filter_match": {
+		"message": "이 필터와 일치하는 항목이 없습니다."
+	},
+	"nap_show_everything": {
+		"message": "모두 표시"
+	},
+	"nap_kind_window": {
+		"message": "창"
+	},
+	"nap_kind_selection": {
+		"message": "선택한 탭"
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$SITES$의 탭 $N$개",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "사이트 $N$곳",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "$WHEN$ 스누즈함",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "$WHEN$ 수정함",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "동기화 안 됨"
+	},
+	"nap_from_device": {
+		"message": "$DEVICE$에서",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "오늘 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "어제 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "지금"
+	},
+	"nap_rel_in": {
+		"message": "$DURATION$ 후",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "$DURATION$ 전에 지남",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$분",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$시간",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$시간 $M$분",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$일",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "A h:mm"
+	},
+	"nap_fmt_day": {
+		"message": "M[월] D[일] (ddd)"
+	},
+	"nap_fmt_day_short": {
+		"message": "D[일] (ddd)"
+	},
+	"nap_fmt_day_year": {
+		"message": "YYYY[년] M[월] D[일] (ddd)"
+	},
+	"nap_fmt_date": {
+		"message": "M[월] D[일]"
+	},
+	"nap_fmt_date_year": {
+		"message": "YYYY[년] M[월] D[일]"
+	},
+	"nap_fmt_month_year": {
+		"message": "YYYY[년] M[월]"
+	},
+	"nap_days_sun": {
+		"message": "매주 일요일"
+	},
+	"nap_days_mon": {
+		"message": "매주 월요일"
+	},
+	"nap_days_tue": {
+		"message": "매주 화요일"
+	},
+	"nap_days_wed": {
+		"message": "매주 수요일"
+	},
+	"nap_days_thu": {
+		"message": "매주 목요일"
+	},
+	"nap_days_fri": {
+		"message": "매주 금요일"
+	},
+	"nap_days_sat": {
+		"message": "매주 토요일"
+	},
+	"nap_repeat_launch": {
+		"message": "시작할 때마다"
+	},
+	"nap_repeat_hourly": {
+		"message": "매시간 @ :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "매일 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "매일 아침 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "매일 저녁 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "평일 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "주말 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "매월 $DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "반복 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "일시 중지됨"
+	},
+	"nap_next_startup": {
+		"message": "다음 시작 시"
+	},
+	"nap_next_at": {
+		"message": "다음: $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "다음: $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "다음: 오늘"
+	},
+	"nap_every_launch": {
+		"message": "시작할 때마다"
+	},
+	"nap_next_launch": {
+		"message": "다음 시작 시"
+	},
+	"nap_untitled": {
+		"message": "제목 없음"
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ 외 $N$개",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "탭 표시"
+	},
+	"nap_hide_tabs": {
+		"message": "탭 숨기기"
+	},
+	"nap_show_its_tabs_other": {
+		"message": "탭 $N$개 표시",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "탭 $N$개 숨기기",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "스누즈를 유지한 채 열기"
+	},
+	"nap_other_tabs_other": {
+		"message": "다른 탭 $N$개",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "돌아옴"
+	},
+	"nap_hist_early": {
+		"message": "일찍 열림"
+	},
+	"nap_hist_removed": {
+		"message": "삭제됨"
+	},
+	"nap_hist_times_other": {
+		"message": "$N$번 돌아옴, 마지막 @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "$WHEN$ 돌아옴",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "$WHEN$ 일찍 열림",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "$WHEN$ 삭제됨",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "다시 스누즈"
+	},
+	"nap_act_erase": {
+		"message": "기록에서 삭제"
+	},
+	"nap_act_erase_these_other": {
+		"message": "이 $N$개를 기록에서 삭제",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "지금 열기"
+	},
+	"nap_act_open_repeating": {
+		"message": "지금 열기 (반복은 계속됨)"
+	},
+	"nap_act_remove": {
+		"message": "삭제 (기록으로 이동)"
+	},
+	"nap_menu_edit": {
+		"message": "시간 수정"
+	},
+	"nap_menu_duplicate": {
+		"message": "새 시간으로 복제"
+	},
+	"nap_menu_pause": {
+		"message": "반복 일시 중지"
+	},
+	"nap_menu_resume": {
+		"message": "반복 다시 시작"
+	},
+	"nap_n_tabs_other": {
+		"message": "탭 $N$개",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "$N$개 더 보기",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$FROM$부터 $TO$까지 $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "모두 보기"
+	},
+	"nap_tail_collapse": {
+		"message": "접기"
+	},
+	"nap_week_of": {
+		"message": "$DAY$ 주",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: 탭 $N$개",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "기록에서 탭 $N$개를 삭제할까요?\n이 작업은 되돌릴 수 없습니다.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "오늘"
+	},
+	"rail_tomorrow": {
+		"message": "내일"
+	},
+	"rail_this_week": {
+		"message": "이번 주"
+	},
+	"rail_this_week_short": {
+		"message": "이번 주"
+	},
+	"rail_next_week": {
+		"message": "다음 주"
+	},
+	"rail_next_week_short": {
+		"message": "다음 주"
+	},
+	"rail_later": {
+		"message": "나중"
+	},
+	"rail_now": {
+		"message": "지금"
+	},
+	"rail_on_startup": {
+		"message": "시작 시"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "M[월] D[일] (ddd)"
+	},
+	"settings_page_title": {
+		"message": "설정 | back at 9"
+	},
+	"settings_search": {
+		"message": "설정 검색"
+	},
+	"settings_nav_pages": {
+		"message": "페이지"
+	},
+	"settings_snoozed_tabs": {
+		"message": "스누즈한 탭"
+	},
+	"settings_settings": {
+		"message": "설정"
+	},
+	"settings_sections": {
+		"message": "설정 섹션"
+	},
+	"settings_sec_day": {
+		"message": "나의 하루"
+	},
+	"settings_sec_appearance": {
+		"message": "모양"
+	},
+	"settings_sec_coming_back": {
+		"message": "돌아올 때"
+	},
+	"settings_sec_popup": {
+		"message": "팝업"
+	},
+	"settings_sec_options": {
+		"message": "스누즈 옵션"
+	},
+	"settings_sec_menu": {
+		"message": "마우스 오른쪽 버튼 메뉴"
+	},
+	"settings_sec_shortcuts": {
+		"message": "단축키"
+	},
+	"settings_sec_sync": {
+		"message": "동기화"
+	},
+	"settings_sec_data": {
+		"message": "기록 및 데이터"
+	},
+	"settings_sec_about": {
+		"message": "정보"
+	},
+	"settings_kw_day": {
+		"message": "시간 시각 아침 저녁 기상 time hours"
+	},
+	"settings_kw_theme": {
+		"message": "다크 모드 라이트 색상 테마 dark light"
+	},
+	"settings_kw_hour_format": {
+		"message": "시계 오전 오후 24시간 12시간 am pm"
+	},
+	"settings_kw_notifications": {
+		"message": "알림 소리 경고 차임"
+	},
+	"settings_kw_badge": {
+		"message": "배지 개수 숫자"
+	},
+	"settings_kw_menu": {
+		"message": "컨텍스트 메뉴 우클릭"
+	},
+	"settings_kw_shortcuts": {
+		"message": "핫키 키 바인딩 단축키"
+	},
+	"settings_kw_sync": {
+		"message": "기기 계정 클라우드 동기화"
+	},
+	"settings_kw_history": {
+		"message": "삭제 지우기 제거"
+	},
+	"settings_kw_backup": {
+		"message": "다운로드 저장 백업"
+	},
+	"settings_kw_reset": {
+		"message": "기본값 복원 초기화"
+	},
+	"settings_search_none": {
+		"message": "“$QUERY$”와(과) 일치하는 설정이 없습니다.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "모든 스누즈 옵션의 “아침”과 “저녁”은 이 두 시간을 뜻합니다. 하루 눈금 위에서 끌거나 아래에서 선택하세요."
+	},
+	"settings_morning": {
+		"message": "아침"
+	},
+	"settings_evening": {
+		"message": "저녁"
+	},
+	"settings_morning_hint": {
+		"message": "오늘 아침, 내일 아침, 매일 아침에 사용됩니다."
+	},
+	"settings_evening_hint": {
+		"message": "$TIME$이면 팝업에 “$LABEL$”(으)로 표시됩니다. $AFTERNOON$ 전에는 “오후”, $NIGHT$부터는 “오늘 밤”으로 표시됩니다.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "아침 시간"
+	},
+	"settings_morning_hour": {
+		"message": "아침 시"
+	},
+	"settings_morning_minutes": {
+		"message": "아침 분"
+	},
+	"settings_evening_time": {
+		"message": "저녁 시간"
+	},
+	"settings_evening_hour": {
+		"message": "저녁 시"
+	},
+	"settings_evening_minutes": {
+		"message": "저녁 분"
+	},
+	"settings_fmt_clock": {
+		"message": "A h:mm"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "Ah[시]"
+	},
+	"settings_theme": {
+		"message": "테마"
+	},
+	"settings_theme_hint": {
+		"message": "시스템을 선택하면 페이지가 열릴 때 컴퓨터의 다크 모드 설정을 따릅니다."
+	},
+	"settings_theme_light": {
+		"message": "라이트"
+	},
+	"settings_theme_dark": {
+		"message": "다크"
+	},
+	"settings_theme_system": {
+		"message": "시스템"
+	},
+	"settings_time_format": {
+		"message": "시간 형식"
+	},
+	"settings_12_hour": {
+		"message": "12시간"
+	},
+	"settings_24_hour": {
+		"message": "24시간"
+	},
+	"settings_week_start": {
+		"message": "한 주의 시작"
+	},
+	"settings_week_start_hint": {
+		"message": "“이번 주”와 “다음 주”가 시작되는 요일입니다. “토요일”과 “다음 월요일”은 항상 다가오는 날을 뜻합니다."
+	},
+	"settings_come_back": {
+		"message": "탭이 돌아올 위치"
+	},
+	"settings_come_back_hint": {
+		"message": "탭이 스스로 돌아올 때 적용됩니다. 원래 창이 닫혔거나 브라우저가 다시 시작된 경우에는 사용 중인 창에서 열립니다."
+	},
+	"settings_come_back_same": {
+		"message": "원래 있던 곳"
+	},
+	"settings_come_back_current": {
+		"message": "사용 중인 창"
+	},
+	"settings_come_back_new": {
+		"message": "새 창"
+	},
+	"settings_notifications": {
+		"message": "탭이 돌아올 때"
+	},
+	"settings_notifications_hint": {
+		"message": "알림에 탭 이름과 스누즈한 시간이 표시됩니다."
+	},
+	"settings_play_chime": {
+		"message": "차임 재생"
+	},
+	"settings_notify_sound": {
+		"message": "소리 켜기"
+	},
+	"settings_notify_silent": {
+		"message": "무음"
+	},
+	"settings_off": {
+		"message": "끄기"
+	},
+	"settings_on": {
+		"message": "켜기"
+	},
+	"settings_badge": {
+		"message": "도구 모음 아이콘의 숫자"
+	},
+	"settings_badge_none": {
+		"message": "없음"
+	},
+	"settings_badge_today": {
+		"message": "오늘 돌아옴"
+	},
+	"settings_badge_all": {
+		"message": "스누즈한 탭 전체"
+	},
+	"settings_close_delay": {
+		"message": "스누즈 후 팝업 닫기"
+	},
+	"settings_close_delay_hint": {
+		"message": "언제든지 직접 닫을 수 있습니다. 스누즈는 이미 저장되었습니다."
+	},
+	"settings_close_now": {
+		"message": "바로"
+	},
+	"settings_close_1s": {
+		"message": "1초 후"
+	},
+	"settings_close_2s": {
+		"message": "2초 후"
+	},
+	"settings_options_intro": {
+		"message": "팝업에 표시할 옵션과 순서를 선택하고 나만의 옵션을 추가하세요. 처음 표시되는 10개에는 숫자 키 0~9가 지정됩니다."
+	},
+	"settings_options_reset": {
+		"message": "기본 10개로 되돌리기"
+	},
+	"settings_options_reset_confirm": {
+		"message": "기본 옵션 10개를 원래 순서로 표시할까요?"
+	},
+	"settings_options_reset_custom_other": {
+		"message": "사용자 옵션 $COUNT$개가 삭제됩니다.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "기본 제공"
+	},
+	"settings_option_custom": {
+		"message": "사용자"
+	},
+	"settings_option_hidden": {
+		"message": "팝업에서 숨김"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, 아침 시간",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, 저녁 시간",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "$NAME$ 위로 이동",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "$NAME$ 아래로 이동",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "표시"
+	},
+	"settings_option_hide": {
+		"message": "숨기기"
+	},
+	"settings_option_show_named": {
+		"message": "$NAME$ 표시",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "$NAME$ 숨기기",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "수정"
+	},
+	"settings_option_edit_named": {
+		"message": "$NAME$ 수정",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "삭제"
+	},
+	"settings_option_delete_named": {
+		"message": "$NAME$ 삭제",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "“$NAME$” 옵션을 삭제할까요?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "팝업에는 옵션을 10개까지 표시할 수 있습니다. 먼저 하나를 숨기세요."
+	},
+	"settings_option_no_key": {
+		"message": "숫자 키 없음"
+	},
+	"settings_option_key": {
+		"message": "숫자 키 $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "숫자 키 $MAX$개 중 $USED$개 사용 중",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "옵션 추가"
+	},
+	"settings_form_edit_title": {
+		"message": "옵션 수정"
+	},
+	"settings_form_kind": {
+		"message": "옵션 종류"
+	},
+	"settings_form_delay": {
+		"message": "지연"
+	},
+	"settings_form_day": {
+		"message": "요일 및 시간"
+	},
+	"settings_form_in": {
+		"message": "$AMOUNT$$UNIT$ 후",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "수량"
+	},
+	"settings_form_unit": {
+		"message": "단위"
+	},
+	"settings_unit_minutes": {
+		"message": "분"
+	},
+	"settings_unit_hours": {
+		"message": "시간"
+	},
+	"settings_unit_days": {
+		"message": "일"
+	},
+	"settings_unit_weeks": {
+		"message": "주"
+	},
+	"settings_unit_months": {
+		"message": "개월"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "요일"
+	},
+	"settings_form_time": {
+		"message": "시간"
+	},
+	"settings_form_morning": {
+		"message": "아침 시간"
+	},
+	"settings_form_evening": {
+		"message": "저녁 시간"
+	},
+	"settings_form_set": {
+		"message": "지정한 시간"
+	},
+	"settings_form_clock": {
+		"message": "시간 지정"
+	},
+	"settings_form_label": {
+		"message": "이름 $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "추가"
+	},
+	"settings_form_save": {
+		"message": "변경 사항 저장"
+	},
+	"settings_form_bad_amount": {
+		"message": "1에서 999 사이의 정수를 입력하세요."
+	},
+	"settings_form_no_time": {
+		"message": "시간을 입력하세요."
+	},
+	"settings_form_full": {
+		"message": "팝업에는 옵션을 10개까지 표시할 수 있습니다. 하나를 숨긴 다음 추가하세요."
+	},
+	"settings_menu_intro": {
+		"message": "링크나 페이지의 아무 곳이나 마우스 오른쪽 버튼으로 클릭할 때 표시할 시간을 선택하세요."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "링크, 페이지의 아무 곳 또는 탭을 마우스 오른쪽 버튼으로 클릭할 때 표시할 시간을 선택하세요."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, 시간대",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "현재 시각"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox에서는 확장 기능 단축키를 전용 페이지에서 설정합니다."
+	},
+	"settings_ff_step_open": {
+		"message": "새 탭에서 $ADDRESS$을(를) 여세요(클릭하면 복사됨).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "복사"
+	},
+	"settings_ff_step_menu": {
+		"message": "오른쪽 위의 톱니바퀴 아이콘을 클릭하고 $MENU$을(를) 선택하세요.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "확장 기능 단축키 관리"
+	},
+	"settings_ff_step_keys": {
+		"message": "원하는 키를 설정하세요."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "$PAGE$에서 설정하세요. 직접 선택하기 전에는 아무것도 설정되지 않습니다.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari에서는 확장 프로그램에 단축키를 지정할 수 없습니다."
+	},
+	"settings_key_popup": {
+		"message": "팝업 열기"
+	},
+	"settings_key_snoozed": {
+		"message": "스누즈한 탭 열기"
+	},
+	"settings_key_custom": {
+		"message": "사용자 옵션 $NUMBER$(으)로 스누즈: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "사용자 옵션 $NUMBER$(으)로 스누즈 (아직 없음)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "스누즈: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "설정 안 됨"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari는 기기 간에 확장 프로그램 데이터를 동기화하지 않으므로 여기서는 Back at 9을 동기화할 수 없습니다. 대신 내보내기와 가져오기로 스누즈한 탭을 옮기세요."
+	},
+	"settings_sync_on": {
+		"message": "기기 간에 스누즈한 탭 동기화"
+	},
+	"settings_sync_on_hint": {
+		"message": "공유할 각 브라우저에서 켜세요. 비공개 창에서 한 스누즈와 기록은 각 기기에만 남습니다."
+	},
+	"settings_sync_how_chrome": {
+		"message": "북마크처럼 Chrome 자체 동기화를 사용합니다. 동기화를 켠 상태로 Chrome에 로그인하고 '확장 프로그램'을 선택하세요. Back at 9으로는 아무것도 전송되지 않습니다."
+	},
+	"settings_sync_how_edge": {
+		"message": "즐겨찾기처럼 Edge 자체 동기화를 사용합니다. 동기화를 켠 상태로 Edge에 로그인하고 '확장'을 선택하세요. Back at 9으로는 아무것도 전송되지 않습니다."
+	},
+	"settings_sync_how_firefox": {
+		"message": "북마크처럼 Firefox 자체 동기화를 사용합니다. Mozilla 계정에 로그인하고 Firefox 동기화 설정에서 '부가 기능'을 선택하세요. Back at 9으로는 아무것도 전송되지 않습니다."
+	},
+	"settings_sync_wake": {
+		"message": "탭을 돌려받을 기기"
+	},
+	"settings_sync_wake_hint": {
+		"message": "사용 중인 기기: 가장 최근에 사용한 기기입니다. 어떤 기기도 사용하고 있지 않으면 탭은 처음 사용하는 기기를 기다립니다. 모든 기기: 기기마다 탭이 열립니다."
+	},
+	"settings_sync_wake_active": {
+		"message": "사용 중인 기기"
+	},
+	"settings_sync_wake_all": {
+		"message": "모든 기기"
+	},
+	"settings_device_name": {
+		"message": "이 기기의 이름"
+	},
+	"settings_device_name_hint": {
+		"message": "다른 기기에서 여기서 만든 스누즈 옆에 이 이름이 표시됩니다."
+	},
+	"settings_synced": {
+		"message": "동기화됨"
+	},
+	"settings_sync_last_today": {
+		"message": "마지막 동기화: 오늘 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "마지막 동기화: $DATE$ @ $TIME$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "M[월] D[일]"
+	},
+	"settings_sync_syncing": {
+		"message": "동기화 중…"
+	},
+	"settings_sync_used": {
+		"message": "브라우저가 Back at 9에 허용한 $TOTAL$KB 중 $USED$KB 사용 중",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "스누즈 $COUNT$개는 용량이 부족해 이 기기에만 남습니다. 오래된 스누즈를 삭제하면 공간이 생깁니다.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "마지막 시도가 실패했습니다($ERROR$). Back at 9이 몇 분 후에 다시 시도합니다.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "함께 동기화 중: $DEVICES$",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (마지막 사용: $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "다른 기기"
+	},
+	"settings_sync_alone": {
+		"message": "아직 동기화한 다른 기기가 없습니다. 다른 브라우저에서도 동기화를 켜세요."
+	},
+	"settings_sync_remove": {
+		"message": "동기화된 데이터 삭제"
+	},
+	"settings_sync_remove_hint": {
+		"message": "이 기기에서 동기화를 끄고 브라우저 계정에서 Back at 9 데이터를 삭제합니다. 스누즈한 탭은 이 기기에 남습니다. 동기화가 켜져 있는 기기는 자신의 데이터를 다시 올립니다."
+	},
+	"settings_sync_remove_button": {
+		"message": "끄고 삭제"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "동기화를 끄고 브라우저 계정에서 Back at 9 데이터를 삭제할까요?\n스누즈한 탭은 이 기기에 남습니다."
+	},
+	"settings_sync_removed": {
+		"message": "동기화를 껐고, 동기화된 데이터를 삭제했습니다."
+	},
+	"settings_history": {
+		"message": "기록에서 탭 삭제"
+	},
+	"settings_history_hint": {
+		"message": "탭이 돌아온 시점부터 계산합니다. Back at 9 자체 기록이며, 브라우저 방문 기록에는 영향이 없습니다."
+	},
+	"settings_history_after": {
+		"message": "$PERIOD$ 후",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "삭제 안 함"
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$시간",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$일",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$개월",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$년",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "지금 Back at 9 기록에서 탭 $COUNT$개가 삭제됩니다. 그래도 변경할까요?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "스누즈한 탭 및 설정"
+	},
+	"settings_manage_hint": {
+		"message": "보관할 파일을 내보내거나 다른 브라우저로 가져오세요. 변경하기 전에 파일 내용을 확인할 수 있으며, 가져오기로 삭제되는 것은 없습니다. 이 페이지 아무 곳에나 파일을 끌어다 놓아도 됩니다."
+	},
+	"settings_manage_snoozz": {
+		"message": "Snoozz에서 옮겨 오셨나요? Snoozz에서 탭을 내보내고 Snoozz를 끈 다음 여기서 파일을 가져오세요. 단축키는 파일에 포함되지 않으므로 '단축키'에서 다시 설정하세요."
+	},
+	"settings_import": {
+		"message": "가져오기"
+	},
+	"settings_export": {
+		"message": "내보내기"
+	},
+	"settings_paste": {
+		"message": "링크 목록 스누즈"
+	},
+	"settings_paste_hint": {
+		"message": "주소나 북마크 내보내기 같은 링크 페이지를 붙여 넣고 돌아올 시간을 선택하세요."
+	},
+	"settings_paste_button": {
+		"message": "링크 붙여 넣기"
+	},
+	"settings_backup": {
+		"message": "자동 백업"
+	},
+	"settings_backup_hint": {
+		"message": "스누즈한 탭, 기록, 설정을 $FOLDER$에 저장하고 최신 5개를 보관합니다. 켜면 브라우저가 다운로드 저장 권한을 요청합니다.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "다운로드 › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "매일"
+	},
+	"settings_backup_weekly": {
+		"message": "매주"
+	},
+	"settings_backup_last": {
+		"message": "마지막 백업: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "YYYY[년] M[월] D[일] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "지금 백업"
+	},
+	"settings_backup_saved": {
+		"message": "다운로드 › $FOLDER$에 백업을 저장했습니다.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9이 백업을 저장하지 못했습니다."
+	},
+	"settings_privacy": {
+		"message": "개인정보"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9은 어떤 데이터도 수집하지 않습니다. 스누즈한 탭과 설정은 이 브라우저에 저장되며, 동기화를 켠 경우에만 브라우저 계정 자체의 동기화를 통해 공유됩니다. Chrome과 Edge에서는 사이트 아이콘을 브라우저에서 직접 가져오고, Firefox에서는 Google 파비콘 서비스에서 가져오므로 Google은 스누즈한 각 사이트의 도메인(전체 주소는 아님)을 알게 됩니다."
+	},
+	"settings_reset": {
+		"message": "설정 초기화"
+	},
+	"settings_reset_hint": {
+		"message": "모든 설정을 기본값으로, 스누즈 옵션을 기본 10개로 되돌립니다. 스누즈한 탭은 그대로 남습니다."
+	},
+	"settings_reset_button": {
+		"message": "초기화"
+	},
+	"settings_reset_confirm": {
+		"message": "모든 설정을 기본값으로 초기화할까요? 사용자 스누즈 옵션은 삭제됩니다. 스누즈한 탭은 남습니다.\n이 작업은 되돌릴 수 없습니다."
+	},
+	"settings_version": {
+		"message": "Back at 9, 버전 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "변경 사항"
+	},
+	"settings_report_bug": {
+		"message": "버그 신고"
+	},
+	"settings_privacy_policy": {
+		"message": "개인정보 처리방침"
+	},
+	"settings_licence": {
+		"message": "라이선스"
+	},
+	"settings_based_on": {
+		"message": "Rohan Bhansali의 $LINK$을(를) 기반으로 합니다.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "클립보드에 복사됨"
+	},
+	"settings_import_fail": {
+		"message": "이 파일을 가져올 수 없습니다. Back at 9 내보내기 파일을 선택하세요."
+	},
+	"settings_drop": {
+		"message": "파일을 놓아 가져오기"
+	},
+	"settings_export_choose": {
+		"message": "파일에 넣을 항목을 선택하세요."
+	},
+	"settings_history_tabs": {
+		"message": "기록"
+	},
+	"settings_file_type": {
+		"message": "파일 형식"
+	},
+	"settings_backup_file": {
+		"message": "백업 파일"
+	},
+	"settings_readable_list": {
+		"message": "읽기 쉬운 목록"
+	},
+	"settings_export_list_hint": {
+		"message": "어느 브라우저에서나 열리는 링크 페이지로, 링크 목록으로 다시 가져올 수 있습니다. 설정은 포함되지 않습니다."
+	},
+	"settings_export_file_hint": {
+		"message": "여기나 다른 브라우저에서 다시 가져올 수 있는 .json 파일입니다."
+	},
+	"settings_cancel": {
+		"message": "취소"
+	},
+	"settings_list_title": {
+		"message": "Back at 9 탭, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "YYYY[년] M[월] D[일]"
+	},
+	"settings_fmt_full": {
+		"message": "YYYY[년] M[월] D[일] dddd $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "내보낸 날짜: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "스누즈한 탭"
+	},
+	"settings_list_none": {
+		"message": "탭이 없습니다."
+	},
+	"settings_list_came_back": {
+		"message": "$WHEN$ 돌아옴",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "$BROWSER$ 시작 시 돌아옴",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "$BROWSER$ 시작 시 돌아옴, 반복",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "$WHEN$ 돌아옴",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "$WHEN$ 돌아옴, 반복",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "$WHEN$ 돌아옴 (일시 중지됨)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "$WHEN$ 돌아옴, 반복 (일시 중지됨)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "$FILE$ 가져오기",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "내보낸 날짜: $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Snoozz에서 만든 파일이라면 가져오기 전에 Snoozz를 끄세요. 그렇지 않으면 두 확장 프로그램이 모두 이 탭을 다시 엽니다. 단축키는 파일에 없으니 가져온 후 '단축키'에서 다시 설정하세요."
+	},
+	"settings_overdue_hour": {
+		"message": "1시간 후에 돌아오게 하기"
+	},
+	"settings_overdue_spread": {
+		"message": "10분마다 하나씩 돌아오게 하기"
+	},
+	"settings_overdue_now": {
+		"message": "지금 열기"
+	},
+	"settings_import_settings": {
+		"message": "내 설정을 이 파일의 설정으로 바꾸기"
+	},
+	"settings_import_overdue_other": {
+		"message": "스누즈한 탭 $COUNT$개는 이미 돌아왔어야 합니다.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "스누즈한 탭 $COUNT$개",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "기록용 탭 $COUNT$개",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "$TABS$ 추가",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "$SNOOZED$ 및 $HISTORY$ 추가",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "여기 있는 사본보다 최신인 탭 $COUNT$개 업데이트",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "이미 있는 탭 $COUNT$개",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$PERIOD$보다 오래된 기록 탭 $COUNT$개는 기록 설정에 따라 삭제되므로 추가하지 않음",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "이 브라우저에서 사용할 수 없는 항목 $COUNT$개 건너뜀",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "탭 없음"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9이 $FILE$을(를) 읽지 못했습니다.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: Back at 9 내보내기 파일이 아닙니다.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: 더 새로운 버전의 Back at 9에서 만든 파일입니다. Back at 9을 업데이트한 다음 다시 시도하세요.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: 파일이 비어 있습니다.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$에 스누즈한 탭이나 웹 주소가 없습니다.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "$FILE$을(를) 가져오는 중에 문제가 발생했습니다. 아무것도 가져오지 못했을 수 있습니다.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "탭 $COUNT$개 추가함",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "$COUNT$개 업데이트함",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "설정을 바꿈"
+	},
+	"settings_import_nothing_new": {
+		"message": "가져올 새 항목 없음"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$, $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$, $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Snoozz에서 단축키를 사용했다면 '단축키'에서 다시 설정하세요.",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "주소를 한 줄에 하나씩 붙여 넣거나, 북마크 내보내기 같은 링크 페이지를 붙여 넣으세요."
+	},
+	"settings_addresses": {
+		"message": "주소"
+	},
+	"settings_addresses_when": {
+		"message": "돌아올 시간"
+	},
+	"settings_addresses_together": {
+		"message": "하나로 묶어 창 하나로 돌아오게 하기"
+	},
+	"settings_snooze": {
+		"message": "스누즈"
+	},
+	"settings_addresses_none": {
+		"message": "아직 웹 주소가 없습니다."
+	},
+	"settings_addresses_choose": {
+		"message": "돌아올 시간을 선택하세요."
+	},
+	"settings_fmt_day_when": {
+		"message": "M[월] D[일] dddd $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "주소 $COUNT$개, $WHEN$ 돌아옴.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "주소 $COUNT$개, 다음에 $BROWSER$ 시작 시 돌아옴.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "주소 $COUNT$개를 스누즈했습니다.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "주소 $COUNT$개를 창 하나로 스누즈했습니다.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}
