@@ -15,11 +15,11 @@ function railSegments(now = dayjs(), last = 0) {
 	var nextWeek = now.add(1, 'week').startOf('week'), weekAfter = now.add(2, 'week').startOf('week');
 	var laterEnd = Math.max(weekAfter.add(30, 'd').valueOf(), last || 0);
 	var segs = [
-		{key: 'today', label: 'Today', short: 'Today', start: now.valueOf(), end: tomorrow.valueOf()},
-		{key: 'tomorrow', label: 'Tomorrow', short: now.add(1, 'd').format('ddd'), start: tomorrow.valueOf(), end: dayAfter.valueOf()},
-		{key: 'this_week', label: 'This week', short: 'Week', start: dayAfter.valueOf(), end: nextWeek.valueOf()},
-		{key: 'next_week', label: 'Next week', short: 'Next wk', start: Math.max(nextWeek.valueOf(), dayAfter.valueOf()), end: weekAfter.valueOf()},
-		{key: 'later', label: 'Later', short: 'Later', start: weekAfter.valueOf(), end: laterEnd},
+		{key: 'today', label: t('rail_today'), short: t('rail_today'), start: now.valueOf(), end: tomorrow.valueOf()},
+		{key: 'tomorrow', label: t('rail_tomorrow'), short: now.add(1, 'd').format('ddd'), start: tomorrow.valueOf(), end: dayAfter.valueOf()},
+		{key: 'this_week', label: t('rail_this_week'), short: t('rail_this_week_short'), start: dayAfter.valueOf(), end: nextWeek.valueOf()},
+		{key: 'next_week', label: t('rail_next_week'), short: t('rail_next_week_short'), start: Math.max(nextWeek.valueOf(), dayAfter.valueOf()), end: weekAfter.valueOf()},
+		{key: 'later', label: t('rail_later'), short: t('rail_later'), start: weekAfter.valueOf(), end: laterEnd},
 	];
 	return segs.filter(s => s.end > s.start);
 }
@@ -72,7 +72,7 @@ function buildRail({tabs = [], target = null, label = '', icon = '', width = 360
 		seg.append(Object.assign(document.createElement('span'), {className: 'rail-seg-label', textContent: width / segs.length < 64 ? s.short : s.label}));
 		rail.append(seg);
 	});
-	var nowMark = Object.assign(document.createElement('div'), {className: 'rail-now', title: 'Now'});
+	var nowMark = Object.assign(document.createElement('div'), {className: 'rail-now', title: t('rail_now')});
 	rail.append(nowMark);
 
 	// chips: entries that wake on startup sit before now; the rest by time
@@ -88,7 +88,7 @@ function buildRail({tabs = [], target = null, label = '', icon = '', width = 360
 			img.onerror = _ => img.src = '../icons/unknown.svg';
 			chip.append(img);
 		}
-		chip.title = c.items.map(i => `${i.t.title} · ${i.t.startUp ? 'on startup' : dayjs(i.t.wakeUpTime).format('ddd D MMM, ' + getHourFormat(true))}`).join('\n');
+		chip.title = c.items.map(i => `${i.t.title} · ${i.t.startUp ? t('rail_on_startup') : t('rail_chip_when', dayjs(i.t.wakeUpTime).format(t('rail_fmt_day')), dayjs(i.t.wakeUpTime).format(getHourFormat(true)))}`).join('\n');
 		chip.setAttribute('aria-label', chip.title);
 		if (onChipClick) chip.onclick = _ => onChipClick(c.items.map(i => i.t));
 		else chip.tabIndex = -1;

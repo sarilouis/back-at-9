@@ -9,6 +9,78 @@ function getBrowser() {
 	if (!!navigator.userAgent.match(/firefox/i)) return 'firefox';
 	return 'chrome';
 }
+
+/*	LANGUAGE	*/
+// The words are in _locales/<language>/messages.json (the browser picks the language; English is the default).
+// t(key, ...values) fills a message's placeholders in order; tn(key, n, ...values) picks key_one, key_few,
+// key_other… for n by the language's plural rules, with n as the first value. Keys that are missing show as the key,
+// so they're easy to spot. Date and time patterns (Day.js format strings) are messages too, so a language can reorder them.
+var LOCALE = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getUILanguage && chrome.i18n.getUILanguage()) || 'en';
+function t(key, ...values) {
+	var m = chrome.i18n.getMessage(key, values.flat().map(String));
+	if (!m) console.warn('Back at 9: no message for', key);
+	return m || key;
+}
+var PLURAL_RULES = new Intl.PluralRules(LOCALE);
+function tn(key, n, ...values) {
+	var subs = [n.toLocaleString(LOCALE), ...values.flat()].map(String);
+	return chrome.i18n.getMessage(`${key}_${PLURAL_RULES.select(n)}`, subs) || t(`${key}_other`, ...subs);
+}
+// A message with page elements in its placeholders (a link in a sentence), as a fragment: no HTML in translations
+function tNodes(key, ...nodes) {
+	var marks = nodes.map((_, i) => `\uE000${i}\uE001`);
+	var frag = document.createDocumentFragment();
+	t(key, ...marks).split(/(\uE000\d+\uE001)/).forEach(part => {
+		var m = part.match(/^\uE000(\d+)\uE001$/);
+		frag.append(m ? nodes[m[1]] : part);
+	});
+	return frag;
+}
+// Text to put inside an HTML template: translations are text, never markup
+var escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+// The words written into a page's HTML: data-i18n="…" sets the text; data-i18n-title, -placeholder, -aria-label and
+// -alt set those attributes; data-i18n-text="…" sets only the element's own words and keeps its children (a hint,
+// an icon); data-i18n-nodes="…" fills the message around the element's own children, in order.
+function localizePage(root = document) {
+	root.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+	root.querySelectorAll('[data-i18n-text]').forEach(el => {
+		var text = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
+		if (text) text.data = text.data.replace(/\S(.*\S)?/s, t(el.dataset.i18nText).replace(/\$/g, '$$$$'));
+	});
+	['title', 'placeholder', 'aria-label', 'alt'].forEach(attr => root.querySelectorAll(`[data-i18n-${attr}]`).forEach(el => el.setAttribute(attr, t(el.getAttribute(`data-i18n-${attr}`)))));
+	root.querySelectorAll('[data-i18n-nodes]').forEach(el => el.replaceChildren(tNodes(el.dataset.i18nNodes, ...el.children)));
+	if (root === document) {
+		document.documentElement.lang = LOCALE;
+		document.documentElement.dir = t('@@bidi_dir');
+	}
+}
+// Day.js speaks English only; in other languages its day and month names come from the browser
+function setDateLanguage() {
+	if (typeof dayjs === 'undefined' || /^en\b/i.test(LOCALE)) return;
+	var names = (opts, n, make) => [...Array(n).keys()].map(i => new Intl.DateTimeFormat(LOCALE, opts).format(make(i)));
+	var day = i => new Date(Date.UTC(2023, 0, 1 + i, 12)), month = i => new Date(Date.UTC(2023, i, 15, 12));
+	dayjs.locale({
+		name: LOCALE.toLowerCase(),
+		weekdays: names({weekday: 'long', timeZone: 'UTC'}, 7, day),
+		weekdaysShort: names({weekday: 'short', timeZone: 'UTC'}, 7, day),
+		weekdaysMin: names({weekday: 'narrow', timeZone: 'UTC'}, 7, day),
+		months: names({month: 'long', timeZone: 'UTC'}, 12, month),
+		monthsShort: names({month: 'short', timeZone: 'UTC'}, 12, month),
+		ordinal: n => t('ordinal', n),
+		meridiem: (h, m, lower) => {
+			var s = new Intl.DateTimeFormat(LOCALE, {hour: 'numeric', hour12: true, timeZone: 'UTC'}).formatToParts(new Date(Date.UTC(2023, 0, 1, h))).find(p => p.type === 'dayPeriod');
+			s = s ? s.value : h < 12 ? 'AM' : 'PM';
+			return lower ? s.toLowerCase() : s;
+		},
+	});
+}
+setDateLanguage();
+// the pages load their scripts at the end of <body>, so their HTML is all there by now
+if (typeof document !== 'undefined' && document.body) localizePage();
+// Whether the words shown are the English ones (also when the browser's language has no translation yet): English
+// option names are in Title Case and become sentence case when shown (sayLabel), and English ordinals are "1st", "2nd"…
+var ENGLISH_WORDS = /^en\b/i.test(t('core_language'));
+
 /*	ASYNCHRONOUS FUNCTIONS	*/
 /*	GET 	*/
 async function getSnoozedTabs(ids) {
@@ -164,7 +236,7 @@ async function createWindowWithTabs(tabs, incognito = false) {
 // the Snoozed tabs groups and the rail's segments all start on that day. Pages await WEEK_START_READY before drawing.
 function applyWeekStart(n) {
 	n = parseInt(n);
-	dayjs.Ls.en.weekStart = n >= 0 && n <= 6 ? n : 0;
+	dayjs.Ls[dayjs.locale()].weekStart = n >= 0 && n <= 6 ? n : 0;
 }
 var WEEK_START_READY = getOptions('weekStart').then(applyWeekStart, _ => applyWeekStart(0));
 chrome.storage.onChanged.addListener(changes => {
@@ -240,24 +312,34 @@ async function openExtensionTab(url) {
 
 /*	SAYING WHEN (notifications, the back on time page): the tab first, then the exact time 	*/
 // "9:00 am", or "21:00" with the 24-hour setting
-var formatClock = time => dayjs(time).format(HOUR_FORMAT === 24 ? 'HH:mm' : 'h:mm a');
+var formatClock = time => dayjs(time).format(HOUR_FORMAT === 24 ? t('core_fmt_clock_24') : t('core_fmt_clock_12'));
+// "Fri 11 Dec", with the year if it isn't this one
+var formatDate = time => dayjs(time).format(dayjs(time).year() === dayjs().year() ? t('core_fmt_day_date') : t('core_fmt_day_date_year'));
 // "today", "yesterday", "tomorrow", "Fri" within a week either way, otherwise "Fri 11 Dec" (with the year if it isn't this one)
 function formatDay(time) {
 	var d = dayjs(time), days = d.startOf('d').diff(dayjs().startOf('d'), 'd');
-	if (days === 0) return 'today';
-	if (days === -1) return 'yesterday';
-	if (days === 1) return 'tomorrow';
+	if (days === 0) return t('core_day_today');
+	if (days === -1) return t('core_day_yesterday');
+	if (days === 1) return t('core_day_tomorrow');
 	if (Math.abs(days) < 7) return d.format('ddd');
-	return d.format(d.year() === dayjs().year() ? 'ddd D MMM' : 'ddd D MMM YYYY');
+	return formatDate(time);
 }
 // "Fri @ 4:12 pm", "today @ 9:00 am": times are written with an @, like the name
-var formatWhen = time => `${formatDay(time)} @ ${formatClock(time)}`;
-// a window's or selection's name for a notification: "5 tabs from 3 sites", or "5 tabs · Lisbon trip" once it's been renamed
-var getGroupLabel = t => /^\d+ (selected )?tabs? from /.test(t.title || '') ? t.title.replace(' selected tab', ' tab') : `${getTabCountLabel(t.tabs)} · ${t.title}`;
-async function notifyBack(t, title) {
+var formatWhen = time => t('core_when', formatDay(time), formatClock(time));
+// a window's or selection's name, as it's saved: "5 tabs from 3 different websites", "5 selected tabs from 1 website"
+var getWindowTitle = (tabs, selection) => t('core_window_title', selection ? tn('core_selected_tab_count', tabs.length) : getTabCountLabel(tabs), getSiteCountLabel(tabs));
+// a window's or selection's name for a notification: "5 tabs from 3 sites", or "5 tabs · Lisbon trip" once it's been renamed.
+// Names saved before Back at 9 was translated are in English; later ones are in the language of the time.
+function getGroupLabel(entry) {
+	var title = entry.title || '';
+	if (/^\d+ (selected )?tabs? from /.test(title)) return title.replace(' selected tab', ' tab');
+	if (title && entry.tabs && [getWindowTitle(entry.tabs), getWindowTitle(entry.tabs, true)].includes(title)) return getWindowTitle(entry.tabs);
+	return t('core_group_renamed', getTabCountLabel(entry.tabs), title);
+}
+async function notifyBack(entry, title) {
 	await fetchHourFormat();	// the background never loads the 12/24-hour setting otherwise
-	var site = !t.tabs && t.url && getSite(t.url);
-	createNotification(t.id, title, 'icons/ext-icon-128.png', `Snoozed ${formatWhen(t.timeCreated)}${site ? ` on ${site}` : ''}`);
+	var site = !entry.tabs && entry.url && getSite(entry.url);
+	createNotification(entry.id, title, 'icons/ext-icon-128.png', site ? t('core_notify_snoozed_on', formatWhen(entry.timeCreated), site) : t('core_notify_snoozed', formatWhen(entry.timeCreated)));
 }
 
 /*	WHERE TABS COME BACK (Settings › Coming back)	*/
@@ -307,52 +389,52 @@ async function openTab(tab, windowId, automatic = false, batch = null) {
 	}
 	if (windowId) await chrome.tabs.create({url: tab.url, active: false, pinned: tab.pinned, windowId});
 	if (!automatic) return;
-	await notifyBack(tab, `Back: ${tab.title || getBetterUrl(tab.url)}`);
+	await notifyBack(tab, t('core_notify_back', tab.title || getBetterUrl(tab.url)));
 }
 
-async function openSelection(t, automatic = false, batch = null) {
+async function openSelection(sel, automatic = false, batch = null) {
 	// selected tabs from a private window go back to a private window
-	var targetId = !t.newWindow && await getReturnWindow(t, automatic, batch);
-	if (targetId) for (var s of t.tabs) await openTab(s, targetId);
-	else rememberNewWindow(batch, await createWindowWithTabs(t.tabs, !!t.incognito && await isIncognitoAllowed()));
+	var targetId = !sel.newWindow && await getReturnWindow(sel, automatic, batch);
+	if (targetId) for (var s of sel.tabs) await openTab(s, targetId);
+	else rememberNewWindow(batch, await createWindowWithTabs(sel.tabs, !!sel.incognito && await isIncognitoAllowed()));
 	if (!automatic) return;
-	await notifyBack(t, `Back: ${getGroupLabel(t)}`);
+	await notifyBack(sel, t('core_notify_back', getGroupLabel(sel)));
 }
 
-async function openWindow(t, automatic = false) {
+async function openWindow(win, automatic = false) {
 	// A window snoozed from a private window comes back as a private window. It skips the back on time page:
 	// Chrome and Edge don't open extension pages in private windows.
-	if (t.incognito && await isIncognitoAllowed()) {
-		var privateWindow = await createWindowWithTabs(t.tabs, true);
+	if (win.incognito && await isIncognitoAllowed()) {
+		var privateWindow = await createWindowWithTabs(win.tabs, true);
 		chrome.windows.update(privateWindow.id, {focused: true});
-		if (automatic) await notifyBack(t, `Window back: ${getGroupLabel(t)}`);
+		if (automatic) await notifyBack(win, t('core_notify_window_back', getGroupLabel(win)));
 		return;
 	}
 	var targetWindowID, normalWindow = await getTargetWindow(false);
 	var currentWindow = normalWindow ? await chrome.tabs.query({windowId: normalWindow.id}) : [];
-	if (currentWindow.length && (currentWindow.filter(isDefault).length === currentWindow.length || (typeof t.newWindow === 'boolean' && t.newWindow === false))) {
-		await openExtensionTab(`/html/rise-and-shine.html#${t.id}`);
+	if (currentWindow.length && (currentWindow.filter(isDefault).length === currentWindow.length || (typeof win.newWindow === 'boolean' && win.newWindow === false))) {
+		await openExtensionTab(`/html/rise-and-shine.html#${win.id}`);
 		targetWindowID = currentWindow[0].windowId;
 	} else {
-		var window = await createWindow(t.id);
+		var window = await createWindow(win.id);
 		targetWindowID = window.id;
 	}
 
 	// send message to map browser tabs to tab-list in rise-and-shine.html (the back on time page)
 	var loadingCount = 0;
 	chrome.tabs.onUpdated.addListener(async function cleanTabsAfterLoad(id, state, title) {
-		if (loadingCount > t.tabs.length) {
+		if (loadingCount > win.tabs.length) {
 			sendMessage({startMapping: true});
 			chrome.tabs.onUpdated.removeListener(cleanTabsAfterLoad)
 		}
 		if (state.status === 'loading' && state.url) loadingCount ++;
 	});
 
-	for (var s of t.tabs) await openTab(s, targetWindowID);
+	for (var s of win.tabs) await openTab(s, targetWindowID);
 	chrome.windows.update(targetWindowID, {focused: true});
 	
 	if (!automatic) return;
-	await notifyBack(t, `Window back: ${getGroupLabel(t)}`);
+	await notifyBack(win, t('core_notify_window_back', getGroupLabel(win)));
 	return;
 }
 
@@ -425,15 +507,12 @@ async function snoozeWindow(snoozeTime, isASelection) {
 		id: getRandomId(),
 		wakeUpTime: snoozeTime === 'startup' ? dayjs().add(20, 'y').valueOf() : dayjs(snoozeTime).valueOf(),
 		timeCreated: dayjs().valueOf(),
-		title: `${getTabCountLabel(validTabs)} from ${getSiteCountLabel(validTabs)}`,
+		title: getWindowTitle(validTabs, isASelection),
 		...(validTabs.some(v => v.incognito)) ? {incognito: true} : {},
 		// a selection comes back to this window (Settings › Coming back); a whole window comes back as a window
 		...isASelection ? await getSourceWindow(validTabs[0].windowId) : {},
 	}
-	if (isASelection) {
-		sleepyGroup.title = sleepyGroup.title.replace(' tab', ' selected tab');
-		sleepyGroup.selection = true;
-	}
+	if (isASelection) sleepyGroup.selection = true;
 	if (snoozeTime === 'startup') sleepyGroup.startUp = true;
 
 	sleepyGroup = Object.assign(sleepyGroup, {
@@ -487,7 +566,7 @@ async function snoozeRecurring(target, data) {
 		});
 	} else {
 		Object.assign(sleepyObj, {
-			title: `${getTabCountLabel(validTabs).replace(' tab', target === 'selection' ? ' selected tab' : ' tab')} from ${getSiteCountLabel(validTabs)}`,
+			title: getWindowTitle(validTabs, target === 'selection'),
 			tabs: validTabs.map(t => ({
 				title: t.title,
 				url: t.url,
@@ -515,15 +594,15 @@ async function getTimeWithModifier(choice) {
 }
 
 async function getChoices(which) {
-	var NOW = dayjs();
+	var NOW = dayjs(), dayMonth = t('core_fmt_day_month');
 	var config = await getOptions(['morning', 'evening', 'snoozeOptions']);
 	if (typeof config.morning === 'number' || typeof config.evening === 'number') config = upgradeSettings(config);
 	if (!config.morning) config.morning = DEFAULT_OPTIONS.morning;
 	if (!config.evening) config.evening = DEFAULT_OPTIONS.evening;
 	var all = {
 		'startup': {
-			label: 'On Next Startup',
-			repeatLabel: 'Every Browser Startup',
+			label: t('core_choice_startup'),
+			repeatLabel: t('core_repeat_startup'),
 			startUp: true,
 			time: NOW.add(20, 'y'),
 			timeString: '',
@@ -532,19 +611,19 @@ async function getChoices(which) {
 			repeat_id: 'startup',
 		},
 		'in-an-hour': {
-			label: 'In One Hour',
-			repeatLabel: 'Every hour',
+			label: t('core_choice_in_an_hour'),
+			repeatLabel: t('core_repeat_hourly'),
 			time: NOW.add(1, 'h'),
-			timeString: NOW.add(1, 'h').dayOfYear() == NOW.dayOfYear() ? 'Today' : 'Tomorrow',
+			timeString: NOW.add(1, 'h').dayOfYear() == NOW.dayOfYear() ? t('core_today') : t('core_tomorrow'),
 			repeatTime: NOW.add(1, 'h').format(getHourFormat(true)),
-			repeatTimeString: `Starts at`,
+			repeatTimeString: t('core_starts_at'),
 			repeat_id: 'hourly',
 		},
 		'today-morning': {
-			label: 'This Morning',
+			label: t('core_choice_this_morning'),
 			repeatLabel: '',
 			time: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]),
-			timeString: 'Today',
+			timeString: t('core_today'),
 			repeatTime: '',
 			repeatTimeString: '',
 			disabled: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]).valueOf() < dayjs(),
@@ -552,70 +631,70 @@ async function getChoices(which) {
 		},
 		'today-evening': {
 			label: getEveningLabel(config.evening[0]),
-			repeatLabel: 'Everyday, Now',
+			repeatLabel: t('core_repeat_daily'),
 			time: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]),
-			timeString: 'Today',
+			timeString: t('core_today'),
 			repeatTime: NOW.format(getHourFormat(true)),
-			repeatTimeString: 'Starts Tom at',
+			repeatTimeString: t('core_starts_tomorrow_at'),
 			repeat_id: 'daily',
 			disabled: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).valueOf() < dayjs(),
 		},
 		'tom-morning': {
-			label: 'Tomorrow Morning',
-			repeatLabel: 'Every Morning',
+			label: t('core_choice_tomorrow_morning'),
+			repeatLabel: t('core_repeat_every_morning'),
 			time: NOW.startOf('d').add(1,'d').hour(config.morning[0]).minute(config.morning[1]),
-			timeString: NOW.add(1,'d').format('ddd, D MMM'),
+			timeString: NOW.add(1,'d').format(dayMonth),
 			repeatTime: NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]).format(getHourFormat(true)),
-			repeatTimeString: `Starts ${NOW < NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]) ? 'Today' : 'Tom'} at`,
+			repeatTimeString: NOW < NOW.startOf('d').hour(config.morning[0]).minute(config.morning[1]) ? t('core_starts_today_at') : t('core_starts_tomorrow_at'),
 			repeat_id: 'daily_morning',
 		},
 		'tom-evening': {
 			label: getEveningLabel(config.evening[0], 'tomorrow'),
 			repeatLabel: getEveningLabel(config.evening[0], 'every'),
 			time: NOW.startOf('d').add(1,'d').hour(config.evening[0]).minute(config.evening[1]),
-			timeString: NOW.add(1,'d').format('ddd, D MMM'),
+			timeString: NOW.add(1,'d').format(dayMonth),
 			repeatTime: NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]).format(getHourFormat(true)),
-			repeatTimeString: `Starts ${NOW < NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]) ? 'Today' : 'Tom'} at`,
+			repeatTimeString: NOW < NOW.startOf('d').hour(config.evening[0]).minute(config.evening[1]) ? t('core_starts_today_at') : t('core_starts_tomorrow_at'),
 			repeat_id: 'daily_evening',
 		},
 		'weekend': {
-			label: 'Saturday',
-			repeatLabel: 'Every Saturday',
+			label: t('core_choice_saturday'),
+			repeatLabel: EVERY_WEEKDAY[6](),
 			// the coming Saturday, whatever day the week starts on; on a Saturday, next Saturday rather than today
 			time: nextWeekday(NOW, 6),
-			timeString: nextWeekday(NOW, 6).format('ddd, D MMM'),
+			timeString: nextWeekday(NOW, 6).format(dayMonth),
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
-			repeatTimeString: `Saturdays at`,
+			repeatTimeString: WEEKDAYS_AT[6](),
 			repeat_id: 'weekends',
 		},
 		'monday': {
-			label: 'Next Monday',
-			repeatLabel: 'Every Monday',
+			label: t('core_choice_next_monday'),
+			repeatLabel: EVERY_WEEKDAY[1](),
 			// tomorrow on a Sunday, otherwise the Monday after today (a week away on a Monday)
 			time: nextWeekday(NOW, 1),
-			timeString: nextWeekday(NOW, 1).format('ddd, D MMM'),
+			timeString: nextWeekday(NOW, 1).format(dayMonth),
 			repeatTime: NOW.startOf('d').format(getHourFormat(true)),
-			repeatTimeString: `Mondays at`,
+			repeatTimeString: WEEKDAYS_AT[1](),
 			repeat_id: 'mondays',
 		},
 		'week': {
-			label: 'Next Week',
-			repeatLabel: 'Every ' + NOW.format('dddd'),
+			label: t('core_choice_next_week'),
+			repeatLabel: EVERY_WEEKDAY[NOW.day()](),
 			time: NOW.startOf('d').add(1, 'week'),
-			timeString: NOW.startOf('d').add(1, 'week').format('ddd, D MMM'),
+			timeString: NOW.startOf('d').add(1, 'week').format(dayMonth),
 			repeatTime: NOW.format(getHourFormat(true)),
-			repeatTimeString: `${NOW.format('dddd')}s at`,
+			repeatTimeString: WEEKDAYS_AT[NOW.day()](),
 			repeat_id: 'weekly',
 			// disabled: NOW.day() === 1,
 			// repeatDisabled: NOW.day() === 1 || NOW.day() === 6,
 		},
 		'month': {
-			label: 'Next Month',
-			repeatLabel: 'Every Month',
+			label: t('core_choice_next_month'),
+			repeatLabel: t('core_repeat_monthly'),
 			time: NOW.startOf('d').add(1, 'M'),
-			timeString: NOW.startOf('d').add(1, 'M').format('ddd, D MMM'),
+			timeString: NOW.startOf('d').add(1, 'M').format(dayMonth),
 			repeatTime: NOW.format(getHourFormat(true)),
-			repeatTimeString: `${getOrdinal(NOW.format('D'))} of Month`,
+			repeatTimeString: t('core_repeat_day_of_month', getOrdinal(NOW.format('D'))),
 			repeat_id: 'monthly',
 		},
 	}
@@ -657,16 +736,26 @@ function isValidCustomOption(o) {
 	if (c.kind === 'day') return Number.isInteger(c.weekday) && c.weekday >= 0 && c.weekday < 7 && (['morning', 'evening'].includes(c.time) || (Array.isArray(c.time) && c.time.length === 2));
 	return false;
 }
-var getDateLabel = (time, now) => time.isSame(now, 'd') ? 'Today' : time.isSame(now.add(1, 'd'), 'd') ? 'Tomorrow' : time.format('ddd, D MMM');
+var getDateLabel = (time, now) => time.isSame(now, 'd') ? t('core_today') : time.isSame(now.add(1, 'd'), 'd') ? t('core_tomorrow') : time.format(t('core_fmt_day_month'));
+// 'morning', 'afternoon', 'evening' or 'night' (a name for the code: CUSTOM_DAY_LABELS has the words)
 var getPartOfDay = hour => hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : hour < 21 ? 'evening' : 'night';
-var getDelayText = c => `${c.amount} ${c.unit}${c.amount === 1 ? '' : 's'}`;
+// "3 hours"
+var DELAY_TEXTS = {minute: n => tn('core_delay_minutes', n), hour: n => tn('core_delay_hours', n), day: n => tn('core_delay_days', n), week: n => tn('core_delay_weeks', n), month: n => tn('core_delay_months', n)};
+var getDelayText = c => DELAY_TEXTS[c.unit](c.amount);
+// "In 3 hours"
+var IN_DELAY_TEXTS = {minute: n => tn('core_in_minutes', n), hour: n => tn('core_in_hours', n), day: n => tn('core_in_days', n), week: n => tn('core_in_weeks', n), month: n => tn('core_in_months', n)};
+// "Friday afternoon"
+var CUSTOM_DAY_LABELS = {morning: d => t('core_custom_day_morning', d), afternoon: d => t('core_custom_day_afternoon', d), evening: d => t('core_custom_day_evening', d), night: d => t('core_custom_day_night', d)};
+// "Every Monday" and "Mondays at", by weekday (0 = Sunday)
+var EVERY_WEEKDAY = [_ => t('core_every_sunday'), _ => t('core_every_monday'), _ => t('core_every_tuesday'), _ => t('core_every_wednesday'), _ => t('core_every_thursday'), _ => t('core_every_friday'), _ => t('core_every_saturday')];
+var WEEKDAYS_AT = [_ => t('core_sundays_at'), _ => t('core_mondays_at'), _ => t('core_tuesdays_at'), _ => t('core_wednesdays_at'), _ => t('core_thursdays_at'), _ => t('core_fridays_at'), _ => t('core_saturdays_at')];
 function getDayTime(c, config) {
 	return c.time === 'morning' ? config.morning : c.time === 'evening' ? config.evening : c.time;
 }
 // the label a custom option gets when it has none of its own: "In 3 hours", "Friday afternoon"
 function getCustomOptionLabel(c, config) {
-	if (c.kind === 'delay') return `In ${getDelayText(c)}`;
-	return `${dayjs().day(c.weekday).format('dddd')} ${getPartOfDay(getDayTime(c, config)[0])}`;
+	if (c.kind === 'delay') return IN_DELAY_TEXTS[c.unit](c.amount);
+	return CUSTOM_DAY_LABELS[getPartOfDay(getDayTime(c, config)[0])](dayjs().day(c.weekday).format('dddd'));
 }
 // (popup.js has its own buildCustomChoice, for "Choose your own time")
 function buildCustomOptionChoice(o, NOW, config) {
@@ -684,8 +773,8 @@ function buildCustomOptionChoice(o, NOW, config) {
 	var time = NOW.startOf('d').day(c.weekday).hour(hour).minute(minute);
 	while (time <= NOW) time = time.add(1, 'week');
 	return {
-		label, repeatLabel: `Every ${label}`, time, timeString: getDateLabel(time, NOW),
-		repeatTime: time.format(getHourFormat(true)), repeatTimeString: `${time.format('dddd')}s at`,
+		label, repeatLabel: t('core_repeat_custom', label), time, timeString: getDateLabel(time, NOW),
+		repeatTime: time.format(getHourFormat(true)), repeatTimeString: WEEKDAYS_AT[time.day()](),
 		repeat_id: 'weekly', weekday: c.weekday,
 		icon: 'weekend'
 	};
@@ -743,11 +832,11 @@ var getBetterUrl = url => {
 	try { var u = new URL(url); return u.hostname + u.pathname } catch (e) { return url }
 }
 
-var getTabCountLabel = tabs => `${tabs.length} tab${tabs.length === 1 ? '' : 's'}`
+var getTabCountLabel = tabs => tn('core_tab_count', tabs.length);
 
 var getSiteCountLabel = tabs => {
-	var count = tabs.map(t => getHostname(t.url)).filter((v,i,s) => s.indexOf(v) === i).length;
-	return count > 1 ? `${count} different websites` : `${count} website`;
+	var count = tabs.map(tab => getHostname(tab.url)).filter((v,i,s) => s.indexOf(v) === i).length;
+	return tn('core_site_count', count);
 }
 
 var getTabType = t => {
@@ -770,7 +859,9 @@ var sleeping = tabs => tabs.filter(t => !t.opened);
 
 var today = tabs => tabs.filter(t => t.wakeUpTime && dayjs(t.wakeUpTime).dayOfYear() === dayjs().dayOfYear() && dayjs(t.wakeUpTime).year() === dayjs().year())
 
-var isDefault = tabs => tabs.title && ['nap room | back at 9', 'snoozed tabs | back at 9', 'settings | back at 9', 'rise and shine | back at 9', 'back on time | back at 9','New Tab', 'Start Page'].includes(tabs.title);
+// Back at 9's own pages (by their address too: their titles are translated) and empty new tabs
+var isDefault = tabs => (tabs.title && ['nap room | back at 9', 'snoozed tabs | back at 9', 'settings | back at 9', 'rise and shine | back at 9', 'back on time | back at 9','New Tab', 'Start Page'].includes(tabs.title)) || isOwnPage(tabs.url);
+var isOwnPage = url => { try { return !!url && url.startsWith(chrome.runtime.getURL('html/')) && /\/html\/(nap-room|settings|rise-and-shine)\.html\b/.test(url) } catch (e) { return false } };
 
 var isValid = tabs => {
 	if (!tabs.url) return false;
@@ -889,19 +980,25 @@ var clipboard = text => {
 	document.execCommand('copy'); el.remove();
 }
 
-var getHourFormat = showZeros => (HOUR_FORMAT && HOUR_FORMAT === 24) ? 'HH:mm' : `h${showZeros ? ':mm' : ''} A`;
+// A Day.js format for the time on its own: "9:30 AM" ("9 AM" without showZeros), or "21:30"
+var getHourFormat = showZeros => (HOUR_FORMAT && HOUR_FORMAT === 24) ? t('core_fmt_clock_24') : showZeros ? t('core_fmt_hour_minute_12') : t('core_fmt_hour_12');
 
+// "This Evening", "Tomorrow Afternoon", "Every Night"…: the evening choices, named for the evening time (Settings)
+var EVENING_LABELS = {
+	'': {afternoon: _ => t('core_choice_this_afternoon'), evening: _ => t('core_choice_this_evening'), night: _ => t('core_choice_tonight')},
+	tomorrow: {afternoon: _ => t('core_choice_tomorrow_afternoon'), evening: _ => t('core_choice_tomorrow_evening'), night: _ => t('core_choice_tomorrow_night')},
+	every: {afternoon: _ => t('core_repeat_every_afternoon'), evening: _ => t('core_repeat_every_evening'), night: _ => t('core_repeat_every_night')},
+};
 var getEveningLabel = (hour, type) => {
-	var t = 'evening', prefix = 'this ';
-	if (type && type === 'tomorrow') prefix = 'tomorrow ';
-	if (type && type === 'every') prefix = 'every ';
-	if (hour && hour <= 16) t = 'afternoon';
-	if (hour && hour >= 20) t = 'night';
-	if (hour && hour >= 20 && !type) prefix = 'to';
-	return capitalize(prefix + t)
+	var part = 'evening';
+	if (hour && hour <= 16) part = 'afternoon';
+	if (hour && hour >= 20) part = 'night';
+	return (EVENING_LABELS[type === 'tomorrow' || type === 'every' ? type : ''])[part]();
 }
+// "1st", "2nd"… in English; other languages say it their way (the ordinal message)
 var getOrdinal = num => {
 	num = parseInt(num);
+	if (!ENGLISH_WORDS) return t('ordinal', num);
 	if (num % 100 >= 11 && num % 100 <= 13) return `${num}th`;
 	if (num % 10 === 1) return `${num}st`;
 	if (num % 10 === 2) return `${num}nd`;
@@ -981,6 +1078,9 @@ function getSearchIndex(t) {
 	if (t.opened && !t.deleted && t.opened >= t.wakeUpTime) add(['on_time']);
 	if (t.tabs) add([t.selection ? 'selection' : 'window']);
 	['wakeUpTime', 'timeCreated', 'modifiedTime'].forEach(type => add(getTimeGroup(t, type, true)));
+	// the same in the language of the pages: each word above (and each relative date) has its list
+	var terms = getSearchTerms();
+	[...words].forEach(w => terms[w] && add(terms[w]));
 	[t.opened || t.wakeUpTime, t.timeCreated].filter(Boolean).forEach(d => add([dayjs(d).format('dddd').toLowerCase(), dayjs(d).format('MMMM').toLowerCase()]));
 	var index = {
 		text: `${t.title || ''} ${t.url || ''}`.toLowerCase(),
@@ -992,13 +1092,33 @@ function getSearchIndex(t) {
 	SEARCH_INDEX.set(t, index);
 	return index;
 }
+// The words above in the language of the pages, by the English word they go with. A phrase becomes one word ("due_now").
+var SEARCH_TERMS;
+function getSearchTerms() {
+	if (SEARCH_TERMS) return SEARCH_TERMS;
+	var list = s => s.toLowerCase().split(',').map(w => w.trim().replace(/\s+/g, '_')).filter(Boolean);
+	SEARCH_TERMS = {
+		snoozed: t('core_search_snoozed'), due: t('core_search_due'), recurring: t('core_search_recurring'), paused: t('core_search_paused'),
+		startup: t('core_search_startup'), history: t('core_search_history'), removed: t('core_search_removed'), early: t('core_search_early'),
+		on_time: t('core_search_on_time'), window: t('core_search_window'), selection: t('core_search_selection'),
+		last_week: t('core_search_last_week'), yesterday: t('core_search_yesterday'), today: t('core_search_today'), tomorrow: t('core_search_tomorrow'),
+		this_week: t('core_search_this_week'), next_week: t('core_search_next_week'), later: t('core_search_later'),
+	};
+	for (var k in SEARCH_TERMS) SEARCH_TERMS[k] = list(SEARCH_TERMS[k]);
+	return SEARCH_TERMS;
+}
 function getSearchWords(query) {
-	return query.toLowerCase()
+	query = query.toLowerCase()
 		.replace(/\b(this|next|last) week\b/g, '$1_week')
 		.replace(/\bnext (startup|launch)\b/g, 'startup')
 		.replace(/\bon time\b/g, 'on_time')
-		.replace(/\bdue now\b/g, 'due')
-		.split(/\s+/).filter(Boolean);
+		.replace(/\bdue now\b/g, 'due');
+	// the phrases of the language of the pages ("next week" is done above already)
+	Object.values(getSearchTerms()).flat().filter(w => w.includes('_')).forEach(p => {
+		var spaced = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/_/g, ' ');
+		query = query.replace(new RegExp('(^|\\s)' + spaced + '(?=\\s|$)', 'g'), '$1' + p);
+	});
+	return query.split(/\s+/).filter(Boolean);
 }
 // Every word has to be found somewhere: the title or address, a tab inside a window, or the whole-word list above
 function searchEntry(t, words) {
@@ -1034,15 +1154,15 @@ function getTimeGroup(tab, timeType = 'wakeUpTime', searchQuery = false) {
 // "1. Tomorrow Morning" -> "Tomorrow morning". The user's own labels are left as they wrote them.
 var WEEKDAYS = /\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/g;
 // An option in the right-click menu: the popup's words. In the middle of a sentence ("Snooze tomorrow morning"),
-// a small first letter, except for a day's name.
+// a small first letter, except for a day's name. Other languages write their names as they're shown.
 function menuLabel(c, inSentence) {
 	var label = sayLabel(c.name || c.label, !!c.custom);
-	if (!inSentence || /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i.test(label)) return label;
+	if (!inSentence || !ENGLISH_WORDS || /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i.test(label)) return label;
 	return label.charAt(0).toLowerCase() + label.slice(1);
 }
 function sayLabel(label, custom) {
 	label = String(label || '').replace(/^\d+\.\s*/, '');
-	if (custom) return label;
+	if (custom || !ENGLISH_WORDS) return label;
 	var s = label.toLowerCase().replace(/^everyday\b/, 'every day').replace(WEEKDAYS, d => d.charAt(0).toUpperCase() + d.slice(1));
 	return s.charAt(0).toUpperCase() + s.slice(1);
 }

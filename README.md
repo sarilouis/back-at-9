@@ -115,7 +115,7 @@ The unit tests (`tools/tests/unit/`) load the extension's scripts as they are in
 node tools/tests/chrome-tests.mjs
 ```
 
-builds the Chrome package, loads it into headless Chrome with a throwaway profile, and checks the week start, search words, where tabs come back and sync, then opens every page to look for errors. It takes about a minute and needs Node 22 or later, Python 3 and Chrome (found at its usual place, or pass its path or set `CHROME`). It prints a line per check and exits with 1 if one fails. It doesn't cover Firefox; try changes there by hand with `about:debugging`.
+builds the Chrome package, loads it into headless Chrome with a throwaway profile, and checks the week start, search words, where tabs come back and sync, then opens every page to look for errors. It takes about a minute and needs Node 22 or later, Python 3 and Chrome (found at its usual place, or pass its path or set `CHROME`). It prints a line per check and exits with 1 if one fails. `CHROME_LANG=de` runs Chrome in another language (the default is `en-US`); some checks expect English day names, so expect those to fail. It doesn't cover Firefox; try changes there by hand with `about:debugging`.
 
 ### Continuous integration and releases
 
@@ -152,8 +152,9 @@ The fonts in `fonts/`, Instrument Sans and Martian Mono, are bundled under the S
 | `html/nap-room.html`, `scripts/nap_room.js` | Snoozed tabs |
 | `html/settings.html`, `scripts/settings.js` | Settings |
 | `html/rise-and-shine.html`, `scripts/rise.js` | Back on time, the page shown when a window comes back |
+| `_locales/` | The words, in English and any translations ([Translating](docs/translating.md)) |
 | `fonts/` | Instrument Sans and Martian Mono, with their licences |
-| `docs/` | [Features](docs/features.md), [changelog](docs/changelog.md), [privacy](docs/PRIVACY.md), [browser compatibility](docs/compatibility.md) |
+| `docs/` | [Features](docs/features.md), [changelog](docs/changelog.md), [privacy](docs/PRIVACY.md), [browser compatibility](docs/compatibility.md), [translating](docs/translating.md) |
 | `store/` | Store listing text and images |
 | `tools/tests/` | Unit tests (`unit/`), build tests and end-to-end tests in headless Chrome |
 | `.github/workflows/`, `tools/release/` | CI, releases and store submission ([Releasing](docs/releasing.md)) |

@@ -16,7 +16,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'build')
-FILES = ['fonts', 'html', 'icons', 'scripts', 'sounds', 'styles', 'LICENSE']
+FILES = ['_locales', 'fonts', 'html', 'icons', 'scripts', 'sounds', 'styles', 'LICENSE']
 SKIP = {'.DS_Store', 'Thumbs.db'}
 
 with open(os.path.join(ROOT, 'manifest.json'), encoding='utf-8') as f:

@@ -287,7 +287,7 @@ body.dark .choice.focused .label, body.dark .choice:focus-visible .label {
 	text-decoration-thickness: 1px;
 }
 .choice.passed .date::after {
-	content: ' · passed';
+	content: ' · ' attr(data-passed);
 }
 body.custom-open .choice {
 	visibility: hidden;

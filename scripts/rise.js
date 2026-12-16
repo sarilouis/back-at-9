@@ -20,26 +20,32 @@ async function fetchTabFromStorage() {
 	return found;
 }
 
-// "2 days 16 hours", "45 minutes": the two largest units
-function formatDuration(ms) {
-	var units = [['day', 864e5], ['hour', 36e5], ['minute', 6e4]], parts = [];
-	for (var [name, size] of units) {
+// "2 days 16 hours", "45 minutes": the two largest units; short, "2 d 16 h"
+var DURATION_UNITS = [
+	[864e5, n => tn('rise_days', n), n => tn('rise_days_short', n)],
+	[36e5, n => tn('rise_hours', n), n => tn('rise_hours_short', n)],
+	[6e4, n => tn('rise_minutes', n), n => tn('rise_minutes_short', n)],
+];
+function formatDuration(ms, short) {
+	var parts = [];
+	for (var [size, long, brief] of DURATION_UNITS) {
 		var n = Math.floor(ms / size);
 		if (n > 0 || parts.length) {
-			if (n > 0) parts.push(`${n} ${name}${n === 1 ? '' : 's'}`);
+			if (n > 0) parts.push((short ? brief : long)(n));
 			ms -= n * size;
 		}
 		if (parts.length === 2 || (parts.length && n === 0)) break;
 	}
-	return parts.length ? parts.join(' ') : 'less than a minute';
+	if (!parts.length) return short ? t('rise_under_a_minute_short') : t('rise_under_a_minute');
+	return parts.length === 2 ? t('rise_duration_two_units', ...parts) : parts[0];
 }
-var shortDuration = text => text.replace(/ days?/, ' d').replace(/ hours?/, ' h').replace(/ minutes?/, ' min');
-var capitalizeFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
 // "Fri 11 Dec", or "today" and its neighbours, for the headline sentence
-var dayForSentence = time => ['today', 'yesterday', 'tomorrow'].includes(formatDay(time)) ? formatDay(time) : dayjs(time).format(dayjs(time).year() === dayjs().year() ? 'ddd D MMM' : 'ddd D MMM YYYY');
+var dayForSentence = time => Math.abs(dayjs(time).startOf('d').diff(dayjs().startOf('d'), 'd')) <= 1 ? formatDay(time) : formatDate(time);
+// the time, with "am" or "pm" in italics
 var clockHtml = time => {
-	var t = formatClock(time);
-	return HOUR_FORMAT === 24 ? t : t.replace(/ (am|pm)$/, '<i>$1</i>');
+	var text = formatClock(time), m = HOUR_FORMAT === 24 ? '' : dayjs(time).format('a'), i = m ? text.lastIndexOf(' ' + m) : -1;
+	if (i < 0) return escapeHTML(text);
+	return escapeHTML(text.slice(0, i)) + `<i>${escapeHTML(m)}</i>` + escapeHTML(text.slice(i + 1 + m.length));
 };
 
 function populate(found) {
@@ -51,40 +57,40 @@ function populate(found) {
 	var early = !found.repeat && !startUp && found.opened && found.opened < due - 60e3;
 	var late = !found.repeat && !startUp && !early && backAt > due + 10 * 60e3;
 
-	document.getElementById('headline').innerText = early ? 'Back early.' : late ? 'Back.' : 'Back on time.';
-	var snoozed = `${dayForSentence(found.timeCreated)} @ ${formatClock(found.timeCreated)}`;
-	var back = startUp ? `when ${getBrowserName()} started` : `${dayForSentence(backAt)} @ ${formatClock(backAt)}`;
+	document.getElementById('headline').innerText = early ? t('rise_back_early') : late ? t('rise_back_late') : t('rise_back_on_time');
+	var snoozed = t('core_when', dayForSentence(found.timeCreated), formatClock(found.timeCreated));
+	var back = startUp ? t('rise_back_at_startup', getBrowserName()) : t('core_when', dayForSentence(backAt), formatClock(backAt));
+	var took = formatDuration(Math.max(0, backAt - found.timeCreated));
+	var bold = text => Object.assign(document.createElement('b'), {innerText: text});
 	var when = document.getElementById('when');
-	when.replaceChildren(
-		'Snoozed ', Object.assign(document.createElement('b'), {innerText: snoozed}),
-		', back ', Object.assign(document.createElement('b'), {innerText: back}),
-		`, ${formatDuration(Math.max(0, backAt - found.timeCreated))} later${late ? `. It was due ${dayForSentence(due)} @ ${formatClock(due)}, while ${getBrowserName()} was closed or asleep` : ''}.`);
+	when.replaceChildren(late
+		? tNodes('rise_when_late', bold(snoozed), bold(back), took, t('core_when', dayForSentence(due), formatClock(due)), getBrowserName())
+		: tNodes('rise_when', bold(snoozed), bold(back), took));
 	when.title = found.title || '';
 
-	document.getElementById('from-day').innerText = `Snoozed ${dayForSentence(found.timeCreated)}`;
+	document.getElementById('from-day').innerText = t('rise_from_day', dayForSentence(found.timeCreated));
 	document.getElementById('from-time').innerHTML = clockHtml(found.timeCreated);
-	document.getElementById('to-day').innerText = capitalizeFirst(`back ${dayForSentence(backAt)}`);
+	document.getElementById('to-day').innerText = t('rise_to_day', dayForSentence(backAt));
 	document.getElementById('to-time').innerHTML = clockHtml(backAt);
-	document.getElementById('took').innerText = shortDuration(formatDuration(Math.max(0, backAt - found.timeCreated)));
+	document.getElementById('took').innerText = formatDuration(Math.max(0, backAt - found.timeCreated), true);
 
-	var n = found.tabs.length;
-	document.getElementById('count').innerText = `${n} tab${n === 1 ? ' is' : 's are'} back`;
+	document.getElementById('count').innerText = tn('rise_tabs_back', found.tabs.length);
 
 	var tabList = document.querySelector('.tab-list');
-	tabList.replaceChildren(...found.tabs.map(t => {
+	tabList.replaceChildren(...found.tabs.map(lt => {
 		var tab = Object.assign(document.createElement('button'), {type: 'button', className: 'tab tab-shape'});
 		tab.setAttribute('role', 'listitem');
-		tab.setAttribute('data-url', t.url);
-		tab.setAttribute('aria-label', `Go to ${t.title || t.url}`);
-		var icon = Object.assign(document.createElement('img'), {className: 'fav', src: getFaviconUrl(t.url), alt: ''});
+		tab.setAttribute('data-url', lt.url);
+		tab.setAttribute('aria-label', t('rise_go_to', lt.title || lt.url));
+		var icon = Object.assign(document.createElement('img'), {className: 'fav', src: getFaviconUrl(lt.url), alt: ''});
 		var text = wrapInDiv('txt',
-			Object.assign(document.createElement('span'), {className: 'tab-title', innerText: t.title || getBetterUrl(t.url)}),
-			Object.assign(document.createElement('span'), {className: 'site', innerText: getSite(t.url) || getBetterUrl(t.url)}));
+			Object.assign(document.createElement('span'), {className: 'tab-title', innerText: lt.title || getBetterUrl(lt.url)}),
+			Object.assign(document.createElement('span'), {className: 'site', innerText: getSite(lt.url) || getBetterUrl(lt.url)}));
 		var go = Object.assign(document.createElement('i'), {className: 'ic go'});
 		go.style.setProperty('--i', 'url(../icons/open.svg)');
 		go.setAttribute('aria-hidden', 'true');
 		tab.append(icon, text, go);
-		tab.addEventListener('click', _ => goToTab(tab, t));
+		tab.addEventListener('click', _ => goToTab(tab, lt));
 		return tab;
 	}));
 }

@@ -3,6 +3,7 @@ async function initialize() {
 	// the name in the bar goes back to the top, as on the snoozed tabs page (without a # in the address, which names a setting)
 	document.getElementById('brand').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) });
 	fillAbout();
+	fillOptionNames();
 	showBrowserNotes();
 	setUpNav();
 	setUpSearch();
@@ -157,7 +158,7 @@ async function save(e) {
 	if (e && e.target.id === 'history') {
 		var tabs = await getSnoozedTabs();
 		var count = tabs.filter(t => t.opened && dayjs().isAfter(dayjs(t.opened).add(e.target.value, 'd'))).length;
-		if (count > 0 && !window.confirm(`This removes ${count} tab${count > 1 ? 's' : ''} from your Back at 9 history now. Change it anyway?`)) {
+		if (count > 0 && !window.confirm(tn('settings_history_confirm', count))) {
 			return e.target.value = e.target.getAttribute('data-orig-value');
 		}
 	}
@@ -187,9 +188,9 @@ async function save(e) {
 /*	SYNC 	*/
 var SAVED_HERE = 0;
 var SYNC_HOW = {
-	Chrome: 'Uses Chrome’s own sync, like your bookmarks: sign in to Chrome with sync on, with Extensions ticked. Nothing goes to Back at 9.',
-	Edge: 'Uses Edge’s own sync, like your favourites: sign in to Edge with sync on, with Extensions ticked. Nothing goes to Back at 9.',
-	Firefox: 'Uses Firefox’s own sync, like your bookmarks: sign in to your Mozilla account, with Add-ons ticked in Firefox’s sync settings. Nothing goes to Back at 9.',
+	Chrome: _ => t('settings_sync_how_chrome'),
+	Edge: _ => t('settings_sync_how_edge'),
+	Firefox: _ => t('settings_sync_how_firefox'),
 };
 async function setUpSync() {
 	if (!syncAvailable()) {
@@ -197,7 +198,7 @@ async function setUpSync() {
 		document.querySelector('#sync .sync-switch').hidden = true;
 		return;
 	}
-	document.querySelector('#sync .sync-how').innerText = SYNC_HOW[getBrowserName()] || SYNC_HOW.Chrome;
+	document.querySelector('#sync .sync-how').innerText = (SYNC_HOW[getBrowserName()] || SYNC_HOW.Chrome)();
 	var onSelect = document.getElementById('syncOn');
 	onSelect.addEventListener('change', async _ => {
 		onSelect.value === 'on' ? await turnSyncOn() : await turnSyncOff();
@@ -211,9 +212,9 @@ async function setUpSync() {
 	name.addEventListener('change', saveName);
 	name.addEventListener('keydown', e => { if (e.key === 'Enter') name.blur() });
 	document.getElementById('sync-remove').addEventListener('click', async _ => {
-		if (!confirm('Turn sync off and remove Back at 9’s data from your browser account?\nYour snoozed tabs stay on this device.')) return;
+		if (!confirm(t('settings_sync_remove_confirm'))) return;
 		await turnSyncOff(true);
-		showToast('.import-success', 'Sync is off, and the synced data is removed.');
+		showToast('.import-success', t('settings_sync_removed'));
 	});
 	chrome.storage.onChanged.addListener((changes, area) => {
 		if (area === 'sync' || changes.syncConfig || changes.syncState) showSync();
@@ -241,12 +242,12 @@ async function showSync() {
 	if (!config.on) return;
 
 	var status = [], kb = n => (n / 1024).toFixed(1).replace(/\.0$/, '');
-	if (state.lastSync) status.push(`Last synced ${dayjs(state.lastSync).isSame(dayjs(), 'd') ? 'today' : dayjs(state.lastSync).format('D MMM')} @ ${formatClock(state.lastSync)}.`);
-	else status.push('Syncing…');
-	if (state.bytes !== undefined) status.push(`${kb(state.bytes)} KB of the ${kb(SYNC_LIMITS.total)} KB your browser allows Back at 9.`);
+	if (state.lastSync) status.push(dayjs(state.lastSync).isSame(dayjs(), 'd') ? t('settings_sync_last_today', formatClock(state.lastSync)) : t('settings_sync_last', dayjs(state.lastSync).format(t('settings_fmt_short_date')), formatClock(state.lastSync)));
+	else status.push(t('settings_sync_syncing'));
+	if (state.bytes !== undefined) status.push(t('settings_sync_used', kb(state.bytes), kb(SYNC_LIMITS.total)));
 	var unsynced = (state.unsynced || []).length;
-	if (unsynced) status.push(`${unsynced} snooze${unsynced === 1 ? ' doesn’t' : 's don’t'} fit, and stay${unsynced === 1 ? 's' : ''} on this device. Removing old snoozes makes room.`);
-	if (state.error) status.push(`The last try didn’t work (${state.error}). Back at 9 tries again in a few minutes.`);
+	if (unsynced) status.push(tn('settings_sync_unsynced', unsynced));
+	if (state.error) status.push(t('settings_sync_error', state.error));
 	document.getElementById('sync-status').innerText = status.join(' ');
 	var share = Math.min(1, (state.bytes || 0) / SYNC_LIMITS.total);
 	var meter = document.querySelector('#sync .sync-meter');
@@ -256,16 +257,19 @@ async function showSync() {
 
 	var others = Object.entries(devices).filter(([id]) => id !== config.device).sort(([, a], [, b]) => (b.a || 0) - (a.a || 0));
 	document.getElementById('sync-devices').innerText = others.length
-		? `Also syncing: ${others.map(([, d]) => `${d.n || 'another device'} (last used ${formatDay(d.a)})`).join(', ')}.`
-		: 'No other device has synced yet. Turn sync on in your other browsers.';
+		? t('settings_sync_also', new Intl.ListFormat(LOCALE, {type: 'unit', style: 'short'}).format(others.map(([, d]) => t('settings_sync_device', d.n || t('settings_sync_another_device'), formatDay(d.a)))))
+		: t('settings_sync_alone');
 }
 
 /*	YOUR DAY: a 24-hour ruler with the morning and evening times on it. The selects stay the real inputs. 	*/
 var DAY_MINUTES = 24 * 60;
-var clockText = (h, m) => dayjs().hour(h).minute(m).format(HOUR_FORMAT === 24 ? 'HH:mm' : 'h:mm a');
+var clockText = (h, m) => dayjs().hour(h).minute(m).format(HOUR_FORMAT === 24 ? 'HH:mm' : t('settings_fmt_clock'));
+// "9:00<i>am</i>": the am or pm in small type
 var clockHtml = (h, m) => {
-	var t = clockText(h, m);
-	return HOUR_FORMAT === 24 ? t : t.replace(/ (am|pm)$/, '<i>$1</i>');
+	var s = escapeHTML(clockText(h, m));
+	if (HOUR_FORMAT === 24) return s;
+	var a = escapeHTML(dayjs().hour(h).format('a'));
+	return s.endsWith(' ' + a) ? `${s.slice(0, -a.length - 1)}<i>${a}</i>` : s;
 };
 function readTime(which) {
 	return [parseInt(document.getElementById(`${which}_h`).value), parseInt(document.getElementById(`${which}_m`).value)];
@@ -276,8 +280,8 @@ function renderDay() {
 	var pct = ([h, m]) => ((h * 60 + m) / DAY_MINUTES * 100) + '%';
 	var morning = readTime('morning'), evening = readTime('evening');
 	day.querySelector('.day-hours').innerHTML = [0, 3, 6, 9, 12, 15, 18, 21, 24].map(h => {
-		var label = HOUR_FORMAT === 24 ? String(h).padStart(2, '0') : (h % 12 || 12) + (h < 12 || h === 24 ? 'am' : 'pm');
-		return `<span class="h" style="left:${pct([h, 0])}">${label}</span>`;
+		var label = HOUR_FORMAT === 24 ? String(h).padStart(2, '0') : dayjs().hour(h % 24).format(t('settings_fmt_ruler_hour'));
+		return `<span class="h" style="left:${pct([h, 0])}">${escapeHTML(label)}</span>`;
 	}).join('');
 	[['morning', morning], ['evening', evening]].forEach(([which, time]) => {
 		var handle = day.querySelector(`.day-handle[data-which="${which}"]`);
@@ -293,10 +297,13 @@ function renderDay() {
 		var h = parseInt(o.value);
 		o.textContent = HOUR_FORMAT === 24 ? String(h).padStart(2, '0') : String(h % 12 || 12);
 	});
-	document.querySelectorAll('.am-pm-label').forEach(l => l.hidden = HOUR_FORMAT === 24);
+	document.querySelectorAll('.am-pm-label').forEach((l, i) => {
+		l.hidden = HOUR_FORMAT === 24;
+		l.textContent = dayjs().hour(i ? 18 : 9).format('a');
+	});
 
 	var label = getEveningLabel(evening[0]);
-	document.querySelector('.evening-hint').innerText = `At ${clockText(...evening)} the popup calls it “${label.charAt(0) + label.slice(1).toLowerCase()}”. Before ${clockText(17, 0)} it says “afternoon”, from ${clockText(20, 0)} “tonight”.`;
+	document.querySelector('.evening-hint').innerText = t('settings_evening_hint', clockText(...evening), label.charAt(0) + label.slice(1).toLowerCase(), clockText(17, 0), clockText(20, 0));
 }
 function setUpDay() {
 	var day = document.querySelector('.day');
@@ -337,11 +344,20 @@ function setUpDay() {
 // the time next to each right-click option
 async function updateMenuTimes() {
 	var choices = await getChoices();
+	// the built-in options' names, as the popup says them
+	document.querySelectorAll('#contextMenu .ck > input').forEach(input => {
+		var c = choices[input.id];
+		if (!c || input.closest('.custom-menu-choice')) return;
+		var name = sayLabel(c.name, false);
+		input.parentElement.querySelector('label > span').innerText = name;
+		var select = input.parentElement.querySelector('select');
+		if (select) select.setAttribute('aria-label', t('settings_menu_time_of_day', name));
+	});
 	document.querySelectorAll('#contextMenu [data-time]').forEach(el => {
 		var c = choices[el.dataset.time];
 		if (!c || !c.time) return el.innerHTML = '';
-		var t = dayjs(c.time);
-		el.innerHTML = (t.isSame(dayjs(), 'd') ? '' : t.format('ddd ')) + clockHtml(t.hour(), t.minute());
+		var time = dayjs(c.time);
+		el.innerHTML = (time.isSame(dayjs(), 'd') ? '' : escapeHTML(time.format(t('settings_fmt_menu_day'))) + ' ') + clockHtml(time.hour(), time.minute());
 	});
 }
 
@@ -354,7 +370,7 @@ function showBrowserNotes() {
 	link.setAttribute('data-href', page);
 	link.innerText = page;
 	// Firefox also offers the menu on tabs (see buildContextMenus)
-	if (browser === 'firefox') document.querySelector('#right-click .ff-tab').innerText = ', or a tab';
+	if (browser === 'firefox') document.querySelector('#right-click .menu-intro').textContent = t('settings_menu_intro_firefox');
 }
 
 // the section you're reading is marked in the side menu
@@ -388,7 +404,9 @@ function setUpSearch() {
 	var navFor = id => document.querySelector(`.side a[href="#${id}"]`);
 	var fold = t => t.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 	var norm = t => fold(t).normalize('NFD').replace(/[̀-ͯ]/g, '');
-	var keywords = el => [el, ...el.querySelectorAll('[data-keywords]')].map(k => k.dataset.keywords || '').join(' ');
+	// words to find a setting by that aren't on the page
+	var keywordsOf = el => el.dataset.i18nKeywords ? t(el.dataset.i18nKeywords) : '';
+	var keywords = el => [el, ...el.querySelectorAll('[data-i18n-keywords]')].map(keywordsOf).join(' ');
 	var shown = el => !el.closest('[hidden], .hidden');
 	var lastQuery = '';
 
@@ -398,7 +416,7 @@ function setUpSearch() {
 		document.body.classList.toggle('searching', searching);
 		var any = false;
 		sections.forEach(section => {
-			var head = norm([...section.querySelectorAll(':scope > h2, :scope > .sh2')].map(e => e.textContent).join(' ') + ' ' + (section.dataset.keywords || ''));
+			var head = norm([...section.querySelectorAll(':scope > h2, :scope > .sh2')].map(e => e.textContent).join(' ') + ' ' + keywordsOf(section));
 			var rows = [...section.querySelectorAll(':scope > .f, .checks > .ck, .option-row, .bindings > tr')];
 			var whole = words.every(w => head.includes(w));
 			var hits = 0;
@@ -416,7 +434,7 @@ function setUpSearch() {
 			any ||= visible;
 		});
 		none.hidden = any;
-		var message = any ? '' : `No settings match “${input.value.trim()}”.`;
+		var message = any ? '' : t('settings_search_none', input.value.trim());
 		if (none.textContent !== message) none.textContent = message;	// only on a change: the observer below watches this
 		highlight(searching ? words : []);
 		if (input.value !== lastQuery) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -493,13 +511,13 @@ async function updateKeyBindings() {
 
 	var splitShortcut = s => s.split(s.indexOf('+') > -1 ? '+' : '');
 	var describe = c => {
-		if (['_execute_action', '_execute_browser_action'].includes(c.name)) return 'Open the popup';
-		if (c.name === 'nap-room') return 'Open Snoozed tabs';
+		if (['_execute_action', '_execute_browser_action'].includes(c.name)) return t('settings_key_popup');
+		if (c.name === 'nap-room') return t('settings_key_snoozed');
 		if (c.name.startsWith('custom-')) {
 			var n = c.name.replace('custom-', ''), custom = customs[parseInt(n) - 1];
-			return `Snooze with custom option ${n}${custom ? ': ' + custom.name : ' (none yet)'}`;
+			return custom ? t('settings_key_custom', n, custom.name) : t('settings_key_custom_none', n);
 		}
-		return c.description || (choices[c.name] ? `Snooze: ${choices[c.name].name}` : c.name);
+		return c.description || (choices[c.name] ? t('settings_key_snooze', choices[c.name].name) : c.name);
 	};
 	// the ones that are set first
 	commands.sort((a, b) => !a.shortcut - !b.shortcut);
@@ -508,14 +526,14 @@ async function updateKeyBindings() {
 		var name = Object.assign(document.createElement('td'), { innerText: describe(c) });
 		var keys = document.createElement('td');
 		if (c.shortcut) keys.append(...splitShortcut(c.shortcut).map(k => Object.assign(document.createElement('kbd'), { className: 'kbd', innerText: k })));
-		else keys.append(Object.assign(document.createElement('span'), { className: 'unset', innerText: 'Not set' }));
+		else keys.append(Object.assign(document.createElement('span'), { className: 'unset', innerText: t('settings_key_not_set') }));
 		row.append(name, keys);
 		return row;
 	}));
 }
 
 async function resetSettings() {
-	if (!confirm('Reset every setting to its default? Custom snooze options are deleted. Your snoozed tabs stay.\nThis can’t be undone.')) return;
+	if (!confirm(t('settings_reset_confirm'))) return;
 	// automatic backups go back to off, so give back the downloads permission they asked for, as the Off button does
 	try { await chrome.permissions.remove({permissions: ['downloads']}) } catch (e) {}
 	await updateSettings(DEFAULT_OPTIONS);
@@ -531,7 +549,6 @@ async function updateSettings(options) {
 }
 
 /*	EXPORT, IMPORT AND BACKUPS	*/
-var plural = (n, word, many = word + 's') => `${n} ${n === 1 ? word : many}`;
 var dateStamp = _ => dayjs().format('YYYY_MM_DD');
 
 function downloadFile(text, type, filename) {
@@ -581,8 +598,8 @@ var exportAsList = _ => document.getElementById('export-html').getAttribute('ari
 function updateExportDialog() {
 	var html = exportAsList();
 	document.querySelector('#export-dialog .export-hint').innerText = html
-		? 'A page of links that opens in any browser, and can be imported back as a list of links. Settings aren’t included.'
-		: 'A .json file you can import again, here or in another browser.';
+		? t('settings_export_list_hint')
+		: t('settings_export_file_hint');
 	// a readable list is for tabs only
 	document.getElementById('export-settings').disabled = html;
 	var any = ['export-sleeping', 'export-history'].some(id => document.getElementById(id).checked) || (!html && document.getElementById('export-settings').checked);
@@ -606,23 +623,24 @@ async function doExport() {
 
 var escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 function buildReadableExport(tabs) {
-	var format = `dddd, D MMMM YYYY [@] ${getHourFormat(true)}`;
-	var link = t => isValid(t) ? `<a href="${escapeHtml(t.url)}">${escapeHtml(t.title || t.url)}</a>` : escapeHtml(t.title || t.url);
-	var when = t => {
-		if (t.opened) return `came back ${dayjs(t.opened).format(format)}`;
-		var repeat = t.repeat ? ', repeats' : '';
-		if (t.startUp || (t.repeat && t.repeat.type === 'startup')) return `back when ${getBrowserName()} starts${repeat}`;
-		return `back ${dayjs(t.wakeUpTime).format(format)}${repeat}${t.paused ? ' (paused)' : ''}`;
+	var format = t('settings_fmt_full', getHourFormat(true));
+	var link = e => isValid(e) ? `<a href="${escapeHtml(e.url)}">${escapeHtml(e.title || e.url)}</a>` : escapeHtml(e.title || e.url);
+	var when = e => {
+		if (e.opened) return t('settings_list_came_back', dayjs(e.opened).format(format));
+		if (e.startUp || (e.repeat && e.repeat.type === 'startup')) return e.repeat ? t('settings_list_startup_repeats', getBrowserName()) : t('settings_list_startup', getBrowserName());
+		var at = dayjs(e.wakeUpTime).format(format);
+		if (e.repeat) return e.paused ? t('settings_list_back_repeats_paused', at) : t('settings_list_back_repeats', at);
+		return e.paused ? t('settings_list_back_paused', at) : t('settings_list_back', at);
 	}
-	var item = t => t.tabs
-		? `<li>${escapeHtml(t.title)} <span class="when">${when(t)}</span><ul>${t.tabs.map(tab => `<li>${link(tab)}</li>`).join('')}</ul></li>`
-		: `<li>${link(t)} <span class="when">${when(t)}</span></li>`;
-	var section = (title, list) => list.length ? `<h2>${title} <span>${list.length}</span></h2><ul>${list.map(item).join('')}</ul>` : '';
+	var item = e => e.tabs
+		? `<li>${escapeHtml(e.title)} <span class="when">${escapeHtml(when(e))}</span><ul>${e.tabs.map(tab => `<li>${link(tab)}</li>`).join('')}</ul></li>`
+		: `<li>${link(e)} <span class="when">${escapeHtml(when(e))}</span></li>`;
+	var section = (title, list) => list.length ? `<h2>${escapeHtml(title)} <span>${list.length}</span></h2><ul>${list.map(item).join('')}</ul>` : '';
 	var snoozed = sleeping(tabs).sort((a, b) => a.wakeUpTime - b.wakeUpTime);
-	var history = tabs.filter(t => t.opened).sort((a, b) => b.opened - a.opened);
+	var history = tabs.filter(e => e.opened).sort((a, b) => b.opened - a.opened);
 	// Back at 9's colours; the page stands alone, so it uses the system's fonts
 	return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Back at 9 tabs, ${dayjs().format('D MMMM YYYY')}</title>
+<html lang="${escapeHtml(LOCALE)}" dir="${t('@@bidi_dir')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(t('settings_list_title', dayjs().format(t('settings_fmt_date'))))}</title>
 <style>
 body{--ink:#14228A;--ink2:#4F5A8C;--rule:#E1E5F4;--rail:#3352F2;--paper:#fff;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:46em;margin:40px auto;padding:0 20px;color:var(--ink);background:var(--paper)}
 h1{font-size:22px;letter-spacing:-.02em;margin:0}h1+p{color:var(--ink2);font-size:13.5px;margin:2px 0 0}
@@ -631,8 +649,8 @@ ul{padding-left:1.2em;margin:0}li{margin:6px 0}ul ul li{margin:2px 0}a{color:var
 .when{display:block;color:var(--ink2);font-size:12.5px}ul ul .when{display:inline}
 @media (prefers-color-scheme:dark){body{--ink:#E6EAFF;--ink2:#A3ACD9;--rule:#20285A;--rail:#7F95FF;--paper:#0B0F26}}
 </style></head><body>
-<h1>Back at 9</h1><p>Exported ${dayjs().format(format)}</p>
-${section('Snoozed', snoozed)}${section('History', history)}${!snoozed.length && !history.length ? '<p>No tabs.</p>' : ''}
+<h1>Back at 9</h1><p>${escapeHtml(t('settings_list_exported', dayjs().format(format)))}</p>
+${section(t('settings_list_snoozed'), snoozed)}${section(t('settings_history_tabs'), history)}${!snoozed.length && !history.length ? `<p>${escapeHtml(t('settings_list_none'))}</p>` : ''}
 </body></html>`;
 }
 
@@ -641,28 +659,34 @@ var PENDING_IMPORT = null;
 
 async function importFile(file) {
 	var text;
-	try { text = await file.text() } catch (e) { return showToast('.import-fail', `Back at 9 couldn't read ${file.name}.`) }
+	try { text = await file.text() } catch (e) { return showToast('.import-fail', t('settings_import_unreadable', file.name)) }
 	var data;
 	try { data = JSON.parse(text) } catch (e) {}
 	if (data !== undefined) {
 		var backup = readBackup(data);
-		if (backup.error) return showToast('.import-fail', `${file.name}: ${backup.error}`);
+		if (backup.error) return showToast('.import-fail', BACKUP_ERRORS[backup.error](file.name));
 		return openImportDialog(backup, file.name);
 	}
 	// not a backup: look for addresses, in a list or a page of links
 	var addresses = extractAddresses(text);
-	if (addresses.length === 0) return showToast('.import-fail', `${file.name} has no snoozed tabs or web addresses in it.`);
+	if (addresses.length === 0) return showToast('.import-fail', t('settings_import_nothing', file.name));
 	openAddressesDialog(addresses.map(a => a.url).join('\n'), addresses);
 }
 
+// what's wrong with a file, by readBackup's error
+var BACKUP_ERRORS = {
+	other: name => t('settings_import_not_export', name),
+	newer: name => t('settings_import_newer', name),
+	empty: name => t('settings_import_empty', name),
+};
 // Back at 9's exports, the {tabs, options} files from before (Pillowtab and Snoozz), and Snoozz's oldest files: an array of tabs
 function readBackup(data) {
 	if (Array.isArray(data)) return {tabs: data, older: true};
-	if (!data || typeof data !== 'object') return {error: "this isn't a Back at 9 export."};
+	if (!data || typeof data !== 'object') return {error: 'other'};
 	var hasTabs = Array.isArray(data.tabs), hasOptions = data.options && typeof data.options === 'object' && !Array.isArray(data.options);
-	if (data.format !== EXPORT_FORMAT && !(hasTabs && hasOptions)) return {error: "this isn't a Back at 9 export."};
-	if (data.version > EXPORT_VERSION) return {error: 'this file is from a newer version of Back at 9. Update Back at 9, then try again.'};
-	if (!hasTabs && !hasOptions) return {error: 'the file is empty.'};
+	if (data.format !== EXPORT_FORMAT && !(hasTabs && hasOptions)) return {error: 'other'};
+	if (data.version > EXPORT_VERSION) return {error: 'newer'};
+	if (!hasTabs && !hasOptions) return {error: 'empty'};
 	// older: no format field, so it may be from Snoozz (or from Back at 9 before it had one)
 	return {tabs: hasTabs ? data.tabs : [], options: hasOptions ? data.options : undefined, app: data.app, exported: data.exported, older: data.format !== EXPORT_FORMAT};
 }
@@ -716,8 +740,8 @@ async function openImportDialog(backup, fileName) {
 	var d = document.getElementById('import-dialog');
 	d.querySelector('.file-name').innerText = fileName;
 	var source = [];
-	if (backup.exported && !isNaN(dayjs(backup.exported).valueOf())) source.push(`Exported ${dayjs(backup.exported).format('D MMMM YYYY')}`);
-	if (backup.app) source.push(`Back at 9 ${backup.app}`);
+	if (backup.exported && !isNaN(dayjs(backup.exported).valueOf())) source.push(t('settings_import_exported', dayjs(backup.exported).format(t('settings_fmt_date'))));
+	if (backup.app) source.push(t('settings_import_app', backup.app));
 	d.querySelector('.source').innerText = source.join(' · ');
 	d.querySelector('.source').hidden = source.length === 0;
 	d.querySelector('.settings-choice').hidden = !backup.options;
@@ -733,28 +757,24 @@ async function updateImportSummary() {
 	var withSettings = document.getElementById('import-settings').checked;
 	var plan = PENDING_IMPORT.plan = await planImport(PENDING_IMPORT.backup, withSettings);
 	var d = document.getElementById('import-dialog');
-	var countKinds = list => {
-		var asleep = list.filter(t => !t.opened).length, woke = list.length - asleep;
-		return [asleep && plural(asleep, 'snoozed tab'), woke && plural(woke, 'tab', 'tabs') + ' for history'].filter(Boolean).join(' and ');
+	var toAdd = list => {
+		var asleep = list.filter(e => !e.opened).length, woke = list.length - asleep;
+		if (asleep && woke) return t('settings_import_add_both', tn('settings_import_snoozed', asleep), tn('settings_import_for_history', woke));
+		return t('settings_import_add', asleep ? tn('settings_import_snoozed', asleep) : tn('settings_import_for_history', woke));
 	}
 	var lines = [];
-	if (plan.add.length) lines.push(`${countKinds(plan.add)} to add`);
-	if (plan.update.length) lines.push(`${plural(plan.update.length, 'tab')} newer than the copy here, to update`);
-	if (plan.same) lines.push(`${plural(plan.same, 'tab')} already here`);
-	if (plan.expired) {
-		var keep = document.querySelector(`#history option[value="${plan.historyDays}"]`);
-		lines.push(`${plural(plan.expired, 'history tab')} older than ${keep ? keep.innerText.replace(/^after\s+/i, '').toLowerCase() : plan.historyDays + ' days'}, which your history setting would remove, so ${plan.expired === 1 ? "it won't" : "they won't"} be added`);
-	}
-	if (plan.invalid) lines.push(`${plural(plan.invalid, 'entry', 'entries')} that can't be used in this browser, to skip`);
-	if (!lines.length) lines.push('No tabs');
+	if (plan.add.length) lines.push(toAdd(plan.add));
+	if (plan.update.length) lines.push(tn('settings_import_update', plan.update.length));
+	if (plan.same) lines.push(tn('settings_import_same', plan.same));
+	if (plan.expired) lines.push(tn('settings_import_expired', plan.expired, historyPeriod(plan.historyDays)));
+	if (plan.invalid) lines.push(tn('settings_import_invalid', plan.invalid));
+	if (!lines.length) lines.push(t('settings_import_no_tabs'));
 	var ul = d.querySelector('.summary');
 	ul.innerText = '';
 	lines.forEach(l => ul.append(Object.assign(document.createElement('li'), {innerText: l})));
 
 	d.querySelector('.overdue').hidden = plan.overdue.length === 0;
-	d.querySelector('.overdue-text').innerText = plan.overdue.length === 1
-		? '1 snoozed tab should have come back already.'
-		: `${plan.overdue.length} snoozed tabs should have come back already.`;
+	d.querySelector('.overdue-text').innerText = tn('settings_import_overdue', plan.overdue.length);
 	document.getElementById('import-go').disabled = !plan.add.length && !plan.update.length && !withSettings;
 }
 
@@ -766,12 +786,12 @@ async function doImport() {
 	document.getElementById('import-dialog').close();
 
 	var now = dayjs(), entries = plan.add.concat(plan.update), overdueIds = plan.overdue.map(t => t.id), step = 0;
-	for (var t of entries) {
-		if (t.opened || t.paused || t.wakeUpTime > now.valueOf()) continue;
-		if (t.repeat) t.wakeUpTime = await calculateNextSnoozeTime(t.repeat) || now.add(1, 'h').valueOf();
-		else if (t.startUp) t.wakeUpTime = now.add(20, 'y').valueOf();
-		else if (overdueIds.includes(t.id) && overdueChoice === 'hour') t.wakeUpTime = now.add(1, 'h').valueOf();
-		else if (overdueIds.includes(t.id) && overdueChoice === 'spread') t.wakeUpTime = now.add(10 * ++step, 'm').valueOf();
+	for (var entry of entries) {
+		if (entry.opened || entry.paused || entry.wakeUpTime > now.valueOf()) continue;
+		if (entry.repeat) entry.wakeUpTime = await calculateNextSnoozeTime(entry.repeat) || now.add(1, 'h').valueOf();
+		else if (entry.startUp) entry.wakeUpTime = now.add(20, 'y').valueOf();
+		else if (overdueIds.includes(entry.id) && overdueChoice === 'hour') entry.wakeUpTime = now.add(1, 'h').valueOf();
+		else if (overdueIds.includes(entry.id) && overdueChoice === 'spread') entry.wakeUpTime = now.add(10 * ++step, 'm').valueOf();
 	}
 	try {
 		if (withSettings) {
@@ -782,19 +802,19 @@ async function doImport() {
 		if (entries.length) {
 			var replaced = plan.update.map(t => t.id);
 			var current = await getSnoozedTabs();
-			await saveTabs(current.filter(t => !replaced.includes(t.id)).concat(entries));
+			await saveTabs(current.filter(e => !replaced.includes(e.id)).concat(entries));
 		}
 	} catch (e) {
-		return showToast('.import-fail', `Something went wrong importing ${fileName}. Nothing may have been imported.`);
+		return showToast('.import-fail', t('settings_import_failed', fileName));
 	}
 	var parts = [];
-	if (plan.add.length) parts.push(`added ${plural(plan.add.length, 'tab')}`);
-	if (plan.update.length) parts.push(`updated ${plan.update.length}`);
-	if (withSettings) parts.push('replaced your settings');
-	var text = parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'nothing new to import';
-	text = `${fileName}: ${text.charAt(0).toUpperCase() + text.slice(1)}.`;
+	if (plan.add.length) parts.push(tn('settings_import_added', plan.add.length));
+	if (plan.update.length) parts.push(t('settings_import_updated', plan.update.length));
+	if (withSettings) parts.push(t('settings_import_replaced'));
+	var text = parts.length === 3 ? t('settings_list_three', ...parts) : parts.length === 2 ? t('settings_list_two', ...parts) : parts[0] || t('settings_import_nothing_new');
+	text = t('settings_import_done', fileName, text.charAt(0).toUpperCase() + text.slice(1));
 	// coming from Snoozz: the shortcuts set for it don't carry over
-	if (backup.older && entries.length) return showToast('.import-success', `${text} If you used keyboard shortcuts in Snoozz, set them again under Keyboard shortcuts.`, 8);
+	if (backup.older && entries.length) return showToast('.import-success', t('settings_import_done_snoozz', text), 8);
 	showToast('.import-success', text);
 }
 
@@ -854,10 +874,11 @@ async function updateAddressesDialog() {
 	var time = await addressesWakeTime(choice);
 	// a later update (more typing, another choice) has already started
 	if (mine !== addressesUpdate) return;
-	var when = choice === 'startup' ? `when ${getBrowserName()} next starts` : time && time.format(`dddd, D MMMM [@] ${getHourFormat(true)}`);
-	document.querySelector('#addresses-dialog .addresses-count').innerText = !addresses.length ? 'No web addresses yet.'
-		: when ? `${plural(addresses.length, 'address', 'addresses')}, back ${when}.`
-		: 'Choose when they come back.';
+	var when = choice === 'startup' || (time && time.format(t('settings_fmt_day_when', getHourFormat(true))));
+	document.querySelector('#addresses-dialog .addresses-count').innerText = !addresses.length ? t('settings_addresses_none')
+		: choice === 'startup' ? tn('settings_addresses_startup', addresses.length, getBrowserName())
+		: when ? tn('settings_addresses_back', addresses.length, when)
+		: t('settings_addresses_choose');
 	document.querySelector('#addresses-dialog .together').hidden = addresses.length < 2;
 	document.getElementById('addresses-go').disabled = addresses.length === 0 || !when;
 }
@@ -873,11 +894,11 @@ async function doSnoozeAddresses() {
 	var tabs = addresses.map(a => ({url: a.url, title: a.title || ADDRESS_TITLES.get(a.url) || getBetterUrl(a.url)}));
 	var base = Object.assign({wakeUpTime, timeCreated: now}, choice === 'startup' ? {startUp: true} : {});
 	var entries = document.getElementById('addresses-together').checked && tabs.length > 1
-		? [Object.assign({id: getRandomId(), title: `${getTabCountLabel(tabs)} from ${getSiteCountLabel(tabs)}`, tabs}, base)]
+		? [Object.assign({id: getRandomId(), title: getWindowTitle(tabs), tabs}, base)]
 		: tabs.map(t => Object.assign({id: getRandomId()}, t, base));
 	await saveTabs((await getSnoozedTabs()).concat(entries));
 	document.getElementById('addresses-dialog').close();
-	showToast('.import-success', `Snoozed ${plural(tabs.length, 'address', 'addresses')}${entries.length === 1 && tabs.length > 1 ? ' as one window' : ''}.`);
+	showToast('.import-success', entries.length === 1 && tabs.length > 1 ? tn('settings_addresses_snoozed_window', tabs.length) : tn('settings_addresses_snoozed', tabs.length));
 }
 
 /*	DRAG AND DROP	*/
@@ -903,12 +924,12 @@ async function showBackupStatus() {
 	var el = document.getElementById('backup-status');
 	var state = await getBackupState();
 	el.innerText = '';
-	if (state.last) el.append(`Last backup ${dayjs(state.last).format(`D MMMM YYYY [@] ${getHourFormat(true)}`)}. `);
+	if (state.last) el.append(t('settings_backup_last', dayjs(state.last).format(t('settings_fmt_date_when', getHourFormat(true)))) + ' ');
 	if (await hasDownloadsPermission()) {
-		var now = Object.assign(document.createElement('button'), {type: 'button', className: 'link', innerText: 'Back up now'});
+		var now = Object.assign(document.createElement('button'), {type: 'button', className: 'link', innerText: t('settings_backup_now')});
 		now.onclick = async _ => {
 			var done = await runBackup(true);
-			showToast(done ? '.import-success' : '.import-fail', done ? `Saved a backup to Downloads › ${BACKUP_FOLDER}.` : "Back at 9 couldn't save a backup.");
+			showToast(done ? '.import-success' : '.import-fail', done ? t('settings_backup_saved', BACKUP_FOLDER) : t('settings_backup_failed'));
 		};
 		el.append(now);
 	}
@@ -916,7 +937,19 @@ async function showBackupStatus() {
 }
 
 function fillAbout() {
-	document.getElementById('version').innerText = `Back at 9, version ${chrome.runtime.getManifest().version}`;
+	document.getElementById('version').innerText = t('settings_version', chrome.runtime.getManifest().version);
+}
+
+// "24 hours", "1 month": how long the history setting keeps tabs that have come back
+var HISTORY_PERIODS = {1: ['h', 24], 2: ['h', 48], 3: ['h', 72], 30: ['M', 1], 90: ['M', 3], 182: ['M', 6], 365: ['y', 1]};
+function historyPeriod(days) {
+	var [unit, n] = HISTORY_PERIODS[days] || ['d', parseInt(days)];
+	return {h: _ => tn('settings_hours', n), d: _ => tn('settings_days', n), M: _ => tn('settings_months', n), y: _ => tn('settings_years', n)}[unit]();
+}
+// the names in lists that come from the language: the history periods and the days of the week
+function fillOptionNames() {
+	document.querySelectorAll('#history option').forEach(o => o.textContent = o.value === '99999' ? t('settings_history_never') : t('settings_history_after', historyPeriod(o.value)));
+	document.querySelectorAll('#weekStart option').forEach(o => o.textContent = dayjs().day(parseInt(o.value)).format('dddd'));
 }
 
 window.onload = initialize
@@ -931,7 +964,7 @@ async function setUpSnoozeOptions() {
 	section.querySelector('.option-reset').addEventListener('click', async e => {
 		e.preventDefault();
 		var custom = (await getSavedOptionList()).filter(o => o.custom).length;
-		if (!confirm(`Show the original ten options in their original order?${custom ? `\nYour ${custom} custom option${custom > 1 ? 's' : ''} will be deleted.` : ''}`)) return;
+		if (!confirm(t('settings_options_reset_confirm') + (custom ? '\n' + tn('settings_options_reset_custom', custom) : ''))) return;
 		resetOptionForm();
 		await saveSnoozeOptions(null);
 	});
@@ -956,12 +989,13 @@ function showOptionMessage(text) {
 }
 
 function describeOption(o) {
-	if (!o.custom) return 'Built-in';
+	if (!o.custom) return t('settings_option_built_in');
 	var c = o.custom;
-	if (c.kind === 'delay') return `In ${getDelayText(c)}`;
+	if (c.kind === 'delay') return getCustomOptionLabel(c);
 	var day = dayjs().day(c.weekday).format('dddd');
-	if (c.time === 'morning' || c.time === 'evening') return `${day}, at the ${c.time} time`;
-	return `${day}, ${clockText(c.time[0], c.time[1])}`;
+	if (c.time === 'morning') return t('settings_option_day_morning', day);
+	if (c.time === 'evening') return t('settings_option_day_evening', day);
+	return t('settings_option_day_time', day, clockText(c.time[0], c.time[1]));
 }
 
 async function renderSnoozeOptions() {
@@ -984,37 +1018,37 @@ async function renderSnoozeOptions() {
 		var c = choices[o.id];
 		var name = wrapInDiv({ className: 'option-name' });
 		name.append(Object.assign(document.createElement('b'), { innerText: sayLabel(c.name, !!o.custom) }));
-		if (o.custom) name.append(Object.assign(document.createElement('span'), { className: 'tag', innerText: 'Custom' }));
-		name.append(Object.assign(document.createElement('small'), { innerText: o.hidden ? 'Hidden from the popup' : describeOption(o) }));
+		if (o.custom) name.append(Object.assign(document.createElement('span'), { className: 'tag', innerText: t('settings_option_custom') }));
+		name.append(Object.assign(document.createElement('small'), { innerText: o.hidden ? t('settings_option_hidden') : describeOption(o) }));
 		var move = async step => {
 			var l = [...list];
 			[l[i], l[i + step]] = [l[i + step], l[i]];
 			await saveSnoozeOptions(l);
 		};
 		var actions = wrapInDiv('option-actions',
-			button('', `Move ${c.name} up`, _ => move(-1), i === 0, { className: 'ibtn', icon: 'up-arrow', focusKey: `${o.id}-up` }),
-			button('', `Move ${c.name} down`, _ => move(1), i === list.length - 1, { className: 'ibtn', icon: 'up-arrow', flip: true, focusKey: `${o.id}-down` }),
-			button(o.hidden ? 'Show' : 'Hide', `${o.hidden ? 'Show' : 'Hide'} ${c.name}`, async _ => {
-				if (o.hidden && shownCount >= MAX_SHOWN_CHOICES) return showOptionMessage('The popup has room for ten options. Hide one first.');
+			button('', t('settings_option_up', c.name), _ => move(-1), i === 0, { className: 'ibtn', icon: 'up-arrow', focusKey: `${o.id}-up` }),
+			button('', t('settings_option_down', c.name), _ => move(1), i === list.length - 1, { className: 'ibtn', icon: 'up-arrow', flip: true, focusKey: `${o.id}-down` }),
+			button(o.hidden ? t('settings_option_show') : t('settings_option_hide'), o.hidden ? t('settings_option_show_named', c.name) : t('settings_option_hide_named', c.name), async _ => {
+				if (o.hidden && shownCount >= MAX_SHOWN_CHOICES) return showOptionMessage(t('settings_option_full'));
 				showOptionMessage();
 				await saveSnoozeOptions(list.map(x => x.id !== o.id ? x : (o.hidden ? (({ hidden, ...rest }) => rest)(x) : Object.assign({}, x, { hidden: true }))));
 			}, false, { focusKey: `${o.id}-hide` }));
 		if (o.custom) actions.append(
-			button('Edit', `Edit ${c.name}`, _ => editCustomOption(o)),
-			button('Delete', `Delete ${c.name}`, async _ => {
-				if (!confirm(`Delete the option “${c.name}”?`)) return;
+			button(t('settings_option_edit'), t('settings_option_edit_named', c.name), _ => editCustomOption(o)),
+			button(t('settings_option_delete'), t('settings_option_delete_named', c.name), async _ => {
+				if (!confirm(t('settings_option_delete_confirm', c.name))) return;
 				if (OPTION_EDITING === o.id) resetOptionForm();
 				await saveSnoozeOptions(list.filter(x => x.id !== o.id));
 			}, false, { className: 'mini-btn danger' }));
 		var key = wrapInDiv({ className: 'option-key kbd', innerText: c.hidden ? '–' : c.key });
-		key.setAttribute('aria-label', c.hidden ? 'No number key' : `Number key ${c.key}`);
+		key.setAttribute('aria-label', c.hidden ? t('settings_option_no_key') : t('settings_option_key', c.key));
 		return wrapInDiv({ className: `option-row${o.hidden ? ' is-hidden' : ''}` }, key, name, actions);
 	}));
 	if (focused) {
 		var again = document.querySelector(`#snooze-options [data-focus-key="${focused}"]`);
 		if (again && !again.disabled) again.focus();
 	}
-	document.querySelector('#snooze-options .option-count').innerText = `${Math.min(shownCount, MAX_SHOWN_CHOICES)} of ${MAX_SHOWN_CHOICES} number keys used.`;
+	document.querySelector('#snooze-options .option-count').innerText = t('settings_option_count', Math.min(shownCount, MAX_SHOWN_CHOICES), MAX_SHOWN_CHOICES);
 	await renderCustomMenuChoices(list, choices);
 	updateKeyBindings();
 }
@@ -1033,24 +1067,33 @@ async function renderCustomMenuChoices(list, choices) {
 	});
 }
 
+// the units in the option form's list
+var UNIT_NAMES = {
+	minute: _ => t('settings_unit_minutes'),
+	hour: _ => t('settings_unit_hours'),
+	day: _ => t('settings_unit_days'),
+	week: _ => t('settings_unit_weeks'),
+	month: _ => t('settings_unit_months'),
+};
 function buildOptionForm() {
 	var form = document.querySelector('#snooze-options .option-form');
 	// listed from the "Week starts on" day
-	var weekdays = [...Array(7).keys()].map(d => (d + (dayjs.Ls.en.weekStart || 0)) % 7).map(d => `<option value="${d}">${dayjs().day(d).format('dddd')}</option>`).join('');
-	var units = DELAY_UNITS.map(u => `<option value="${u}"${u === 'hour' ? ' selected' : ''}>${u}s</option>`).join('');
+	var weekdays = [...Array(7).keys()].map(d => (d + (dayjs.Ls[dayjs.locale()].weekStart || 0)) % 7).map(d => `<option value="${d}">${escapeHTML(dayjs().day(d).format('dddd'))}</option>`).join('');
+	var units = DELAY_UNITS.map(u => `<option value="${u}"${u === 'hour' ? ' selected' : ''}>${escapeHTML(UNIT_NAMES[u]())}</option>`).join('');
 	form.innerHTML = `
-		<h3 class="option-form-title">Add an option</h3>
+		<h3 class="option-form-title" data-i18n="settings_form_add_title"></h3>
 		<div class="option-form-row">
-			<select class="option-kind" aria-label="Kind of option"><option value="delay">Delay</option><option value="day">Day and time</option></select>
-			<span class="for-delay">in <input type="number" class="option-amount" min="1" max="999" value="3" aria-label="How many"> <select class="option-unit" aria-label="Unit">${units}</select></span>
-			<span class="for-day"><select class="option-weekday" aria-label="Day">${weekdays}</select> at <select class="option-time" aria-label="Time"><option value="morning">the morning time</option><option value="evening">the evening time</option><option value="set">a set time</option></select> <input type="time" class="option-clock" value="14:00" aria-label="Set time"></span>
+			<select class="option-kind" data-i18n-aria-label="settings_form_kind"><option value="delay" data-i18n="settings_form_delay"></option><option value="day" data-i18n="settings_form_day"></option></select>
+			<span class="for-delay" data-i18n-nodes="settings_form_in"><input type="number" class="option-amount" min="1" max="999" value="3" data-i18n-aria-label="settings_form_amount"><select class="option-unit" data-i18n-aria-label="settings_form_unit">${units}</select></span>
+			<span class="for-day" data-i18n-nodes="settings_form_at"><select class="option-weekday" data-i18n-aria-label="settings_form_weekday">${weekdays}</select><select class="option-time" data-i18n-aria-label="settings_form_time"><option value="morning" data-i18n="settings_form_morning"></option><option value="evening" data-i18n="settings_form_evening"></option><option value="set" data-i18n="settings_form_set"></option></select><input type="time" class="option-clock" value="14:00" data-i18n-aria-label="settings_form_clock"></span>
 		</div>
 		<div class="option-form-row">
-			<label class="option-label-wrap">Label <input type="text" class="option-label" maxlength="40"></label>
-			<button type="button" class="btn primary option-save">Add</button>
-			<button type="button" class="btn option-cancel">Cancel</button>
+			<label class="option-label-wrap" data-i18n-nodes="settings_form_label"><input type="text" class="option-label" maxlength="40"></label>
+			<button type="button" class="btn primary option-save" data-i18n="settings_form_add"></button>
+			<button type="button" class="btn option-cancel" data-i18n="settings_cancel"></button>
 		</div>
 		<div class="option-error" role="status"></div>`;
+	localizePage(form);
 	form.querySelector('.option-weekday').value = '5';
 	form.querySelectorAll('select, input').forEach(el => el.addEventListener('input', updateOptionForm));
 	form.querySelector('.option-save').addEventListener('click', saveCustomOption);
@@ -1064,13 +1107,13 @@ async function readOptionForm() {
 	var kind = form.querySelector('.option-kind').value;
 	if (kind === 'delay') {
 		var amount = Number(form.querySelector('.option-amount').value);
-		if (!Number.isInteger(amount) || amount < 1 || amount > 999) return { error: 'Enter a whole number from 1 to 999.' };
+		if (!Number.isInteger(amount) || amount < 1 || amount > 999) return { error: t('settings_form_bad_amount') };
 		return { custom: { kind, amount, unit: form.querySelector('.option-unit').value } };
 	}
 	var time = form.querySelector('.option-time').value;
 	if (time === 'set') {
 		var [h, m] = (form.querySelector('.option-clock').value || '').split(':').map(Number);
-		if (!Number.isInteger(h) || !Number.isInteger(m)) return { error: 'Enter a time.' };
+		if (!Number.isInteger(h) || !Number.isInteger(m)) return { error: t('settings_form_no_time') };
 		time = [h, m];
 	}
 	return { custom: { kind, weekday: parseInt(form.querySelector('.option-weekday').value), time } };
@@ -1093,8 +1136,8 @@ async function updateOptionForm(e) {
 function resetOptionForm() {
 	var form = document.querySelector('#snooze-options .option-form');
 	OPTION_EDITING = null;
-	form.querySelector('.option-form-title').innerText = 'Add an option';
-	form.querySelector('.option-save').innerText = 'Add';
+	form.querySelector('.option-form-title').innerText = t('settings_form_add_title');
+	form.querySelector('.option-save').innerText = t('settings_form_add');
 	form.querySelector('.option-cancel').hidden = true;
 	form.querySelector('.option-label').value = '';
 	showOptionMessage();
@@ -1104,8 +1147,8 @@ function resetOptionForm() {
 function editCustomOption(o) {
 	var form = document.querySelector('#snooze-options .option-form'), c = o.custom;
 	OPTION_EDITING = o.id;
-	form.querySelector('.option-form-title').innerText = 'Edit option';
-	form.querySelector('.option-save').innerText = 'Save changes';
+	form.querySelector('.option-form-title').innerText = t('settings_form_edit_title');
+	form.querySelector('.option-save').innerText = t('settings_form_save');
 	form.querySelector('.option-cancel').hidden = false;
 	form.querySelector('.option-kind').value = c.kind;
 	if (c.kind === 'delay') {
@@ -1130,7 +1173,7 @@ async function saveCustomOption() {
 	if (OPTION_EDITING) {
 		list = list.map(o => o.id !== OPTION_EDITING ? o : Object.assign({ id: o.id, custom: read.custom }, label ? { label } : {}, o.hidden ? { hidden: true } : {}));
 	} else {
-		if (list.filter(o => !o.hidden).length >= MAX_SHOWN_CHOICES) return showOptionMessage('The popup has room for ten options. Hide one, then add this.');
+		if (list.filter(o => !o.hidden).length >= MAX_SHOWN_CHOICES) return showOptionMessage(t('settings_form_full'));
 		var option = Object.assign({ id: `custom-${getRandomId()}`, custom: read.custom }, label ? { label } : {});
 		// new options go after the last one shown, before the hidden ones
 		var lastShown = list.map(o => !o.hidden).lastIndexOf(true);

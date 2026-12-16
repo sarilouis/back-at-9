@@ -19,6 +19,26 @@ import vm from 'node:vm';
 
 const SCRIPTS = path.resolve(path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Z]:)/, '$1'), '..', '..', '..', 'scripts');
 const read = name => fs.readFileSync(path.join(SCRIPTS, name), 'utf-8');
+const LOCALES = path.join(SCRIPTS, '..', '_locales');
+const readMessages = l => { try { return JSON.parse(fs.readFileSync(path.join(LOCALES, l, 'messages.json'), 'utf-8')) } catch { return {} } };
+// chrome.i18n.getMessage as the browsers do it: the language, then its base language, then default_locale (en);
+// $name$ placeholders, whose content holds $1…$9; $$ is a dollar sign
+export function i18n(locale = 'en') {
+	const tried = [locale.replace('-', '_'), locale.split(/[-_]/)[0], 'en'].map(readMessages);
+	return {
+		getUILanguage: () => locale,
+		getMessage(key, subs = []) {
+			if (key === '@@bidi_dir') return /^(ar|fa|he|ur)\b/.test(locale) ? 'rtl' : 'ltr';
+			const found = tried.map(m => Object.entries(m).find(([k]) => k.toLowerCase() === key.toLowerCase())).find(Boolean);
+			if (!found) return '';
+			const {message, placeholders = {}} = found[1];
+			subs = [].concat(subs ?? []).map(String);
+			const fill = s => s.replace(/\$(\d)/g, (_, n) => subs[n - 1] ?? '');
+			const lower = Object.fromEntries(Object.entries(placeholders).map(([k, v]) => [k.toLowerCase(), fill(v.content)]));
+			return message.replace(/\$(\w+)\$/g, (m, name) => lower[name.toLowerCase()] ?? m).replace(/\$\$/g, '$');
+		},
+	};
+}
 const clone = v => v === undefined ? undefined : structuredClone(v);
 
 const USER_AGENTS = {
@@ -67,7 +87,7 @@ export class SyncArea extends Area {
 	}
 }
 
-export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync.js', 'rail.js'], local = {}, sync = new SyncArea(), browser = 'chrome'} = {}) {
+export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync.js', 'rail.js'], local = {}, sync = new SyncArea(), browser = 'chrome', locale = 'en'} = {}) {
 	const calls = [];
 	const clock = {t: new Date(now).getTime()};
 	const localArea = new Area('local', local), sessionArea = new Area('session');
@@ -102,10 +122,12 @@ export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync
 		getPlatformInfo: async () => ({os: 'win'}),
 		id: 'testid',
 	};
+	const i18nArea = i18n(locale);
 	const chrome = new Proxy({}, {
 		get: (_, prop) => {
 			if (prop === 'storage') return storage;
 			if (prop === 'runtime') return new Proxy(runtime, {get: (r, p) => p in r ? r[p] : stub('runtime')[p]});
+			if (prop === 'i18n') return i18nArea;
 			if (prop === 'extension') return {isAllowedIncognitoAccess: cb => cb(false)};
 			return stub(String(prop));
 		},
@@ -118,7 +140,7 @@ export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync
 		// the background keeps timers going (debounces, retries): they mustn't keep the test run open
 		setTimeout: (...a) => setTimeout(...a).unref(), setInterval: (...a) => setInterval(...a).unref(),
 		clearTimeout, clearInterval, queueMicrotask, structuredClone,
-		TextEncoder, URL, URLSearchParams, Blob,
+		TextEncoder, URL, URLSearchParams, Blob, Intl,
 	});
 	context.globalThis = context;
 	context.self = context;

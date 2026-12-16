@@ -43,7 +43,7 @@ const version = JSON.parse(fs.readFileSync(path.join(REPO, 'manifest.json'), 'ut
 run(['-c', 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])', path.join(REPO, 'build', `back-at-9-${version}-chrome.zip`), EXT], 'Unpacking the Chrome package');
 
 const br = spawn(BROWSER, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${path.join(WORK, 'profile')}`,
-	'--no-first-run', '--no-default-browser-check', '--enable-unsafe-extension-debugging', '--lang=en-US'], {stdio: 'ignore'});
+	'--no-first-run', '--no-default-browser-check', '--enable-unsafe-extension-debugging', `--lang=${process.env.CHROME_LANG || 'en-US'}`], {stdio: 'ignore'});
 let finished = false;
 async function finish(code) {
 	if (finished) return; finished = true;
@@ -100,7 +100,7 @@ const check = (name, ok, detail) => {
 try {
 	/* ---------- Week starts on ---------- */
 	await bg(`var o = await getOptions(); o.weekStart = 1; await saveOptions(o); await new Promise(r => setTimeout(r, 300))`);
-	check('the background follows "Week starts on" when it changes', await bg(`return dayjs.Ls.en.weekStart`) === 1);
+	check('the background follows "Week starts on" when it changes', await bg(`return dayjs.Ls[dayjs.locale()].weekStart`) === 1);
 	// every day of one week, Mon 14 to Sun 20 Dec 2026, with the week starting on Monday
 	const wk = await bg(`
 		var out = {};

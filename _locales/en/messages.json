@@ -1,0 +1,5014 @@
+{
+	"extName": {
+		"message": "Back at 9 - Snooze Tabs & Windows for later",
+		"description": "The extension's full name in the store and browser. \"Back at 9\" is the brand: keep it as it is."
+	},
+	"extShortName": {
+		"message": "Back at 9",
+		"description": "The brand name, where space is short. Keep it as it is."
+	},
+	"extDescription": {
+		"message": "Declutter your browser: snooze tabs and windows until you need them. A simple tab manager for too many tabs.",
+		"description": "The store and extensions-page description. At most 132 characters."
+	},
+	"command_execute_action": {
+		"message": "Open the Back at 9 popup",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_nap_room": {
+		"message": "Open Snoozed tabs",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_startup": {
+		"message": "Snooze on next startup",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_in_an_hour": {
+		"message": "Snooze in one hour",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_today_morning": {
+		"message": "Snooze this morning",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_today_evening": {
+		"message": "Snooze this evening",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_tom_morning": {
+		"message": "Snooze tomorrow morning",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_tom_evening": {
+		"message": "Snooze tomorrow evening",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_weekend": {
+		"message": "Snooze Saturday",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_monday": {
+		"message": "Snooze next Monday",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_week": {
+		"message": "Snooze next week",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_month": {
+		"message": "Snooze next month",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_custom_1": {
+		"message": "Snooze with custom option 1",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_custom_2": {
+		"message": "Snooze with custom option 2",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_custom_3": {
+		"message": "Snooze with custom option 3",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_custom_4": {
+		"message": "Snooze with custom option 4",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"command_custom_5": {
+		"message": "Snooze with custom option 5",
+		"description": "A keyboard shortcut's name in the browser's shortcut settings"
+	},
+	"ordinal": {
+		"message": "$N$.",
+		"description": "A day of the month as an ordinal, in languages other than English (\"1.\", \"1er\"…)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"popup_what": {
+		"message": "Snooze what?",
+		"description": "Toolbar popup: heading above the buttons that pick what to snooze (this tab, the window, the selected tabs)."
+	},
+	"popup_what_label": {
+		"message": "What to snooze",
+		"description": "Toolbar popup: accessible label of the group of buttons This tab / Window / Selected."
+	},
+	"popup_target_tab": {
+		"message": "This tab",
+		"description": "Toolbar popup: button: snooze the current tab. Keep short."
+	},
+	"popup_target_window": {
+		"message": "Window",
+		"description": "Toolbar popup: button: snooze every tab in the window. Keep short."
+	},
+	"popup_target_selection": {
+		"message": "Selected",
+		"description": "Toolbar popup: button: snooze the selected (highlighted) tabs. Keep short."
+	},
+	"popup_target_group": {
+		"message": "Group",
+		"description": "Toolbar popup: button: snooze a tab group (currently hidden). Keep short."
+	},
+	"popup_when": {
+		"message": "When?",
+		"description": "Toolbar popup: heading above the list of times to snooze until."
+	},
+	"popup_custom_title": {
+		"message": "Choose your own time",
+		"description": "Toolbar popup: heading of the panel with a calendar and a clock for picking any date and time."
+	},
+	"popup_custom_title_repeat": {
+		"message": "Repeat on your own schedule",
+		"description": "Toolbar popup: heading of the same panel when Repeat is on: pick days and a time to repeat on."
+	},
+	"popup_close": {
+		"message": "Close",
+		"description": "Toolbar popup: accessible label of the X button that closes the date/time panel."
+	},
+	"popup_weekly": {
+		"message": "Weekly",
+		"description": "Toolbar popup: tab in the repeat panel: repeat on days of the week."
+	},
+	"popup_monthly": {
+		"message": "Monthly",
+		"description": "Toolbar popup: tab in the repeat panel: repeat on dates of the month."
+	},
+	"popup_morning": {
+		"message": "Morning",
+		"description": "Toolbar popup: quick button and drop-down option: the user's morning time (set in Settings)."
+	},
+	"popup_evening": {
+		"message": "Evening",
+		"description": "Toolbar popup: quick button and drop-down option: the user's evening time (set in Settings)."
+	},
+	"popup_now": {
+		"message": "Now",
+		"description": "Toolbar popup: quick button in the repeat panel: set the clock to the current time."
+	},
+	"popup_current_time": {
+		"message": "Current time",
+		"description": "Toolbar popup: drop-down option next to options like \"This weekend\": come back at the time it is now."
+	},
+	"popup_time_of_day": {
+		"message": "Time of day",
+		"description": "Toolbar popup: accessible label of the Morning / Evening / Current time drop-down."
+	},
+	"popup_reset": {
+		"message": "Reset",
+		"description": "Toolbar popup: button in the repeat panel: clear the chosen days and time."
+	},
+	"popup_reset_now": {
+		"message": "Reset to now",
+		"description": "Toolbar popup: button in the date/time panel: go back to today and the current time."
+	},
+	"popup_first_back": {
+		"message": "First back",
+		"description": "Toolbar popup: small heading in the repeat panel above the first date and time the tabs come back."
+	},
+	"popup_add_5_min": {
+		"message": "+5 min",
+		"description": "Toolbar popup: quick button: add 5 minutes to the chosen time. Keep very short."
+	},
+	"popup_add_1_hr": {
+		"message": "+1 hr",
+		"description": "Toolbar popup: quick button: add 1 hour to the chosen time. Keep very short."
+	},
+	"popup_add_1_day": {
+		"message": "+1 day",
+		"description": "Toolbar popup: quick button: add 1 day to the chosen date. Keep very short."
+	},
+	"popup_sub_5_min": {
+		"message": "−5 min",
+		"description": "Toolbar popup: quick button: subtract 5 minutes (the sign is a minus sign, U+2212). Keep very short."
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 hr",
+		"description": "Toolbar popup: quick button: subtract 1 hour (the sign is a minus sign, U+2212). Keep very short."
+	},
+	"popup_sub_1_day": {
+		"message": "−1 day",
+		"description": "Toolbar popup: quick button: subtract 1 day (the sign is a minus sign, U+2212). Keep very short."
+	},
+	"popup_repeat": {
+		"message": "Repeat",
+		"description": "Toolbar popup: label of the switch that makes the snooze repeat, and its line in the keyboard shortcuts list."
+	},
+	"popup_repeat_title": {
+		"message": "Repeat (R)",
+		"description": "Toolbar popup: tooltip of the Repeat switch. R is its keyboard shortcut and stays the letter R."
+	},
+	"popup_snoozed_tabs": {
+		"message": "Snoozed tabs",
+		"description": "Toolbar popup: footer button that opens the page listing every snoozed tab."
+	},
+	"popup_shortcuts": {
+		"message": "Keyboard shortcuts",
+		"description": "Toolbar popup: accessible label of the keyboard button that shows the shortcuts."
+	},
+	"popup_settings": {
+		"message": "Settings",
+		"description": "Toolbar popup: tooltip and accessible label of the gear button that opens Settings."
+	},
+	"popup_key_pick": {
+		"message": "Pick an option",
+		"description": "Toolbar popup: keyboard shortcuts list: what the keys 0–9 do."
+	},
+	"popup_key_snooze": {
+		"message": "Snooze with it",
+		"description": "Toolbar popup: keyboard shortcuts list: what Enter and Space do (snooze with the picked option)."
+	},
+	"popup_key_time_of_day": {
+		"message": "Morning, evening or current time",
+		"description": "Toolbar popup: keyboard shortcuts list: what the up and down arrows do on options like \"This weekend\"."
+	},
+	"popup_key_custom": {
+		"message": "Choose your own time",
+		"description": "Toolbar popup: keyboard shortcuts list: what the key C does (opens the date/time panel)."
+	},
+	"popup_key_repeat": {
+		"message": "Repeat",
+		"description": "Toolbar popup: keyboard shortcuts list: what the key R does (turns Repeat on or off)."
+	},
+	"popup_key_targets": {
+		"message": "This tab, window, selected",
+		"description": "Toolbar popup: keyboard shortcuts list: what the keys T, W and S do (pick this tab, the window, or the selected tabs)."
+	},
+	"popup_done_snoozed": {
+		"message": "Snoozed",
+		"description": "Toolbar popup: after snoozing, a big word before the tab's name; below it \"Back\" and the day and time."
+	},
+	"popup_done_copied": {
+		"message": "Copied",
+		"description": "Toolbar popup: like \"Snoozed\", after making a copy of a snoozed tab with a new time."
+	},
+	"popup_done_moved": {
+		"message": "Moved",
+		"description": "Toolbar popup: like \"Snoozed\", after changing when a snoozed tab comes back."
+	},
+	"popup_done_back": {
+		"message": "Back",
+		"description": "Toolbar popup: after snoozing, a small label above the day and time the tab comes back (\"Back / Tomorrow / 9:00 am\")."
+	},
+	"popup_closing_tab": {
+		"message": "Closing this tab",
+		"description": "Toolbar popup: after snoozing, under a progress bar while the tab closes."
+	},
+	"popup_closing_window": {
+		"message": "Closing this window",
+		"description": "Toolbar popup: after snoozing a window, under a progress bar while the window closes."
+	},
+	"popup_closing_tabs_one": {
+		"message": "Closing $COUNT$ tab",
+		"description": "Toolbar popup: after snoozing several selected tabs, under a progress bar while they close.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_other": {
+		"message": "Closing $COUNT$ tabs",
+		"description": "Toolbar popup: after snoozing several selected tabs, under a progress bar while they close.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Back to your snoozed tabs",
+		"description": "Toolbar popup: after changing a snoozed tab from the snoozed tabs page, under a progress bar before that page returns."
+	},
+	"popup_done_startup": {
+		"message": "Next time $BROWSER$ starts",
+		"description": "Toolbar popup: after snoozing until the browser starts again; BROWSER is Chrome, Edge, Firefox or Safari.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, first $DAY$",
+		"description": "Toolbar popup: after snoozing with Repeat on: REPEAT is how it repeats, DAY is the first day it comes back.",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, first today",
+		"description": "Toolbar popup: after snoozing with Repeat on, when it first comes back today: REPEAT is how it repeats.",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_one": {
+		"message": "$COUNT$ back today",
+		"description": "Toolbar popup: footer: how many snoozed tabs come back later today. The number is shown in bold.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ back today",
+		"description": "Toolbar popup: footer: how many snoozed tabs come back later today. The number is shown in bold.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Snooze a copy",
+		"description": "Toolbar popup: heading instead of \"Snooze what?\" when copying a snoozed tab with a new time."
+	},
+	"popup_edit_move": {
+		"message": "Change when it comes back",
+		"description": "Toolbar popup: heading instead of \"Snooze what?\" when changing a snoozed tab's time."
+	},
+	"popup_today": {
+		"message": "Today",
+		"description": "Toolbar popup: day shown next to an option's time."
+	},
+	"popup_tomorrow": {
+		"message": "Tomorrow",
+		"description": "Toolbar popup: day shown after snoozing."
+	},
+	"popup_fmt_day": {
+		"message": "ddd D MMM",
+		"description": "Toolbar popup: Day.js format pattern for a short day next to an option's time (\"Fri 12 Dec\"). ddd = short weekday, D = day of month, MMM = short month. Text in [brackets] is literal."
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd D MMM YYYY",
+		"description": "Toolbar popup: Day.js format pattern like \"ddd D MMM\" with the year, for dates six months or more away. Text in [brackets] is literal."
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd D MMM",
+		"description": "Toolbar popup: Day.js format pattern for a long day (\"Friday 12 Dec\"). dddd = weekday, D = day of month, MMM = short month. Text in [brackets] is literal."
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd D MMM YYYY",
+		"description": "Toolbar popup: Day.js format pattern like \"dddd D MMM\" with the year. Text in [brackets] is literal."
+	},
+	"popup_fmt_date": {
+		"message": "D MMM",
+		"description": "Toolbar popup: Day.js format pattern for a date on the timeline label (\"12 Dec\"). Text in [brackets] is literal."
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a",
+		"description": "Toolbar popup: Day.js format pattern for a time on the 12-hour clock (\"9:00 am\"). h = hour, mm = minutes, a = am/pm. Text in [brackets] is literal."
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"description": "Toolbar popup: label on the timeline for a time today. \"@\" means \"at\"; keep it short.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"description": "Toolbar popup: a day and a time, on the timeline label and in the repeat panel. \"@\" means \"at\"; keep it short.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "First back $DAY$ @ $TIME$",
+		"description": "Toolbar popup: tooltip on a repeating option: the first time the tabs come back.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "First back today @ $TIME$",
+		"description": "Toolbar popup: tooltip on a repeating option that first comes back today.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "First back tomorrow @ $TIME$",
+		"description": "Toolbar popup: tooltip on a repeating option that first comes back tomorrow.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "Next startup",
+		"description": "Toolbar popup: when an option comes back: the next time the browser starts. Keep short."
+	},
+	"popup_every_startup": {
+		"message": "Every startup",
+		"description": "Toolbar popup: with Repeat on: every time the browser starts. Keep short."
+	},
+	"popup_cant_repeat": {
+		"message": "Can’t repeat",
+		"description": "Toolbar popup: with Repeat on, shown on an option that can't repeat. Keep short."
+	},
+	"popup_already_at_time_one": {
+		"message": "$COUNT$ already back at this time",
+		"description": "Toolbar popup: tooltip on the small number by an option: how many snoozed tabs already come back at that same time.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_other": {
+		"message": "$COUNT$ already back at this time",
+		"description": "Toolbar popup: tooltip on the small number by an option: how many snoozed tabs already come back at that same time.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "passed",
+		"description": "Toolbar popup: shown after the day of an option whose time today has already passed (\"Today · passed\"). Lowercase, one word if possible."
+	},
+	"popup_note_startup": {
+		"message": "Opens the next time $BROWSER$ starts",
+		"description": "Toolbar popup: note under the timeline for a tab that comes back when the browser starts.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "Opens the next time $BROWSER$ starts, with $OTHERS$",
+		"description": "Toolbar popup: note under the timeline; OTHERS is \"1 other\" or \"3 others\" (other snoozed tabs), shown in bold.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_one": {
+		"message": "$COUNT$ other",
+		"description": "Toolbar popup: in notes under the timeline: other snoozed tabs. Shown in bold inside a sentence.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "$COUNT$ others",
+		"description": "Toolbar popup: in notes under the timeline: other snoozed tabs. Shown in bold inside a sentence.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "Lands with $OTHERS$ @ $TIME$",
+		"description": "Toolbar popup: note under the timeline: the tab comes back at the same time as others. OTHERS is \"1 other\"/\"3 others\" in bold. \"@\" means \"at\".",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_one": {
+		"message": "$COUNT$ that day",
+		"description": "Toolbar popup: added after \"Lands with 3 others @ 9:00 am · \": how many snoozed tabs come back that day in all.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ that day",
+		"description": "Toolbar popup: added after \"Lands with 3 others @ 9:00 am · \": how many snoozed tabs come back that day in all.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_one": {
+		"message": "$COUNT$ other back that day, none @ $TIME$",
+		"description": "Toolbar popup: note under the timeline: other snoozed tabs come back that day, but none at this time. \"@\" means \"at\".",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "$COUNT$ others back that day, none @ $TIME$",
+		"description": "Toolbar popup: note under the timeline: other snoozed tabs come back that day, but none at this time. \"@\" means \"at\".",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "This page",
+		"description": "Toolbar popup: name shown for the current tab when it has no title."
+	},
+	"popup_unsnoozable": {
+		"message": "This page can’t be snoozed. Browser pages like Settings stay open; try a normal website.",
+		"description": "Toolbar popup: note when the current tab is a browser page that can't be snoozed."
+	},
+	"popup_cant_snooze": {
+		"message": "This page can’t be snoozed",
+		"description": "Toolbar popup: shown in place of the tab's name when nothing can be snoozed."
+	},
+	"popup_choose_time": {
+		"message": "Choose a time",
+		"description": "Toolbar popup: the option that opens the date/time panel. Its keyboard shortcut C is shown beside it."
+	},
+	"popup_choose_schedule": {
+		"message": "Choose a schedule",
+		"description": "Toolbar popup: the same option when Repeat is on."
+	},
+	"popup_snooze": {
+		"message": "Snooze",
+		"description": "Toolbar popup: button that snoozes with the chosen date and time."
+	},
+	"popup_pick_days": {
+		"message": "Pick days",
+		"description": "Toolbar popup: repeat panel, before any weekday is picked."
+	},
+	"popup_pick_dates": {
+		"message": "Pick dates",
+		"description": "Toolbar popup: repeat panel, before any date of the month is picked."
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$ every week",
+		"description": "Toolbar popup: repeat panel: DAYS is one or two short weekday names, like \"Mon, Thu\".",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_one": {
+		"message": "$COUNT$ day every week",
+		"description": "Toolbar popup: repeat panel, when three or more weekdays are picked.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ days every week",
+		"description": "Toolbar popup: repeat panel, when three or more weekdays are picked.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "$DATE$ of every month",
+		"description": "Toolbar popup: repeat panel: DATE is an ordinal day of the month, like \"15th\".",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_one": {
+		"message": "$COUNT$ day every month",
+		"description": "Toolbar popup: repeat panel, when two or more dates of the month are picked.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ days every month",
+		"description": "Toolbar popup: repeat panel, when two or more dates of the month are picked.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Scroll to increment",
+		"description": "Toolbar popup: tooltip on the hour and minute boxes of the clock."
+	},
+	"popup_picker_toggle": {
+		"message": "Click to toggle",
+		"description": "Toolbar popup: tooltip on the AM/PM box of the clock."
+	},
+	"popup_picker_year": {
+		"message": "Year",
+		"description": "Toolbar popup: accessible label of the calendar's year box."
+	},
+	"popup_picker_month": {
+		"message": "Month",
+		"description": "Toolbar popup: accessible label of the calendar's month."
+	},
+	"popup_picker_hour": {
+		"message": "Hour",
+		"description": "Toolbar popup: accessible label of the clock's hour box."
+	},
+	"popup_picker_minute": {
+		"message": "Minute",
+		"description": "Toolbar popup: accessible label of the clock's minute box."
+	},
+	"core_language": {
+		"message": "en",
+		"description": "The code of this translation's language, such as fr or pt_BR. Not shown: it tells the code which language the words are in."
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a",
+		"description": "A time with the 12-hour setting, like \"9:00 am\". A Day.js format pattern: D = day of the month, ddd = short weekday, dddd = weekday, MMM = short month, MMMM = month, YYYY = year, h/H/HH = hour (12/24-hour), mm = minutes, a/A = am/pm. Reorder for your language; text in [brackets] is shown as it is."
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm",
+		"description": "A time with the 24-hour setting, like \"21:00\". A Day.js format pattern: D = day of the month, ddd = short weekday, dddd = weekday, MMM = short month, MMMM = month, YYYY = year, h/H/HH = hour (12/24-hour), mm = minutes, a/A = am/pm. Reorder for your language; text in [brackets] is shown as it is."
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A",
+		"description": "A time with the 12-hour setting, like \"9:30 AM\", in the snooze options. A Day.js format pattern: D = day of the month, ddd = short weekday, dddd = weekday, MMM = short month, MMMM = month, YYYY = year, h/H/HH = hour (12/24-hour), mm = minutes, a/A = am/pm. Reorder for your language; text in [brackets] is shown as it is."
+	},
+	"core_fmt_hour_12": {
+		"message": "h A",
+		"description": "A whole hour with the 12-hour setting, like \"9 AM\". A Day.js format pattern: D = day of the month, ddd = short weekday, dddd = weekday, MMM = short month, MMMM = month, YYYY = year, h/H/HH = hour (12/24-hour), mm = minutes, a/A = am/pm. Reorder for your language; text in [brackets] is shown as it is."
+	},
+	"core_fmt_day_date": {
+		"message": "ddd D MMM",
+		"description": "A day this year, like \"Fri 11 Dec\". A Day.js format pattern: D = day of the month, ddd = short weekday, dddd = weekday, MMM = short month, MMMM = month, YYYY = year, h/H/HH = hour (12/24-hour), mm = minutes, a/A = am/pm. Reorder for your language; text in [brackets] is shown as it is."
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd D MMM YYYY",
+		"description": "A day in another year, like \"Fri 11 Dec 2027\". A Day.js format pattern: D = day of the month, ddd = short weekday, dddd = weekday, MMM = short month, MMMM = month, YYYY = year, h/H/HH = hour (12/24-hour), mm = minutes, a/A = am/pm. Reorder for your language; text in [brackets] is shown as it is."
+	},
+	"core_fmt_day_month": {
+		"message": "ddd, D MMM",
+		"description": "The day a snooze option comes back, like \"Fri, 11 Dec\". A Day.js format pattern: D = day of the month, ddd = short weekday, dddd = weekday, MMM = short month, MMMM = month, YYYY = year, h/H/HH = hour (12/24-hour), mm = minutes, a/A = am/pm. Reorder for your language; text in [brackets] is shown as it is."
+	},
+	"core_day_today": {
+		"message": "today",
+		"description": "A day in the middle of a sentence, as in \"Snoozed today @ 9:00 am\". Small first letter in English."
+	},
+	"core_day_yesterday": {
+		"message": "yesterday",
+		"description": "A day in the middle of a sentence, as in \"Snoozed yesterday @ 9:00 am\". Small first letter in English."
+	},
+	"core_day_tomorrow": {
+		"message": "tomorrow",
+		"description": "A day in the middle of a sentence, as in \"Back tomorrow @ 9:00 am\". Small first letter in English."
+	},
+	"core_today": {
+		"message": "Today",
+		"description": "The day a snooze option comes back, shown on its own beside the option."
+	},
+	"core_tomorrow": {
+		"message": "Tomorrow",
+		"description": "The day a snooze option comes back, shown on its own beside the option."
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"description": "A day and a time. Back at 9 writes times with an @ (its name is \"Back at 9\"); keep the @ if it reads well in your language.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_one": {
+		"message": "$COUNT$ tab",
+		"description": "A number of tabs (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ tabs",
+		"description": "A number of tabs (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_one": {
+		"message": "$COUNT$ selected tab",
+		"description": "A number of tabs picked (highlighted) in a window, in the name of a snoozed selection (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ selected tabs",
+		"description": "A number of tabs picked (highlighted) in a window, in the name of a snoozed selection (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_one": {
+		"message": "$COUNT$ website",
+		"description": "A number of websites the tabs of a window come from (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ different websites",
+		"description": "A number of websites the tabs of a window come from (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ from $SITES$",
+		"description": "The name a snoozed window or selection gets, like \"5 tabs from 3 different websites\". It is saved, so it stays in this language.",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"description": "A snoozed window that has its own name, in a notification: \"5 tabs · Lisbon trip\".",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Back: $TITLE$",
+		"description": "The title of a notification when a snoozed tab (or selection of tabs) comes back.",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Window back: $TITLE$",
+		"description": "The title of a notification when a snoozed window comes back.",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Snoozed $WHEN$",
+		"description": "A notification when something comes back: when it was snoozed.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Snoozed $WHEN$ on $SITE$",
+		"description": "A notification when a tab comes back: when it was snoozed, and its website.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "On Next Startup",
+		"description": "A snooze option: the tab comes back the next time the browser starts. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_in_an_hour": {
+		"message": "In One Hour",
+		"description": "A snooze option. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_this_morning": {
+		"message": "This Morning",
+		"description": "A snooze option (the morning time is set in Settings). In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_this_afternoon": {
+		"message": "This Afternoon",
+		"description": "A snooze option, when the evening time in Settings is 4 pm or earlier. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_this_evening": {
+		"message": "This Evening",
+		"description": "A snooze option, at the evening time set in Settings. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_tonight": {
+		"message": "Tonight",
+		"description": "A snooze option, when the evening time in Settings is 8 pm or later. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Tomorrow Morning",
+		"description": "A snooze option. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Tomorrow Afternoon",
+		"description": "A snooze option, when the evening time in Settings is 4 pm or earlier. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Tomorrow Evening",
+		"description": "A snooze option. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Tomorrow Night",
+		"description": "A snooze option, when the evening time in Settings is 8 pm or later. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_saturday": {
+		"message": "Saturday",
+		"description": "A snooze option: the coming Saturday. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_next_monday": {
+		"message": "Next Monday",
+		"description": "A snooze option: the coming Monday. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_next_week": {
+		"message": "Next Week",
+		"description": "A snooze option: a week from today. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_choice_next_month": {
+		"message": "Next Month",
+		"description": "A snooze option: a month from today. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_startup": {
+		"message": "Every Browser Startup",
+		"description": "A repeating snooze option. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_hourly": {
+		"message": "Every hour",
+		"description": "A repeating snooze option."
+	},
+	"core_repeat_daily": {
+		"message": "Everyday, Now",
+		"description": "A repeating snooze option: every day at the time it is now. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_every_morning": {
+		"message": "Every Morning",
+		"description": "A repeating snooze option. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Every Afternoon",
+		"description": "A repeating snooze option, when the evening time in Settings is 4 pm or earlier. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_every_evening": {
+		"message": "Every Evening",
+		"description": "A repeating snooze option. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_every_night": {
+		"message": "Every Night",
+		"description": "A repeating snooze option, when the evening time in Settings is 8 pm or later. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_monthly": {
+		"message": "Every Month",
+		"description": "A repeating snooze option. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_repeat_custom": {
+		"message": "Every $OPTION$",
+		"description": "A repeating snooze option made from one of the user's own options, like \"Every Friday afternoon\".",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "$DAY$ of Month",
+		"description": "When a monthly repeat starts, like \"16th of Month\".",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Every Sunday",
+		"description": "A repeating snooze option, every week on this day. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_sundays_at": {
+		"message": "Sundays at",
+		"description": "Before a time, as in \"Sundays at 9 AM\": when a weekly repeat comes back."
+	},
+	"core_every_monday": {
+		"message": "Every Monday",
+		"description": "A repeating snooze option, every week on this day. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_mondays_at": {
+		"message": "Mondays at",
+		"description": "Before a time, as in \"Mondays at 9 AM\": when a weekly repeat comes back."
+	},
+	"core_every_tuesday": {
+		"message": "Every Tuesday",
+		"description": "A repeating snooze option, every week on this day. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_tuesdays_at": {
+		"message": "Tuesdays at",
+		"description": "Before a time, as in \"Tuesdays at 9 AM\": when a weekly repeat comes back."
+	},
+	"core_every_wednesday": {
+		"message": "Every Wednesday",
+		"description": "A repeating snooze option, every week on this day. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_wednesdays_at": {
+		"message": "Wednesdays at",
+		"description": "Before a time, as in \"Wednesdays at 9 AM\": when a weekly repeat comes back."
+	},
+	"core_every_thursday": {
+		"message": "Every Thursday",
+		"description": "A repeating snooze option, every week on this day. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_thursdays_at": {
+		"message": "Thursdays at",
+		"description": "Before a time, as in \"Thursdays at 9 AM\": when a weekly repeat comes back."
+	},
+	"core_every_friday": {
+		"message": "Every Friday",
+		"description": "A repeating snooze option, every week on this day. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_fridays_at": {
+		"message": "Fridays at",
+		"description": "Before a time, as in \"Fridays at 9 AM\": when a weekly repeat comes back."
+	},
+	"core_every_saturday": {
+		"message": "Every Saturday",
+		"description": "A repeating snooze option, every week on this day. In English it is written in Title Case and shown in sentence case; write it in your language as it should be shown."
+	},
+	"core_saturdays_at": {
+		"message": "Saturdays at",
+		"description": "Before a time, as in \"Saturdays at 9 AM\": when a weekly repeat comes back."
+	},
+	"core_starts_at": {
+		"message": "Starts at",
+		"description": "Before a time, as in \"Starts at 10:00 AM\": when an hourly repeat starts."
+	},
+	"core_starts_today_at": {
+		"message": "Starts Today at",
+		"description": "Before a time, as in \"Starts Today at 6 PM\": when a daily repeat starts."
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Starts Tom at",
+		"description": "Before a time, as in \"Starts Tom at 6 PM\": when a daily repeat starts. \"Tom\" is short for tomorrow."
+	},
+	"core_delay_minutes_one": {
+		"message": "$COUNT$ minute",
+		"description": "A length of time, in a snooze option the user made (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ minutes",
+		"description": "A length of time, in a snooze option the user made (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_one": {
+		"message": "In $COUNT$ minute",
+		"description": "The name of a snooze option the user made: this long from now (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "In $COUNT$ minutes",
+		"description": "The name of a snooze option the user made: this long from now (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_one": {
+		"message": "$COUNT$ hour",
+		"description": "A length of time, in a snooze option the user made (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ hours",
+		"description": "A length of time, in a snooze option the user made (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_one": {
+		"message": "In $COUNT$ hour",
+		"description": "The name of a snooze option the user made: this long from now (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "In $COUNT$ hours",
+		"description": "The name of a snooze option the user made: this long from now (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_one": {
+		"message": "$COUNT$ day",
+		"description": "A length of time, in a snooze option the user made (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ days",
+		"description": "A length of time, in a snooze option the user made (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_one": {
+		"message": "In $COUNT$ day",
+		"description": "The name of a snooze option the user made: this long from now (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "In $COUNT$ days",
+		"description": "The name of a snooze option the user made: this long from now (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_one": {
+		"message": "$COUNT$ week",
+		"description": "A length of time, in a snooze option the user made (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ weeks",
+		"description": "A length of time, in a snooze option the user made (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_one": {
+		"message": "In $COUNT$ week",
+		"description": "The name of a snooze option the user made: this long from now (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "In $COUNT$ weeks",
+		"description": "The name of a snooze option the user made: this long from now (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_one": {
+		"message": "$COUNT$ month",
+		"description": "A length of time, in a snooze option the user made (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ months",
+		"description": "A length of time, in a snooze option the user made (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_one": {
+		"message": "In $COUNT$ month",
+		"description": "The name of a snooze option the user made: this long from now (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "In $COUNT$ months",
+		"description": "The name of a snooze option the user made: this long from now (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$ morning",
+		"description": "The name of a snooze option the user made: a weekday in the morning, like \"Friday morning\".",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$ afternoon",
+		"description": "The name of a snooze option the user made: a weekday in the afternoon, like \"Friday afternoon\".",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$ evening",
+		"description": "The name of a snooze option the user made: a weekday in the evening, like \"Friday evening\".",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$ night",
+		"description": "The name of a snooze option the user made: a weekday in the night, like \"Friday night\".",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "snoozed, sleeping, asleep, napping",
+		"description": "Entries that are snoozed. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_due": {
+		"message": "due",
+		"description": "Snoozed entries whose time has come but which haven't come back yet (\"Due now\"). Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_recurring": {
+		"message": "recurring, repeating, repeat, every",
+		"description": "Entries that repeat. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_paused": {
+		"message": "paused",
+		"description": "Repeating entries that are paused. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_startup": {
+		"message": "startup, start, launch",
+		"description": "Entries that come back when the browser starts. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_history": {
+		"message": "history, back, woke, awake",
+		"description": "Entries that have come back (history). Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_removed": {
+		"message": "removed, deleted",
+		"description": "Entries that were removed. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_early": {
+		"message": "early, manually",
+		"description": "Entries brought back early, by hand. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_on_time": {
+		"message": "on time",
+		"description": "Entries that came back on time. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_window": {
+		"message": "window",
+		"description": "Snoozed windows. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_selection": {
+		"message": "selection",
+		"description": "Snoozed selections of tabs. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_last_week": {
+		"message": "last week",
+		"description": "Entries from last week. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_yesterday": {
+		"message": "yesterday",
+		"description": "Entries from yesterday. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_today": {
+		"message": "today",
+		"description": "Entries from today. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_tomorrow": {
+		"message": "tomorrow",
+		"description": "Entries for tomorrow. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_this_week": {
+		"message": "this week",
+		"description": "Entries from this week. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_next_week": {
+		"message": "next week",
+		"description": "Entries for next week. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"core_search_later": {
+		"message": "later",
+		"description": "Entries for after next week. Words people can type in the search of Snoozed tabs (and the address bar) to find these entries: whole words, separated by commas. A phrase of several words is fine. Include the words the pages use, and any others people might type."
+	},
+	"bg_menu_snooze": {
+		"message": "Snooze",
+		"description": "The right-click menu item that holds the snooze options."
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Snooze $OPTION$",
+		"description": "The right-click menu item when there is only one snooze option in it, like \"Snooze tomorrow morning\". OPTION is a snooze option name (in English with a small first letter).",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "There's no custom option $NUMBER$",
+		"description": "A notification: a keyboard shortcut for one of the user's own snooze options was used, but there are fewer of them.",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Add one in Back at 9's settings, under Snooze options.",
+		"description": "A notification, after \"There's no custom option 3\". \"Back at 9\" is the brand; \"Snooze options\" is a section of the settings."
+	},
+	"bg_cant_snooze_link": {
+		"message": "This link can't be snoozed",
+		"description": "A notification title."
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Only web addresses can be snoozed. Try a link to a normal website.",
+		"description": "A notification, after \"This link can't be snoozed\"."
+	},
+	"bg_cant_snooze_page": {
+		"message": "This page can't be snoozed",
+		"description": "A notification title."
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Browser pages like Settings stay open. Try a normal website.",
+		"description": "A notification, after \"This page can't be snoozed\"."
+	},
+	"bg_time_passed": {
+		"message": "That time has passed",
+		"description": "A notification title: a snooze option from the right-click menu whose time has already gone."
+	},
+	"bg_time_passed_choice": {
+		"message": "$OPTION$ was earlier today. Choose a later time.",
+		"description": "A notification, after \"That time has passed\". OPTION is a snooze option name.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Choose a later time.",
+		"description": "A notification, after \"That time has passed\"."
+	},
+	"bg_snoozed_until": {
+		"message": "Snoozed until $WHEN$",
+		"description": "A notification title after snoozing from the right-click menu or a keyboard shortcut.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Snoozed until the next time $BROWSER$ starts",
+		"description": "A notification title after snoozing until the browser starts again.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 has been updated",
+		"description": "A notification title. \"Back at 9\" is the brand."
+	},
+	"bg_updated_help": {
+		"message": "See what's new.",
+		"description": "A notification, after \"Back at 9 has been updated\"."
+	},
+	"bg_omni_search": {
+		"message": "Search snoozed tabs for $QUERY$",
+		"description": "The first suggestion in the address bar after typing \"zz\" and some words (Chrome and Edge): QUERY is the words typed.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Search snoozed tabs for \"$QUERY$\"",
+		"description": "The first suggestion in the address bar after typing \"zz\" and some words (Firefox): QUERY is the words typed.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "came back $DATE$",
+		"description": "Beside a page suggested in the address bar: when it came back. Small first letter in English.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "paused",
+		"description": "Beside a page suggested in the address bar: it repeats, and is paused. Small first letter in English."
+	},
+	"bg_omni_back_at_startup": {
+		"message": "back when $BROWSER$ starts",
+		"description": "Beside a page suggested in the address bar. Small first letter in English.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "back $WHEN$",
+		"description": "Beside a page suggested in the address bar: when it comes back. Small first letter in English.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, in $WINDOW$",
+		"description": "Beside a page suggested in the address bar that is in a snoozed window: when, then the window's name.",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ on $OS$",
+		"description": "The name this device gets for sync until the user changes it, like \"Chrome on Windows\".",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "back on time | back at 9",
+		"description": "The browser tab title of the page that opens with a window that has come back. \"back at 9\" is the brand. All small letters, as the other page titles."
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Open Snoozed tabs",
+		"description": "A button that opens the Snoozed tabs page."
+	},
+	"rise_back_on_time": {
+		"message": "Back on time.",
+		"description": "The headline of the page that opens with a window that has come back: it came back at its time."
+	},
+	"rise_back_early": {
+		"message": "Back early.",
+		"description": "The headline of the page that opens with a window that has come back: it was brought back early."
+	},
+	"rise_back_late": {
+		"message": "Back.",
+		"description": "The headline of the page that opens with a window that has come back: it came back late (the browser was closed)."
+	},
+	"rise_when": {
+		"message": "Snoozed $SNOOZED$, back $BACK$, $DURATION$ later.",
+		"description": "Under the headline. SNOOZED and BACK are shown in bold.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Snoozed $SNOOZED$, back $BACK$, $DURATION$ later. It was due $DUE$, while $BROWSER$ was closed or asleep.",
+		"description": "Under the headline, when the window came back late. SNOOZED and BACK are shown in bold.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "when $BROWSER$ started",
+		"description": "When a window came back, in \"Snoozed Fri @ 9:00 am, back when Chrome started, 2 days later.\"",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Snoozed $DAY$",
+		"description": "Above a time, at the start of a timeline.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Back $DAY$",
+		"description": "Above a time, at the end of a timeline.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_one": {
+		"message": "$COUNT$ day",
+		"description": "A length of time (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ days",
+		"description": "A length of time (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_one": {
+		"message": "$COUNT$ hour",
+		"description": "A length of time (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ hours",
+		"description": "A length of time (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_one": {
+		"message": "$COUNT$ minute",
+		"description": "A length of time (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ minutes",
+		"description": "A length of time (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_one": {
+		"message": "$COUNT$ d",
+		"description": "A length of time, very short, in the middle of a timeline (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ d",
+		"description": "A length of time, very short, in the middle of a timeline (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_one": {
+		"message": "$COUNT$ h",
+		"description": "A length of time, very short, in the middle of a timeline (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ h",
+		"description": "A length of time, very short, in the middle of a timeline (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_one": {
+		"message": "$COUNT$ min",
+		"description": "A length of time, very short, in the middle of a timeline (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ min",
+		"description": "A length of time, very short, in the middle of a timeline (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"description": "A length of time in two units, like \"2 days 16 hours\" or \"2 d 16 h\".",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "less than a minute",
+		"description": "A length of time, as in \"Snoozed …, back …, less than a minute later.\""
+	},
+	"rise_under_a_minute_short": {
+		"message": "less than a min",
+		"description": "A length of time, very short, in the middle of a timeline."
+	},
+	"rise_tabs_back_one": {
+		"message": "$COUNT$ tab is back",
+		"description": "A heading above the tabs of a window that has come back (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ tabs are back",
+		"description": "A heading above the tabs of a window that has come back (several)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Go to $TITLE$",
+		"description": "For screen readers: a button that goes to one of the tabs.",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Close this page",
+		"description": "A button."
+	},
+	"rise_click_a_tab": {
+		"message": "Click a tab to go to it; this page then closes on its own.",
+		"description": "A hint beside the \"Close this page\" button."
+	},
+	"nap_page_title": {
+		"message": "snoozed tabs | back at 9",
+		"description": "Browser tab title of the Snoozed tabs page, all lower case. 'back at 9' is the brand name (lower case here) and stays untranslated."
+	},
+	"nap_search": {
+		"message": "Search snoozed tabs",
+		"description": "Placeholder and accessible label of the search box on the Snoozed tabs page."
+	},
+	"nap_nav_label": {
+		"message": "Pages",
+		"description": "Accessible label of the navigation between the extension's pages (Snoozed tabs, Settings)."
+	},
+	"nap_nav_snoozed": {
+		"message": "Snoozed tabs",
+		"description": "Navigation link and tooltip: the page listing every snoozed tab (this page)."
+	},
+	"nap_nav_settings": {
+		"message": "Settings",
+		"description": "Navigation link and tooltip: the extension's settings page."
+	},
+	"nap_updated": {
+		"message": "Back at 9 has been updated.",
+		"description": "Bold start of the banner shown after the extension updated. 'Back at 9' is the brand name and stays untranslated."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 has been updated to version $VERSION$.",
+		"description": "Bold start of the banner shown after the extension updated. 'Back at 9' is the brand name and stays untranslated.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ See the $CHANGELOG$ for what's new.",
+		"description": "The banner shown after the extension updated. UPDATED is the bold sentence 'Back at 9 has been updated to version 3.1.0.'; CHANGELOG is a link whose text is the word 'changelog'.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "changelog",
+		"description": "Link text inside 'See the changelog for what's new.': the list of changes in each version."
+	},
+	"nap_close": {
+		"message": "Close",
+		"description": "Accessible label of the button that closes the 'has been updated' banner."
+	},
+	"nap_summary_label": {
+		"message": "Summary",
+		"description": "Accessible label of the top section showing the next tab to come back and the counts."
+	},
+	"nap_next_back": {
+		"message": "Next back",
+		"description": "Small heading above the next tab to come back (reopen). Short. May be followed by ' · tomorrow' or a date."
+	},
+	"nap_next_tomorrow": {
+		"message": "tomorrow",
+		"description": "Added after 'Next back · ' when the next tab comes back tomorrow. Lower case."
+	},
+	"nap_next_startup_title": {
+		"message": "The next time $BROWSER$ starts",
+		"description": "Shown as the next tab to come back when only tabs set for the next browser start are waiting.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "Only tabs set for the next startup are waiting",
+		"description": "Line under 'The next time Chrome starts'."
+	},
+	"nap_next_none": {
+		"message": "Nothing snoozed right now",
+		"description": "Shown in place of the next tab to come back when nothing is waiting."
+	},
+	"nap_next_none_text": {
+		"message": "Tabs you snooze line up here, in the order they come back",
+		"description": "Line under 'Nothing snoozed right now'."
+	},
+	"nap_stat_due_one": {
+		"message": "due now",
+		"description": "Label under a count N in the summary: entries whose time has passed but that haven't come back yet. Lower case; the number is shown separately above it."
+	},
+	"nap_stat_due_other": {
+		"message": "due now",
+		"description": "Label under a count N in the summary: entries whose time has passed but that haven't come back yet. Lower case; the number is shown separately above it."
+	},
+	"nap_stat_snoozed_one": {
+		"message": "snoozed",
+		"description": "Label under a count N in the summary: entries waiting to come back. Lower case; the number is shown separately above it."
+	},
+	"nap_stat_snoozed_other": {
+		"message": "snoozed",
+		"description": "Label under a count N in the summary: entries waiting to come back. Lower case; the number is shown separately above it."
+	},
+	"nap_stat_back_today_one": {
+		"message": "back today",
+		"description": "Label under a count N in the summary: entries coming back later today. Lower case; the number is shown separately above it."
+	},
+	"nap_stat_back_today_other": {
+		"message": "back today",
+		"description": "Label under a count N in the summary: entries coming back later today. Lower case; the number is shown separately above it."
+	},
+	"nap_stat_history_one": {
+		"message": "in history",
+		"description": "Label under a count N in the summary: entries that already came back and are kept in history. Lower case; the number is shown separately above it."
+	},
+	"nap_stat_history_other": {
+		"message": "in history",
+		"description": "Label under a count N in the summary: entries that already came back and are kept in history. Lower case; the number is shown separately above it."
+	},
+	"nap_overview_label": {
+		"message": "Overview of when your tabs come back",
+		"description": "Accessible label of the time line (rail) showing every snoozed tab as an icon."
+	},
+	"nap_filters_label": {
+		"message": "Filters",
+		"description": "Accessible label of the row of filter buttons."
+	},
+	"nap_filter_sleeping": {
+		"message": "Snoozed",
+		"description": "Filter button: show only entries still waiting to come back. A count follows it. Also works as a search word."
+	},
+	"nap_filter_repeating": {
+		"message": "Repeating",
+		"description": "Filter button: show only snoozes that repeat (every day, every Monday…). A count follows it. Also works as a search word."
+	},
+	"nap_filter_windows": {
+		"message": "Windows",
+		"description": "Filter button: show only snoozed browser windows and tab selections. A count follows it. Also works as a search word."
+	},
+	"nap_filter_history": {
+		"message": "History",
+		"description": "Filter button: show only entries that already came back. A count follows it. Also works as a search word."
+	},
+	"nap_site_filter_clear": {
+		"message": "Show everything again",
+		"description": "Tooltip of the button showing the site being filtered on; clicking it removes the filter."
+	},
+	"nap_site_filter_label": {
+		"message": "Showing only $SITE$. Show everything again",
+		"description": "Accessible label of the button showing the site being filtered on; clicking it removes the filter.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Click a site's icon to see only that site",
+		"description": "Hint next to the filter buttons."
+	},
+	"nap_site_only": {
+		"message": "Show everything from $SITE$",
+		"description": "Tooltip of a site's icon on an entry: clicking it shows only that site's entries.",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "Showing $SHOWN$ of $ALL$",
+		"description": "Count shown while searching or filtering.",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Row size",
+		"description": "Accessible label of the Comfortable / Compact switch."
+	},
+	"nap_density_comfortable": {
+		"message": "Comfortable",
+		"description": "Button: show the list with roomier rows."
+	},
+	"nap_density_compact": {
+		"message": "Compact",
+		"description": "Button: show the list with tighter rows."
+	},
+	"nap_aside_label": {
+		"message": "Repeating and history",
+		"description": "Accessible label of the side column listing repeating snoozes and recent history."
+	},
+	"nap_empty_title": {
+		"message": "Nothing snoozed",
+		"description": "Heading of the page when there are no snoozed tabs at all."
+	},
+	"nap_empty_text": {
+		"message": "Snooze a tab and it lines up here, in the order it comes back.",
+		"description": "Text under 'Nothing snoozed'."
+	},
+	"nap_empty_flag": {
+		"message": "Your next tab",
+		"description": "Label on the example time line of the empty page, marking where a snoozed tab would go."
+	},
+	"nap_step_pin": {
+		"message": "Pin Back at 9",
+		"description": "First step on the empty page (Chrome, Edge): pin the extension to the toolbar. 'Back at 9' is the brand name and stays untranslated."
+	},
+	"nap_step_pin_text": {
+		"message": "Click the puzzle piece in the toolbar, then the pin next to Back at 9.",
+		"description": "How to pin the extension (Chrome, Edge). The puzzle piece is the browser's Extensions button. 'Back at 9' is the brand name."
+	},
+	"nap_step_find": {
+		"message": "Find Back at 9",
+		"description": "First step on the empty page (Firefox): find the extension's toolbar icon. 'Back at 9' is the brand name and stays untranslated."
+	},
+	"nap_step_find_text": {
+		"message": "If you can't see its icon, open the Extensions menu (the puzzle piece) in the toolbar.",
+		"description": "How to find the extension's icon in Firefox."
+	},
+	"nap_step_snooze": {
+		"message": "Snooze a tab",
+		"description": "Second step on the empty page."
+	},
+	"nap_step_snooze_text": {
+		"message": "Click the Back at 9 icon and pick a time.",
+		"description": "How to snooze a tab. 'Back at 9' is the brand name."
+	},
+	"nap_step_menu": {
+		"message": "Or right-click",
+		"description": "Third step on the empty page: snoozing from the right-click menu."
+	},
+	"nap_step_menu_text": {
+		"message": "Right-click any page or link and choose Snooze.",
+		"description": "How to snooze from the right-click menu. 'Snooze' is the name of the extension's menu item."
+	},
+	"nap_api_message": {
+		"message": "Tabs come back at their time, or as soon as your browser is open again.",
+		"description": "Footer note on the Snoozed tabs page."
+	},
+	"nap_history_days_one": {
+		"message": "History is kept for $N$ day.",
+		"description": "Footer note: how long entries stay in history after coming back. A 'Change' link follows it.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_history_days_other": {
+		"message": "History is kept for $N$ days.",
+		"description": "Footer note: how long entries stay in history after coming back. A 'Change' link follows it.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "History is kept until you remove it.",
+		"description": "Footer note when history is kept forever. A 'Change' link follows it."
+	},
+	"nap_history_change": {
+		"message": "Change",
+		"description": "Link after 'History is kept for 30 days.' that opens the setting."
+	},
+	"nap_keys": {
+		"message": "$SLASH$ search $DOWN$ $UP$ move $ESC$ clear",
+		"description": "Footer list of keyboard shortcuts. SLASH, DOWN, UP and ESC are the keys (/, ↓, ↑, Esc) shown as key caps; keep them in this order of meaning: / searches, the arrows move through the results, Esc clears.",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "More actions",
+		"description": "Accessible label and tooltip of an entry's '…' menu button, and of the menu itself."
+	},
+	"nap_change_time": {
+		"message": "Change the time",
+		"description": "Accessible label of the dialog for changing when a snoozed tab comes back."
+	},
+	"nap_group_due": {
+		"message": "Due now",
+		"description": "Group heading: entries whose time has passed but that haven't come back yet (e.g. the browser was closed). Also works as a search word."
+	},
+	"nap_group_next_startup": {
+		"message": "Next startup",
+		"description": "Group heading: entries that come back the next time the browser starts. Also works as a search word."
+	},
+	"nap_group_today": {
+		"message": "Today",
+		"description": "Group heading: entries coming back later today. Also works as a search word."
+	},
+	"nap_group_tomorrow": {
+		"message": "Tomorrow",
+		"description": "Group heading: entries coming back tomorrow. Also works as a search word."
+	},
+	"nap_group_this_week": {
+		"message": "This week",
+		"description": "Group heading: entries coming back later this week. Also works as a search word."
+	},
+	"nap_group_next_week": {
+		"message": "Next week",
+		"description": "Group heading: entries coming back next week. Also works as a search word."
+	},
+	"nap_group_later": {
+		"message": "Later",
+		"description": "Group heading: entries coming back after next week. Also works as a search word."
+	},
+	"nap_group_recurring": {
+		"message": "Repeating",
+		"description": "Group heading: snoozes that repeat (every day, every Monday…). Also works as a search word."
+	},
+	"nap_group_history": {
+		"message": "History",
+		"description": "Group heading: entries that already came back. Also works as a search word."
+	},
+	"nap_group_show": {
+		"message": "Show this group",
+		"description": "Tooltip of a collapsed group's heading."
+	},
+	"nap_group_hide": {
+		"message": "Hide this group",
+		"description": "Tooltip of an open group's heading."
+	},
+	"nap_due_note": {
+		"message": "missed while the browser was closed",
+		"description": "Small text next to the 'Due now' heading. Lower case."
+	},
+	"nap_open_it_now": {
+		"message": "Open it now",
+		"description": "Button next to 'Due now' when one entry is due: reopen it now."
+	},
+	"nap_open_all_one": {
+		"message": "Open all $N$",
+		"description": "Button next to a group heading: reopen all N entries in the group now.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_open_all_other": {
+		"message": "Open all $N$",
+		"description": "Button next to a group heading: reopen all N entries in the group now.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Clear history",
+		"description": "Button next to the History heading: remove all the entries shown in history."
+	},
+	"nap_day_today": {
+		"message": "Today",
+		"description": "Day heading in History: entries that came back today."
+	},
+	"nap_day_yesterday": {
+		"message": "Yesterday",
+		"description": "Day heading in History: entries that came back yesterday. Also works as a search word."
+	},
+	"nap_pages_one": {
+		"message": "$N$ page",
+		"description": "In a History day heading, after the count of entries ('7 · 5 pages'): how many different pages they are.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_pages_other": {
+		"message": "$N$ pages",
+		"description": "In a History day heading, after the count of entries ('7 · 5 pages'): how many different pages they are.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Back already",
+		"description": "Side column heading: entries that recently came back."
+	},
+	"nap_see_all_one": {
+		"message": "See all $N$",
+		"description": "Link in the side column: show all N history entries.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_see_all_other": {
+		"message": "See all $N$",
+		"description": "Link in the side column: show all N history entries.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "See history",
+		"description": "Link in the side column: show the history."
+	},
+	"nap_no_match": {
+		"message": "No snoozed tabs match “$QUERY$”.",
+		"description": "Shown when a search finds nothing. QUERY is what was typed; use the language's quotation marks.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Clear search",
+		"description": "Link under 'No snoozed tabs match…'."
+	},
+	"nap_no_filter_match": {
+		"message": "Nothing here matches these filters.",
+		"description": "Shown when the chosen filters leave nothing."
+	},
+	"nap_show_everything": {
+		"message": "Show everything",
+		"description": "Link under 'Nothing here matches these filters.': removes the filters."
+	},
+	"nap_kind_window": {
+		"message": "Window",
+		"description": "An entry that is a whole snoozed browser window, at the start of its details line ('Window · 5 tabs from 3 sites · …'). Also works as a search word."
+	},
+	"nap_kind_selection": {
+		"message": "Selection",
+		"description": "An entry that is several tabs snoozed together, at the start of its details line ('Selection · 3 tabs from 2 sites · …'). Also works as a search word."
+	},
+	"nap_tabs_from_sites_one": {
+		"message": "$N$ tab from $SITES$",
+		"description": "In a window's details line: how many tabs it holds and from how many sites. SITES is '1 site' or '3 sites'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "1 site"
+			}
+		}
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ tabs from $SITES$",
+		"description": "In a window's details line: how many tabs it holds and from how many sites. SITES is '1 site' or '3 sites'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_one": {
+		"message": "$N$ site",
+		"description": "Number of websites, inside '5 tabs from 1 site'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ sites",
+		"description": "Number of websites, inside '5 tabs from 3 sites'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "snoozed $WHEN$",
+		"description": "End of an entry's details line: when it was snoozed. WHEN is like 'today @ 8:52 am', 'Fri 11 Dec @ 4:12 pm' or '3 Nov'. Lower case.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "edited $WHEN$",
+		"description": "End of an entry's details line: when its time was last changed. WHEN is like 'today @ 8:52 am', 'Fri 11 Dec @ 4:12 pm' or '3 Nov'. Lower case.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "not synced",
+		"description": "Added to an entry's details line when sync is on but this snooze didn't fit in the browser's sync storage. Lower case."
+	},
+	"nap_from_device": {
+		"message": "from $DEVICE$",
+		"description": "Added to an entry's details line when it was snoozed on another device. DEVICE is the device's name, e.g. 'Firefox on Mac'. Lower case.",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "today @ $TIME$",
+		"description": "When something happened, today. '@' means 'at'. Lower case; used inside 'snoozed today @ 8:52 am'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "yesterday @ $TIME$",
+		"description": "When something happened, yesterday. '@' means 'at'. Lower case; used inside 'snoozed yesterday @ 6:10 pm'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"description": "When something happened, in the last week. '@' means 'at'.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "now",
+		"description": "Relative time: an entry comes back now. Lower case."
+	},
+	"nap_rel_in": {
+		"message": "in $DURATION$",
+		"description": "Relative time until an entry comes back, e.g. 'in 1 h 10 min', 'in 5 days'. Lower case.",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "due $DURATION$ ago",
+		"description": "Relative time: an entry was due this long ago but hasn't come back yet. Lower case.",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_one": {
+		"message": "$N$ min",
+		"description": "A duration in minutes, abbreviated. Used in 'in 5 min'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ min",
+		"description": "A duration in minutes, abbreviated. Used in 'in 5 min'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_one": {
+		"message": "$N$ h",
+		"description": "A duration in hours, abbreviated. Used in 'in 21 h'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ h",
+		"description": "A duration in hours, abbreviated. Used in 'in 21 h'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ h $M$ min",
+		"description": "A duration in hours and minutes, abbreviated. Used in 'in 1 h 10 min'.",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_one": {
+		"message": "$N$ day",
+		"description": "A duration in days. Used in 'in 5 days'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ days",
+		"description": "A duration in days. Used in 'in 5 days'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a",
+		"description": "Day.js format pattern for a 12-hour time, e.g. '9:00 am'. h = hour, mm = minutes, a = am/pm. Text in [brackets] is shown as is."
+	},
+	"nap_fmt_day": {
+		"message": "ddd D MMM",
+		"description": "Day.js format pattern for a day, e.g. 'Fri 11 Dec'. ddd = short weekday, D = day of the month, MMM = short month. Text in [brackets] is shown as is."
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd D",
+		"description": "Day.js format pattern for a day in the next two weeks, e.g. 'Sat 19'. ddd = short weekday, D = day of the month. Text in [brackets] is shown as is."
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd D MMM YYYY",
+		"description": "Day.js format pattern for a day in another year, e.g. 'Thu 14 Jan 2027'. ddd = short weekday, D = day of the month, MMM = short month, YYYY = year. Text in [brackets] is shown as is."
+	},
+	"nap_fmt_date": {
+		"message": "D MMM",
+		"description": "Day.js format pattern for a short date under a bar of the 'Later' calendar strip, e.g. '3 Nov'. D = day of the month, MMM = short month. Text in [brackets] is shown as is."
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY",
+		"description": "Day.js format pattern for a date in another year, e.g. '3 Nov 2025'. D = day of the month, MMM = short month, YYYY = year. Text in [brackets] is shown as is."
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY",
+		"description": "Day.js format pattern for a month, e.g. 'March 2027'. MMMM = month name, YYYY = year. Text in [brackets] is shown as is."
+	},
+	"nap_days_sun": {
+		"message": "Sundays",
+		"description": "In a repeating snooze's schedule: every Sunday ('Sundays, Wednesdays @ 9:00 am')."
+	},
+	"nap_days_mon": {
+		"message": "Mondays",
+		"description": "In a repeating snooze's schedule: every Monday ('Mondays, Wednesdays @ 9:00 am')."
+	},
+	"nap_days_tue": {
+		"message": "Tuesdays",
+		"description": "In a repeating snooze's schedule: every Tuesday ('Tuesdays, Thursdays @ 9:00 am')."
+	},
+	"nap_days_wed": {
+		"message": "Wednesdays",
+		"description": "In a repeating snooze's schedule: every Wednesday ('Mondays, Wednesdays @ 9:00 am')."
+	},
+	"nap_days_thu": {
+		"message": "Thursdays",
+		"description": "In a repeating snooze's schedule: every Thursday ('Tuesdays, Thursdays @ 9:00 am')."
+	},
+	"nap_days_fri": {
+		"message": "Fridays",
+		"description": "In a repeating snooze's schedule: every Friday ('Mondays, Fridays @ 9:00 am')."
+	},
+	"nap_days_sat": {
+		"message": "Saturdays",
+		"description": "In a repeating snooze's schedule: every Saturday ('Saturdays @ 10:00 am')."
+	},
+	"nap_repeat_launch": {
+		"message": "Every launch",
+		"description": "A repeating snooze's schedule: comes back every time the browser starts."
+	},
+	"nap_repeat_hourly": {
+		"message": "Every hour @ :$MINUTE$",
+		"description": "A repeating snooze's schedule: every hour at this minute, e.g. 'Every hour @ :30'. '@' means 'at'.",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Every day @ $TIME$",
+		"description": "A repeating snooze's schedule. '@' means 'at'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Every morning @ $TIME$",
+		"description": "A repeating snooze's schedule. '@' means 'at'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Every evening @ $TIME$",
+		"description": "A repeating snooze's schedule. '@' means 'at'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "Weekdays @ $TIME$",
+		"description": "A repeating snooze's schedule: Monday to Friday. '@' means 'at'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "Weekends @ $TIME$",
+		"description": "A repeating snooze's schedule: Saturday and Sunday. '@' means 'at'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ @ $TIME$",
+		"description": "A repeating snooze's schedule on some days of the week. DAYS is a list like 'Mondays, Wednesdays'. '@' means 'at'.",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Monthly on the $DAYS$ @ $TIME$",
+		"description": "A repeating snooze's schedule on some days of the month. DAYS is a list of ordinals like '1st, 15th'. '@' means 'at'.",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Repeating @ $TIME$",
+		"description": "A repeating snooze's schedule when its kind is unknown. '@' means 'at'.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "paused",
+		"description": "A repeating snooze that is paused (won't come back until resumed). Lower case. Also works as a search word."
+	},
+	"nap_next_startup": {
+		"message": "next startup",
+		"description": "After a repeating snooze's schedule: it next comes back when the browser starts. Lower case."
+	},
+	"nap_next_at": {
+		"message": "next @ $TIME$",
+		"description": "After a repeating snooze's schedule: it next comes back today at this time. '@' means 'at'. Lower case.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "next $DAY$",
+		"description": "After a repeating snooze's schedule: the day it next comes back. Lower case.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "next today",
+		"description": "After a repeating snooze's schedule in the side column: it next comes back today. Lower case."
+	},
+	"nap_every_launch": {
+		"message": "every launch",
+		"description": "In the time column of a repeating entry that comes back whenever the browser starts. Lower case, short."
+	},
+	"nap_next_launch": {
+		"message": "next launch",
+		"description": "In the time column of an entry that comes back the next time the browser starts. Lower case, short."
+	},
+	"nap_untitled": {
+		"message": "Untitled",
+		"description": "Shown for a tab with no title and no address."
+	},
+	"nap_title_and_more_one": {
+		"message": "$TITLE$ and $N$ more",
+		"description": "Title shown for a snoozed window or selection: its first tab's title and how many other tabs.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ and $N$ more",
+		"description": "Title shown for a snoozed window or selection: its first tab's title and how many other tabs.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Show tabs",
+		"description": "Accessible label of the button that lists a snoozed window's tabs."
+	},
+	"nap_hide_tabs": {
+		"message": "Hide tabs",
+		"description": "Accessible label of the button that hides a snoozed window's tabs."
+	},
+	"nap_show_its_tabs_one": {
+		"message": "Show its $N$ tab",
+		"description": "Tooltip line under a snoozed window's title: click to list its tabs.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_show_its_tabs_other": {
+		"message": "Show its $N$ tabs",
+		"description": "Tooltip line under a snoozed window's title: click to list its tabs.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_one": {
+		"message": "Hide its $N$ tab",
+		"description": "Tooltip line under a snoozed window's title: click to hide its tabs.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "Hide its $N$ tabs",
+		"description": "Tooltip line under a snoozed window's title: click to hide its tabs.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Opens without bringing it back",
+		"description": "Tooltip line under a snoozed tab's title: clicking the title opens the page but leaves it snoozed."
+	},
+	"nap_other_tabs_one": {
+		"message": "$N$ other tab",
+		"description": "Under the matching tabs of a window while searching: how many of its tabs don't match.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_other_tabs_other": {
+		"message": "$N$ other tabs",
+		"description": "Under the matching tabs of a window while searching: how many of its tabs don't match.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "came back",
+		"description": "Details line of a History entry that came back at its time. Lower case."
+	},
+	"nap_hist_early": {
+		"message": "opened early",
+		"description": "Details line of a History entry that was opened before its time. Lower case."
+	},
+	"nap_hist_removed": {
+		"message": "removed",
+		"description": "Details line of a History entry that was removed without opening. Lower case."
+	},
+	"nap_hist_times_one": {
+		"message": "came back $N$ time, last @ $TIME$",
+		"description": "Details line of a History row for a page that came back several times that day (a repeating snooze). '@' means 'at'. Lower case.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_other": {
+		"message": "came back $N$ times, last @ $TIME$",
+		"description": "Details line of a History row for a page that came back several times that day (a repeating snooze). '@' means 'at'. Lower case.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Back $WHEN$",
+		"description": "Details line of a recent History entry in the side column: when it came back. WHEN is like 'today @ 8:52 am' or 'Fri 11 Dec @ 4:12 pm'.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Opened early $WHEN$",
+		"description": "Details line of a recent History entry in the side column: it was opened before its time. WHEN is like 'today @ 8:52 am'.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Removed $WHEN$",
+		"description": "Details line of a recent History entry in the side column: it was removed without opening. WHEN is like 'today @ 8:52 am'.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Snooze again",
+		"description": "Accessible label and tooltip of a History entry's button: snooze it again."
+	},
+	"nap_act_erase": {
+		"message": "Remove from history",
+		"description": "Accessible label and tooltip of a History entry's × button."
+	},
+	"nap_act_erase_these_one": {
+		"message": "Remove this $N$ from history",
+		"description": "Accessible label and tooltip of the × button of a History row that folds N entries of the same page.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_act_erase_these_other": {
+		"message": "Remove these $N$ from history",
+		"description": "Accessible label and tooltip of the × button of a History row that folds N entries of the same page.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Open now",
+		"description": "Accessible label and tooltip of an entry's button: bring it back now."
+	},
+	"nap_act_open_repeating": {
+		"message": "Open now (it still repeats)",
+		"description": "Accessible label and tooltip of a repeating entry's button: open it now; it keeps its schedule."
+	},
+	"nap_act_remove": {
+		"message": "Remove (moves it to history)",
+		"description": "Accessible label and tooltip of an entry's × button: stop the snooze; the entry goes to History."
+	},
+	"nap_menu_edit": {
+		"message": "Edit time",
+		"description": "Menu item: change when the entry comes back."
+	},
+	"nap_menu_duplicate": {
+		"message": "Duplicate with a new time",
+		"description": "Menu item, and title of the dialog it opens: snooze a copy of the entry for another time."
+	},
+	"nap_menu_pause": {
+		"message": "Pause repeating",
+		"description": "Menu item of a repeating snooze: stop it coming back until resumed."
+	},
+	"nap_menu_resume": {
+		"message": "Resume repeating",
+		"description": "Menu item of a paused repeating snooze: let it come back again."
+	},
+	"nap_n_tabs_one": {
+		"message": "$N$ tab",
+		"description": "Number of tabs, in the time column of several tabs coming back at the same minute, and in bold before 'from Mon 4 Jan to Fri 26 Mar'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ tabs",
+		"description": "Number of tabs, in the time column of several tabs coming back at the same minute, and in bold before 'from Mon 4 Jan to Fri 26 Mar'.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_one": {
+		"message": "Show $N$ more",
+		"description": "Button under the first tabs coming back at the same minute: list the rest.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "Show $N$ more",
+		"description": "Button under the first tabs coming back at the same minute: list the rest.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ from $FROM$ to $TO$",
+		"description": "Summary of the 'Later' group shown as a calendar strip. COUNT is the bold '12 tabs'; FROM and TO are dates like 'Mon 4 Jan'.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Show all",
+		"description": "Button: list every entry of the 'Later' group instead of the calendar strip."
+	},
+	"nap_tail_collapse": {
+		"message": "Collapse",
+		"description": "Button: fold the 'Later' group back into the calendar strip."
+	},
+	"nap_week_of": {
+		"message": "Week of $DAY$",
+		"description": "Tooltip of a weekly bar in the 'Later' calendar strip.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_one": {
+		"message": "$NAME$: $N$ tab",
+		"description": "Tooltip of a bar in the 'Later' calendar strip: the day, week or month and how many tabs come back in it.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ tabs",
+		"description": "Tooltip of a bar in the 'Later' calendar strip: the day, week or month and how many tabs come back in it.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_one": {
+		"message": "Remove $N$ tab from history?\nYou can't undo this.",
+		"description": "Confirmation dialog before removing several entries from history. Keep the line break.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "Remove $N$ tabs from history?\nYou can't undo this.",
+		"description": "Confirmation dialog before removing several entries from history. Keep the line break.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Today",
+		"description": "Segment of the time line (rail) of snoozed tabs: the rest of today. Short."
+	},
+	"rail_tomorrow": {
+		"message": "Tomorrow",
+		"description": "Segment of the time line (rail) of snoozed tabs: tomorrow. Short."
+	},
+	"rail_this_week": {
+		"message": "This week",
+		"description": "Segment of the time line (rail) of snoozed tabs: the rest of this week. Short."
+	},
+	"rail_this_week_short": {
+		"message": "Week",
+		"description": "Very short form of 'This week' on a narrow time line (rail); about 6 characters at most."
+	},
+	"rail_next_week": {
+		"message": "Next week",
+		"description": "Segment of the time line (rail) of snoozed tabs: next week. Short."
+	},
+	"rail_next_week_short": {
+		"message": "Next wk",
+		"description": "Very short form of 'Next week' on a narrow time line (rail); about 7 characters at most."
+	},
+	"rail_later": {
+		"message": "Later",
+		"description": "Segment of the time line (rail) of snoozed tabs: after next week. Short."
+	},
+	"rail_now": {
+		"message": "Now",
+		"description": "Tooltip of the mark at the start of the time line (rail): the current time."
+	},
+	"rail_on_startup": {
+		"message": "on startup",
+		"description": "In a tooltip on the time line, after a tab's title: it comes back when the browser starts. Lower case."
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"description": "In a tooltip on the time line, after a tab's title: when it comes back.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd D MMM",
+		"description": "Day.js format pattern for a day in the time line's tooltips, e.g. 'Wed 16 Dec'. ddd = short weekday, D = day of the month, MMM = short month. Text in [brackets] is shown as is."
+	},
+	"settings_page_title": {
+		"message": "settings | back at 9",
+		"description": "Settings page: the browser tab title. \"back at 9\" is the brand, in lower case here; keep it untranslated."
+	},
+	"settings_search": {
+		"message": "Search settings",
+		"description": "Settings page: placeholder of the search box at the top."
+	},
+	"settings_nav_pages": {
+		"message": "Pages",
+		"description": "Settings page: screen reader name of the links to the extension's two pages."
+	},
+	"settings_snoozed_tabs": {
+		"message": "Snoozed tabs",
+		"description": "Settings page: link to the Snoozed tabs page, and a checkbox in the Export dialog."
+	},
+	"settings_settings": {
+		"message": "Settings",
+		"description": "Settings page: link to this page, and a checkbox in the Export dialog."
+	},
+	"settings_sections": {
+		"message": "Settings sections",
+		"description": "Settings page: screen reader name of the side menu of sections."
+	},
+	"settings_sec_day": {
+		"message": "Your day",
+		"description": "Settings page: section heading and side menu item: the morning and evening times."
+	},
+	"settings_sec_appearance": {
+		"message": "Appearance",
+		"description": "Settings page: section heading and side menu item."
+	},
+	"settings_sec_coming_back": {
+		"message": "Coming back",
+		"description": "Settings page: section heading and side menu item: how snoozed tabs come back."
+	},
+	"settings_sec_popup": {
+		"message": "The popup",
+		"description": "Settings page: section heading and side menu item: the toolbar popup."
+	},
+	"settings_sec_options": {
+		"message": "Snooze options",
+		"description": "Settings page: section heading and side menu item."
+	},
+	"settings_sec_menu": {
+		"message": "Right-click menu",
+		"description": "Settings page: section heading and side menu item."
+	},
+	"settings_sec_shortcuts": {
+		"message": "Keyboard shortcuts",
+		"description": "Settings page: section heading and side menu item."
+	},
+	"settings_sec_sync": {
+		"message": "Sync",
+		"description": "Settings page: section heading and side menu item."
+	},
+	"settings_sec_data": {
+		"message": "History and data",
+		"description": "Settings page: section heading and side menu item."
+	},
+	"settings_sec_about": {
+		"message": "About",
+		"description": "Settings page: side menu item for the footer with the version and links."
+	},
+	"settings_kw_day": {
+		"message": "time hours wake",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Your day\"."
+	},
+	"settings_kw_theme": {
+		"message": "dark mode light colour color",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Theme\"."
+	},
+	"settings_kw_hour_format": {
+		"message": "clock am pm 24h 12h",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Time format\"."
+	},
+	"settings_kw_notifications": {
+		"message": "notifications sound alert chime",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"When a tab comes back\"."
+	},
+	"settings_kw_badge": {
+		"message": "badge count",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Number on the toolbar icon\"."
+	},
+	"settings_kw_menu": {
+		"message": "context menu",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Right-click menu\"."
+	},
+	"settings_kw_shortcuts": {
+		"message": "hotkeys keybindings",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Keyboard shortcuts\"."
+	},
+	"settings_kw_sync": {
+		"message": "devices account cloud",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Sync\"."
+	},
+	"settings_kw_history": {
+		"message": "delete clear forget",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Remove tabs from history\"."
+	},
+	"settings_kw_backup": {
+		"message": "download save",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Automatic backups\"."
+	},
+	"settings_kw_reset": {
+		"message": "defaults restore",
+		"description": "Settings page: extra words the search box finds this setting by (not shown). Space-separated; you may keep the English words too. For \"Reset settings\"."
+	},
+	"settings_search_none": {
+		"message": "No settings match “$QUERY$”.",
+		"description": "Settings page: shown when a search finds nothing.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "“Morning” and “evening” in every snooze option mean these two times. Drag them along the day, or pick them below.",
+		"description": "Settings page: intro to \"Your day\", above a 24-hour ruler with two draggable handles."
+	},
+	"settings_morning": {
+		"message": "Morning",
+		"description": "Settings page: the morning time: a handle on the ruler, a setting's name, and a choice in the right-click menu lists (at the morning time)."
+	},
+	"settings_evening": {
+		"message": "Evening",
+		"description": "Settings page: the evening time: a handle on the ruler, a setting's name, and a choice in the right-click menu lists (at the evening time)."
+	},
+	"settings_morning_hint": {
+		"message": "Used by This morning, Tomorrow morning and Every morning.",
+		"description": "Settings page: under \"Morning\"; names the popup's snooze options that use the morning time."
+	},
+	"settings_evening_hint": {
+		"message": "At $TIME$ the popup calls it “$LABEL$”. Before $AFTERNOON$ it says “afternoon”, from $NIGHT$ “tonight”.",
+		"description": "Settings page: under \"Evening\". LABEL is the popup's name for the evening option (This evening / This afternoon / Tonight); \"afternoon\" and \"tonight\" should match the words in those option names.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Morning time",
+		"description": "Settings page: screen reader name of the morning hour and minute lists."
+	},
+	"settings_morning_hour": {
+		"message": "Morning hour",
+		"description": "Settings page: screen reader name of a list."
+	},
+	"settings_morning_minutes": {
+		"message": "Morning minutes",
+		"description": "Settings page: screen reader name of a list."
+	},
+	"settings_evening_time": {
+		"message": "Evening time",
+		"description": "Settings page: screen reader name of the evening hour and minute lists."
+	},
+	"settings_evening_hour": {
+		"message": "Evening hour",
+		"description": "Settings page: screen reader name of a list."
+	},
+	"settings_evening_minutes": {
+		"message": "Evening minutes",
+		"description": "Settings page: screen reader name of a list."
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a",
+		"description": "Settings page: a time of day in the 12-hour setting, like \"9:00 am\". This is a Day.js format pattern (dddd = weekday, D = day, MMMM = month, YYYY = year, h:mm a = time); text in [brackets] is shown as it is."
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "ha",
+		"description": "Settings page: the hours along the day ruler in the 12-hour setting, like \"3pm\". Day.js format pattern: h = hour, a = am/pm."
+	},
+	"settings_theme": {
+		"message": "Theme",
+		"description": "Settings page: setting name."
+	},
+	"settings_theme_hint": {
+		"message": "System follows your computer’s dark mode when a page opens.",
+		"description": "Settings page: under \"Theme\"."
+	},
+	"settings_theme_light": {
+		"message": "Light",
+		"description": "Settings page: theme choice (button)."
+	},
+	"settings_theme_dark": {
+		"message": "Dark",
+		"description": "Settings page: theme choice (button)."
+	},
+	"settings_theme_system": {
+		"message": "System",
+		"description": "Settings page: theme choice (button): follow the computer's setting."
+	},
+	"settings_time_format": {
+		"message": "Time format",
+		"description": "Settings page: setting name."
+	},
+	"settings_12_hour": {
+		"message": "12-hour",
+		"description": "Settings page: time format choice (button)."
+	},
+	"settings_24_hour": {
+		"message": "24-hour",
+		"description": "Settings page: time format choice (button)."
+	},
+	"settings_week_start": {
+		"message": "Week starts on",
+		"description": "Settings page: setting name; a list of weekdays follows."
+	},
+	"settings_week_start_hint": {
+		"message": "Where “This week” and “Next week” begin. “Saturday” and “Next Monday” always mean the coming one.",
+		"description": "Settings page: under \"Week starts on\"; the quoted words are names of snooze options."
+	},
+	"settings_come_back": {
+		"message": "Where tabs come back",
+		"description": "Settings page: setting name."
+	},
+	"settings_come_back_hint": {
+		"message": "When they come back by themselves. If the window they came from has closed, or the browser has restarted, they open in the window you’re using.",
+		"description": "Settings page: under \"Where tabs come back\"."
+	},
+	"settings_come_back_same": {
+		"message": "Where they came from",
+		"description": "Settings page: choice (button) for \"Where tabs come back\"."
+	},
+	"settings_come_back_current": {
+		"message": "The window you’re using",
+		"description": "Settings page: choice (button) for \"Where tabs come back\"."
+	},
+	"settings_come_back_new": {
+		"message": "A new window",
+		"description": "Settings page: choice (button) for \"Where tabs come back\"."
+	},
+	"settings_notifications": {
+		"message": "When a tab comes back",
+		"description": "Settings page: setting name: notifications."
+	},
+	"settings_notifications_hint": {
+		"message": "A notification names the tab and when you snoozed it.",
+		"description": "Settings page: under \"When a tab comes back\"."
+	},
+	"settings_play_chime": {
+		"message": "Play chime",
+		"description": "Settings page: button that plays the notification sound."
+	},
+	"settings_notify_sound": {
+		"message": "With sound",
+		"description": "Settings page: notification choice (button)."
+	},
+	"settings_notify_silent": {
+		"message": "Silent",
+		"description": "Settings page: notification choice (button)."
+	},
+	"settings_off": {
+		"message": "Off",
+		"description": "Settings page: choice (button) for notifications, sync and automatic backups."
+	},
+	"settings_on": {
+		"message": "On",
+		"description": "Settings page: choice (button) for sync."
+	},
+	"settings_badge": {
+		"message": "Number on the toolbar icon",
+		"description": "Settings page: setting name: the count on the extension's toolbar icon."
+	},
+	"settings_badge_none": {
+		"message": "None",
+		"description": "Settings page: choice (button): no number."
+	},
+	"settings_badge_today": {
+		"message": "Back today",
+		"description": "Settings page: choice (button): count the tabs coming back today."
+	},
+	"settings_badge_all": {
+		"message": "All snoozed",
+		"description": "Settings page: choice (button): count every snoozed tab."
+	},
+	"settings_close_delay": {
+		"message": "Close the popup after snoozing",
+		"description": "Settings page: setting name."
+	},
+	"settings_close_delay_hint": {
+		"message": "You can close it yourself at any time; the snooze is already saved.",
+		"description": "Settings page: under \"Close the popup after snoozing\"."
+	},
+	"settings_close_now": {
+		"message": "At once",
+		"description": "Settings page: choice (button): close the popup straight away."
+	},
+	"settings_close_1s": {
+		"message": "After 1 s",
+		"description": "Settings page: choice (button): after one second. Keep short."
+	},
+	"settings_close_2s": {
+		"message": "After 2 s",
+		"description": "Settings page: choice (button): after two seconds. Keep short."
+	},
+	"settings_options_intro": {
+		"message": "Choose which options the popup shows and in what order, and add your own. The first ten shown get the number keys 0 to 9.",
+		"description": "Settings page: intro to \"Snooze options\"."
+	},
+	"settings_options_reset": {
+		"message": "Reset to the original ten",
+		"description": "Settings page: link-style button under the list of snooze options."
+	},
+	"settings_options_reset_confirm": {
+		"message": "Show the original ten options in their original order?",
+		"description": "Settings page: confirmation dialog after \"Reset to the original ten\"."
+	},
+	"settings_options_reset_custom_one": {
+		"message": "Your $COUNT$ custom option will be deleted.",
+		"description": "Settings page: second line of the reset confirmation, when there are custom options (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_options_reset_custom_other": {
+		"message": "Your $COUNT$ custom options will be deleted.",
+		"description": "Settings page: second line of the reset confirmation, when there are custom options (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Built-in",
+		"description": "Settings page: under a built-in snooze option's name in the list."
+	},
+	"settings_option_custom": {
+		"message": "Custom",
+		"description": "Settings page: small tag next to a custom snooze option's name."
+	},
+	"settings_option_hidden": {
+		"message": "Hidden from the popup",
+		"description": "Settings page: under a hidden snooze option's name."
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, at the morning time",
+		"description": "Settings page: under a custom option's name: it snoozes until that weekday at the morning time.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, at the evening time",
+		"description": "Settings page: under a custom option's name: it snoozes until that weekday at the evening time.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"description": "Settings page: under a custom option's name: weekday and time.",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "Move $NAME$ up",
+		"description": "Settings page: button (arrow icon) on a snooze option; tooltip and screen reader name.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "Move $NAME$ down",
+		"description": "Settings page: button (arrow icon) on a snooze option; tooltip and screen reader name.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Show",
+		"description": "Settings page: small button on a hidden snooze option: show it in the popup."
+	},
+	"settings_option_hide": {
+		"message": "Hide",
+		"description": "Settings page: small button on a snooze option: hide it from the popup."
+	},
+	"settings_option_show_named": {
+		"message": "Show $NAME$",
+		"description": "Settings page: tooltip of the Show button.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "Hide $NAME$",
+		"description": "Settings page: tooltip of the Hide button.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Edit",
+		"description": "Settings page: small button on a custom snooze option."
+	},
+	"settings_option_edit_named": {
+		"message": "Edit $NAME$",
+		"description": "Settings page: tooltip of the Edit button.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Delete",
+		"description": "Settings page: small button on a custom snooze option."
+	},
+	"settings_option_delete_named": {
+		"message": "Delete $NAME$",
+		"description": "Settings page: tooltip of the Delete button.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "Delete the option “$NAME$”?",
+		"description": "Settings page: confirmation dialog.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "The popup has room for ten options. Hide one first.",
+		"description": "Settings page: message when showing an option would make more than ten."
+	},
+	"settings_option_no_key": {
+		"message": "No number key",
+		"description": "Settings page: screen reader text for a hidden option, which has no number key."
+	},
+	"settings_option_key": {
+		"message": "Number key $KEY$",
+		"description": "Settings page: screen reader text: the number key that picks this option in the popup.",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "$USED$ of $MAX$ number keys used.",
+		"description": "Settings page: under the list of snooze options.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Add an option",
+		"description": "Settings page: heading of the form that adds a custom snooze option."
+	},
+	"settings_form_edit_title": {
+		"message": "Edit option",
+		"description": "Settings page: heading of the form while editing a custom snooze option."
+	},
+	"settings_form_kind": {
+		"message": "Kind of option",
+		"description": "Settings page: screen reader name of the list: Delay or Day and time."
+	},
+	"settings_form_delay": {
+		"message": "Delay",
+		"description": "Settings page: kind of custom option: a delay from now (\"in 3 hours\")."
+	},
+	"settings_form_day": {
+		"message": "Day and time",
+		"description": "Settings page: kind of custom option: a weekday and time."
+	},
+	"settings_form_in": {
+		"message": "in $AMOUNT$ $UNIT$",
+		"description": "Settings page: custom option form: AMOUNT is a number box, UNIT a list (minutes, hours…). Starts in lower case: it follows the \"Delay\" list.",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "How many",
+		"description": "Settings page: screen reader name of the number box."
+	},
+	"settings_form_unit": {
+		"message": "Unit",
+		"description": "Settings page: screen reader name of the list of units."
+	},
+	"settings_unit_minutes": {
+		"message": "minutes",
+		"description": "Settings page: unit in the custom option form, after a number (\"in 3 minutes\")."
+	},
+	"settings_unit_hours": {
+		"message": "hours",
+		"description": "Settings page: unit in the custom option form, after a number (\"in 3 hours\")."
+	},
+	"settings_unit_days": {
+		"message": "days",
+		"description": "Settings page: unit in the custom option form, after a number."
+	},
+	"settings_unit_weeks": {
+		"message": "weeks",
+		"description": "Settings page: unit in the custom option form, after a number."
+	},
+	"settings_unit_months": {
+		"message": "months",
+		"description": "Settings page: unit in the custom option form, after a number."
+	},
+	"settings_form_at": {
+		"message": "$DAY$ at $TIME$ $CLOCK$",
+		"description": "Settings page: custom option form: DAY is a list of weekdays, TIME a list (the morning time / the evening time / a set time), CLOCK a time box shown for \"a set time\".",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "Day",
+		"description": "Settings page: screen reader name of the list of weekdays."
+	},
+	"settings_form_time": {
+		"message": "Time",
+		"description": "Settings page: screen reader name of the list of times."
+	},
+	"settings_form_morning": {
+		"message": "the morning time",
+		"description": "Settings page: choice in the custom option form, after \"Friday at\"."
+	},
+	"settings_form_evening": {
+		"message": "the evening time",
+		"description": "Settings page: choice in the custom option form, after \"Friday at\"."
+	},
+	"settings_form_set": {
+		"message": "a set time",
+		"description": "Settings page: choice in the custom option form, after \"Friday at\"; a time box appears."
+	},
+	"settings_form_clock": {
+		"message": "Set time",
+		"description": "Settings page: screen reader name of the time box."
+	},
+	"settings_form_label": {
+		"message": "Label $BOX$",
+		"description": "Settings page: custom option form: BOX is a text box for the option's own name.",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Add",
+		"description": "Settings page: button that adds the custom option."
+	},
+	"settings_form_save": {
+		"message": "Save changes",
+		"description": "Settings page: button that saves an edited custom option."
+	},
+	"settings_form_bad_amount": {
+		"message": "Enter a whole number from 1 to 999.",
+		"description": "Settings page: error in the custom option form."
+	},
+	"settings_form_no_time": {
+		"message": "Enter a time.",
+		"description": "Settings page: error in the custom option form."
+	},
+	"settings_form_full": {
+		"message": "The popup has room for ten options. Hide one, then add this.",
+		"description": "Settings page: error when adding an option would make more than ten shown."
+	},
+	"settings_menu_intro": {
+		"message": "Choose which times appear when you right-click a link, or anywhere else on a page.",
+		"description": "Settings page: intro to \"Right-click menu\"."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Choose which times appear when you right-click a link, or anywhere else on a page, or a tab.",
+		"description": "Settings page: intro to \"Right-click menu\" in Firefox, which also has the menu on tabs."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, time of day",
+		"description": "Settings page: screen reader name of the list (Morning / Evening / Current time) next to a right-click option.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Current time",
+		"description": "Settings page: choice in the right-click option lists: the time it is now."
+	},
+	"settings_ff_intro": {
+		"message": "Firefox sets extension shortcuts on its own page:",
+		"description": "Settings page: Keyboard shortcuts, in Firefox; steps follow."
+	},
+	"settings_ff_step_open": {
+		"message": "Open $ADDRESS$ in a new tab (click it to copy).",
+		"description": "Settings page: Firefox step; ADDRESS is \"about:addons\", which can be clicked to copy.",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Copy",
+		"description": "Settings page: tooltip of \"about:addons\"."
+	},
+	"settings_ff_step_menu": {
+		"message": "Click the gear icon at the top right and choose $MENU$.",
+		"description": "Settings page: Firefox step; MENU is the name of Firefox's menu item, in bold.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Manage Extension Shortcuts",
+		"description": "Settings page: the name of a menu item in Firefox's Add-ons page: use the name Firefox uses in your language."
+	},
+	"settings_ff_step_keys": {
+		"message": "Set the keys you want.",
+		"description": "Settings page: last Firefox step."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Set them on $PAGE$. None is set until you choose one.",
+		"description": "Settings page: Keyboard shortcuts in Chrome and Edge; PAGE is a link showing the address of the browser's shortcuts page.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari doesn’t let extensions have keyboard shortcuts.",
+		"description": "Settings page: Keyboard shortcuts, in Safari."
+	},
+	"settings_key_popup": {
+		"message": "Open the popup",
+		"description": "Settings page: name of a keyboard shortcut."
+	},
+	"settings_key_snoozed": {
+		"message": "Open Snoozed tabs",
+		"description": "Settings page: name of a keyboard shortcut; \"Snoozed tabs\" is the page."
+	},
+	"settings_key_custom": {
+		"message": "Snooze with custom option $NUMBER$: $NAME$",
+		"description": "Settings page: name of a keyboard shortcut for the Nth custom snooze option.",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Snooze with custom option $NUMBER$ (none yet)",
+		"description": "Settings page: name of a keyboard shortcut for a custom snooze option that doesn't exist yet.",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Snooze: $NAME$",
+		"description": "Settings page: name of a keyboard shortcut that snoozes with a snooze option.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Not set",
+		"description": "Settings page: shown for a keyboard shortcut with no keys."
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari doesn’t sync extensions’ data between devices, so Back at 9 can’t sync here. Export and import move your snoozed tabs instead.",
+		"description": "Settings page: Sync, in Safari. \"Back at 9\" is the brand."
+	},
+	"settings_sync_on": {
+		"message": "Sync snoozed tabs across devices",
+		"description": "Settings page: setting name."
+	},
+	"settings_sync_on_hint": {
+		"message": "Turn it on in each browser that should share them. Snoozes from private windows and your history stay on each device.",
+		"description": "Settings page: under \"Sync snoozed tabs across devices\"."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Uses Chrome’s own sync, like your bookmarks: sign in to Chrome with sync on, with Extensions ticked. Nothing goes to Back at 9.",
+		"description": "Settings page: under \"Sync snoozed tabs across devices\", in Chrome. Use Chrome's own words for \"Extensions\" in its sync settings."
+	},
+	"settings_sync_how_edge": {
+		"message": "Uses Edge’s own sync, like your favourites: sign in to Edge with sync on, with Extensions ticked. Nothing goes to Back at 9.",
+		"description": "Settings page: under \"Sync snoozed tabs across devices\", in Edge. Use Edge's own words for \"favourites\" and \"Extensions\"."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Uses Firefox’s own sync, like your bookmarks: sign in to your Mozilla account, with Add-ons ticked in Firefox’s sync settings. Nothing goes to Back at 9.",
+		"description": "Settings page: under \"Sync snoozed tabs across devices\", in Firefox. Use Firefox's own words for \"Mozilla account\" and \"Add-ons\"."
+	},
+	"settings_sync_wake": {
+		"message": "Bring tabs back on",
+		"description": "Settings page: setting name; choices: The device I’m using / All my devices."
+	},
+	"settings_sync_wake_hint": {
+		"message": "The device you’re using: the one you used most recently. If you aren’t at any of them, a tab waits for the first one you use. All your devices: each one opens it.",
+		"description": "Settings page: under \"Bring tabs back on\"."
+	},
+	"settings_sync_wake_active": {
+		"message": "The device I’m using",
+		"description": "Settings page: choice (button) for \"Bring tabs back on\"."
+	},
+	"settings_sync_wake_all": {
+		"message": "All my devices",
+		"description": "Settings page: choice (button) for \"Bring tabs back on\"."
+	},
+	"settings_device_name": {
+		"message": "This device’s name",
+		"description": "Settings page: setting name; a text box follows."
+	},
+	"settings_device_name_hint": {
+		"message": "Your other devices show it next to the snoozes made here.",
+		"description": "Settings page: under \"This device’s name\"."
+	},
+	"settings_synced": {
+		"message": "Synced",
+		"description": "Settings page: heading of the sync status."
+	},
+	"settings_sync_last_today": {
+		"message": "Last synced today @ $TIME$.",
+		"description": "Settings page: sync status. The @ stands for \"at\", as elsewhere in Back at 9.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Last synced $DATE$ @ $TIME$.",
+		"description": "Settings page: sync status. The @ stands for \"at\", as elsewhere in Back at 9.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM",
+		"description": "Settings page: a date in the sync status, like \"14 Dec\". This is a Day.js format pattern (dddd = weekday, D = day, MMMM = month, YYYY = year, h:mm a = time); text in [brackets] is shown as it is."
+	},
+	"settings_sync_syncing": {
+		"message": "Syncing…",
+		"description": "Settings page: sync status before the first sync."
+	},
+	"settings_sync_used": {
+		"message": "$USED$ KB of the $TOTAL$ KB your browser allows Back at 9.",
+		"description": "Settings page: sync status: how much of the browser's sync space is used.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_one": {
+		"message": "$COUNT$ snooze doesn’t fit, and stays on this device. Removing old snoozes makes room.",
+		"description": "Settings page: sync status: snoozes that are too big for the sync space (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ snoozes don’t fit, and stay on this device. Removing old snoozes makes room.",
+		"description": "Settings page: sync status: snoozes that are too big for the sync space (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "The last try didn’t work ($ERROR$). Back at 9 tries again in a few minutes.",
+		"description": "Settings page: sync status; ERROR is the browser's error message, usually in English.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Also syncing: $DEVICES$.",
+		"description": "Settings page: the other devices; DEVICES is a list like \"Firefox on Mac (last used today), Work laptop (last used Fri)\".",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (last used $WHEN$)",
+		"description": "Settings page: one device in the \"Also syncing\" list.",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "another device",
+		"description": "Settings page: stands in for a device with no name, in the \"Also syncing\" list."
+	},
+	"settings_sync_alone": {
+		"message": "No other device has synced yet. Turn sync on in your other browsers.",
+		"description": "Settings page: sync status when no other device has synced."
+	},
+	"settings_sync_remove": {
+		"message": "Remove synced data",
+		"description": "Settings page: setting name."
+	},
+	"settings_sync_remove_hint": {
+		"message": "Turns sync off here and removes Back at 9’s data from your browser account. Your snoozed tabs stay on this device. Devices that still have sync on put theirs back.",
+		"description": "Settings page: under \"Remove synced data\"."
+	},
+	"settings_sync_remove_button": {
+		"message": "Turn off and remove",
+		"description": "Settings page: button."
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Turn sync off and remove Back at 9’s data from your browser account?\nYour snoozed tabs stay on this device.",
+		"description": "Settings page: confirmation dialog; \\n is a line break."
+	},
+	"settings_sync_removed": {
+		"message": "Sync is off, and the synced data is removed.",
+		"description": "Settings page: message after \"Turn off and remove\"."
+	},
+	"settings_history": {
+		"message": "Remove tabs from history",
+		"description": "Settings page: setting name; a list of periods follows."
+	},
+	"settings_history_hint": {
+		"message": "Counted from when they come back. This is Back at 9’s own history; your browser history isn’t touched.",
+		"description": "Settings page: under \"Remove tabs from history\"."
+	},
+	"settings_history_after": {
+		"message": "After $PERIOD$",
+		"description": "Settings page: choice in \"Remove tabs from history\".",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Never",
+		"description": "Settings page: choice in \"Remove tabs from history\"."
+	},
+	"settings_hours_one": {
+		"message": "$COUNT$ hour",
+		"description": "Settings page: a period, in \"After 24 hours\" and the import summary (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ hours",
+		"description": "Settings page: a period, in \"After 24 hours\" and the import summary (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_one": {
+		"message": "$COUNT$ day",
+		"description": "Settings page: a period, in \"After 7 days\" and the import summary (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ days",
+		"description": "Settings page: a period, in \"After 7 days\" and the import summary (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_one": {
+		"message": "$COUNT$ month",
+		"description": "Settings page: a period, in \"After 3 months\" and the import summary (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ months",
+		"description": "Settings page: a period, in \"After 3 months\" and the import summary (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_one": {
+		"message": "$COUNT$ year",
+		"description": "Settings page: a period, in \"After 1 year\" and the import summary (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ years",
+		"description": "Settings page: a period, in \"After 1 year\" and the import summary (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_one": {
+		"message": "This removes $COUNT$ tab from your Back at 9 history now. Change it anyway?",
+		"description": "Settings page: confirmation when a shorter history period removes tabs (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "This removes $COUNT$ tabs from your Back at 9 history now. Change it anyway?",
+		"description": "Settings page: confirmation when a shorter history period removes tabs (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Your snoozed tabs and settings",
+		"description": "Settings page: setting name; Import and Export buttons follow."
+	},
+	"settings_manage_hint": {
+		"message": "Export a file you can keep, or import one into another browser. You’ll see what a file holds before anything changes, and importing never deletes anything. You can also drop a file anywhere on this page.",
+		"description": "Settings page: under \"Your snoozed tabs and settings\"."
+	},
+	"settings_manage_snoozz": {
+		"message": "Coming from Snoozz? Export your tabs there, turn Snoozz off, then import the file here. Keyboard shortcuts don’t come with the file, so set them again under Keyboard shortcuts.",
+		"description": "Settings page: note under \"Your snoozed tabs and settings\". Snoozz is the extension Back at 9 is based on: keep the name."
+	},
+	"settings_import": {
+		"message": "Import",
+		"description": "Settings page: button that imports a file."
+	},
+	"settings_export": {
+		"message": "Export",
+		"description": "Settings page: button that exports a file, and the Export dialog's heading."
+	},
+	"settings_paste": {
+		"message": "Snooze a list of links",
+		"description": "Settings page: setting name and dialog heading."
+	},
+	"settings_paste_hint": {
+		"message": "Paste addresses, or a page of links such as a bookmarks export, and choose when they come back.",
+		"description": "Settings page: under \"Snooze a list of links\"."
+	},
+	"settings_paste_button": {
+		"message": "Paste links",
+		"description": "Settings page: button that opens the \"Snooze a list of links\" dialog."
+	},
+	"settings_backup": {
+		"message": "Automatic backups",
+		"description": "Settings page: setting name."
+	},
+	"settings_backup_hint": {
+		"message": "Saves your snoozed tabs, history and settings to $FOLDER$, and keeps the 5 newest. Turning this on asks your browser for permission to save downloads.",
+		"description": "Settings page: under \"Automatic backups\"; FOLDER is the backup folder, in bold.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "Downloads › Back at 9 backups",
+		"description": "Settings page: the folder backups are saved in: the browser's Downloads folder, then the folder \"Back at 9 backups\", whose name is not translated."
+	},
+	"settings_backup_daily": {
+		"message": "Daily",
+		"description": "Settings page: choice (button) for automatic backups."
+	},
+	"settings_backup_weekly": {
+		"message": "Weekly",
+		"description": "Settings page: choice (button) for automatic backups."
+	},
+	"settings_backup_last": {
+		"message": "Last backup $WHEN$.",
+		"description": "Settings page: under \"Automatic backups\".",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY [@] $TIME$",
+		"description": "Settings page: date and time of the last backup, like \"14 December 2026 @ 9:00 AM\". TIME is the time pattern (h:mm A or HH:mm); keep it. This is a Day.js format pattern (dddd = weekday, D = day, MMMM = month, YYYY = year, h:mm a = time); text in [brackets] is shown as it is.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Back up now",
+		"description": "Settings page: link-style button."
+	},
+	"settings_backup_saved": {
+		"message": "Saved a backup to Downloads › $FOLDER$.",
+		"description": "Settings page: message after \"Back up now\"; FOLDER is the backup folder's name, \"Back at 9 backups\".",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 couldn't save a backup.",
+		"description": "Settings page: message after \"Back up now\" fails."
+	},
+	"settings_privacy": {
+		"message": "Privacy",
+		"description": "Settings page: heading of the privacy note."
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 doesn’t collect any data. Your snoozed tabs and settings stay in this browser, unless you turn on Sync, which shares them through your browser account’s own sync. In Chrome and Edge, site icons come from the browser itself; in Firefox they come from Google’s favicon service, which sees the domain of each snoozed site (not the full address).",
+		"description": "Settings page: the privacy note."
+	},
+	"settings_reset": {
+		"message": "Reset settings",
+		"description": "Settings page: setting name."
+	},
+	"settings_reset_hint": {
+		"message": "Puts every setting back to its default, and the snooze options back to the original ten. Snoozed tabs stay.",
+		"description": "Settings page: under \"Reset settings\"."
+	},
+	"settings_reset_button": {
+		"message": "Reset",
+		"description": "Settings page: button."
+	},
+	"settings_reset_confirm": {
+		"message": "Reset every setting to its default? Custom snooze options are deleted. Your snoozed tabs stay.\nThis can’t be undone.",
+		"description": "Settings page: confirmation dialog; \\n is a line break."
+	},
+	"settings_version": {
+		"message": "Back at 9, version $VERSION$",
+		"description": "Settings page: footer.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Changelog",
+		"description": "Settings page: footer link."
+	},
+	"settings_report_bug": {
+		"message": "Report a bug",
+		"description": "Settings page: footer link."
+	},
+	"settings_privacy_policy": {
+		"message": "Privacy policy",
+		"description": "Settings page: footer link."
+	},
+	"settings_licence": {
+		"message": "Licence",
+		"description": "Settings page: footer link to the software licence."
+	},
+	"settings_based_on": {
+		"message": "Based on $LINK$ by Rohan Bhansali.",
+		"description": "Settings page: footer; LINK is a link reading \"Snoozz\", the extension Back at 9 is based on. Keep the name.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Copied to clipboard",
+		"description": "Settings page: short message after copying."
+	},
+	"settings_import_fail": {
+		"message": "That file couldn’t be imported. Choose a Back at 9 export file.",
+		"description": "Settings page: message when a file can't be imported."
+	},
+	"settings_drop": {
+		"message": "Drop the file to import it",
+		"description": "Settings page: shown while a file is dragged over the page."
+	},
+	"settings_export_choose": {
+		"message": "Choose what goes in the file.",
+		"description": "Settings page: Export dialog."
+	},
+	"settings_history_tabs": {
+		"message": "History",
+		"description": "Settings page: checkbox in the Export dialog (tabs that have come back), and a heading in the exported list."
+	},
+	"settings_file_type": {
+		"message": "File type",
+		"description": "Settings page: screen reader name of the Backup file / Readable list choice."
+	},
+	"settings_backup_file": {
+		"message": "Backup file",
+		"description": "Settings page: Export dialog choice: a .json file to import again."
+	},
+	"settings_readable_list": {
+		"message": "Readable list",
+		"description": "Settings page: Export dialog choice: a web page of links."
+	},
+	"settings_export_list_hint": {
+		"message": "A page of links that opens in any browser, and can be imported back as a list of links. Settings aren’t included.",
+		"description": "Settings page: Export dialog, under \"Readable list\"."
+	},
+	"settings_export_file_hint": {
+		"message": "A .json file you can import again, here or in another browser.",
+		"description": "Settings page: Export dialog, under \"Backup file\"."
+	},
+	"settings_cancel": {
+		"message": "Cancel",
+		"description": "Settings page: button in dialogs and the custom option form."
+	},
+	"settings_list_title": {
+		"message": "Back at 9 tabs, $DATE$",
+		"description": "Exported readable list (a web page): its title.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY",
+		"description": "Settings page: a date, like \"14 December 2026\", in the exported list's title and the Import dialog. This is a Day.js format pattern (dddd = weekday, D = day, MMMM = month, YYYY = year, h:mm a = time); text in [brackets] is shown as it is."
+	},
+	"settings_fmt_full": {
+		"message": "dddd, D MMMM YYYY [@] $TIME$",
+		"description": "Exported readable list: a date and time, like \"Monday, 14 December 2026 @ 9:00 AM\". TIME is the time pattern (h:mm A or HH:mm); keep it. This is a Day.js format pattern (dddd = weekday, D = day, MMMM = month, YYYY = year, h:mm a = time); text in [brackets] is shown as it is.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Exported $WHEN$",
+		"description": "Exported readable list: under the heading.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Snoozed",
+		"description": "Exported readable list: heading of the snoozed tabs."
+	},
+	"settings_list_none": {
+		"message": "No tabs.",
+		"description": "Exported readable list, when it is empty."
+	},
+	"settings_list_came_back": {
+		"message": "came back $WHEN$",
+		"description": "Exported readable list: under a tab in History. Starts in lower case.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "back when $BROWSER$ starts",
+		"description": "Exported readable list: under a tab snoozed until the browser next starts. Starts in lower case.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "back when $BROWSER$ starts, repeats",
+		"description": "Exported readable list: under a tab that comes back each time the browser starts.",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "back $WHEN$",
+		"description": "Exported readable list: under a snoozed tab. Starts in lower case.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "back $WHEN$, repeats",
+		"description": "Exported readable list: under a repeating snoozed tab.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "back $WHEN$ (paused)",
+		"description": "Exported readable list: under a paused snoozed tab.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "back $WHEN$, repeats (paused)",
+		"description": "Exported readable list: under a paused repeating snoozed tab.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "Import $FILE$",
+		"description": "Settings page: Import dialog heading; FILE is the file's name.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Exported $DATE$",
+		"description": "Settings page: Import dialog: when the file was made.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"description": "Settings page: Import dialog: the version that made the file.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "If this file is from Snoozz, turn Snoozz off before you import, or both will bring these tabs back. Your keyboard shortcuts aren’t in the file: set them again under Keyboard shortcuts afterwards.",
+		"description": "Settings page: Import dialog, for older files. Keep the name Snoozz."
+	},
+	"settings_overdue_hour": {
+		"message": "Bring them back in an hour",
+		"description": "Settings page: Import dialog choice for tabs that should have come back already."
+	},
+	"settings_overdue_spread": {
+		"message": "Bring them back one at a time, every 10 minutes",
+		"description": "Settings page: Import dialog choice for tabs that should have come back already."
+	},
+	"settings_overdue_now": {
+		"message": "Open them now",
+		"description": "Settings page: Import dialog choice for tabs that should have come back already."
+	},
+	"settings_import_settings": {
+		"message": "Replace my settings with the ones in this file",
+		"description": "Settings page: Import dialog checkbox."
+	},
+	"settings_import_overdue_one": {
+		"message": "$COUNT$ snoozed tab should have come back already.",
+		"description": "Settings page: Import dialog, above the choices for them (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ snoozed tabs should have come back already.",
+		"description": "Settings page: Import dialog, above the choices for them (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_one": {
+		"message": "$COUNT$ snoozed tab",
+		"description": "Settings page: Import summary: part of \"… to add\" (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ snoozed tabs",
+		"description": "Settings page: Import summary: part of \"… to add\" (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_one": {
+		"message": "$COUNT$ tab for history",
+		"description": "Settings page: Import summary: tabs that have come back, part of \"… to add\" (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ tabs for history",
+		"description": "Settings page: Import summary: tabs that have come back, part of \"… to add\" (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "$TABS$ to add",
+		"description": "Settings page: Import summary line.",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "$SNOOZED$ and $HISTORY$ to add",
+		"description": "Settings page: Import summary line.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_one": {
+		"message": "$COUNT$ tab newer than the copy here, to update",
+		"description": "Settings page: Import summary line (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ tabs newer than the copy here, to update",
+		"description": "Settings page: Import summary line (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_one": {
+		"message": "$COUNT$ tab already here",
+		"description": "Settings page: Import summary line (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ tabs already here",
+		"description": "Settings page: Import summary line (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_one": {
+		"message": "$COUNT$ history tab older than $PERIOD$, which your history setting would remove, so it won't be added",
+		"description": "Settings page: Import summary line; PERIOD is like \"1 month\" (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ history tabs older than $PERIOD$, which your history setting would remove, so they won't be added",
+		"description": "Settings page: Import summary line; PERIOD is like \"1 month\" (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_one": {
+		"message": "$COUNT$ entry that can't be used in this browser, to skip",
+		"description": "Settings page: Import summary line (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ entries that can't be used in this browser, to skip",
+		"description": "Settings page: Import summary line (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "No tabs",
+		"description": "Settings page: Import summary when the file has nothing."
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 couldn't read $FILE$.",
+		"description": "Settings page: message when a file can't be read.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: this isn't a Back at 9 export.",
+		"description": "Settings page: message when importing a file.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: this file is from a newer version of Back at 9. Update Back at 9, then try again.",
+		"description": "Settings page: message when importing a file.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: the file is empty.",
+		"description": "Settings page: message when importing a file.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ has no snoozed tabs or web addresses in it.",
+		"description": "Settings page: message when importing a file.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "Something went wrong importing $FILE$. Nothing may have been imported.",
+		"description": "Settings page: message when importing fails.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_one": {
+		"message": "added $COUNT$ tab",
+		"description": "Settings page: part of the message after importing; starts in lower case (the first letter of the message is made capital) (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "added $COUNT$ tabs",
+		"description": "Settings page: part of the message after importing; starts in lower case (the first letter of the message is made capital) (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "updated $COUNT$",
+		"description": "Settings page: part of the message after importing: COUNT tabs were updated. Starts in lower case.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "replaced your settings",
+		"description": "Settings page: part of the message after importing. Starts in lower case."
+	},
+	"settings_import_nothing_new": {
+		"message": "nothing new to import",
+		"description": "Settings page: message after importing when nothing changed. Starts in lower case (the first letter is made capital)."
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ and $SECOND$",
+		"description": "Settings page: joins two parts of the message after importing, like \"added 5 tabs and updated 2\".",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$ and $THIRD$",
+		"description": "Settings page: joins three parts of the message after importing.",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"description": "Settings page: message after importing.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ If you used keyboard shortcuts in Snoozz, set them again under Keyboard shortcuts.",
+		"description": "Settings page: message after importing a file from Snoozz; DONE is the usual message.",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Paste addresses, one per line, or a page of links such as a bookmarks export.",
+		"description": "Settings page: \"Snooze a list of links\" dialog."
+	},
+	"settings_addresses": {
+		"message": "Addresses",
+		"description": "Settings page: screen reader name of the box for addresses."
+	},
+	"settings_addresses_when": {
+		"message": "Back",
+		"description": "Settings page: \"Snooze a list of links\" dialog: label of the list of snooze options (when they come back)."
+	},
+	"settings_addresses_together": {
+		"message": "Keep them together and bring them back as one window",
+		"description": "Settings page: \"Snooze a list of links\" dialog checkbox."
+	},
+	"settings_snooze": {
+		"message": "Snooze",
+		"description": "Settings page: button that snoozes the links."
+	},
+	"settings_addresses_none": {
+		"message": "No web addresses yet.",
+		"description": "Settings page: \"Snooze a list of links\" dialog, before any address is pasted."
+	},
+	"settings_addresses_choose": {
+		"message": "Choose when they come back.",
+		"description": "Settings page: \"Snooze a list of links\" dialog."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd, D MMMM [@] $TIME$",
+		"description": "Settings page: when the links come back, like \"Tuesday, 15 December @ 9:00 AM\". TIME is the time pattern (h:mm A or HH:mm); keep it. This is a Day.js format pattern (dddd = weekday, D = day, MMMM = month, YYYY = year, h:mm a = time); text in [brackets] is shown as it is.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_one": {
+		"message": "$COUNT$ address, back $WHEN$.",
+		"description": "Settings page: \"Snooze a list of links\" dialog (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ addresses, back $WHEN$.",
+		"description": "Settings page: \"Snooze a list of links\" dialog (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_one": {
+		"message": "$COUNT$ address, back when $BROWSER$ next starts.",
+		"description": "Settings page: \"Snooze a list of links\" dialog (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ addresses, back when $BROWSER$ next starts.",
+		"description": "Settings page: \"Snooze a list of links\" dialog (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_one": {
+		"message": "Snoozed $COUNT$ address.",
+		"description": "Settings page: message after snoozing a list of links (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "Snoozed $COUNT$ addresses.",
+		"description": "Settings page: message after snoozing a list of links (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_one": {
+		"message": "Snoozed $COUNT$ address as one window.",
+		"description": "Settings page: message after snoozing a list of links together (only shown for more than one) (one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "Snoozed $COUNT$ addresses as one window.",
+		"description": "Settings page: message after snoozing a list of links together (only shown for more than one) (more than one)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd",
+		"description": "Settings page: the weekday before a time in the right-click list, like \"Tue\" in \"Tue 9:00 am\". Day.js format pattern: ddd = short weekday."
+	}
+}
