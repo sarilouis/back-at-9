@@ -39,7 +39,7 @@ Contents:
 
 ## The time rail
 
-The rail (`scripts/rail.js`) is a horizontal line from now into the future, used in the popup and on the Snoozed tabs page. It's split into five equal-width segments: **Today**, **Tomorrow**, **This week**, **Next week** and **Later**. Inside each segment time runs evenly, so an hour today and a day next month are both readable. A segment with no time left in it (This week on the last day of the week) is left out. Later always covers at least 30 days, and stretches to fit the furthest entry. Weeks start on the "Week starts on" day (Sunday unless you change it), as in the Snoozed tabs groups. On a narrow rail the segment names shorten (the weekday for Tomorrow, "Week", "Next wk").
+The rail (`scripts/rail.js`) is a horizontal line from now into the future, used in the popup and on the Snoozed tabs page. It's split into five equal-width segments: **Today**, **Tomorrow**, **This week**, **Next week** and **Later**. Inside each segment time runs evenly, so an hour today and a day next month are both readable. A segment with no time left in it (This week on the last day of the week) is left out. Later always covers at least 30 days, and stretches to fit the furthest entry. Weeks start on the "Week starts on" day (by default the first day of the week in the browser's language), as in the Snoozed tabs groups. On a narrow rail the segment names shorten (the weekday for Tomorrow, "Week", "Next wk").
 
 - An orange mark is **now**, at the left end.
 - Each snoozed entry is a small chip with the site's icon (a window icon for windows and selections). Chips that would touch merge into a stack showing how many entries it holds. Entries set for the next startup sit at the start of the rail. Hover a chip to see its titles and times.
@@ -85,7 +85,7 @@ In Firefox the popup closes itself when you switch tabs.
 
 ## Snooze options and how their times are calculated
 
-All times are in the computer's local time zone. "Today", "tomorrow" and weekdays are calendar days, not 24-hour periods. Weeks start on the "Week starts on" day (Sunday by default; see [Settings](#settings)). That decides "This week" and "Next week", but not the options named after a day: Saturday is always the coming Saturday and Next Monday the coming Monday, and a weekly repeat comes back on its weekday whatever day the week starts on.
+All times are in the computer's local time zone. "Today", "tomorrow" and weekdays are calendar days, not 24-hour periods. Weeks start on the "Week starts on" day (by default the first day of the week in the browser's language, Sunday in US English; see [Settings](#settings)). That decides "This week" and "Next week", but not the options named after a day: Saturday is always the coming Saturday and Next Monday the coming Monday, and a weekly repeat comes back on its weekday whatever day the week starts on.
 
 The popup shows the labels in sentence case ("Tomorrow morning"); custom options keep the label you gave them.
 
@@ -428,8 +428,8 @@ Open Settings from the popup's gear icon, the gear icon on Snoozed tabs, or the 
 | Your day | Morning | 12:00 am to 11:55 am in 5-minute steps | 9:00 am | Used by This morning, Tomorrow morning, the Morning modifier and Every morning |
 | Your day | Evening | 12:00 pm to 11:55 pm in 5-minute steps | 6:00 pm | Used by This evening, Tomorrow evening, the Evening modifier and Every evening; also sets the afternoon / evening / night label, which the hint under it explains |
 | Appearance | Theme | Light, Dark, System | Light | See [Look and display](#look-and-display) |
-| Appearance | Time format | 12-hour, 24-hour | 12-hour | How times are shown, and the time pickers |
-| Appearance | Week starts on | Sunday … Saturday | Sunday | Where "This week" and "Next week" begin (Snoozed tabs groups, the rail, the Later calendar strip's weeks), the first day in the date picker, and the order of weekdays in the repeat form, in a repeating entry's label and in the custom option form. It doesn't change "Saturday" or "Next Monday", which always mean the coming one. |
+| Appearance | Time format | 12-hour, 24-hour | The browser language's usual clock (12-hour in US English) | How times are shown, and the time pickers |
+| Appearance | Week starts on | Sunday … Saturday | The browser language's first day of the week (Sunday in US English) | Where "This week" and "Next week" begin (Snoozed tabs groups, the rail, the Later calendar strip's weeks), the first day in the date picker, and the order of weekdays in the repeat form, in a repeating entry's label and in the custom option form. It doesn't change "Saturday" or "Next Monday", which always mean the coming one. |
 | Coming back | Where tabs come back | Where they came from, The window you're using, A new window | Where they came from | See [Which window](#which-window) |
 | Coming back | When a tab comes back | With sound, Silent, Off; and Play chime | Silent | See [Notifications](#notifications-and-the-chime) |
 | Coming back | Number on the toolbar icon | None, Back today, All snoozed | Back today | See [Toolbar badge](#toolbar-badge) |
