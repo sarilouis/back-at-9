@@ -1,0 +1,4238 @@
+{
+	"extName": {
+		"message": "Back at 9 - Tabbladen en vensters uitstellen tot later"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "Ruim je browser op: stel tabbladen en vensters uit tot je ze nodig hebt. Een eenvoudige tabbladbeheerder voor te veel tabbladen."
+	},
+	"command_execute_action": {
+		"message": "Pop-up van Back at 9 openen"
+	},
+	"command_nap_room": {
+		"message": "Uitgestelde tabbladen openen"
+	},
+	"command_startup": {
+		"message": "Uitstellen tot volgende start"
+	},
+	"command_in_an_hour": {
+		"message": "Een uur uitstellen"
+	},
+	"command_today_morning": {
+		"message": "Uitstellen tot vanochtend"
+	},
+	"command_today_evening": {
+		"message": "Uitstellen tot vanavond"
+	},
+	"command_tom_morning": {
+		"message": "Uitstellen tot morgenochtend"
+	},
+	"command_tom_evening": {
+		"message": "Uitstellen tot morgenavond"
+	},
+	"command_weekend": {
+		"message": "Uitstellen tot zaterdag"
+	},
+	"command_monday": {
+		"message": "Uitstellen tot volgende maandag"
+	},
+	"command_week": {
+		"message": "Uitstellen tot volgende week"
+	},
+	"command_month": {
+		"message": "Uitstellen tot volgende maand"
+	},
+	"command_custom_1": {
+		"message": "Uitstellen met eigen optie 1"
+	},
+	"command_custom_2": {
+		"message": "Uitstellen met eigen optie 2"
+	},
+	"command_custom_3": {
+		"message": "Uitstellen met eigen optie 3"
+	},
+	"command_custom_4": {
+		"message": "Uitstellen met eigen optie 4"
+	},
+	"command_custom_5": {
+		"message": "Uitstellen met eigen optie 5"
+	},
+	"ordinal": {
+		"message": "$N$e",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "nl"
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "ddd D MMM"
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"core_fmt_day_month": {
+		"message": "ddd D MMM"
+	},
+	"core_day_today": {
+		"message": "vandaag"
+	},
+	"core_day_yesterday": {
+		"message": "gisteren"
+	},
+	"core_day_tomorrow": {
+		"message": "morgen"
+	},
+	"core_today": {
+		"message": "Vandaag"
+	},
+	"core_tomorrow": {
+		"message": "Morgen"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_one": {
+		"message": "$COUNT$ tabblad",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ tabbladen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_one": {
+		"message": "$COUNT$ geselecteerd tabblad",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ geselecteerde tabbladen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_one": {
+		"message": "$COUNT$ website",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ verschillende websites",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ van $SITES$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Terug: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Venster terug: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Uitgesteld $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Uitgesteld $WHEN$ op $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "Bij volgende start"
+	},
+	"core_choice_in_an_hour": {
+		"message": "Over een uur"
+	},
+	"core_choice_this_morning": {
+		"message": "Vanochtend"
+	},
+	"core_choice_this_afternoon": {
+		"message": "Vanmiddag"
+	},
+	"core_choice_this_evening": {
+		"message": "Vanavond"
+	},
+	"core_choice_tonight": {
+		"message": "Vanavond laat"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Morgenochtend"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Morgenmiddag"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Morgenavond"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Morgenavond laat"
+	},
+	"core_choice_saturday": {
+		"message": "Zaterdag"
+	},
+	"core_choice_next_monday": {
+		"message": "Volgende maandag"
+	},
+	"core_choice_next_week": {
+		"message": "Volgende week"
+	},
+	"core_choice_next_month": {
+		"message": "Volgende maand"
+	},
+	"core_repeat_startup": {
+		"message": "Bij elke browserstart"
+	},
+	"core_repeat_hourly": {
+		"message": "Elk uur"
+	},
+	"core_repeat_daily": {
+		"message": "Elke dag, op dit tijdstip"
+	},
+	"core_repeat_every_morning": {
+		"message": "Elke ochtend"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Elke middag"
+	},
+	"core_repeat_every_evening": {
+		"message": "Elke avond"
+	},
+	"core_repeat_every_night": {
+		"message": "Elke avond laat"
+	},
+	"core_repeat_monthly": {
+		"message": "Elke maand"
+	},
+	"core_repeat_custom": {
+		"message": "Elke $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "$DAY$ van de maand",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Elke zondag"
+	},
+	"core_sundays_at": {
+		"message": "Zondags om"
+	},
+	"core_every_monday": {
+		"message": "Elke maandag"
+	},
+	"core_mondays_at": {
+		"message": "Maandags om"
+	},
+	"core_every_tuesday": {
+		"message": "Elke dinsdag"
+	},
+	"core_tuesdays_at": {
+		"message": "Dinsdags om"
+	},
+	"core_every_wednesday": {
+		"message": "Elke woensdag"
+	},
+	"core_wednesdays_at": {
+		"message": "Woensdags om"
+	},
+	"core_every_thursday": {
+		"message": "Elke donderdag"
+	},
+	"core_thursdays_at": {
+		"message": "Donderdags om"
+	},
+	"core_every_friday": {
+		"message": "Elke vrijdag"
+	},
+	"core_fridays_at": {
+		"message": "Vrijdags om"
+	},
+	"core_every_saturday": {
+		"message": "Elke zaterdag"
+	},
+	"core_saturdays_at": {
+		"message": "Zaterdags om"
+	},
+	"core_starts_at": {
+		"message": "Begint om"
+	},
+	"core_starts_today_at": {
+		"message": "Begint vandaag om"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Begint morgen om"
+	},
+	"core_delay_minutes_one": {
+		"message": "$COUNT$ minuut",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ minuten",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_one": {
+		"message": "Over $COUNT$ minuut",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "Over $COUNT$ minuten",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_one": {
+		"message": "$COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_one": {
+		"message": "Over $COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "Over $COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_one": {
+		"message": "$COUNT$ dag",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ dagen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_one": {
+		"message": "Over $COUNT$ dag",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "Over $COUNT$ dagen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_one": {
+		"message": "$COUNT$ week",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ weken",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_one": {
+		"message": "Over $COUNT$ week",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "Over $COUNT$ weken",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_one": {
+		"message": "$COUNT$ maand",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ maanden",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_one": {
+		"message": "Over $COUNT$ maand",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "Over $COUNT$ maanden",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$ochtend",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$middag",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$avond",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$avond laat",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "uitgesteld, uitstellen, slapend, gesnoozed, snooze"
+	},
+	"core_search_due": {
+		"message": "nu aan de beurt, verlopen, achterstallig"
+	},
+	"core_search_recurring": {
+		"message": "herhalend, herhalen, herhaling, terugkerend, elke"
+	},
+	"core_search_paused": {
+		"message": "gepauzeerd, pauze"
+	},
+	"core_search_startup": {
+		"message": "start, opstarten, browserstart"
+	},
+	"core_search_history": {
+		"message": "geschiedenis, terug, teruggekomen, wakker"
+	},
+	"core_search_removed": {
+		"message": "verwijderd, gewist"
+	},
+	"core_search_early": {
+		"message": "eerder, vroeg, handmatig"
+	},
+	"core_search_on_time": {
+		"message": "op tijd"
+	},
+	"core_search_window": {
+		"message": "venster"
+	},
+	"core_search_selection": {
+		"message": "selectie"
+	},
+	"core_search_last_week": {
+		"message": "vorige week"
+	},
+	"core_search_yesterday": {
+		"message": "gisteren"
+	},
+	"core_search_today": {
+		"message": "vandaag"
+	},
+	"core_search_tomorrow": {
+		"message": "morgen"
+	},
+	"core_search_this_week": {
+		"message": "deze week"
+	},
+	"core_search_next_week": {
+		"message": "volgende week"
+	},
+	"core_search_later": {
+		"message": "later"
+	},
+	"bg_menu_snooze": {
+		"message": "Uitstellen"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Uitstellen tot $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "Er is geen eigen optie $NUMBER$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Voeg er een toe in de instellingen van Back at 9, onder Uitstelopties."
+	},
+	"bg_cant_snooze_link": {
+		"message": "Deze link kan niet worden uitgesteld"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Alleen webadressen kunnen worden uitgesteld. Probeer een link naar een gewone website."
+	},
+	"bg_cant_snooze_page": {
+		"message": "Deze pagina kan niet worden uitgesteld"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Browserpagina's zoals Instellingen blijven open. Probeer een gewone website."
+	},
+	"bg_time_passed": {
+		"message": "Dat tijdstip is al voorbij"
+	},
+	"bg_time_passed_choice": {
+		"message": "$OPTION$ was eerder vandaag. Kies een later tijdstip.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Kies een later tijdstip."
+	},
+	"bg_snoozed_until": {
+		"message": "Uitgesteld tot $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Uitgesteld tot $BROWSER$ weer start",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 is bijgewerkt"
+	},
+	"bg_updated_help": {
+		"message": "Bekijk wat er nieuw is."
+	},
+	"bg_omni_search": {
+		"message": "Uitgestelde tabbladen doorzoeken op $QUERY$",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Uitgestelde tabbladen doorzoeken op ‘$QUERY$’",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "teruggekomen $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "gepauzeerd"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "terug als $BROWSER$ start",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "terug $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, in $WINDOW$",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ op $OS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "op tijd terug | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Uitgestelde tabbladen openen"
+	},
+	"rise_back_on_time": {
+		"message": "Op tijd terug."
+	},
+	"rise_back_early": {
+		"message": "Eerder terug."
+	},
+	"rise_back_late": {
+		"message": "Terug."
+	},
+	"rise_when": {
+		"message": "Uitgesteld $SNOOZED$, terug $BACK$, $DURATION$ later.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Uitgesteld $SNOOZED$, terug $BACK$, $DURATION$ later. Het was aan de beurt $DUE$, terwijl $BROWSER$ gesloten was of sliep.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "toen $BROWSER$ startte",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Uitgesteld $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Terug $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_one": {
+		"message": "$COUNT$ dag",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ dagen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_one": {
+		"message": "$COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_one": {
+		"message": "$COUNT$ minuut",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ minuten",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_one": {
+		"message": "$COUNT$ d",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ d",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_one": {
+		"message": "$COUNT$ u",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ u",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_one": {
+		"message": "$COUNT$ min",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ min",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "minder dan een minuut"
+	},
+	"rise_under_a_minute_short": {
+		"message": "< 1 min"
+	},
+	"rise_tabs_back_one": {
+		"message": "$COUNT$ tabblad is terug",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ tabbladen zijn terug",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Ga naar $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Deze pagina sluiten"
+	},
+	"rise_click_a_tab": {
+		"message": "Klik op een tabblad om ernaartoe te gaan; deze pagina sluit dan vanzelf."
+	},
+	"popup_what": {
+		"message": "Wat uitstellen?"
+	},
+	"popup_what_label": {
+		"message": "Wat je uitstelt"
+	},
+	"popup_target_tab": {
+		"message": "Dit tabblad"
+	},
+	"popup_target_window": {
+		"message": "Venster"
+	},
+	"popup_target_selection": {
+		"message": "Selectie"
+	},
+	"popup_target_group": {
+		"message": "Groep"
+	},
+	"popup_when": {
+		"message": "Wanneer?"
+	},
+	"popup_custom_title": {
+		"message": "Kies je eigen tijdstip"
+	},
+	"popup_custom_title_repeat": {
+		"message": "Herhaal volgens je eigen schema"
+	},
+	"popup_close": {
+		"message": "Sluiten"
+	},
+	"popup_weekly": {
+		"message": "Wekelijks"
+	},
+	"popup_monthly": {
+		"message": "Maandelijks"
+	},
+	"popup_morning": {
+		"message": "Ochtend"
+	},
+	"popup_evening": {
+		"message": "Avond"
+	},
+	"popup_now": {
+		"message": "Nu"
+	},
+	"popup_current_time": {
+		"message": "Huidige tijd"
+	},
+	"popup_time_of_day": {
+		"message": "Tijdstip van de dag"
+	},
+	"popup_reset": {
+		"message": "Herstellen"
+	},
+	"popup_reset_now": {
+		"message": "Terug naar nu"
+	},
+	"popup_first_back": {
+		"message": "Eerst terug"
+	},
+	"popup_add_5_min": {
+		"message": "+5 min"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 uur"
+	},
+	"popup_add_1_day": {
+		"message": "+1 dag"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 min"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 uur"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 dag"
+	},
+	"popup_repeat": {
+		"message": "Herhalen"
+	},
+	"popup_repeat_title": {
+		"message": "Herhalen (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "Uitgestelde tabbladen"
+	},
+	"popup_shortcuts": {
+		"message": "Sneltoetsen"
+	},
+	"popup_settings": {
+		"message": "Instellingen"
+	},
+	"popup_key_pick": {
+		"message": "Optie kiezen"
+	},
+	"popup_key_snooze": {
+		"message": "Daarmee uitstellen"
+	},
+	"popup_key_time_of_day": {
+		"message": "Ochtend, avond of huidige tijd"
+	},
+	"popup_key_custom": {
+		"message": "Kies je eigen tijdstip"
+	},
+	"popup_key_repeat": {
+		"message": "Herhalen"
+	},
+	"popup_key_targets": {
+		"message": "Dit tabblad, venster, selectie"
+	},
+	"popup_done_snoozed": {
+		"message": "Uitgesteld"
+	},
+	"popup_done_copied": {
+		"message": "Gekopieerd"
+	},
+	"popup_done_moved": {
+		"message": "Verplaatst"
+	},
+	"popup_done_back": {
+		"message": "Terug"
+	},
+	"popup_closing_tab": {
+		"message": "Dit tabblad wordt gesloten"
+	},
+	"popup_closing_window": {
+		"message": "Dit venster wordt gesloten"
+	},
+	"popup_closing_tabs_one": {
+		"message": "$COUNT$ tabblad wordt gesloten",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_other": {
+		"message": "$COUNT$ tabbladen worden gesloten",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Terug naar je uitgestelde tabbladen"
+	},
+	"popup_done_startup": {
+		"message": "Als $BROWSER$ weer start",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, eerst $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, eerst vandaag",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_one": {
+		"message": "$COUNT$ vandaag terug",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ vandaag terug",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Een kopie uitstellen"
+	},
+	"popup_edit_move": {
+		"message": "Wijzigen wanneer het terugkomt"
+	},
+	"popup_today": {
+		"message": "Vandaag"
+	},
+	"popup_tomorrow": {
+		"message": "Morgen"
+	},
+	"popup_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd D MMM"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd D MMM YYYY"
+	},
+	"popup_fmt_date": {
+		"message": "D MMM"
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "Eerst terug $DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "Eerst terug vandaag @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "Eerst terug morgen @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "Volgende start"
+	},
+	"popup_every_startup": {
+		"message": "Elke start"
+	},
+	"popup_cant_repeat": {
+		"message": "Kan niet herhalen"
+	},
+	"popup_already_at_time_one": {
+		"message": "$COUNT$ komt al op dit tijdstip terug",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_other": {
+		"message": "$COUNT$ komen al op dit tijdstip terug",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "voorbij"
+	},
+	"popup_note_startup": {
+		"message": "Opent als $BROWSER$ weer start",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "Opent als $BROWSER$ weer start, samen met $OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_one": {
+		"message": "$COUNT$ ander",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "$COUNT$ andere",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "Komt samen met $OTHERS$ @ $TIME$",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_one": {
+		"message": "$COUNT$ die dag",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ die dag",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_one": {
+		"message": "$COUNT$ ander terug die dag, geen @ $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "$COUNT$ andere terug die dag, geen @ $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "Deze pagina"
+	},
+	"popup_unsnoozable": {
+		"message": "Deze pagina kan niet worden uitgesteld. Browserpagina's zoals Instellingen blijven open; probeer een gewone website."
+	},
+	"popup_cant_snooze": {
+		"message": "Deze pagina kan niet worden uitgesteld"
+	},
+	"popup_choose_time": {
+		"message": "Kies een tijdstip"
+	},
+	"popup_choose_schedule": {
+		"message": "Kies een schema"
+	},
+	"popup_snooze": {
+		"message": "Uitstellen"
+	},
+	"popup_pick_days": {
+		"message": "Kies dagen"
+	},
+	"popup_pick_dates": {
+		"message": "Kies datums"
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$, elke week",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_one": {
+		"message": "$COUNT$ dag per week",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ dagen per week",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "Elke maand op de $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_one": {
+		"message": "$COUNT$ dag per maand",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ dagen per maand",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Scrol om te wijzigen"
+	},
+	"popup_picker_toggle": {
+		"message": "Klik om te wisselen"
+	},
+	"popup_picker_year": {
+		"message": "Jaar"
+	},
+	"popup_picker_month": {
+		"message": "Maand"
+	},
+	"popup_picker_hour": {
+		"message": "Uur"
+	},
+	"popup_picker_minute": {
+		"message": "Minuut"
+	},
+	"nap_page_title": {
+		"message": "uitgestelde tabbladen | back at 9"
+	},
+	"nap_search": {
+		"message": "Uitgestelde tabbladen doorzoeken"
+	},
+	"nap_nav_label": {
+		"message": "Pagina's"
+	},
+	"nap_nav_snoozed": {
+		"message": "Uitgestelde tabbladen"
+	},
+	"nap_nav_settings": {
+		"message": "Instellingen"
+	},
+	"nap_updated": {
+		"message": "Back at 9 is bijgewerkt."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 is bijgewerkt naar versie $VERSION$.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ Bekijk de $CHANGELOG$ voor wat er nieuw is.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "lijst met wijzigingen"
+	},
+	"nap_close": {
+		"message": "Sluiten"
+	},
+	"nap_summary_label": {
+		"message": "Overzicht"
+	},
+	"nap_next_back": {
+		"message": "Als volgende terug"
+	},
+	"nap_next_tomorrow": {
+		"message": "morgen"
+	},
+	"nap_next_startup_title": {
+		"message": "Als $BROWSER$ weer start",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "Alleen tabbladen voor de volgende start wachten nog"
+	},
+	"nap_next_none": {
+		"message": "Er is nu niets uitgesteld"
+	},
+	"nap_next_none_text": {
+		"message": "Tabbladen die je uitstelt komen hier in de volgorde waarin ze terugkomen"
+	},
+	"nap_stat_due_one": {
+		"message": "nu aan de beurt"
+	},
+	"nap_stat_due_other": {
+		"message": "nu aan de beurt"
+	},
+	"nap_stat_snoozed_one": {
+		"message": "uitgesteld"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "uitgesteld"
+	},
+	"nap_stat_back_today_one": {
+		"message": "vandaag terug"
+	},
+	"nap_stat_back_today_other": {
+		"message": "vandaag terug"
+	},
+	"nap_stat_history_one": {
+		"message": "in geschiedenis"
+	},
+	"nap_stat_history_other": {
+		"message": "in geschiedenis"
+	},
+	"nap_overview_label": {
+		"message": "Overzicht van wanneer je tabbladen terugkomen"
+	},
+	"nap_filters_label": {
+		"message": "Filters"
+	},
+	"nap_filter_sleeping": {
+		"message": "Uitgesteld"
+	},
+	"nap_filter_repeating": {
+		"message": "Herhalend"
+	},
+	"nap_filter_windows": {
+		"message": "Vensters"
+	},
+	"nap_filter_history": {
+		"message": "Geschiedenis"
+	},
+	"nap_site_filter_clear": {
+		"message": "Weer alles tonen"
+	},
+	"nap_site_filter_label": {
+		"message": "Alleen $SITE$ wordt getoond. Weer alles tonen",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Klik op het pictogram van een website om alleen die website te zien"
+	},
+	"nap_site_only": {
+		"message": "Alles van $SITE$ tonen",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "$SHOWN$ van $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Rijgrootte"
+	},
+	"nap_density_comfortable": {
+		"message": "Ruim"
+	},
+	"nap_density_compact": {
+		"message": "Compact"
+	},
+	"nap_aside_label": {
+		"message": "Herhalend en geschiedenis"
+	},
+	"nap_empty_title": {
+		"message": "Niets uitgesteld"
+	},
+	"nap_empty_text": {
+		"message": "Stel een tabblad uit en het komt hier te staan, in de volgorde waarin het terugkomt."
+	},
+	"nap_empty_flag": {
+		"message": "Je volgende tabblad"
+	},
+	"nap_step_pin": {
+		"message": "Back at 9 vastzetten"
+	},
+	"nap_step_pin_text": {
+		"message": "Klik op het puzzelstukje in de werkbalk en daarna op de punaise naast Back at 9."
+	},
+	"nap_step_find": {
+		"message": "Back at 9 vinden"
+	},
+	"nap_step_find_text": {
+		"message": "Zie je het pictogram niet? Open dan het menu Extensies (het puzzelstukje) in de werkbalk."
+	},
+	"nap_step_snooze": {
+		"message": "Stel een tabblad uit"
+	},
+	"nap_step_snooze_text": {
+		"message": "Klik op het pictogram van Back at 9 en kies een tijdstip."
+	},
+	"nap_step_menu": {
+		"message": "Of klik met rechts"
+	},
+	"nap_step_menu_text": {
+		"message": "Klik met rechts op een pagina of link en kies Uitstellen."
+	},
+	"nap_api_message": {
+		"message": "Tabbladen komen op hun tijdstip terug, of zodra je browser weer open is."
+	},
+	"nap_history_days_one": {
+		"message": "Geschiedenis wordt $N$ dag bewaard.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_other": {
+		"message": "Geschiedenis wordt $N$ dagen bewaard.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "Geschiedenis wordt bewaard tot je die verwijdert."
+	},
+	"nap_history_change": {
+		"message": "Wijzigen"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ zoeken $DOWN$ $UP$ verplaatsen $ESC$ wissen",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "Meer acties"
+	},
+	"nap_change_time": {
+		"message": "Tijdstip wijzigen"
+	},
+	"nap_group_due": {
+		"message": "Nu aan de beurt"
+	},
+	"nap_group_next_startup": {
+		"message": "Volgende start"
+	},
+	"nap_group_today": {
+		"message": "Vandaag"
+	},
+	"nap_group_tomorrow": {
+		"message": "Morgen"
+	},
+	"nap_group_this_week": {
+		"message": "Deze week"
+	},
+	"nap_group_next_week": {
+		"message": "Volgende week"
+	},
+	"nap_group_later": {
+		"message": "Later"
+	},
+	"nap_group_recurring": {
+		"message": "Herhalend"
+	},
+	"nap_group_history": {
+		"message": "Geschiedenis"
+	},
+	"nap_group_show": {
+		"message": "Deze groep tonen"
+	},
+	"nap_group_hide": {
+		"message": "Deze groep verbergen"
+	},
+	"nap_due_note": {
+		"message": "gemist terwijl de browser gesloten was"
+	},
+	"nap_open_it_now": {
+		"message": "Nu openen"
+	},
+	"nap_open_all_one": {
+		"message": "Nu openen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_other": {
+		"message": "Alle $N$ openen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Geschiedenis wissen"
+	},
+	"nap_day_today": {
+		"message": "Vandaag"
+	},
+	"nap_day_yesterday": {
+		"message": "Gisteren"
+	},
+	"nap_pages_one": {
+		"message": "$N$ pagina",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_other": {
+		"message": "$N$ pagina's",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Al terug"
+	},
+	"nap_see_all_one": {
+		"message": "$N$ bekijken",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_other": {
+		"message": "Alle $N$ bekijken",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "Geschiedenis bekijken"
+	},
+	"nap_no_match": {
+		"message": "Geen uitgestelde tabbladen gevonden voor ‘$QUERY$’.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Zoekopdracht wissen"
+	},
+	"nap_no_filter_match": {
+		"message": "Niets komt overeen met deze filters."
+	},
+	"nap_show_everything": {
+		"message": "Alles tonen"
+	},
+	"nap_kind_window": {
+		"message": "Venster"
+	},
+	"nap_kind_selection": {
+		"message": "Selectie"
+	},
+	"nap_tabs_from_sites_one": {
+		"message": "$N$ tabblad van $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ tabbladen van $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_one": {
+		"message": "$N$ website",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ websites",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "uitgesteld $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "gewijzigd $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "niet gesynchroniseerd"
+	},
+	"nap_from_device": {
+		"message": "van $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "vandaag @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "gisteren @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "nu"
+	},
+	"nap_rel_in": {
+		"message": "over $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "$DURATION$ geleden aan de beurt",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_one": {
+		"message": "$N$ min",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ min",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_one": {
+		"message": "$N$ u",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ u",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ u $M$ min",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_one": {
+		"message": "$N$ dag",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ dagen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a"
+	},
+	"nap_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd D"
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"nap_fmt_date": {
+		"message": "D MMM"
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY"
+	},
+	"nap_days_sun": {
+		"message": "Zondags"
+	},
+	"nap_days_mon": {
+		"message": "Maandags"
+	},
+	"nap_days_tue": {
+		"message": "Dinsdags"
+	},
+	"nap_days_wed": {
+		"message": "Woensdags"
+	},
+	"nap_days_thu": {
+		"message": "Donderdags"
+	},
+	"nap_days_fri": {
+		"message": "Vrijdags"
+	},
+	"nap_days_sat": {
+		"message": "Zaterdags"
+	},
+	"nap_repeat_launch": {
+		"message": "Elke start"
+	},
+	"nap_repeat_hourly": {
+		"message": "Elk uur @ :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Elke dag @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Elke ochtend @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Elke avond @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "Doordeweeks @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "In het weekend @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Maandelijks op de $DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Herhalend @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "gepauzeerd"
+	},
+	"nap_next_startup": {
+		"message": "volgende start"
+	},
+	"nap_next_at": {
+		"message": "volgende @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "volgende $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "volgende vandaag"
+	},
+	"nap_every_launch": {
+		"message": "elke start"
+	},
+	"nap_next_launch": {
+		"message": "volgende start"
+	},
+	"nap_untitled": {
+		"message": "Zonder titel"
+	},
+	"nap_title_and_more_one": {
+		"message": "$TITLE$ en nog $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ en nog $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Tabbladen tonen"
+	},
+	"nap_hide_tabs": {
+		"message": "Tabbladen verbergen"
+	},
+	"nap_show_its_tabs_one": {
+		"message": "Het $N$ tabblad tonen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_other": {
+		"message": "De $N$ tabbladen tonen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_one": {
+		"message": "Het $N$ tabblad verbergen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "De $N$ tabbladen verbergen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Opent zonder het terug te halen"
+	},
+	"nap_other_tabs_one": {
+		"message": "$N$ ander tabblad",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_other": {
+		"message": "$N$ andere tabbladen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "teruggekomen"
+	},
+	"nap_hist_early": {
+		"message": "eerder geopend"
+	},
+	"nap_hist_removed": {
+		"message": "verwijderd"
+	},
+	"nap_hist_times_one": {
+		"message": "$N$ keer teruggekomen, laatst @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_other": {
+		"message": "$N$ keer teruggekomen, laatst @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Terug $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Eerder geopend $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Verwijderd $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Opnieuw uitstellen"
+	},
+	"nap_act_erase": {
+		"message": "Uit geschiedenis verwijderen"
+	},
+	"nap_act_erase_these_one": {
+		"message": "Dit item uit geschiedenis verwijderen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_other": {
+		"message": "Deze $N$ uit geschiedenis verwijderen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Nu openen"
+	},
+	"nap_act_open_repeating": {
+		"message": "Nu openen (blijft herhalen)"
+	},
+	"nap_act_remove": {
+		"message": "Verwijderen (gaat naar geschiedenis)"
+	},
+	"nap_menu_edit": {
+		"message": "Tijdstip wijzigen"
+	},
+	"nap_menu_duplicate": {
+		"message": "Dupliceren met een nieuw tijdstip"
+	},
+	"nap_menu_pause": {
+		"message": "Herhalen pauzeren"
+	},
+	"nap_menu_resume": {
+		"message": "Herhalen hervatten"
+	},
+	"nap_n_tabs_one": {
+		"message": "$N$ tabblad",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ tabbladen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_one": {
+		"message": "Nog $N$ tonen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "Nog $N$ tonen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ van $FROM$ tot $TO$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Alles tonen"
+	},
+	"nap_tail_collapse": {
+		"message": "Inklappen"
+	},
+	"nap_week_of": {
+		"message": "Week van $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_one": {
+		"message": "$NAME$: $N$ tabblad",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ tabbladen",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_one": {
+		"message": "$N$ tabblad uit geschiedenis verwijderen?\nDit kun je niet ongedaan maken.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "$N$ tabbladen uit geschiedenis verwijderen?\nDit kun je niet ongedaan maken.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Vandaag"
+	},
+	"rail_tomorrow": {
+		"message": "Morgen"
+	},
+	"rail_this_week": {
+		"message": "Deze week"
+	},
+	"rail_this_week_short": {
+		"message": "Week"
+	},
+	"rail_next_week": {
+		"message": "Volgende week"
+	},
+	"rail_next_week_short": {
+		"message": "Vlg. wk"
+	},
+	"rail_later": {
+		"message": "Later"
+	},
+	"rail_now": {
+		"message": "Nu"
+	},
+	"rail_on_startup": {
+		"message": "bij start"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"settings_page_title": {
+		"message": "instellingen | back at 9"
+	},
+	"settings_search": {
+		"message": "Instellingen doorzoeken"
+	},
+	"settings_nav_pages": {
+		"message": "Pagina's"
+	},
+	"settings_snoozed_tabs": {
+		"message": "Uitgestelde tabbladen"
+	},
+	"settings_settings": {
+		"message": "Instellingen"
+	},
+	"settings_sections": {
+		"message": "Onderdelen van de instellingen"
+	},
+	"settings_sec_day": {
+		"message": "Je dag"
+	},
+	"settings_sec_appearance": {
+		"message": "Weergave"
+	},
+	"settings_sec_coming_back": {
+		"message": "Terugkomen"
+	},
+	"settings_sec_popup": {
+		"message": "De pop-up"
+	},
+	"settings_sec_options": {
+		"message": "Uitstelopties"
+	},
+	"settings_sec_menu": {
+		"message": "Rechtermuisknopmenu"
+	},
+	"settings_sec_shortcuts": {
+		"message": "Sneltoetsen"
+	},
+	"settings_sec_sync": {
+		"message": "Synchronisatie"
+	},
+	"settings_sec_data": {
+		"message": "Geschiedenis en gegevens"
+	},
+	"settings_sec_about": {
+		"message": "Over"
+	},
+	"settings_kw_day": {
+		"message": "tijd uren wakker ochtend avond"
+	},
+	"settings_kw_theme": {
+		"message": "donkere modus licht donker kleur thema dark mode"
+	},
+	"settings_kw_hour_format": {
+		"message": "klok am pm 24u 12u 24h 12h"
+	},
+	"settings_kw_notifications": {
+		"message": "meldingen geluid waarschuwing signaal"
+	},
+	"settings_kw_badge": {
+		"message": "badge aantal teller"
+	},
+	"settings_kw_menu": {
+		"message": "contextmenu rechtsklik"
+	},
+	"settings_kw_shortcuts": {
+		"message": "sneltoetsen toetsencombinaties hotkeys"
+	},
+	"settings_kw_sync": {
+		"message": "apparaten account cloud synchroniseren sync"
+	},
+	"settings_kw_history": {
+		"message": "verwijderen wissen vergeten"
+	},
+	"settings_kw_backup": {
+		"message": "downloaden opslaan back-up reservekopie"
+	},
+	"settings_kw_reset": {
+		"message": "standaard herstellen terugzetten"
+	},
+	"settings_search_none": {
+		"message": "Geen instellingen gevonden voor ‘$QUERY$’.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "‘Ochtend’ en ‘avond’ betekenen in elke uitsteloptie deze twee tijdstippen. Sleep ze over de dag, of kies ze hieronder."
+	},
+	"settings_morning": {
+		"message": "Ochtend"
+	},
+	"settings_evening": {
+		"message": "Avond"
+	},
+	"settings_morning_hint": {
+		"message": "Gebruikt door Vanochtend, Morgenochtend en Elke ochtend."
+	},
+	"settings_evening_hint": {
+		"message": "Om $TIME$ noemt de pop-up het ‘$LABEL$’. Vóór $AFTERNOON$ wordt het ‘middag’, vanaf $NIGHT$ ‘laat’.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Ochtendtijd"
+	},
+	"settings_morning_hour": {
+		"message": "Uur van de ochtend"
+	},
+	"settings_morning_minutes": {
+		"message": "Minuten van de ochtend"
+	},
+	"settings_evening_time": {
+		"message": "Avondtijd"
+	},
+	"settings_evening_hour": {
+		"message": "Uur van de avond"
+	},
+	"settings_evening_minutes": {
+		"message": "Minuten van de avond"
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "ha"
+	},
+	"settings_theme": {
+		"message": "Thema"
+	},
+	"settings_theme_hint": {
+		"message": "Systeem volgt de donkere modus van je computer wanneer een pagina opent."
+	},
+	"settings_theme_light": {
+		"message": "Licht"
+	},
+	"settings_theme_dark": {
+		"message": "Donker"
+	},
+	"settings_theme_system": {
+		"message": "Systeem"
+	},
+	"settings_time_format": {
+		"message": "Tijdnotatie"
+	},
+	"settings_12_hour": {
+		"message": "12-uurs"
+	},
+	"settings_24_hour": {
+		"message": "24-uurs"
+	},
+	"settings_week_start": {
+		"message": "Week begint op"
+	},
+	"settings_week_start_hint": {
+		"message": "Waar ‘Deze week’ en ‘Volgende week’ beginnen. ‘Zaterdag’ en ‘Volgende maandag’ betekenen altijd de eerstvolgende."
+	},
+	"settings_come_back": {
+		"message": "Waar tabbladen terugkomen"
+	},
+	"settings_come_back_hint": {
+		"message": "Als ze vanzelf terugkomen. Is het venster waar ze vandaan kwamen gesloten, of is de browser opnieuw gestart, dan openen ze in het venster dat je gebruikt."
+	},
+	"settings_come_back_same": {
+		"message": "Waar ze vandaan kwamen"
+	},
+	"settings_come_back_current": {
+		"message": "Het venster dat je gebruikt"
+	},
+	"settings_come_back_new": {
+		"message": "Een nieuw venster"
+	},
+	"settings_notifications": {
+		"message": "Als een tabblad terugkomt"
+	},
+	"settings_notifications_hint": {
+		"message": "Een melding noemt het tabblad en wanneer je het hebt uitgesteld."
+	},
+	"settings_play_chime": {
+		"message": "Geluid afspelen"
+	},
+	"settings_notify_sound": {
+		"message": "Met geluid"
+	},
+	"settings_notify_silent": {
+		"message": "Stil"
+	},
+	"settings_off": {
+		"message": "Uit"
+	},
+	"settings_on": {
+		"message": "Aan"
+	},
+	"settings_badge": {
+		"message": "Aantal op het werkbalkpictogram"
+	},
+	"settings_badge_none": {
+		"message": "Geen"
+	},
+	"settings_badge_today": {
+		"message": "Vandaag terug"
+	},
+	"settings_badge_all": {
+		"message": "Alle uitgestelde"
+	},
+	"settings_close_delay": {
+		"message": "Pop-up sluiten na uitstellen"
+	},
+	"settings_close_delay_hint": {
+		"message": "Je kunt hem altijd zelf sluiten; het uitstellen is al opgeslagen."
+	},
+	"settings_close_now": {
+		"message": "Meteen"
+	},
+	"settings_close_1s": {
+		"message": "Na 1 s"
+	},
+	"settings_close_2s": {
+		"message": "Na 2 s"
+	},
+	"settings_options_intro": {
+		"message": "Kies welke opties de pop-up toont en in welke volgorde, en voeg je eigen toe. De eerste tien die worden getoond krijgen de cijfertoetsen 0 tot 9."
+	},
+	"settings_options_reset": {
+		"message": "Terug naar de oorspronkelijke tien"
+	},
+	"settings_options_reset_confirm": {
+		"message": "De oorspronkelijke tien opties in hun oorspronkelijke volgorde tonen?"
+	},
+	"settings_options_reset_custom_one": {
+		"message": "Je $COUNT$ eigen optie wordt verwijderd.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_other": {
+		"message": "Je $COUNT$ eigen opties worden verwijderd.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Ingebouwd"
+	},
+	"settings_option_custom": {
+		"message": "Eigen"
+	},
+	"settings_option_hidden": {
+		"message": "Verborgen in de pop-up"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, op de ochtendtijd",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, op de avondtijd",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "$NAME$ omhoog",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "$NAME$ omlaag",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Tonen"
+	},
+	"settings_option_hide": {
+		"message": "Verbergen"
+	},
+	"settings_option_show_named": {
+		"message": "$NAME$ tonen",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "$NAME$ verbergen",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Bewerken"
+	},
+	"settings_option_edit_named": {
+		"message": "$NAME$ bewerken",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Verwijderen"
+	},
+	"settings_option_delete_named": {
+		"message": "$NAME$ verwijderen",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "De optie ‘$NAME$’ verwijderen?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "De pop-up heeft ruimte voor tien opties. Verberg er eerst een."
+	},
+	"settings_option_no_key": {
+		"message": "Geen cijfertoets"
+	},
+	"settings_option_key": {
+		"message": "Cijfertoets $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "$USED$ van $MAX$ cijfertoetsen gebruikt.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Optie toevoegen"
+	},
+	"settings_form_edit_title": {
+		"message": "Optie bewerken"
+	},
+	"settings_form_kind": {
+		"message": "Soort optie"
+	},
+	"settings_form_delay": {
+		"message": "Vertraging"
+	},
+	"settings_form_day": {
+		"message": "Dag en tijd"
+	},
+	"settings_form_in": {
+		"message": "over $AMOUNT$ $UNIT$",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "Hoeveel"
+	},
+	"settings_form_unit": {
+		"message": "Eenheid"
+	},
+	"settings_unit_minutes": {
+		"message": "minuten"
+	},
+	"settings_unit_hours": {
+		"message": "uur"
+	},
+	"settings_unit_days": {
+		"message": "dagen"
+	},
+	"settings_unit_weeks": {
+		"message": "weken"
+	},
+	"settings_unit_months": {
+		"message": "maanden"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ om $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "Dag"
+	},
+	"settings_form_time": {
+		"message": "Tijd"
+	},
+	"settings_form_morning": {
+		"message": "de ochtendtijd"
+	},
+	"settings_form_evening": {
+		"message": "de avondtijd"
+	},
+	"settings_form_set": {
+		"message": "een vast tijdstip"
+	},
+	"settings_form_clock": {
+		"message": "Vast tijdstip"
+	},
+	"settings_form_label": {
+		"message": "Naam $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Toevoegen"
+	},
+	"settings_form_save": {
+		"message": "Wijzigingen opslaan"
+	},
+	"settings_form_bad_amount": {
+		"message": "Voer een heel getal van 1 tot 999 in."
+	},
+	"settings_form_no_time": {
+		"message": "Voer een tijd in."
+	},
+	"settings_form_full": {
+		"message": "De pop-up heeft ruimte voor tien opties. Verberg er een en voeg deze dan toe."
+	},
+	"settings_menu_intro": {
+		"message": "Kies welke tijden verschijnen als je met rechts klikt op een link of ergens anders op een pagina."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Kies welke tijden verschijnen als je met rechts klikt op een link, ergens anders op een pagina of op een tabblad."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, tijdstip van de dag",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Huidige tijd"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox stelt sneltoetsen voor extensies in op een eigen pagina:"
+	},
+	"settings_ff_step_open": {
+		"message": "Open $ADDRESS$ in een nieuw tabblad (klik erop om te kopiëren).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Kopiëren"
+	},
+	"settings_ff_step_menu": {
+		"message": "Klik rechtsboven op het tandwielpictogram en kies $MENU$.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Sneltoetsen voor extensies beheren"
+	},
+	"settings_ff_step_keys": {
+		"message": "Stel de gewenste toetsen in."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Stel ze in op $PAGE$. Er is er geen ingesteld totdat je er een kiest.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari staat geen sneltoetsen voor extensies toe."
+	},
+	"settings_key_popup": {
+		"message": "De pop-up openen"
+	},
+	"settings_key_snoozed": {
+		"message": "Uitgestelde tabbladen openen"
+	},
+	"settings_key_custom": {
+		"message": "Uitstellen met eigen optie $NUMBER$: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Uitstellen met eigen optie $NUMBER$ (nog geen)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Uitstellen: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Niet ingesteld"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari synchroniseert geen extensiegegevens tussen apparaten, dus Back at 9 kan hier niet synchroniseren. Met exporteren en importeren verplaats je je uitgestelde tabbladen."
+	},
+	"settings_sync_on": {
+		"message": "Uitgestelde tabbladen synchroniseren tussen apparaten"
+	},
+	"settings_sync_on_hint": {
+		"message": "Zet het aan in elke browser die ze moet delen. Uitgestelde tabbladen uit privévensters en je geschiedenis blijven op elk apparaat."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Gebruikt de eigen synchronisatie van Chrome, net als je bladwijzers: log in bij Chrome met synchronisatie aan en Extensies aangevinkt. Er gaat niets naar Back at 9."
+	},
+	"settings_sync_how_edge": {
+		"message": "Gebruikt de eigen synchronisatie van Edge, net als je favorieten: log in bij Edge met synchronisatie aan en Extensies aangevinkt. Er gaat niets naar Back at 9."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Gebruikt de eigen synchronisatie van Firefox, net als je bladwijzers: meld je aan bij je Mozilla-account, met Add-ons aangevinkt in de synchronisatie-instellingen van Firefox. Er gaat niets naar Back at 9."
+	},
+	"settings_sync_wake": {
+		"message": "Tabbladen terughalen op"
+	},
+	"settings_sync_wake_hint": {
+		"message": "Het apparaat dat je gebruikt: het apparaat dat je het laatst hebt gebruikt. Zit je aan geen van allemaal, dan wacht een tabblad op het eerste dat je gebruikt. Al je apparaten: elk apparaat opent het."
+	},
+	"settings_sync_wake_active": {
+		"message": "Het apparaat dat ik gebruik"
+	},
+	"settings_sync_wake_all": {
+		"message": "Al mijn apparaten"
+	},
+	"settings_device_name": {
+		"message": "Naam van dit apparaat"
+	},
+	"settings_device_name_hint": {
+		"message": "Je andere apparaten tonen deze naam naast de tabbladen die hier zijn uitgesteld."
+	},
+	"settings_synced": {
+		"message": "Gesynchroniseerd"
+	},
+	"settings_sync_last_today": {
+		"message": "Laatst gesynchroniseerd vandaag @ $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Laatst gesynchroniseerd $DATE$ @ $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM"
+	},
+	"settings_sync_syncing": {
+		"message": "Synchroniseren…"
+	},
+	"settings_sync_used": {
+		"message": "$USED$ kB van de $TOTAL$ kB die je browser Back at 9 geeft.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_one": {
+		"message": "$COUNT$ uitgesteld tabblad past niet en blijft op dit apparaat. Oude verwijderen maakt ruimte.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ uitgestelde tabbladen passen niet en blijven op dit apparaat. Oude verwijderen maakt ruimte.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "De laatste poging is mislukt ($ERROR$). Back at 9 probeert het over een paar minuten opnieuw.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Synchroniseert ook: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (laatst gebruikt $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "een ander apparaat"
+	},
+	"settings_sync_alone": {
+		"message": "Er heeft nog geen ander apparaat gesynchroniseerd. Zet synchronisatie aan in je andere browsers."
+	},
+	"settings_sync_remove": {
+		"message": "Gesynchroniseerde gegevens verwijderen"
+	},
+	"settings_sync_remove_hint": {
+		"message": "Zet synchronisatie hier uit en verwijdert de gegevens van Back at 9 uit je browseraccount. Je uitgestelde tabbladen blijven op dit apparaat. Apparaten waarop synchronisatie nog aan staat, zetten die van hen terug."
+	},
+	"settings_sync_remove_button": {
+		"message": "Uitzetten en verwijderen"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Synchronisatie uitzetten en de gegevens van Back at 9 uit je browseraccount verwijderen?\nJe uitgestelde tabbladen blijven op dit apparaat."
+	},
+	"settings_sync_removed": {
+		"message": "Synchronisatie staat uit en de gesynchroniseerde gegevens zijn verwijderd."
+	},
+	"settings_history": {
+		"message": "Tabbladen uit geschiedenis verwijderen"
+	},
+	"settings_history_hint": {
+		"message": "Gerekend vanaf het moment dat ze terugkomen. Dit is de eigen geschiedenis van Back at 9; je browsergeschiedenis blijft onaangeroerd."
+	},
+	"settings_history_after": {
+		"message": "Na $PERIOD$",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Nooit"
+	},
+	"settings_hours_one": {
+		"message": "$COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ uur",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_one": {
+		"message": "$COUNT$ dag",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ dagen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_one": {
+		"message": "$COUNT$ maand",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ maanden",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_one": {
+		"message": "$COUNT$ jaar",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ jaar",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_one": {
+		"message": "Hiermee wordt nu $COUNT$ tabblad uit je geschiedenis in Back at 9 verwijderd. Toch wijzigen?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "Hiermee worden nu $COUNT$ tabbladen uit je geschiedenis in Back at 9 verwijderd. Toch wijzigen?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Je uitgestelde tabbladen en instellingen"
+	},
+	"settings_manage_hint": {
+		"message": "Exporteer een bestand om te bewaren, of importeer er een in een andere browser. Je ziet wat een bestand bevat voordat er iets verandert, en importeren verwijdert nooit iets. Je kunt een bestand ook ergens op deze pagina neerzetten."
+	},
+	"settings_manage_snoozz": {
+		"message": "Kom je van Snoozz? Exporteer daar je tabbladen, zet Snoozz uit en importeer het bestand hier. Sneltoetsen zitten niet in het bestand, dus stel ze opnieuw in onder Sneltoetsen."
+	},
+	"settings_import": {
+		"message": "Importeren"
+	},
+	"settings_export": {
+		"message": "Exporteren"
+	},
+	"settings_paste": {
+		"message": "Een lijst met links uitstellen"
+	},
+	"settings_paste_hint": {
+		"message": "Plak adressen, of een pagina met links zoals een export van je bladwijzers, en kies wanneer ze terugkomen."
+	},
+	"settings_paste_button": {
+		"message": "Links plakken"
+	},
+	"settings_backup": {
+		"message": "Automatische back-ups"
+	},
+	"settings_backup_hint": {
+		"message": "Slaat je uitgestelde tabbladen, geschiedenis en instellingen op in $FOLDER$ en bewaart de 5 nieuwste. Als je dit aanzet, vraagt je browser toestemming om downloads op te slaan.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "Downloads › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "Dagelijks"
+	},
+	"settings_backup_weekly": {
+		"message": "Wekelijks"
+	},
+	"settings_backup_last": {
+		"message": "Laatste back-up: $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Nu back-up maken"
+	},
+	"settings_backup_saved": {
+		"message": "Back-up opgeslagen in Downloads › $FOLDER$.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 kon geen back-up opslaan."
+	},
+	"settings_privacy": {
+		"message": "Privacy"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 verzamelt geen gegevens. Je uitgestelde tabbladen en instellingen blijven in deze browser, tenzij je Synchronisatie aanzet; dan worden ze gedeeld via de eigen synchronisatie van je browseraccount. In Chrome en Edge komen websitepictogrammen van de browser zelf; in Firefox komen ze van de faviconservice van Google, die het domein van elke uitgestelde website ziet (niet het volledige adres)."
+	},
+	"settings_reset": {
+		"message": "Instellingen herstellen"
+	},
+	"settings_reset_hint": {
+		"message": "Zet elke instelling terug naar de standaardwaarde, en de uitstelopties naar de oorspronkelijke tien. Uitgestelde tabbladen blijven."
+	},
+	"settings_reset_button": {
+		"message": "Herstellen"
+	},
+	"settings_reset_confirm": {
+		"message": "Elke instelling terugzetten naar de standaardwaarde? Eigen uitstelopties worden verwijderd. Je uitgestelde tabbladen blijven.\nDit kan niet ongedaan worden gemaakt."
+	},
+	"settings_version": {
+		"message": "Back at 9, versie $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Lijst met wijzigingen"
+	},
+	"settings_report_bug": {
+		"message": "Een bug melden"
+	},
+	"settings_privacy_policy": {
+		"message": "Privacybeleid"
+	},
+	"settings_licence": {
+		"message": "Licentie"
+	},
+	"settings_based_on": {
+		"message": "Gebaseerd op $LINK$ van Rohan Bhansali.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Gekopieerd naar klembord"
+	},
+	"settings_import_fail": {
+		"message": "Dat bestand kon niet worden geïmporteerd. Kies een exportbestand van Back at 9."
+	},
+	"settings_drop": {
+		"message": "Zet het bestand neer om het te importeren"
+	},
+	"settings_export_choose": {
+		"message": "Kies wat er in het bestand komt."
+	},
+	"settings_history_tabs": {
+		"message": "Geschiedenis"
+	},
+	"settings_file_type": {
+		"message": "Bestandstype"
+	},
+	"settings_backup_file": {
+		"message": "Back-upbestand"
+	},
+	"settings_readable_list": {
+		"message": "Leesbare lijst"
+	},
+	"settings_export_list_hint": {
+		"message": "Een pagina met links die in elke browser opent, en die als lijst met links kan worden teruggeïmporteerd. Instellingen zitten er niet bij."
+	},
+	"settings_export_file_hint": {
+		"message": "Een .json-bestand dat je opnieuw kunt importeren, hier of in een andere browser."
+	},
+	"settings_cancel": {
+		"message": "Annuleren"
+	},
+	"settings_list_title": {
+		"message": "Tabbladen van Back at 9, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "dddd D MMMM YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Geëxporteerd op $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Uitgesteld"
+	},
+	"settings_list_none": {
+		"message": "Geen tabbladen."
+	},
+	"settings_list_came_back": {
+		"message": "teruggekomen $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "terug als $BROWSER$ start",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "terug als $BROWSER$ start, herhalend",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "terug $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "terug $WHEN$, herhalend",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "terug $WHEN$ (gepauzeerd)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "terug $WHEN$, herhalend (gepauzeerd)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "$FILE$ importeren",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Geëxporteerd op $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Komt dit bestand uit Snoozz? Zet Snoozz dan uit voordat je importeert, anders halen ze allebei deze tabbladen terug. Je sneltoetsen zitten niet in het bestand: stel ze daarna opnieuw in onder Sneltoetsen."
+	},
+	"settings_overdue_hour": {
+		"message": "Over een uur terughalen"
+	},
+	"settings_overdue_spread": {
+		"message": "Een voor een terughalen, elke 10 minuten"
+	},
+	"settings_overdue_now": {
+		"message": "Nu openen"
+	},
+	"settings_import_settings": {
+		"message": "Mijn instellingen vervangen door die in dit bestand"
+	},
+	"settings_import_overdue_one": {
+		"message": "$COUNT$ uitgesteld tabblad had al terug moeten zijn.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ uitgestelde tabbladen hadden al terug moeten zijn.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_one": {
+		"message": "$COUNT$ uitgesteld tabblad",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ uitgestelde tabbladen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_one": {
+		"message": "$COUNT$ tabblad voor de geschiedenis",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ tabbladen voor de geschiedenis",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "$TABS$ toe te voegen",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "$SNOOZED$ en $HISTORY$ toe te voegen",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_one": {
+		"message": "$COUNT$ tabblad nieuwer dan de kopie hier, bij te werken",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ tabbladen nieuwer dan de kopie hier, bij te werken",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_one": {
+		"message": "$COUNT$ tabblad al aanwezig",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ tabbladen al aanwezig",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_one": {
+		"message": "$COUNT$ geschiedenistabblad ouder dan $PERIOD$, dat je geschiedenisinstelling zou verwijderen, dus het wordt niet toegevoegd",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ geschiedenistabbladen ouder dan $PERIOD$, die je geschiedenisinstelling zou verwijderen, dus ze worden niet toegevoegd",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_one": {
+		"message": "$COUNT$ item dat in deze browser niet bruikbaar is, wordt overgeslagen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ items die in deze browser niet bruikbaar zijn, worden overgeslagen",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "Geen tabbladen"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 kon $FILE$ niet lezen.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: dit is geen export van Back at 9.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: dit bestand komt uit een nieuwere versie van Back at 9. Werk Back at 9 bij en probeer het opnieuw.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: het bestand is leeg.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ bevat geen uitgestelde tabbladen of webadressen.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "Er ging iets mis bij het importeren van $FILE$. Mogelijk is er niets geïmporteerd.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_one": {
+		"message": "$COUNT$ tabblad toegevoegd",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "$COUNT$ tabbladen toegevoegd",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "$COUNT$ bijgewerkt",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "je instellingen vervangen"
+	},
+	"settings_import_nothing_new": {
+		"message": "niets nieuws om te importeren"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ en $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$ en $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Gebruikte je sneltoetsen in Snoozz? Stel ze dan opnieuw in onder Sneltoetsen.",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Plak adressen, één per regel, of een pagina met links zoals een export van je bladwijzers."
+	},
+	"settings_addresses": {
+		"message": "Adressen"
+	},
+	"settings_addresses_when": {
+		"message": "Terug"
+	},
+	"settings_addresses_together": {
+		"message": "Bij elkaar houden en als één venster terughalen"
+	},
+	"settings_snooze": {
+		"message": "Uitstellen"
+	},
+	"settings_addresses_none": {
+		"message": "Nog geen webadressen."
+	},
+	"settings_addresses_choose": {
+		"message": "Kies wanneer ze terugkomen."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd D MMMM [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_one": {
+		"message": "$COUNT$ adres, terug $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ adressen, terug $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_one": {
+		"message": "$COUNT$ adres, terug als $BROWSER$ weer start.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ adressen, terug als $BROWSER$ weer start.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_one": {
+		"message": "$COUNT$ adres uitgesteld.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "$COUNT$ adressen uitgesteld.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_one": {
+		"message": "$COUNT$ adres uitgesteld als één venster.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "$COUNT$ adressen uitgesteld als één venster.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

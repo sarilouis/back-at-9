@@ -1,0 +1,3600 @@
+{
+	"extName": {
+		"message": "Back at 9 - タブとウィンドウを後でまた開くためにスヌーズ"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "ブラウザーをすっきり整理。タブやウィンドウを、必要になるときまでスヌーズできます。タブを開きすぎる人のためのシンプルなタブ管理ツールです。"
+	},
+	"command_execute_action": {
+		"message": "Back at 9 のポップアップを開く"
+	},
+	"command_nap_room": {
+		"message": "スヌーズ中のタブを開く"
+	},
+	"command_startup": {
+		"message": "次回の起動時までスヌーズ"
+	},
+	"command_in_an_hour": {
+		"message": "1 時間後までスヌーズ"
+	},
+	"command_today_morning": {
+		"message": "今朝までスヌーズ"
+	},
+	"command_today_evening": {
+		"message": "今日の夕方までスヌーズ"
+	},
+	"command_tom_morning": {
+		"message": "明日の朝までスヌーズ"
+	},
+	"command_tom_evening": {
+		"message": "明日の夕方までスヌーズ"
+	},
+	"command_weekend": {
+		"message": "土曜日までスヌーズ"
+	},
+	"command_monday": {
+		"message": "次の月曜日までスヌーズ"
+	},
+	"command_week": {
+		"message": "来週までスヌーズ"
+	},
+	"command_month": {
+		"message": "来月までスヌーズ"
+	},
+	"command_custom_1": {
+		"message": "カスタム オプション 1 でスヌーズ"
+	},
+	"command_custom_2": {
+		"message": "カスタム オプション 2 でスヌーズ"
+	},
+	"command_custom_3": {
+		"message": "カスタム オプション 3 でスヌーズ"
+	},
+	"command_custom_4": {
+		"message": "カスタム オプション 4 でスヌーズ"
+	},
+	"command_custom_5": {
+		"message": "カスタム オプション 5 でスヌーズ"
+	},
+	"ordinal": {
+		"message": "$N$日",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "ja"
+	},
+	"core_fmt_clock_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "A h:mm"
+	},
+	"core_fmt_hour_12": {
+		"message": "Ah[時]"
+	},
+	"core_fmt_day_date": {
+		"message": "M[月]D[日] (ddd)"
+	},
+	"core_fmt_day_date_year": {
+		"message": "YYYY[年]M[月]D[日] (ddd)"
+	},
+	"core_fmt_day_month": {
+		"message": "M[月]D[日] (ddd)"
+	},
+	"core_day_today": {
+		"message": "今日"
+	},
+	"core_day_yesterday": {
+		"message": "昨日"
+	},
+	"core_day_tomorrow": {
+		"message": "明日"
+	},
+	"core_today": {
+		"message": "今日"
+	},
+	"core_tomorrow": {
+		"message": "明日"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ 個のタブ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "選択した $COUNT$ 個のタブ",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ 個のサイト",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$SITES$からの$TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "戻りました: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "ウィンドウが戻りました: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "$WHEN$ にスヌーズ",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "$WHEN$ に $SITE$ でスヌーズ",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "次回の起動時"
+	},
+	"core_choice_in_an_hour": {
+		"message": "1 時間後"
+	},
+	"core_choice_this_morning": {
+		"message": "今朝"
+	},
+	"core_choice_this_afternoon": {
+		"message": "今日の午後"
+	},
+	"core_choice_this_evening": {
+		"message": "今日の夕方"
+	},
+	"core_choice_tonight": {
+		"message": "今夜"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "明日の朝"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "明日の午後"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "明日の夕方"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "明日の夜"
+	},
+	"core_choice_saturday": {
+		"message": "土曜日"
+	},
+	"core_choice_next_monday": {
+		"message": "次の月曜日"
+	},
+	"core_choice_next_week": {
+		"message": "来週"
+	},
+	"core_choice_next_month": {
+		"message": "来月"
+	},
+	"core_repeat_startup": {
+		"message": "ブラウザーの起動ごと"
+	},
+	"core_repeat_hourly": {
+		"message": "毎時"
+	},
+	"core_repeat_daily": {
+		"message": "毎日、今の時刻"
+	},
+	"core_repeat_every_morning": {
+		"message": "毎朝"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "毎日午後"
+	},
+	"core_repeat_every_evening": {
+		"message": "毎日夕方"
+	},
+	"core_repeat_every_night": {
+		"message": "毎晩"
+	},
+	"core_repeat_monthly": {
+		"message": "毎月"
+	},
+	"core_repeat_custom": {
+		"message": "毎週 $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "毎月 $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "毎週日曜日"
+	},
+	"core_sundays_at": {
+		"message": "毎週日曜日"
+	},
+	"core_every_monday": {
+		"message": "毎週月曜日"
+	},
+	"core_mondays_at": {
+		"message": "毎週月曜日"
+	},
+	"core_every_tuesday": {
+		"message": "毎週火曜日"
+	},
+	"core_tuesdays_at": {
+		"message": "毎週火曜日"
+	},
+	"core_every_wednesday": {
+		"message": "毎週水曜日"
+	},
+	"core_wednesdays_at": {
+		"message": "毎週水曜日"
+	},
+	"core_every_thursday": {
+		"message": "毎週木曜日"
+	},
+	"core_thursdays_at": {
+		"message": "毎週木曜日"
+	},
+	"core_every_friday": {
+		"message": "毎週金曜日"
+	},
+	"core_fridays_at": {
+		"message": "毎週金曜日"
+	},
+	"core_every_saturday": {
+		"message": "毎週土曜日"
+	},
+	"core_saturdays_at": {
+		"message": "毎週土曜日"
+	},
+	"core_starts_at": {
+		"message": "開始:"
+	},
+	"core_starts_today_at": {
+		"message": "開始: 今日"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "開始: 明日"
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ 分",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "$COUNT$ 分後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ 時間",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "$COUNT$ 時間後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ 日",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "$COUNT$ 日後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ 週間",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "$COUNT$ 週間後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ か月",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "$COUNT$ か月後",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$の朝",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$の午後",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$の夕方",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$の夜",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "スヌーズ中, スヌーズ, 待機中, snoozed"
+	},
+	"core_search_due": {
+		"message": "期限切れ, 期限, 時間切れ, 未オープン"
+	},
+	"core_search_recurring": {
+		"message": "繰り返し, 定期, 毎回, 毎"
+	},
+	"core_search_paused": {
+		"message": "一時停止, 停止中"
+	},
+	"core_search_startup": {
+		"message": "起動, 起動時, 開始, スタートアップ"
+	},
+	"core_search_history": {
+		"message": "履歴, 戻った, 戻り済み, 復帰"
+	},
+	"core_search_removed": {
+		"message": "削除, 削除済み"
+	},
+	"core_search_early": {
+		"message": "早め, 手動, 早く開いた"
+	},
+	"core_search_on_time": {
+		"message": "時間通り, 定刻"
+	},
+	"core_search_window": {
+		"message": "ウィンドウ"
+	},
+	"core_search_selection": {
+		"message": "選択, 選択したタブ"
+	},
+	"core_search_last_week": {
+		"message": "先週"
+	},
+	"core_search_yesterday": {
+		"message": "昨日"
+	},
+	"core_search_today": {
+		"message": "今日"
+	},
+	"core_search_tomorrow": {
+		"message": "明日"
+	},
+	"core_search_this_week": {
+		"message": "今週"
+	},
+	"core_search_next_week": {
+		"message": "来週"
+	},
+	"core_search_later": {
+		"message": "後で, それ以降, 再来週以降"
+	},
+	"bg_menu_snooze": {
+		"message": "スヌーズ"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "$OPTION$までスヌーズ",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "カスタム オプション $NUMBER$ はありません",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Back at 9 の設定の「スヌーズ オプション」で追加してください。"
+	},
+	"bg_cant_snooze_link": {
+		"message": "このリンクはスヌーズできません"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "スヌーズできるのはウェブのアドレスだけです。通常のウェブサイトへのリンクでお試しください。"
+	},
+	"bg_cant_snooze_page": {
+		"message": "このページはスヌーズできません"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "設定などのブラウザーのページは開いたままになります。通常のウェブサイトでお試しください。"
+	},
+	"bg_time_passed": {
+		"message": "その時刻は過ぎています"
+	},
+	"bg_time_passed_choice": {
+		"message": "「$OPTION$」は今日すでに過ぎました。もっと後の時刻を選んでください。",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "もっと後の時刻を選んでください。"
+	},
+	"bg_snoozed_until": {
+		"message": "$WHEN$ までスヌーズしました",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "次回 $BROWSER$ が起動するまでスヌーズしました",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 が更新されました"
+	},
+	"bg_updated_help": {
+		"message": "新機能を確認しましょう。"
+	},
+	"bg_omni_search": {
+		"message": "スヌーズ中のタブで $QUERY$ を検索",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "スヌーズ中のタブで「$QUERY$」を検索",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "$DATE$ に戻りました",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "一時停止中"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "$BROWSER$ の起動時に戻ります",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "$WHEN$ に戻ります",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$、$WINDOW$ 内",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$OS$ の $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "時間通りに戻りました | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "スヌーズ中のタブを開く"
+	},
+	"rise_back_on_time": {
+		"message": "時間通りに戻りました。"
+	},
+	"rise_back_early": {
+		"message": "早めに戻しました。"
+	},
+	"rise_back_late": {
+		"message": "戻りました。"
+	},
+	"rise_when": {
+		"message": "$SNOOZED$ にスヌーズし、$BACK$ に戻りました ($DURATION$後)。",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "$SNOOZED$ にスヌーズし、$BACK$ に戻りました ($DURATION$後)。予定は $DUE$ でしたが、$BROWSER$ が閉じているかスリープ中でした。",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "$BROWSER$ の起動時",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "スヌーズ: $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "戻り: $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ 日",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ 時間",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ 分",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$日",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$時間",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$分",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "1 分未満"
+	},
+	"rise_under_a_minute_short": {
+		"message": "1分未満"
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ 個のタブが戻りました",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "$TITLE$ に移動",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "このページを閉じる"
+	},
+	"rise_click_a_tab": {
+		"message": "タブをクリックすると移動し、このページは自動的に閉じます。"
+	},
+	"popup_what": {
+		"message": "何をスヌーズ?"
+	},
+	"popup_what_label": {
+		"message": "スヌーズする対象"
+	},
+	"popup_target_tab": {
+		"message": "このタブ"
+	},
+	"popup_target_window": {
+		"message": "ウィンドウ"
+	},
+	"popup_target_selection": {
+		"message": "選択中"
+	},
+	"popup_target_group": {
+		"message": "グループ"
+	},
+	"popup_when": {
+		"message": "いつ?"
+	},
+	"popup_custom_title": {
+		"message": "日時を指定"
+	},
+	"popup_custom_title_repeat": {
+		"message": "スケジュールを指定して繰り返し"
+	},
+	"popup_close": {
+		"message": "閉じる"
+	},
+	"popup_weekly": {
+		"message": "毎週"
+	},
+	"popup_monthly": {
+		"message": "毎月"
+	},
+	"popup_morning": {
+		"message": "朝"
+	},
+	"popup_evening": {
+		"message": "夕方"
+	},
+	"popup_now": {
+		"message": "今"
+	},
+	"popup_current_time": {
+		"message": "現在の時刻"
+	},
+	"popup_time_of_day": {
+		"message": "時間帯"
+	},
+	"popup_reset": {
+		"message": "リセット"
+	},
+	"popup_reset_now": {
+		"message": "現在に戻す"
+	},
+	"popup_first_back": {
+		"message": "初回"
+	},
+	"popup_add_5_min": {
+		"message": "+5分"
+	},
+	"popup_add_1_hr": {
+		"message": "+1時間"
+	},
+	"popup_add_1_day": {
+		"message": "+1日"
+	},
+	"popup_sub_5_min": {
+		"message": "−5分"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1時間"
+	},
+	"popup_sub_1_day": {
+		"message": "−1日"
+	},
+	"popup_repeat": {
+		"message": "繰り返し"
+	},
+	"popup_repeat_title": {
+		"message": "繰り返し (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "スヌーズ中のタブ"
+	},
+	"popup_shortcuts": {
+		"message": "キーボード ショートカット"
+	},
+	"popup_settings": {
+		"message": "設定"
+	},
+	"popup_key_pick": {
+		"message": "オプションを選ぶ"
+	},
+	"popup_key_snooze": {
+		"message": "スヌーズする"
+	},
+	"popup_key_time_of_day": {
+		"message": "朝、夕方、現在の時刻"
+	},
+	"popup_key_custom": {
+		"message": "日時を指定"
+	},
+	"popup_key_repeat": {
+		"message": "繰り返し"
+	},
+	"popup_key_targets": {
+		"message": "このタブ、ウィンドウ、選択中"
+	},
+	"popup_done_snoozed": {
+		"message": "スヌーズ完了"
+	},
+	"popup_done_copied": {
+		"message": "コピー完了"
+	},
+	"popup_done_moved": {
+		"message": "変更完了"
+	},
+	"popup_done_back": {
+		"message": "戻り"
+	},
+	"popup_closing_tab": {
+		"message": "このタブを閉じています"
+	},
+	"popup_closing_window": {
+		"message": "このウィンドウを閉じています"
+	},
+	"popup_closing_tabs_other": {
+		"message": "$COUNT$ 個のタブを閉じています",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "スヌーズ中のタブに戻ります"
+	},
+	"popup_done_startup": {
+		"message": "次回 $BROWSER$ の起動時",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$、初回 $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$、初回は今日",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "今日 $COUNT$ 個が戻ります",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "コピーをスヌーズ"
+	},
+	"popup_edit_move": {
+		"message": "戻る日時を変更"
+	},
+	"popup_today": {
+		"message": "今日"
+	},
+	"popup_tomorrow": {
+		"message": "明日"
+	},
+	"popup_fmt_day": {
+		"message": "M[月]D[日] (ddd)"
+	},
+	"popup_fmt_day_year": {
+		"message": "YYYY[年]M[月]D[日] (ddd)"
+	},
+	"popup_fmt_day_long": {
+		"message": "M[月]D[日] dddd"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "YYYY[年]M[月]D[日] dddd"
+	},
+	"popup_fmt_date": {
+		"message": "M[月]D[日]"
+	},
+	"popup_fmt_time": {
+		"message": "A h:mm"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "初回: $DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "初回: 今日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "初回: 明日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "次回の起動時"
+	},
+	"popup_every_startup": {
+		"message": "起動ごと"
+	},
+	"popup_cant_repeat": {
+		"message": "繰り返し不可"
+	},
+	"popup_already_at_time_other": {
+		"message": "この時刻にすでに $COUNT$ 個が戻ります",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "経過"
+	},
+	"popup_note_startup": {
+		"message": "次回 $BROWSER$ の起動時に開きます",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "次回 $BROWSER$ の起動時に、$OTHERS$と一緒に開きます",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "ほかの $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "$TIME$ に$OTHERS$と一緒に戻ります",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "この日は計 $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "この日はほかに $COUNT$ 個が戻ります ($TIME$ にはなし)",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "このページ"
+	},
+	"popup_unsnoozable": {
+		"message": "このページはスヌーズできません。設定などのブラウザーのページは開いたままになります。通常のウェブサイトでお試しください。"
+	},
+	"popup_cant_snooze": {
+		"message": "このページはスヌーズできません"
+	},
+	"popup_choose_time": {
+		"message": "日時を選ぶ"
+	},
+	"popup_choose_schedule": {
+		"message": "スケジュールを選ぶ"
+	},
+	"popup_snooze": {
+		"message": "スヌーズ"
+	},
+	"popup_pick_days": {
+		"message": "曜日を選択"
+	},
+	"popup_pick_dates": {
+		"message": "日付を選択"
+	},
+	"popup_days_every_week": {
+		"message": "毎週 $DAYS$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "毎週 $COUNT$ 日",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "毎月 $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "毎月 $COUNT$ 日",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "スクロールで増減"
+	},
+	"popup_picker_toggle": {
+		"message": "クリックで切り替え"
+	},
+	"popup_picker_year": {
+		"message": "年"
+	},
+	"popup_picker_month": {
+		"message": "月"
+	},
+	"popup_picker_hour": {
+		"message": "時"
+	},
+	"popup_picker_minute": {
+		"message": "分"
+	},
+	"nap_page_title": {
+		"message": "スヌーズ中のタブ | back at 9"
+	},
+	"nap_search": {
+		"message": "スヌーズ中のタブを検索"
+	},
+	"nap_nav_label": {
+		"message": "ページ"
+	},
+	"nap_nav_snoozed": {
+		"message": "スヌーズ中のタブ"
+	},
+	"nap_nav_settings": {
+		"message": "設定"
+	},
+	"nap_updated": {
+		"message": "Back at 9 が更新されました。"
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 がバージョン $VERSION$ に更新されました。",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ 新機能は$CHANGELOG$をご覧ください。",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "変更履歴"
+	},
+	"nap_close": {
+		"message": "閉じる"
+	},
+	"nap_summary_label": {
+		"message": "概要"
+	},
+	"nap_next_back": {
+		"message": "次に戻るタブ"
+	},
+	"nap_next_tomorrow": {
+		"message": "明日"
+	},
+	"nap_next_startup_title": {
+		"message": "次回 $BROWSER$ の起動時",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "待機中なのは次回の起動時に戻るタブだけです"
+	},
+	"nap_next_none": {
+		"message": "スヌーズ中のタブはありません"
+	},
+	"nap_next_none_text": {
+		"message": "スヌーズしたタブは、戻る順にここに並びます"
+	},
+	"nap_stat_due_other": {
+		"message": "期限切れ"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "スヌーズ中"
+	},
+	"nap_stat_back_today_other": {
+		"message": "今日戻る"
+	},
+	"nap_stat_history_other": {
+		"message": "履歴"
+	},
+	"nap_overview_label": {
+		"message": "タブが戻る時期の概要"
+	},
+	"nap_filters_label": {
+		"message": "フィルター"
+	},
+	"nap_filter_sleeping": {
+		"message": "スヌーズ中"
+	},
+	"nap_filter_repeating": {
+		"message": "繰り返し"
+	},
+	"nap_filter_windows": {
+		"message": "ウィンドウ"
+	},
+	"nap_filter_history": {
+		"message": "履歴"
+	},
+	"nap_site_filter_clear": {
+		"message": "すべて表示に戻す"
+	},
+	"nap_site_filter_label": {
+		"message": "$SITE$ のみ表示中。すべて表示に戻す",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "サイトのアイコンをクリックすると、そのサイトだけを表示します"
+	},
+	"nap_site_only": {
+		"message": "$SITE$ のものをすべて表示",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "$ALL$ 件中 $SHOWN$ 件を表示",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "行の高さ"
+	},
+	"nap_density_comfortable": {
+		"message": "標準"
+	},
+	"nap_density_compact": {
+		"message": "コンパクト"
+	},
+	"nap_aside_label": {
+		"message": "繰り返しと履歴"
+	},
+	"nap_empty_title": {
+		"message": "スヌーズ中のタブはありません"
+	},
+	"nap_empty_text": {
+		"message": "タブをスヌーズすると、戻る順にここに並びます。"
+	},
+	"nap_empty_flag": {
+		"message": "次のタブ"
+	},
+	"nap_step_pin": {
+		"message": "Back at 9 をピン留め"
+	},
+	"nap_step_pin_text": {
+		"message": "ツールバーのパズルのピースをクリックし、Back at 9 の横のピンをクリックします。"
+	},
+	"nap_step_find": {
+		"message": "Back at 9 を見つける"
+	},
+	"nap_step_find_text": {
+		"message": "アイコンが見つからない場合は、ツールバーの拡張機能メニュー (パズルのピース) を開きます。"
+	},
+	"nap_step_snooze": {
+		"message": "タブをスヌーズ"
+	},
+	"nap_step_snooze_text": {
+		"message": "Back at 9 のアイコンをクリックし、時刻を選びます。"
+	},
+	"nap_step_menu": {
+		"message": "または右クリック"
+	},
+	"nap_step_menu_text": {
+		"message": "ページやリンクを右クリックして「スヌーズ」を選びます。"
+	},
+	"nap_api_message": {
+		"message": "タブは指定した時刻に、またはブラウザーが次に開いたときにすぐ戻ります。"
+	},
+	"nap_history_days_other": {
+		"message": "履歴は $N$ 日間保存されます。",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "履歴は削除するまで保存されます。"
+	},
+	"nap_history_change": {
+		"message": "変更"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ 検索 $DOWN$ $UP$ 移動 $ESC$ クリア",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "その他の操作"
+	},
+	"nap_change_time": {
+		"message": "時刻を変更"
+	},
+	"nap_group_due": {
+		"message": "期限切れ"
+	},
+	"nap_group_next_startup": {
+		"message": "次回の起動時"
+	},
+	"nap_group_today": {
+		"message": "今日"
+	},
+	"nap_group_tomorrow": {
+		"message": "明日"
+	},
+	"nap_group_this_week": {
+		"message": "今週"
+	},
+	"nap_group_next_week": {
+		"message": "来週"
+	},
+	"nap_group_later": {
+		"message": "それ以降"
+	},
+	"nap_group_recurring": {
+		"message": "繰り返し"
+	},
+	"nap_group_history": {
+		"message": "履歴"
+	},
+	"nap_group_show": {
+		"message": "このグループを表示"
+	},
+	"nap_group_hide": {
+		"message": "このグループを隠す"
+	},
+	"nap_due_note": {
+		"message": "ブラウザーが閉じている間に過ぎました"
+	},
+	"nap_open_it_now": {
+		"message": "今すぐ開く"
+	},
+	"nap_open_all_other": {
+		"message": "$N$ 件をすべて開く",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "履歴を消去"
+	},
+	"nap_day_today": {
+		"message": "今日"
+	},
+	"nap_day_yesterday": {
+		"message": "昨日"
+	},
+	"nap_pages_other": {
+		"message": "$N$ ページ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "戻ったタブ"
+	},
+	"nap_see_all_other": {
+		"message": "$N$ 件すべて表示",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "履歴を表示"
+	},
+	"nap_no_match": {
+		"message": "「$QUERY$」に一致するスヌーズ中のタブはありません。",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "検索をクリア"
+	},
+	"nap_no_filter_match": {
+		"message": "このフィルターに一致するものはありません。"
+	},
+	"nap_show_everything": {
+		"message": "すべて表示"
+	},
+	"nap_kind_window": {
+		"message": "ウィンドウ"
+	},
+	"nap_kind_selection": {
+		"message": "選択したタブ"
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$SITES$からの $N$ 個のタブ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ サイト",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "$WHEN$ にスヌーズ",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "$WHEN$ に編集",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "未同期"
+	},
+	"nap_from_device": {
+		"message": "$DEVICE$ から",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "今日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "昨日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "今"
+	},
+	"nap_rel_in": {
+		"message": "$DURATION$後",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "$DURATION$前に期限切れ",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$分",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$時間",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$時間$M$分",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$日",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "A h:mm"
+	},
+	"nap_fmt_day": {
+		"message": "M[月]D[日] (ddd)"
+	},
+	"nap_fmt_day_short": {
+		"message": "D[日] (ddd)"
+	},
+	"nap_fmt_day_year": {
+		"message": "YYYY[年]M[月]D[日] (ddd)"
+	},
+	"nap_fmt_date": {
+		"message": "M[月]D[日]"
+	},
+	"nap_fmt_date_year": {
+		"message": "YYYY[年]M[月]D[日]"
+	},
+	"nap_fmt_month_year": {
+		"message": "YYYY[年]M[月]"
+	},
+	"nap_days_sun": {
+		"message": "毎週日曜日"
+	},
+	"nap_days_mon": {
+		"message": "毎週月曜日"
+	},
+	"nap_days_tue": {
+		"message": "毎週火曜日"
+	},
+	"nap_days_wed": {
+		"message": "毎週水曜日"
+	},
+	"nap_days_thu": {
+		"message": "毎週木曜日"
+	},
+	"nap_days_fri": {
+		"message": "毎週金曜日"
+	},
+	"nap_days_sat": {
+		"message": "毎週土曜日"
+	},
+	"nap_repeat_launch": {
+		"message": "起動ごと"
+	},
+	"nap_repeat_hourly": {
+		"message": "毎時 :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "毎日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "毎朝 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "毎日夕方 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "平日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "週末 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "毎月 $DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "繰り返し @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "一時停止中"
+	},
+	"nap_next_startup": {
+		"message": "次回は起動時"
+	},
+	"nap_next_at": {
+		"message": "次回 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "次回 $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "次回は今日"
+	},
+	"nap_every_launch": {
+		"message": "起動ごと"
+	},
+	"nap_next_launch": {
+		"message": "次回の起動時"
+	},
+	"nap_untitled": {
+		"message": "無題"
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ ほか $N$ 件",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "タブを表示"
+	},
+	"nap_hide_tabs": {
+		"message": "タブを隠す"
+	},
+	"nap_show_its_tabs_other": {
+		"message": "$N$ 個のタブを表示",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "$N$ 個のタブを隠す",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "スヌーズしたまま開きます"
+	},
+	"nap_other_tabs_other": {
+		"message": "ほかに $N$ 個のタブ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "戻りました"
+	},
+	"nap_hist_early": {
+		"message": "早めに開きました"
+	},
+	"nap_hist_removed": {
+		"message": "削除しました"
+	},
+	"nap_hist_times_other": {
+		"message": "$N$ 回戻りました、最後は $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "$WHEN$ に戻りました",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "$WHEN$ に早めに開きました",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "$WHEN$ に削除しました",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "もう一度スヌーズ"
+	},
+	"nap_act_erase": {
+		"message": "履歴から削除"
+	},
+	"nap_act_erase_these_other": {
+		"message": "この $N$ 件を履歴から削除",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "今すぐ開く"
+	},
+	"nap_act_open_repeating": {
+		"message": "今すぐ開く (繰り返しは継続)"
+	},
+	"nap_act_remove": {
+		"message": "削除 (履歴に移動)"
+	},
+	"nap_menu_edit": {
+		"message": "時刻を編集"
+	},
+	"nap_menu_duplicate": {
+		"message": "別の時刻で複製"
+	},
+	"nap_menu_pause": {
+		"message": "繰り返しを一時停止"
+	},
+	"nap_menu_resume": {
+		"message": "繰り返しを再開"
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ 個のタブ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "さらに $N$ 件表示",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$FROM$ から $TO$ まで $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "すべて表示"
+	},
+	"nap_tail_collapse": {
+		"message": "折りたたむ"
+	},
+	"nap_week_of": {
+		"message": "$DAY$ の週",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ 個のタブ",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "$N$ 個のタブを履歴から削除しますか?\nこの操作は元に戻せません。",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "今日"
+	},
+	"rail_tomorrow": {
+		"message": "明日"
+	},
+	"rail_this_week": {
+		"message": "今週"
+	},
+	"rail_this_week_short": {
+		"message": "今週"
+	},
+	"rail_next_week": {
+		"message": "来週"
+	},
+	"rail_next_week_short": {
+		"message": "来週"
+	},
+	"rail_later": {
+		"message": "それ以降"
+	},
+	"rail_now": {
+		"message": "現在"
+	},
+	"rail_on_startup": {
+		"message": "起動時"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "M[月]D[日] (ddd)"
+	},
+	"settings_page_title": {
+		"message": "設定 | back at 9"
+	},
+	"settings_search": {
+		"message": "設定を検索"
+	},
+	"settings_nav_pages": {
+		"message": "ページ"
+	},
+	"settings_snoozed_tabs": {
+		"message": "スヌーズ中のタブ"
+	},
+	"settings_settings": {
+		"message": "設定"
+	},
+	"settings_sections": {
+		"message": "設定のセクション"
+	},
+	"settings_sec_day": {
+		"message": "1 日の時間"
+	},
+	"settings_sec_appearance": {
+		"message": "外観"
+	},
+	"settings_sec_coming_back": {
+		"message": "タブが戻るとき"
+	},
+	"settings_sec_popup": {
+		"message": "ポップアップ"
+	},
+	"settings_sec_options": {
+		"message": "スヌーズ オプション"
+	},
+	"settings_sec_menu": {
+		"message": "右クリック メニュー"
+	},
+	"settings_sec_shortcuts": {
+		"message": "キーボード ショートカット"
+	},
+	"settings_sec_sync": {
+		"message": "同期"
+	},
+	"settings_sec_data": {
+		"message": "履歴とデータ"
+	},
+	"settings_sec_about": {
+		"message": "情報"
+	},
+	"settings_kw_day": {
+		"message": "時刻 時間 朝 夕方 起床 time hours"
+	},
+	"settings_kw_theme": {
+		"message": "ダークモード ライト 色 テーマ dark light"
+	},
+	"settings_kw_hour_format": {
+		"message": "時計 午前 午後 24時間 12時間 am pm"
+	},
+	"settings_kw_notifications": {
+		"message": "通知 音 アラート チャイム"
+	},
+	"settings_kw_badge": {
+		"message": "バッジ 件数 数"
+	},
+	"settings_kw_menu": {
+		"message": "コンテキスト メニュー 右クリック"
+	},
+	"settings_kw_shortcuts": {
+		"message": "ホットキー キー割り当て ショートカット"
+	},
+	"settings_kw_sync": {
+		"message": "デバイス アカウント クラウド 同期"
+	},
+	"settings_kw_history": {
+		"message": "削除 消去 クリア 忘れる"
+	},
+	"settings_kw_backup": {
+		"message": "ダウンロード 保存 バックアップ"
+	},
+	"settings_kw_reset": {
+		"message": "既定 デフォルト 復元 初期化"
+	},
+	"settings_search_none": {
+		"message": "「$QUERY$」に一致する設定はありません。",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "スヌーズ オプションの「朝」と「夕方」は、この 2 つの時刻を指します。1 日の目盛り上でドラッグするか、下で選んでください。"
+	},
+	"settings_morning": {
+		"message": "朝"
+	},
+	"settings_evening": {
+		"message": "夕方"
+	},
+	"settings_morning_hint": {
+		"message": "「今朝」「明日の朝」「毎朝」で使われます。"
+	},
+	"settings_evening_hint": {
+		"message": "$TIME$ の場合、ポップアップでは「$LABEL$」と表示されます。$AFTERNOON$ より前なら「午後」、$NIGHT$ 以降なら「今夜」になります。",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "朝の時刻"
+	},
+	"settings_morning_hour": {
+		"message": "朝の時"
+	},
+	"settings_morning_minutes": {
+		"message": "朝の分"
+	},
+	"settings_evening_time": {
+		"message": "夕方の時刻"
+	},
+	"settings_evening_hour": {
+		"message": "夕方の時"
+	},
+	"settings_evening_minutes": {
+		"message": "夕方の分"
+	},
+	"settings_fmt_clock": {
+		"message": "A h:mm"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "Ah[時]"
+	},
+	"settings_theme": {
+		"message": "テーマ"
+	},
+	"settings_theme_hint": {
+		"message": "「システム」は、ページを開いたときのパソコンのダークモード設定に従います。"
+	},
+	"settings_theme_light": {
+		"message": "ライト"
+	},
+	"settings_theme_dark": {
+		"message": "ダーク"
+	},
+	"settings_theme_system": {
+		"message": "システム"
+	},
+	"settings_time_format": {
+		"message": "時刻の形式"
+	},
+	"settings_12_hour": {
+		"message": "12 時間制"
+	},
+	"settings_24_hour": {
+		"message": "24 時間制"
+	},
+	"settings_week_start": {
+		"message": "週の始まり"
+	},
+	"settings_week_start_hint": {
+		"message": "「今週」と「来週」の始まりの曜日です。「土曜日」と「次の月曜日」は常に直近の日を指します。"
+	},
+	"settings_come_back": {
+		"message": "タブが戻る場所"
+	},
+	"settings_come_back_hint": {
+		"message": "タブが自動的に戻るときの場所です。元のウィンドウが閉じている場合やブラウザーが再起動した場合は、使用中のウィンドウで開きます。"
+	},
+	"settings_come_back_same": {
+		"message": "元の場所"
+	},
+	"settings_come_back_current": {
+		"message": "使用中のウィンドウ"
+	},
+	"settings_come_back_new": {
+		"message": "新しいウィンドウ"
+	},
+	"settings_notifications": {
+		"message": "タブが戻ったとき"
+	},
+	"settings_notifications_hint": {
+		"message": "通知に、タブの名前とスヌーズした日時が表示されます。"
+	},
+	"settings_play_chime": {
+		"message": "チャイムを再生"
+	},
+	"settings_notify_sound": {
+		"message": "音あり"
+	},
+	"settings_notify_silent": {
+		"message": "音なし"
+	},
+	"settings_off": {
+		"message": "オフ"
+	},
+	"settings_on": {
+		"message": "オン"
+	},
+	"settings_badge": {
+		"message": "ツールバー アイコンの数字"
+	},
+	"settings_badge_none": {
+		"message": "なし"
+	},
+	"settings_badge_today": {
+		"message": "今日戻る数"
+	},
+	"settings_badge_all": {
+		"message": "スヌーズ中すべて"
+	},
+	"settings_close_delay": {
+		"message": "スヌーズ後にポップアップを閉じる"
+	},
+	"settings_close_delay_hint": {
+		"message": "いつでも自分で閉じられます。スヌーズはすでに保存されています。"
+	},
+	"settings_close_now": {
+		"message": "すぐに"
+	},
+	"settings_close_1s": {
+		"message": "1 秒後"
+	},
+	"settings_close_2s": {
+		"message": "2 秒後"
+	},
+	"settings_options_intro": {
+		"message": "ポップアップに表示するオプションとその順番を選び、独自のオプションも追加できます。表示される最初の 10 個には数字キー 0〜9 が割り当てられます。"
+	},
+	"settings_options_reset": {
+		"message": "最初の 10 個に戻す"
+	},
+	"settings_options_reset_confirm": {
+		"message": "最初の 10 個のオプションを元の順番で表示しますか?"
+	},
+	"settings_options_reset_custom_other": {
+		"message": "カスタム オプション $COUNT$ 個は削除されます。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "組み込み"
+	},
+	"settings_option_custom": {
+		"message": "カスタム"
+	},
+	"settings_option_hidden": {
+		"message": "ポップアップに非表示"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$、朝の時刻",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$、夕方の時刻",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$、$TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "$NAME$ を上へ移動",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "$NAME$ を下へ移動",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "表示"
+	},
+	"settings_option_hide": {
+		"message": "非表示"
+	},
+	"settings_option_show_named": {
+		"message": "$NAME$ を表示",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "$NAME$ を非表示",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "編集"
+	},
+	"settings_option_edit_named": {
+		"message": "$NAME$ を編集",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "削除"
+	},
+	"settings_option_delete_named": {
+		"message": "$NAME$ を削除",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "オプション「$NAME$」を削除しますか?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "ポップアップに表示できるオプションは 10 個までです。先に 1 つ非表示にしてください。"
+	},
+	"settings_option_no_key": {
+		"message": "数字キーなし"
+	},
+	"settings_option_key": {
+		"message": "数字キー $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "数字キー $MAX$ 個中 $USED$ 個を使用中。",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "オプションを追加"
+	},
+	"settings_form_edit_title": {
+		"message": "オプションを編集"
+	},
+	"settings_form_kind": {
+		"message": "オプションの種類"
+	},
+	"settings_form_delay": {
+		"message": "時間後"
+	},
+	"settings_form_day": {
+		"message": "曜日と時刻"
+	},
+	"settings_form_in": {
+		"message": "$AMOUNT$ $UNIT$後",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "数"
+	},
+	"settings_form_unit": {
+		"message": "単位"
+	},
+	"settings_unit_minutes": {
+		"message": "分"
+	},
+	"settings_unit_hours": {
+		"message": "時間"
+	},
+	"settings_unit_days": {
+		"message": "日"
+	},
+	"settings_unit_weeks": {
+		"message": "週間"
+	},
+	"settings_unit_months": {
+		"message": "か月"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ の $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "曜日"
+	},
+	"settings_form_time": {
+		"message": "時刻"
+	},
+	"settings_form_morning": {
+		"message": "朝の時刻"
+	},
+	"settings_form_evening": {
+		"message": "夕方の時刻"
+	},
+	"settings_form_set": {
+		"message": "指定した時刻"
+	},
+	"settings_form_clock": {
+		"message": "時刻を指定"
+	},
+	"settings_form_label": {
+		"message": "名前 $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "追加"
+	},
+	"settings_form_save": {
+		"message": "変更を保存"
+	},
+	"settings_form_bad_amount": {
+		"message": "1〜999 の整数を入力してください。"
+	},
+	"settings_form_no_time": {
+		"message": "時刻を入力してください。"
+	},
+	"settings_form_full": {
+		"message": "ポップアップに表示できるオプションは 10 個までです。1 つ非表示にしてから追加してください。"
+	},
+	"settings_menu_intro": {
+		"message": "リンクやページ上の任意の場所を右クリックしたときに表示する時刻を選びます。"
+	},
+	"settings_menu_intro_firefox": {
+		"message": "リンク、ページ上の任意の場所、またはタブを右クリックしたときに表示する時刻を選びます。"
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$、時間帯",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "現在の時刻"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox では、拡張機能のショートカットは専用のページで設定します:"
+	},
+	"settings_ff_step_open": {
+		"message": "新しいタブで $ADDRESS$ を開きます (クリックでコピー)。",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "コピー"
+	},
+	"settings_ff_step_menu": {
+		"message": "右上の歯車アイコンをクリックし、$MENU$ を選びます。",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "拡張機能のショートカットキーの管理"
+	},
+	"settings_ff_step_keys": {
+		"message": "使いたいキーを設定します。"
+	},
+	"settings_chrome_shortcuts": {
+		"message": "$PAGE$ で設定します。選ぶまでは何も設定されていません。",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari では拡張機能のキーボード ショートカットを使えません。"
+	},
+	"settings_key_popup": {
+		"message": "ポップアップを開く"
+	},
+	"settings_key_snoozed": {
+		"message": "スヌーズ中のタブを開く"
+	},
+	"settings_key_custom": {
+		"message": "カスタム オプション $NUMBER$ でスヌーズ: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "カスタム オプション $NUMBER$ でスヌーズ (未作成)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "スヌーズ: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "未設定"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari はデバイス間で拡張機能のデータを同期しないため、ここでは Back at 9 を同期できません。代わりにエクスポートとインポートでスヌーズ中のタブを移動してください。"
+	},
+	"settings_sync_on": {
+		"message": "スヌーズ中のタブをデバイス間で同期"
+	},
+	"settings_sync_on_hint": {
+		"message": "共有したい各ブラウザーでオンにしてください。プライベート ウィンドウからのスヌーズと履歴は、各デバイスに残ります。"
+	},
+	"settings_sync_how_chrome": {
+		"message": "ブックマークと同じく Chrome 自体の同期を使います。同期をオンにして Chrome にログインし、「拡張機能」にチェックを入れてください。Back at 9 には何も送信されません。"
+	},
+	"settings_sync_how_edge": {
+		"message": "お気に入りと同じく Edge 自体の同期を使います。同期をオンにして Edge にサインインし、「拡張機能」にチェックを入れてください。Back at 9 には何も送信されません。"
+	},
+	"settings_sync_how_firefox": {
+		"message": "ブックマークと同じく Firefox 自体の同期を使います。Mozilla アカウントにログインし、Firefox の同期設定で「アドオン」にチェックを入れてください。Back at 9 には何も送信されません。"
+	},
+	"settings_sync_wake": {
+		"message": "タブを戻すデバイス"
+	},
+	"settings_sync_wake_hint": {
+		"message": "使用中のデバイス: 最後に使ったデバイスです。どのデバイスも使っていないときは、最初に使ったデバイスでタブが開きます。すべてのデバイス: 各デバイスで開きます。"
+	},
+	"settings_sync_wake_active": {
+		"message": "使用中のデバイス"
+	},
+	"settings_sync_wake_all": {
+		"message": "すべてのデバイス"
+	},
+	"settings_device_name": {
+		"message": "このデバイスの名前"
+	},
+	"settings_device_name_hint": {
+		"message": "ここで作成したスヌーズの横に、ほかのデバイスでこの名前が表示されます。"
+	},
+	"settings_synced": {
+		"message": "同期済み"
+	},
+	"settings_sync_last_today": {
+		"message": "最終同期: 今日 @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "最終同期: $DATE$ @ $TIME$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "M[月]D[日]"
+	},
+	"settings_sync_syncing": {
+		"message": "同期中…"
+	},
+	"settings_sync_used": {
+		"message": "ブラウザーが Back at 9 に許可している $TOTAL$ KB のうち $USED$ KB を使用中です。",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ 個のスヌーズは容量に収まらないため、このデバイスにのみ保存されます。古いスヌーズを削除すると空きができます。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "前回の同期に失敗しました ($ERROR$)。Back at 9 は数分後にもう一度試します。",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "ほかに同期中のデバイス: $DEVICES$",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (最終使用: $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "別のデバイス"
+	},
+	"settings_sync_alone": {
+		"message": "ほかのデバイスはまだ同期していません。ほかのブラウザーでも同期をオンにしてください。"
+	},
+	"settings_sync_remove": {
+		"message": "同期データを削除"
+	},
+	"settings_sync_remove_hint": {
+		"message": "このデバイスで同期をオフにし、ブラウザー アカウントから Back at 9 のデータを削除します。スヌーズ中のタブはこのデバイスに残ります。同期がオンのままのデバイスがあれば、そのデータが再び保存されます。"
+	},
+	"settings_sync_remove_button": {
+		"message": "オフにして削除"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "同期をオフにして、ブラウザー アカウントから Back at 9 のデータを削除しますか?\nスヌーズ中のタブはこのデバイスに残ります。"
+	},
+	"settings_sync_removed": {
+		"message": "同期をオフにし、同期データを削除しました。"
+	},
+	"settings_history": {
+		"message": "タブを履歴から削除"
+	},
+	"settings_history_hint": {
+		"message": "タブが戻った時点から数えます。これは Back at 9 独自の履歴で、ブラウザーの履歴には影響しません。"
+	},
+	"settings_history_after": {
+		"message": "$PERIOD$後",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "削除しない"
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ 時間",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ 日",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ か月",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ 年",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "Back at 9 の履歴から今すぐ $COUNT$ 個のタブが削除されます。変更しますか?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "スヌーズ中のタブと設定"
+	},
+	"settings_manage_hint": {
+		"message": "保存用にファイルをエクスポートしたり、別のブラウザーにインポートしたりできます。変更の前にファイルの内容を確認でき、インポートで何かが削除されることはありません。このページのどこにでもファイルをドロップすることもできます。"
+	},
+	"settings_manage_snoozz": {
+		"message": "Snoozz から移行しますか? Snoozz でタブをエクスポートし、Snoozz をオフにしてから、ここでファイルをインポートしてください。キーボード ショートカットはファイルに含まれないため、「キーボード ショートカット」で設定し直してください。"
+	},
+	"settings_import": {
+		"message": "インポート"
+	},
+	"settings_export": {
+		"message": "エクスポート"
+	},
+	"settings_paste": {
+		"message": "リンクのリストをスヌーズ"
+	},
+	"settings_paste_hint": {
+		"message": "アドレスや、ブックマークのエクスポートなどのリンクのページを貼り付けて、戻る日時を選びます。"
+	},
+	"settings_paste_button": {
+		"message": "リンクを貼り付け"
+	},
+	"settings_backup": {
+		"message": "自動バックアップ"
+	},
+	"settings_backup_hint": {
+		"message": "スヌーズ中のタブ、履歴、設定を $FOLDER$ に保存し、新しい 5 つを残します。オンにすると、ダウンロードの保存許可をブラウザーが求めます。",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "ダウンロード › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "毎日"
+	},
+	"settings_backup_weekly": {
+		"message": "毎週"
+	},
+	"settings_backup_last": {
+		"message": "最終バックアップ: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "YYYY[年]M[月]D[日] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "今すぐバックアップ"
+	},
+	"settings_backup_saved": {
+		"message": "ダウンロード › $FOLDER$ にバックアップを保存しました。",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 はバックアップを保存できませんでした。"
+	},
+	"settings_privacy": {
+		"message": "プライバシー"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 はデータを一切収集しません。スヌーズ中のタブと設定はこのブラウザー内に保存され、同期をオンにした場合のみ、ブラウザー アカウント自体の同期で共有されます。Chrome と Edge ではサイトのアイコンをブラウザー自体から取得します。Firefox では Google のファビコン サービスから取得するため、スヌーズした各サイトのドメイン (完全なアドレスではありません) が Google に送られます。"
+	},
+	"settings_reset": {
+		"message": "設定をリセット"
+	},
+	"settings_reset_hint": {
+		"message": "すべての設定を既定値に戻し、スヌーズ オプションを最初の 10 個に戻します。スヌーズ中のタブはそのまま残ります。"
+	},
+	"settings_reset_button": {
+		"message": "リセット"
+	},
+	"settings_reset_confirm": {
+		"message": "すべての設定を既定値に戻しますか? カスタムのスヌーズ オプションは削除されます。スヌーズ中のタブは残ります。\nこの操作は元に戻せません。"
+	},
+	"settings_version": {
+		"message": "Back at 9 バージョン $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "変更履歴"
+	},
+	"settings_report_bug": {
+		"message": "バグを報告"
+	},
+	"settings_privacy_policy": {
+		"message": "プライバシー ポリシー"
+	},
+	"settings_licence": {
+		"message": "ライセンス"
+	},
+	"settings_based_on": {
+		"message": "Rohan Bhansali による $LINK$ をもとに作られています。",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "クリップボードにコピーしました"
+	},
+	"settings_import_fail": {
+		"message": "このファイルはインポートできません。Back at 9 のエクスポート ファイルを選んでください。"
+	},
+	"settings_drop": {
+		"message": "ファイルをドロップしてインポート"
+	},
+	"settings_export_choose": {
+		"message": "ファイルに含めるものを選んでください。"
+	},
+	"settings_history_tabs": {
+		"message": "履歴"
+	},
+	"settings_file_type": {
+		"message": "ファイルの種類"
+	},
+	"settings_backup_file": {
+		"message": "バックアップ ファイル"
+	},
+	"settings_readable_list": {
+		"message": "読みやすいリスト"
+	},
+	"settings_export_list_hint": {
+		"message": "どのブラウザーでも開けるリンクのページで、リンクのリストとして再インポートできます。設定は含まれません。"
+	},
+	"settings_export_file_hint": {
+		"message": "このブラウザーや別のブラウザーで再インポートできる .json ファイルです。"
+	},
+	"settings_cancel": {
+		"message": "キャンセル"
+	},
+	"settings_list_title": {
+		"message": "Back at 9 のタブ ($DATE$)",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "YYYY[年]M[月]D[日]"
+	},
+	"settings_fmt_full": {
+		"message": "YYYY[年]M[月]D[日] dddd $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "エクスポート日時: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "スヌーズ中"
+	},
+	"settings_list_none": {
+		"message": "タブはありません。"
+	},
+	"settings_list_came_back": {
+		"message": "$WHEN$ に戻りました",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "$BROWSER$ の起動時に戻ります",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "$BROWSER$ の起動時に戻ります (繰り返し)",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "$WHEN$ に戻ります",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "$WHEN$ に戻ります (繰り返し)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "$WHEN$ に戻ります (一時停止中)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "$WHEN$ に戻ります (繰り返し、一時停止中)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "$FILE$ をインポート",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "エクスポート日: $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "このファイルが Snoozz のものなら、インポートする前に Snoozz をオフにしてください。そうしないと、両方がこれらのタブを戻してしまいます。キーボード ショートカットはファイルに含まれないため、後で「キーボード ショートカット」で設定し直してください。"
+	},
+	"settings_overdue_hour": {
+		"message": "1 時間後に戻す"
+	},
+	"settings_overdue_spread": {
+		"message": "10 分ごとに 1 つずつ戻す"
+	},
+	"settings_overdue_now": {
+		"message": "今すぐ開く"
+	},
+	"settings_import_settings": {
+		"message": "設定をこのファイルの内容に置き換える"
+	},
+	"settings_import_overdue_other": {
+		"message": "スヌーズ中のタブ $COUNT$ 個は、すでに戻る時刻を過ぎています。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "スヌーズ中のタブ $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "履歴のタブ $COUNT$ 個",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "$TABS$を追加",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "$SNOOZED$と$HISTORY$を追加",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "ここにあるものより新しい $COUNT$ 個のタブを更新",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ 個のタブはすでにあります",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$PERIOD$より古い履歴のタブ $COUNT$ 個は、履歴の設定で削除されるため追加しません",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "このブラウザーで使えない $COUNT$ 件の項目はスキップします",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "タブはありません"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 は $FILE$ を読み込めませんでした。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: Back at 9 のエクスポート ファイルではありません。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: このファイルは新しいバージョンの Back at 9 で作られています。Back at 9 を更新してからもう一度お試しください。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: ファイルが空です。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ にはスヌーズ中のタブもウェブ アドレスも含まれていません。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "$FILE$ のインポート中に問題が発生しました。何もインポートされていない可能性があります。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "$COUNT$ 個のタブを追加しました",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "$COUNT$ 個を更新しました",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "設定を置き換えました"
+	},
+	"settings_import_nothing_new": {
+		"message": "インポートする新しいものはありません"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$、$SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$、$SECOND$、$THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$。",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Snoozz でキーボード ショートカットを使っていた場合は、「キーボード ショートカット」で設定し直してください。",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "アドレスを 1 行に 1 つずつ、またはブックマークのエクスポートなどのリンクのページを貼り付けてください。"
+	},
+	"settings_addresses": {
+		"message": "アドレス"
+	},
+	"settings_addresses_when": {
+		"message": "戻り"
+	},
+	"settings_addresses_together": {
+		"message": "まとめて 1 つのウィンドウとして戻す"
+	},
+	"settings_snooze": {
+		"message": "スヌーズ"
+	},
+	"settings_addresses_none": {
+		"message": "ウェブ アドレスはまだありません。"
+	},
+	"settings_addresses_choose": {
+		"message": "戻る日時を選んでください。"
+	},
+	"settings_fmt_day_when": {
+		"message": "M[月]D[日] dddd $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ 件のアドレス、$WHEN$ に戻ります。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ 件のアドレス、次回 $BROWSER$ の起動時に戻ります。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "$COUNT$ 件のアドレスをスヌーズしました。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "$COUNT$ 件のアドレスを 1 つのウィンドウとしてスヌーズしました。",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

@@ -134,7 +134,7 @@ button, input, select, textarea {
 .tm i {
 	font-style: normal;
 	font-size: .62em;
-	margin-left: .15em;
+	margin-inline-start: .15em;
 	letter-spacing: 0;
 	color: var(--ink2);
 }
@@ -317,7 +317,7 @@ body.dark .glyph {
 	font-weight: 500;
 	font-size: .8em;
 	color: var(--ink2);
-	margin-left: 2px;
+	margin-inline-start: 2px;
 }
 
 /* ---------------------------------------------------------------- the bar at the top of Snoozed tabs and Settings:
@@ -481,6 +481,14 @@ html:has(.app-top) {
 }
 .rail.compact {
 	height: 40px;
+}
+/* Time runs left to right on the rail in every language: rail.js places everything from the left. Its names still
+   read right to left. */
+[dir="rtl"] .rail {
+	direction: ltr;
+}
+[dir="rtl"] .rail-seg-label {
+	unicode-bidi: plaintext;
 }
 .rail-line {
 	position: absolute;

@@ -2,6 +2,14 @@
 
 ## Back at 9
 
+### 3.1.0 (unreleased)
+
+**Languages**
+- Back at 9 follows your browser's language: Arabic, Chinese (Simplified and Traditional), Dutch, French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Vietnamese, as well as English. Anything else is shown in English. Dates, times and plurals follow the language too
+- Right-to-left languages lay the pages out right to left; the time rail and other timelines still run left to right
+- New installs start with the clock (12 or 24 hours) and the first day of the week of your browser's language. Existing settings don't change, and both are in Settings › Appearance
+- The store listings are translated too ([translating](translating.md) explains how to correct or add a language)
+
 ### 3.0.0
 
 **The redesign**

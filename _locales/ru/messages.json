@@ -1,0 +1,5514 @@
+{
+	"extName": {
+		"message": "Back at 9 - Отложите вкладки и окна на потом"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "Порядок в браузере: отложите вкладки и окна, пока они не понадобятся. Простой менеджер для тех, у кого слишком много вкладок."
+	},
+	"command_execute_action": {
+		"message": "Открыть окно Back at 9"
+	},
+	"command_nap_room": {
+		"message": "Открыть «Отложенные вкладки»"
+	},
+	"command_startup": {
+		"message": "Отложить до следующего запуска"
+	},
+	"command_in_an_hour": {
+		"message": "Отложить на час"
+	},
+	"command_today_morning": {
+		"message": "Отложить на сегодня утро"
+	},
+	"command_today_evening": {
+		"message": "Отложить на сегодня вечер"
+	},
+	"command_tom_morning": {
+		"message": "Отложить на завтра утро"
+	},
+	"command_tom_evening": {
+		"message": "Отложить на завтра вечер"
+	},
+	"command_weekend": {
+		"message": "Отложить на субботу"
+	},
+	"command_monday": {
+		"message": "Отложить на следующий понедельник"
+	},
+	"command_week": {
+		"message": "Отложить на неделю"
+	},
+	"command_month": {
+		"message": "Отложить на месяц"
+	},
+	"command_custom_1": {
+		"message": "Отложить по своему варианту 1"
+	},
+	"command_custom_2": {
+		"message": "Отложить по своему варианту 2"
+	},
+	"command_custom_3": {
+		"message": "Отложить по своему варианту 3"
+	},
+	"command_custom_4": {
+		"message": "Отложить по своему варианту 4"
+	},
+	"command_custom_5": {
+		"message": "Отложить по своему варианту 5"
+	},
+	"ordinal": {
+		"message": "$N$-го",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "ru"
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "ddd, D MMM"
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"core_fmt_day_month": {
+		"message": "ddd, D MMM"
+	},
+	"core_day_today": {
+		"message": "сегодня"
+	},
+	"core_day_yesterday": {
+		"message": "вчера"
+	},
+	"core_day_tomorrow": {
+		"message": "завтра"
+	},
+	"core_today": {
+		"message": "Сегодня"
+	},
+	"core_tomorrow": {
+		"message": "Завтра"
+	},
+	"core_when": {
+		"message": "$DAY$ в $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_one": {
+		"message": "$COUNT$ вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_few": {
+		"message": "$COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_many": {
+		"message": "$COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_one": {
+		"message": "$COUNT$ выбранная вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_few": {
+		"message": "$COUNT$ выбранные вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_many": {
+		"message": "$COUNT$ выбранных вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ выбранной вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_one": {
+		"message": "$COUNT$ сайта",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_few": {
+		"message": "$COUNT$ разных сайтов",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_many": {
+		"message": "$COUNT$ разных сайтов",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ разных сайтов",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ с $SITES$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Вернулось: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Окно вернулось: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Отложено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Отложено $WHEN$ на $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "При следующем запуске"
+	},
+	"core_choice_in_an_hour": {
+		"message": "Через час"
+	},
+	"core_choice_this_morning": {
+		"message": "Сегодня утром"
+	},
+	"core_choice_this_afternoon": {
+		"message": "Сегодня днём"
+	},
+	"core_choice_this_evening": {
+		"message": "Сегодня вечером"
+	},
+	"core_choice_tonight": {
+		"message": "Сегодня ночью"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Завтра утром"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Завтра днём"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Завтра вечером"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Завтра ночью"
+	},
+	"core_choice_saturday": {
+		"message": "В субботу"
+	},
+	"core_choice_next_monday": {
+		"message": "В понедельник"
+	},
+	"core_choice_next_week": {
+		"message": "Через неделю"
+	},
+	"core_choice_next_month": {
+		"message": "Через месяц"
+	},
+	"core_repeat_startup": {
+		"message": "При каждом запуске браузера"
+	},
+	"core_repeat_hourly": {
+		"message": "Каждый час"
+	},
+	"core_repeat_daily": {
+		"message": "Каждый день в это время"
+	},
+	"core_repeat_every_morning": {
+		"message": "Каждое утро"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Каждый день днём"
+	},
+	"core_repeat_every_evening": {
+		"message": "Каждый вечер"
+	},
+	"core_repeat_every_night": {
+		"message": "Каждую ночь"
+	},
+	"core_repeat_monthly": {
+		"message": "Каждый месяц"
+	},
+	"core_repeat_custom": {
+		"message": "Повтор: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "$DAY$ числа каждого месяца",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Каждое воскресенье"
+	},
+	"core_sundays_at": {
+		"message": "По воскресеньям в"
+	},
+	"core_every_monday": {
+		"message": "Каждый понедельник"
+	},
+	"core_mondays_at": {
+		"message": "По понедельникам в"
+	},
+	"core_every_tuesday": {
+		"message": "Каждый вторник"
+	},
+	"core_tuesdays_at": {
+		"message": "По вторникам в"
+	},
+	"core_every_wednesday": {
+		"message": "Каждую среду"
+	},
+	"core_wednesdays_at": {
+		"message": "По средам в"
+	},
+	"core_every_thursday": {
+		"message": "Каждый четверг"
+	},
+	"core_thursdays_at": {
+		"message": "По четвергам в"
+	},
+	"core_every_friday": {
+		"message": "Каждую пятницу"
+	},
+	"core_fridays_at": {
+		"message": "По пятницам в"
+	},
+	"core_every_saturday": {
+		"message": "Каждую субботу"
+	},
+	"core_saturdays_at": {
+		"message": "По субботам в"
+	},
+	"core_starts_at": {
+		"message": "Начало в"
+	},
+	"core_starts_today_at": {
+		"message": "Начало сегодня в"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Начало завтра в"
+	},
+	"core_delay_minutes_one": {
+		"message": "$COUNT$ минута",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_few": {
+		"message": "$COUNT$ минуты",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_many": {
+		"message": "$COUNT$ минут",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ минуты",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_one": {
+		"message": "Через $COUNT$ минуту",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_few": {
+		"message": "Через $COUNT$ минуты",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_many": {
+		"message": "Через $COUNT$ минут",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "Через $COUNT$ минуты",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_one": {
+		"message": "$COUNT$ час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_few": {
+		"message": "$COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_many": {
+		"message": "$COUNT$ часов",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_one": {
+		"message": "Через $COUNT$ час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_few": {
+		"message": "Через $COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_many": {
+		"message": "Через $COUNT$ часов",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "Через $COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_one": {
+		"message": "$COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_few": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_many": {
+		"message": "$COUNT$ дней",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_one": {
+		"message": "Через $COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_few": {
+		"message": "Через $COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_many": {
+		"message": "Через $COUNT$ дней",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "Через $COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_one": {
+		"message": "$COUNT$ неделя",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_few": {
+		"message": "$COUNT$ недели",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_many": {
+		"message": "$COUNT$ недель",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ недели",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_one": {
+		"message": "Через $COUNT$ неделю",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_few": {
+		"message": "Через $COUNT$ недели",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_many": {
+		"message": "Через $COUNT$ недель",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "Через $COUNT$ недели",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_one": {
+		"message": "$COUNT$ месяц",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_few": {
+		"message": "$COUNT$ месяца",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_many": {
+		"message": "$COUNT$ месяцев",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ месяца",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_one": {
+		"message": "Через $COUNT$ месяц",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_few": {
+		"message": "Через $COUNT$ месяца",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_many": {
+		"message": "Через $COUNT$ месяцев",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "Через $COUNT$ месяца",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$, утро",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$, день",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$, вечер",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$, ночь",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "отложено, отложенные, отложить, ждут, ожидают"
+	},
+	"core_search_due": {
+		"message": "пора, пора вернуть, просрочено, пропущено"
+	},
+	"core_search_recurring": {
+		"message": "повтор, повторяющиеся, повторять, каждый, каждую, каждое, регулярно"
+	},
+	"core_search_paused": {
+		"message": "приостановлено, пауза, на паузе"
+	},
+	"core_search_startup": {
+		"message": "запуск, при запуске, старт, открытие браузера"
+	},
+	"core_search_history": {
+		"message": "история, вернулось, вернулись, открыто"
+	},
+	"core_search_removed": {
+		"message": "удалено, удалённые"
+	},
+	"core_search_early": {
+		"message": "раньше, досрочно, вручную"
+	},
+	"core_search_on_time": {
+		"message": "вовремя, по расписанию"
+	},
+	"core_search_window": {
+		"message": "окно, окна"
+	},
+	"core_search_selection": {
+		"message": "выбранные, выделенные, выбор"
+	},
+	"core_search_last_week": {
+		"message": "прошлая неделя, на прошлой неделе"
+	},
+	"core_search_yesterday": {
+		"message": "вчера"
+	},
+	"core_search_today": {
+		"message": "сегодня"
+	},
+	"core_search_tomorrow": {
+		"message": "завтра"
+	},
+	"core_search_this_week": {
+		"message": "эта неделя, на этой неделе"
+	},
+	"core_search_next_week": {
+		"message": "следующая неделя, на следующей неделе"
+	},
+	"core_search_later": {
+		"message": "позже, потом"
+	},
+	"bg_menu_snooze": {
+		"message": "Отложить"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Отложить: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "Своего варианта $NUMBER$ нет",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Добавьте его в настройках Back at 9, в разделе «Варианты откладывания»."
+	},
+	"bg_cant_snooze_link": {
+		"message": "Эту ссылку нельзя отложить"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Отложить можно только веб-адреса. Попробуйте ссылку на обычный сайт."
+	},
+	"bg_cant_snooze_page": {
+		"message": "Эту страницу нельзя отложить"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Страницы браузера, например настройки, остаются открытыми. Попробуйте обычный сайт."
+	},
+	"bg_time_passed": {
+		"message": "Это время уже прошло"
+	},
+	"bg_time_passed_choice": {
+		"message": "«$OPTION$» уже было сегодня. Выберите время позже.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Выберите время позже."
+	},
+	"bg_snoozed_until": {
+		"message": "Отложено до: $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Отложено до следующего запуска $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 обновлено"
+	},
+	"bg_updated_help": {
+		"message": "Посмотрите, что нового."
+	},
+	"bg_omni_search": {
+		"message": "Искать в отложенных вкладках: $QUERY$",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Искать в отложенных вкладках: «$QUERY$»",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "вернулось $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "на паузе"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "вернётся при запуске $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "вернётся $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, в окне «$WINDOW$»",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ на $OS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "вернулось вовремя | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Открыть «Отложенные вкладки»"
+	},
+	"rise_back_on_time": {
+		"message": "Вернулось вовремя."
+	},
+	"rise_back_early": {
+		"message": "Вернулось раньше."
+	},
+	"rise_back_late": {
+		"message": "Вернулось."
+	},
+	"rise_when": {
+		"message": "Отложено $SNOOZED$, вернулось $BACK$, через $DURATION$.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Отложено $SNOOZED$, вернулось $BACK$, через $DURATION$. Должно было вернуться $DUE$, но $BROWSER$ был закрыт или компьютер спал.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "при запуске $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Отложено $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Вернулось $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_one": {
+		"message": "$COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_few": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_many": {
+		"message": "$COUNT$ дней",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_one": {
+		"message": "$COUNT$ час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_few": {
+		"message": "$COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_many": {
+		"message": "$COUNT$ часов",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_one": {
+		"message": "$COUNT$ минуту",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_few": {
+		"message": "$COUNT$ минуты",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_many": {
+		"message": "$COUNT$ минут",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ минуты",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_one": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_few": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_many": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ д",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_one": {
+		"message": "$COUNT$ ч",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_few": {
+		"message": "$COUNT$ ч",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_many": {
+		"message": "$COUNT$ ч",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ ч",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_one": {
+		"message": "$COUNT$ мин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_few": {
+		"message": "$COUNT$ мин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_many": {
+		"message": "$COUNT$ мин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ мин",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "меньше минуты"
+	},
+	"rise_under_a_minute_short": {
+		"message": "< 1 мин"
+	},
+	"rise_tabs_back_one": {
+		"message": "Вернулась $COUNT$ вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_few": {
+		"message": "Вернулись $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_many": {
+		"message": "Вернулось $COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_other": {
+		"message": "Вернулось $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Перейти к «$TITLE$»",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Закрыть эту страницу"
+	},
+	"rise_click_a_tab": {
+		"message": "Нажмите на вкладку, чтобы перейти к ней; эта страница закроется сама."
+	},
+	"popup_what": {
+		"message": "Что отложить?"
+	},
+	"popup_what_label": {
+		"message": "Что отложить"
+	},
+	"popup_target_tab": {
+		"message": "Эту вкладку"
+	},
+	"popup_target_window": {
+		"message": "Окно"
+	},
+	"popup_target_selection": {
+		"message": "Выбранные"
+	},
+	"popup_target_group": {
+		"message": "Группу"
+	},
+	"popup_when": {
+		"message": "Когда?"
+	},
+	"popup_custom_title": {
+		"message": "Выберите своё время"
+	},
+	"popup_custom_title_repeat": {
+		"message": "Повтор по своему расписанию"
+	},
+	"popup_close": {
+		"message": "Закрыть"
+	},
+	"popup_weekly": {
+		"message": "Еженедельно"
+	},
+	"popup_monthly": {
+		"message": "Ежемесячно"
+	},
+	"popup_morning": {
+		"message": "Утро"
+	},
+	"popup_evening": {
+		"message": "Вечер"
+	},
+	"popup_now": {
+		"message": "Сейчас"
+	},
+	"popup_current_time": {
+		"message": "Текущее время"
+	},
+	"popup_time_of_day": {
+		"message": "Время суток"
+	},
+	"popup_reset": {
+		"message": "Сбросить"
+	},
+	"popup_reset_now": {
+		"message": "Сбросить на сейчас"
+	},
+	"popup_first_back": {
+		"message": "Первый возврат"
+	},
+	"popup_add_5_min": {
+		"message": "+5 мин"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 ч"
+	},
+	"popup_add_1_day": {
+		"message": "+1 день"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 мин"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 ч"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 день"
+	},
+	"popup_repeat": {
+		"message": "Повтор"
+	},
+	"popup_repeat_title": {
+		"message": "Повтор (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "Отложенные вкладки"
+	},
+	"popup_shortcuts": {
+		"message": "Быстрые клавиши"
+	},
+	"popup_settings": {
+		"message": "Настройки"
+	},
+	"popup_key_pick": {
+		"message": "Выбрать вариант"
+	},
+	"popup_key_snooze": {
+		"message": "Отложить"
+	},
+	"popup_key_time_of_day": {
+		"message": "Утро, вечер или текущее время"
+	},
+	"popup_key_custom": {
+		"message": "Выбрать своё время"
+	},
+	"popup_key_repeat": {
+		"message": "Повтор"
+	},
+	"popup_key_targets": {
+		"message": "Эта вкладка, окно, выбранные"
+	},
+	"popup_done_snoozed": {
+		"message": "Отложено"
+	},
+	"popup_done_copied": {
+		"message": "Скопировано"
+	},
+	"popup_done_moved": {
+		"message": "Перенесено"
+	},
+	"popup_done_back": {
+		"message": "Вернётся"
+	},
+	"popup_closing_tab": {
+		"message": "Закрываем вкладку"
+	},
+	"popup_closing_window": {
+		"message": "Закрываем окно"
+	},
+	"popup_closing_tabs_one": {
+		"message": "Закрываем $COUNT$ вкладку",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_few": {
+		"message": "Закрываем $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_many": {
+		"message": "Закрываем $COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_other": {
+		"message": "Закрываем $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Возвращаемся к отложенным вкладкам"
+	},
+	"popup_done_startup": {
+		"message": "При следующем запуске $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, впервые $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, впервые сегодня",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_one": {
+		"message": "$COUNT$ вернётся сегодня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_few": {
+		"message": "$COUNT$ вернутся сегодня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_many": {
+		"message": "$COUNT$ вернутся сегодня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ вернутся сегодня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Отложить копию"
+	},
+	"popup_edit_move": {
+		"message": "Изменить время возврата"
+	},
+	"popup_today": {
+		"message": "Сегодня"
+	},
+	"popup_tomorrow": {
+		"message": "Завтра"
+	},
+	"popup_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd, D MMM"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd, D MMM YYYY"
+	},
+	"popup_fmt_date": {
+		"message": "D MMM"
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a"
+	},
+	"popup_at_time": {
+		"message": "в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ в $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "Впервые вернётся $DAY$ в $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "Впервые вернётся сегодня в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "Впервые вернётся завтра в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "При запуске"
+	},
+	"popup_every_startup": {
+		"message": "Каждый запуск"
+	},
+	"popup_cant_repeat": {
+		"message": "Без повтора"
+	},
+	"popup_already_at_time_one": {
+		"message": "Уже $COUNT$ вернётся в это время",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_few": {
+		"message": "Уже $COUNT$ вернутся в это время",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_many": {
+		"message": "Уже $COUNT$ вернутся в это время",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_other": {
+		"message": "Уже $COUNT$ вернутся в это время",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "прошло"
+	},
+	"popup_note_startup": {
+		"message": "Откроется при следующем запуске $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "Откроется при следующем запуске $BROWSER$ вместе с $OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_one": {
+		"message": "ещё $COUNT$ вкладкой",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_few": {
+		"message": "ещё $COUNT$ вкладками",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_many": {
+		"message": "ещё $COUNT$ вкладками",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "ещё $COUNT$ вкладками",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "Вернётся вместе с $OTHERS$ в $TIME$",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_one": {
+		"message": "$COUNT$ за этот день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_few": {
+		"message": "$COUNT$ за этот день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_many": {
+		"message": "$COUNT$ за этот день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ за этот день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_one": {
+		"message": "В этот день вернётся ещё $COUNT$, но не в $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_few": {
+		"message": "В этот день вернутся ещё $COUNT$, но не в $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_many": {
+		"message": "В этот день вернутся ещё $COUNT$, но не в $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "В этот день вернутся ещё $COUNT$, но не в $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "Эта страница"
+	},
+	"popup_unsnoozable": {
+		"message": "Эту страницу нельзя отложить. Страницы браузера, например настройки, остаются открытыми; попробуйте обычный сайт."
+	},
+	"popup_cant_snooze": {
+		"message": "Эту страницу нельзя отложить"
+	},
+	"popup_choose_time": {
+		"message": "Выбрать время"
+	},
+	"popup_choose_schedule": {
+		"message": "Выбрать расписание"
+	},
+	"popup_snooze": {
+		"message": "Отложить"
+	},
+	"popup_pick_days": {
+		"message": "Выберите дни"
+	},
+	"popup_pick_dates": {
+		"message": "Выберите числа"
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$ каждую неделю",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_one": {
+		"message": "$COUNT$ день в неделю",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_few": {
+		"message": "$COUNT$ дня в неделю",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_many": {
+		"message": "$COUNT$ дней в неделю",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ дня в неделю",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "$DATE$ числа каждого месяца",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_one": {
+		"message": "$COUNT$ день в месяц",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_few": {
+		"message": "$COUNT$ дня в месяц",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_many": {
+		"message": "$COUNT$ дней в месяц",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ дня в месяц",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Прокрутите, чтобы изменить"
+	},
+	"popup_picker_toggle": {
+		"message": "Нажмите, чтобы переключить"
+	},
+	"popup_picker_year": {
+		"message": "Год"
+	},
+	"popup_picker_month": {
+		"message": "Месяц"
+	},
+	"popup_picker_hour": {
+		"message": "Час"
+	},
+	"popup_picker_minute": {
+		"message": "Минута"
+	},
+	"nap_page_title": {
+		"message": "отложенные вкладки | back at 9"
+	},
+	"nap_search": {
+		"message": "Поиск по отложенным вкладкам"
+	},
+	"nap_nav_label": {
+		"message": "Страницы"
+	},
+	"nap_nav_snoozed": {
+		"message": "Отложенные вкладки"
+	},
+	"nap_nav_settings": {
+		"message": "Настройки"
+	},
+	"nap_updated": {
+		"message": "Back at 9 обновлено."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 обновлено до версии $VERSION$.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ Что нового — в $CHANGELOG$.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "списке изменений"
+	},
+	"nap_close": {
+		"message": "Закрыть"
+	},
+	"nap_summary_label": {
+		"message": "Сводка"
+	},
+	"nap_next_back": {
+		"message": "Вернётся следующей"
+	},
+	"nap_next_tomorrow": {
+		"message": "завтра"
+	},
+	"nap_next_startup_title": {
+		"message": "При следующем запуске $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "Ждут только вкладки, отложенные до следующего запуска"
+	},
+	"nap_next_none": {
+		"message": "Сейчас ничего не отложено"
+	},
+	"nap_next_none_text": {
+		"message": "Отложенные вкладки выстраиваются здесь в том порядке, в каком вернутся"
+	},
+	"nap_stat_due_one": {
+		"message": "пора вернуть"
+	},
+	"nap_stat_due_few": {
+		"message": "пора вернуть"
+	},
+	"nap_stat_due_many": {
+		"message": "пора вернуть"
+	},
+	"nap_stat_due_other": {
+		"message": "пора вернуть"
+	},
+	"nap_stat_snoozed_one": {
+		"message": "отложена"
+	},
+	"nap_stat_snoozed_few": {
+		"message": "отложено"
+	},
+	"nap_stat_snoozed_many": {
+		"message": "отложено"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "отложено"
+	},
+	"nap_stat_back_today_one": {
+		"message": "вернётся сегодня"
+	},
+	"nap_stat_back_today_few": {
+		"message": "вернутся сегодня"
+	},
+	"nap_stat_back_today_many": {
+		"message": "вернутся сегодня"
+	},
+	"nap_stat_back_today_other": {
+		"message": "вернутся сегодня"
+	},
+	"nap_stat_history_one": {
+		"message": "в истории"
+	},
+	"nap_stat_history_few": {
+		"message": "в истории"
+	},
+	"nap_stat_history_many": {
+		"message": "в истории"
+	},
+	"nap_stat_history_other": {
+		"message": "в истории"
+	},
+	"nap_overview_label": {
+		"message": "Когда вернутся ваши вкладки"
+	},
+	"nap_filters_label": {
+		"message": "Фильтры"
+	},
+	"nap_filter_sleeping": {
+		"message": "Отложенные"
+	},
+	"nap_filter_repeating": {
+		"message": "Повторяющиеся"
+	},
+	"nap_filter_windows": {
+		"message": "Окна"
+	},
+	"nap_filter_history": {
+		"message": "История"
+	},
+	"nap_site_filter_clear": {
+		"message": "Снова показать всё"
+	},
+	"nap_site_filter_label": {
+		"message": "Показан только $SITE$. Снова показать всё",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Нажмите на значок сайта, чтобы видеть только его"
+	},
+	"nap_site_only": {
+		"message": "Показать всё с $SITE$",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "Показано $SHOWN$ из $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Размер строк"
+	},
+	"nap_density_comfortable": {
+		"message": "Свободно"
+	},
+	"nap_density_compact": {
+		"message": "Компактно"
+	},
+	"nap_aside_label": {
+		"message": "Повторяющиеся и история"
+	},
+	"nap_empty_title": {
+		"message": "Ничего не отложено"
+	},
+	"nap_empty_text": {
+		"message": "Отложите вкладку, и она появится здесь — в том порядке, в каком вернётся."
+	},
+	"nap_empty_flag": {
+		"message": "Ваша следующая вкладка"
+	},
+	"nap_step_pin": {
+		"message": "Закрепите Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "Нажмите на значок пазла на панели инструментов, а затем на булавку рядом с Back at 9."
+	},
+	"nap_step_find": {
+		"message": "Найдите Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "Если значка не видно, откройте меню «Расширения» (значок пазла) на панели инструментов."
+	},
+	"nap_step_snooze": {
+		"message": "Отложите вкладку"
+	},
+	"nap_step_snooze_text": {
+		"message": "Нажмите на значок Back at 9 и выберите время."
+	},
+	"nap_step_menu": {
+		"message": "Или через правый клик"
+	},
+	"nap_step_menu_text": {
+		"message": "Нажмите правой кнопкой на любую страницу или ссылку и выберите «Отложить»."
+	},
+	"nap_api_message": {
+		"message": "Вкладки возвращаются в своё время или как только браузер снова откроется."
+	},
+	"nap_history_days_one": {
+		"message": "История хранится $N$ день.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_few": {
+		"message": "История хранится $N$ дня.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_many": {
+		"message": "История хранится $N$ дней.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_other": {
+		"message": "История хранится $N$ дня.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "История хранится, пока вы её не удалите."
+	},
+	"nap_history_change": {
+		"message": "Изменить"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ поиск $DOWN$ $UP$ перемещение $ESC$ очистить",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "Другие действия"
+	},
+	"nap_change_time": {
+		"message": "Изменить время"
+	},
+	"nap_group_due": {
+		"message": "Пора вернуть"
+	},
+	"nap_group_next_startup": {
+		"message": "При следующем запуске"
+	},
+	"nap_group_today": {
+		"message": "Сегодня"
+	},
+	"nap_group_tomorrow": {
+		"message": "Завтра"
+	},
+	"nap_group_this_week": {
+		"message": "На этой неделе"
+	},
+	"nap_group_next_week": {
+		"message": "На следующей неделе"
+	},
+	"nap_group_later": {
+		"message": "Позже"
+	},
+	"nap_group_recurring": {
+		"message": "Повторяющиеся"
+	},
+	"nap_group_history": {
+		"message": "История"
+	},
+	"nap_group_show": {
+		"message": "Показать группу"
+	},
+	"nap_group_hide": {
+		"message": "Скрыть группу"
+	},
+	"nap_due_note": {
+		"message": "пропущено, пока браузер был закрыт"
+	},
+	"nap_open_it_now": {
+		"message": "Открыть сейчас"
+	},
+	"nap_open_all_one": {
+		"message": "Открыть все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_few": {
+		"message": "Открыть все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_many": {
+		"message": "Открыть все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_other": {
+		"message": "Открыть все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Очистить историю"
+	},
+	"nap_day_today": {
+		"message": "Сегодня"
+	},
+	"nap_day_yesterday": {
+		"message": "Вчера"
+	},
+	"nap_pages_one": {
+		"message": "$N$ страница",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_few": {
+		"message": "$N$ страницы",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_many": {
+		"message": "$N$ страниц",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_other": {
+		"message": "$N$ страницы",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Уже вернулись"
+	},
+	"nap_see_all_one": {
+		"message": "Показать все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_few": {
+		"message": "Показать все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_many": {
+		"message": "Показать все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_other": {
+		"message": "Показать все ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "Открыть историю"
+	},
+	"nap_no_match": {
+		"message": "Нет отложенных вкладок по запросу «$QUERY$».",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Очистить поиск"
+	},
+	"nap_no_filter_match": {
+		"message": "Под эти фильтры ничего не подходит."
+	},
+	"nap_show_everything": {
+		"message": "Показать всё"
+	},
+	"nap_kind_window": {
+		"message": "Окно"
+	},
+	"nap_kind_selection": {
+		"message": "Выбранные"
+	},
+	"nap_tabs_from_sites_one": {
+		"message": "$N$ вкладка с $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_few": {
+		"message": "$N$ вкладки с $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_many": {
+		"message": "$N$ вкладок с $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ вкладки с $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_one": {
+		"message": "$N$ сайта",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_few": {
+		"message": "$N$ сайтов",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_many": {
+		"message": "$N$ сайтов",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ сайта",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "отложено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "изменено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "не синхронизировано"
+	},
+	"nap_from_device": {
+		"message": "с устройства $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "сегодня в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "вчера в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ в $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "сейчас"
+	},
+	"nap_rel_in": {
+		"message": "через $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "просрочено на $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_one": {
+		"message": "$N$ мин",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_few": {
+		"message": "$N$ мин",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_many": {
+		"message": "$N$ мин",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ мин",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_one": {
+		"message": "$N$ ч",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_few": {
+		"message": "$N$ ч",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_many": {
+		"message": "$N$ ч",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ ч",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ ч $M$ мин",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_one": {
+		"message": "$N$ день",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_few": {
+		"message": "$N$ дня",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_many": {
+		"message": "$N$ дней",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ дня",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a"
+	},
+	"nap_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd, D"
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd, D MMM YYYY"
+	},
+	"nap_fmt_date": {
+		"message": "D MMM"
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY"
+	},
+	"nap_days_sun": {
+		"message": "воскресеньям"
+	},
+	"nap_days_mon": {
+		"message": "понедельникам"
+	},
+	"nap_days_tue": {
+		"message": "вторникам"
+	},
+	"nap_days_wed": {
+		"message": "средам"
+	},
+	"nap_days_thu": {
+		"message": "четвергам"
+	},
+	"nap_days_fri": {
+		"message": "пятницам"
+	},
+	"nap_days_sat": {
+		"message": "субботам"
+	},
+	"nap_repeat_launch": {
+		"message": "При каждом запуске"
+	},
+	"nap_repeat_hourly": {
+		"message": "Каждый час в :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Каждый день в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Каждое утро в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Каждый вечер в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "По будням в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "По выходным в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "По $DAYS$ в $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Ежемесячно $DAYS$ числа в $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Повтор в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "на паузе"
+	},
+	"nap_next_startup": {
+		"message": "далее при запуске"
+	},
+	"nap_next_at": {
+		"message": "далее в $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "далее $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "далее сегодня"
+	},
+	"nap_every_launch": {
+		"message": "каждый запуск"
+	},
+	"nap_next_launch": {
+		"message": "при запуске"
+	},
+	"nap_untitled": {
+		"message": "Без названия"
+	},
+	"nap_title_and_more_one": {
+		"message": "$TITLE$ и ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_few": {
+		"message": "$TITLE$ и ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_many": {
+		"message": "$TITLE$ и ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ и ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Показать вкладки"
+	},
+	"nap_hide_tabs": {
+		"message": "Скрыть вкладки"
+	},
+	"nap_show_its_tabs_one": {
+		"message": "Показать $N$ вкладку",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_few": {
+		"message": "Показать $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_many": {
+		"message": "Показать $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_other": {
+		"message": "Показать $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_one": {
+		"message": "Скрыть $N$ вкладку",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_few": {
+		"message": "Скрыть $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_many": {
+		"message": "Скрыть $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "Скрыть $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Откроется, но останется отложенной"
+	},
+	"nap_other_tabs_one": {
+		"message": "Ещё $N$ вкладка",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_few": {
+		"message": "Ещё $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_many": {
+		"message": "Ещё $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_other": {
+		"message": "Ещё $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "вернулось"
+	},
+	"nap_hist_early": {
+		"message": "открыто раньше"
+	},
+	"nap_hist_removed": {
+		"message": "удалено"
+	},
+	"nap_hist_times_one": {
+		"message": "вернулось $N$ раз, последний — в $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_few": {
+		"message": "вернулось $N$ раза, последний — в $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_many": {
+		"message": "вернулось $N$ раз, последний — в $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_other": {
+		"message": "вернулось $N$ раза, последний — в $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Вернулось $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Открыто раньше $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Удалено $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Отложить снова"
+	},
+	"nap_act_erase": {
+		"message": "Удалить из истории"
+	},
+	"nap_act_erase_these_one": {
+		"message": "Удалить $N$ запись из истории",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_few": {
+		"message": "Удалить эти $N$ записи из истории",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_many": {
+		"message": "Удалить эти $N$ записей из истории",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_other": {
+		"message": "Удалить эти $N$ записи из истории",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Открыть сейчас"
+	},
+	"nap_act_open_repeating": {
+		"message": "Открыть сейчас (повтор сохранится)"
+	},
+	"nap_act_remove": {
+		"message": "Удалить (переместится в историю)"
+	},
+	"nap_menu_edit": {
+		"message": "Изменить время"
+	},
+	"nap_menu_duplicate": {
+		"message": "Дублировать с новым временем"
+	},
+	"nap_menu_pause": {
+		"message": "Приостановить повтор"
+	},
+	"nap_menu_resume": {
+		"message": "Возобновить повтор"
+	},
+	"nap_n_tabs_one": {
+		"message": "$N$ вкладка",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_few": {
+		"message": "$N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_many": {
+		"message": "$N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_one": {
+		"message": "Показать ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_few": {
+		"message": "Показать ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_many": {
+		"message": "Показать ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "Показать ещё $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ с $FROM$ по $TO$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Показать все"
+	},
+	"nap_tail_collapse": {
+		"message": "Свернуть"
+	},
+	"nap_week_of": {
+		"message": "Неделя с $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_one": {
+		"message": "$NAME$: $N$ вкладка",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_few": {
+		"message": "$NAME$: $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_many": {
+		"message": "$NAME$: $N$ вкладок",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ вкладки",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_one": {
+		"message": "Удалить $N$ вкладку из истории?\nЭто действие нельзя отменить.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_few": {
+		"message": "Удалить $N$ вкладки из истории?\nЭто действие нельзя отменить.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_many": {
+		"message": "Удалить $N$ вкладок из истории?\nЭто действие нельзя отменить.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "Удалить $N$ вкладки из истории?\nЭто действие нельзя отменить.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Сегодня"
+	},
+	"rail_tomorrow": {
+		"message": "Завтра"
+	},
+	"rail_this_week": {
+		"message": "Эта неделя"
+	},
+	"rail_this_week_short": {
+		"message": "Неделя"
+	},
+	"rail_next_week": {
+		"message": "След. неделя"
+	},
+	"rail_next_week_short": {
+		"message": "След."
+	},
+	"rail_later": {
+		"message": "Позже"
+	},
+	"rail_now": {
+		"message": "Сейчас"
+	},
+	"rail_on_startup": {
+		"message": "при запуске"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd, D MMM"
+	},
+	"settings_page_title": {
+		"message": "настройки | back at 9"
+	},
+	"settings_search": {
+		"message": "Поиск в настройках"
+	},
+	"settings_nav_pages": {
+		"message": "Страницы"
+	},
+	"settings_snoozed_tabs": {
+		"message": "Отложенные вкладки"
+	},
+	"settings_settings": {
+		"message": "Настройки"
+	},
+	"settings_sections": {
+		"message": "Разделы настроек"
+	},
+	"settings_sec_day": {
+		"message": "Ваш день"
+	},
+	"settings_sec_appearance": {
+		"message": "Внешний вид"
+	},
+	"settings_sec_coming_back": {
+		"message": "Возврат вкладок"
+	},
+	"settings_sec_popup": {
+		"message": "Всплывающее окно"
+	},
+	"settings_sec_options": {
+		"message": "Варианты откладывания"
+	},
+	"settings_sec_menu": {
+		"message": "Контекстное меню"
+	},
+	"settings_sec_shortcuts": {
+		"message": "Быстрые клавиши"
+	},
+	"settings_sec_sync": {
+		"message": "Синхронизация"
+	},
+	"settings_sec_data": {
+		"message": "История и данные"
+	},
+	"settings_sec_about": {
+		"message": "О расширении"
+	},
+	"settings_kw_day": {
+		"message": "время часы утро вечер подъём"
+	},
+	"settings_kw_theme": {
+		"message": "тёмная светлая тема цвет оформление"
+	},
+	"settings_kw_hour_format": {
+		"message": "часы 24 12 формат времени am pm"
+	},
+	"settings_kw_notifications": {
+		"message": "уведомления звук оповещение сигнал"
+	},
+	"settings_kw_badge": {
+		"message": "значок счётчик число"
+	},
+	"settings_kw_menu": {
+		"message": "правый клик контекстное меню"
+	},
+	"settings_kw_shortcuts": {
+		"message": "горячие клавиши сочетания клавиш"
+	},
+	"settings_kw_sync": {
+		"message": "устройства аккаунт облако синхронизация"
+	},
+	"settings_kw_history": {
+		"message": "удалить очистить забыть"
+	},
+	"settings_kw_backup": {
+		"message": "резервная копия скачать сохранить"
+	},
+	"settings_kw_reset": {
+		"message": "по умолчанию восстановить сброс"
+	},
+	"settings_search_none": {
+		"message": "Ничего не найдено по запросу «$QUERY$».",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "«Утро» и «вечер» во всех вариантах откладывания означают эти два времени. Перетащите их на шкале или выберите ниже."
+	},
+	"settings_morning": {
+		"message": "Утро"
+	},
+	"settings_evening": {
+		"message": "Вечер"
+	},
+	"settings_morning_hint": {
+		"message": "Используется в вариантах «Сегодня утром», «Завтра утром» и «Каждое утро»."
+	},
+	"settings_evening_hint": {
+		"message": "В $TIME$ всплывающее окно называет его «$LABEL$». До $AFTERNOON$ там будет «днём», с $NIGHT$ — «ночью».",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Время утра"
+	},
+	"settings_morning_hour": {
+		"message": "Час утра"
+	},
+	"settings_morning_minutes": {
+		"message": "Минуты утра"
+	},
+	"settings_evening_time": {
+		"message": "Время вечера"
+	},
+	"settings_evening_hour": {
+		"message": "Час вечера"
+	},
+	"settings_evening_minutes": {
+		"message": "Минуты вечера"
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "h a"
+	},
+	"settings_theme": {
+		"message": "Тема"
+	},
+	"settings_theme_hint": {
+		"message": "«Системная» следует тёмному режиму компьютера на момент открытия страницы."
+	},
+	"settings_theme_light": {
+		"message": "Светлая"
+	},
+	"settings_theme_dark": {
+		"message": "Тёмная"
+	},
+	"settings_theme_system": {
+		"message": "Системная"
+	},
+	"settings_time_format": {
+		"message": "Формат времени"
+	},
+	"settings_12_hour": {
+		"message": "12 часов"
+	},
+	"settings_24_hour": {
+		"message": "24 часа"
+	},
+	"settings_week_start": {
+		"message": "Первый день недели"
+	},
+	"settings_week_start_hint": {
+		"message": "С какого дня начинаются «эта неделя» и «следующая неделя». «В субботу» и «В понедельник» всегда означают ближайший такой день."
+	},
+	"settings_come_back": {
+		"message": "Где возвращаются вкладки"
+	},
+	"settings_come_back_hint": {
+		"message": "Когда они возвращаются сами. Если их окно уже закрыто или браузер перезапускался, они откроются в окне, с которым вы работаете."
+	},
+	"settings_come_back_same": {
+		"message": "Там, откуда они"
+	},
+	"settings_come_back_current": {
+		"message": "В текущем окне"
+	},
+	"settings_come_back_new": {
+		"message": "В новом окне"
+	},
+	"settings_notifications": {
+		"message": "Когда вкладка возвращается"
+	},
+	"settings_notifications_hint": {
+		"message": "Уведомление покажет вкладку и когда вы её отложили."
+	},
+	"settings_play_chime": {
+		"message": "Проиграть сигнал"
+	},
+	"settings_notify_sound": {
+		"message": "Со звуком"
+	},
+	"settings_notify_silent": {
+		"message": "Без звука"
+	},
+	"settings_off": {
+		"message": "Выкл."
+	},
+	"settings_on": {
+		"message": "Вкл."
+	},
+	"settings_badge": {
+		"message": "Число на значке расширения"
+	},
+	"settings_badge_none": {
+		"message": "Нет"
+	},
+	"settings_badge_today": {
+		"message": "Вернутся сегодня"
+	},
+	"settings_badge_all": {
+		"message": "Все отложенные"
+	},
+	"settings_close_delay": {
+		"message": "Закрывать окно после откладывания"
+	},
+	"settings_close_delay_hint": {
+		"message": "Вы можете закрыть его и сами в любой момент: вкладка уже отложена."
+	},
+	"settings_close_now": {
+		"message": "Сразу"
+	},
+	"settings_close_1s": {
+		"message": "Через 1 с"
+	},
+	"settings_close_2s": {
+		"message": "Через 2 с"
+	},
+	"settings_options_intro": {
+		"message": "Выберите, какие варианты показывать во всплывающем окне и в каком порядке, и добавьте свои. Первые десять получают клавиши от 0 до 9."
+	},
+	"settings_options_reset": {
+		"message": "Вернуть исходные десять"
+	},
+	"settings_options_reset_confirm": {
+		"message": "Показать исходные десять вариантов в исходном порядке?"
+	},
+	"settings_options_reset_custom_one": {
+		"message": "Ваш $COUNT$ свой вариант будет удалён.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_few": {
+		"message": "Ваши $COUNT$ своих варианта будут удалены.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_many": {
+		"message": "Ваши $COUNT$ своих вариантов будут удалены.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_other": {
+		"message": "Ваши $COUNT$ своих варианта будут удалены.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Встроенный"
+	},
+	"settings_option_custom": {
+		"message": "Свой"
+	},
+	"settings_option_hidden": {
+		"message": "Скрыт во всплывающем окне"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, в утреннее время",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, в вечернее время",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "Переместить «$NAME$» выше",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "Переместить «$NAME$» ниже",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Показать"
+	},
+	"settings_option_hide": {
+		"message": "Скрыть"
+	},
+	"settings_option_show_named": {
+		"message": "Показать «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "Скрыть «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Изменить"
+	},
+	"settings_option_edit_named": {
+		"message": "Изменить «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Удалить"
+	},
+	"settings_option_delete_named": {
+		"message": "Удалить «$NAME$»",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "Удалить вариант «$NAME$»?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "Во всплывающем окне помещается десять вариантов. Сначала скройте один."
+	},
+	"settings_option_no_key": {
+		"message": "Без цифровой клавиши"
+	},
+	"settings_option_key": {
+		"message": "Цифровая клавиша $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "Занято цифровых клавиш: $USED$ из $MAX$.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Добавить вариант"
+	},
+	"settings_form_edit_title": {
+		"message": "Изменить вариант"
+	},
+	"settings_form_kind": {
+		"message": "Тип варианта"
+	},
+	"settings_form_delay": {
+		"message": "Задержка"
+	},
+	"settings_form_day": {
+		"message": "День и время"
+	},
+	"settings_form_in": {
+		"message": "через $AMOUNT$ $UNIT$",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "Сколько"
+	},
+	"settings_form_unit": {
+		"message": "Единица"
+	},
+	"settings_unit_minutes": {
+		"message": "мин."
+	},
+	"settings_unit_hours": {
+		"message": "ч"
+	},
+	"settings_unit_days": {
+		"message": "дн."
+	},
+	"settings_unit_weeks": {
+		"message": "нед."
+	},
+	"settings_unit_months": {
+		"message": "мес."
+	},
+	"settings_form_at": {
+		"message": "$DAY$ в $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "День"
+	},
+	"settings_form_time": {
+		"message": "Время"
+	},
+	"settings_form_morning": {
+		"message": "утреннее время"
+	},
+	"settings_form_evening": {
+		"message": "вечернее время"
+	},
+	"settings_form_set": {
+		"message": "заданное время"
+	},
+	"settings_form_clock": {
+		"message": "Заданное время"
+	},
+	"settings_form_label": {
+		"message": "Название $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Добавить"
+	},
+	"settings_form_save": {
+		"message": "Сохранить"
+	},
+	"settings_form_bad_amount": {
+		"message": "Введите целое число от 1 до 999."
+	},
+	"settings_form_no_time": {
+		"message": "Введите время."
+	},
+	"settings_form_full": {
+		"message": "Во всплывающем окне помещается десять вариантов. Скройте один, затем добавьте этот."
+	},
+	"settings_menu_intro": {
+		"message": "Выберите, какие варианты времени показывать при правом клике по ссылке или в любом месте страницы."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Выберите, какие варианты времени показывать при правом клике по ссылке, в любом месте страницы или по вкладке."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, время суток",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Текущее время"
+	},
+	"settings_ff_intro": {
+		"message": "В Firefox быстрые клавиши расширений задаются на отдельной странице:"
+	},
+	"settings_ff_step_open": {
+		"message": "Откройте $ADDRESS$ в новой вкладке (нажмите, чтобы скопировать).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Копировать"
+	},
+	"settings_ff_step_menu": {
+		"message": "Нажмите на значок шестерёнки справа вверху и выберите $MENU$.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Управление горячими клавишами расширений"
+	},
+	"settings_ff_step_keys": {
+		"message": "Задайте нужные клавиши."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Задайте их на странице $PAGE$. Пока вы их не выберете, клавиши не назначены.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari не позволяет расширениям иметь быстрые клавиши."
+	},
+	"settings_key_popup": {
+		"message": "Открыть всплывающее окно"
+	},
+	"settings_key_snoozed": {
+		"message": "Открыть «Отложенные вкладки»"
+	},
+	"settings_key_custom": {
+		"message": "Отложить по своему варианту $NUMBER$: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Отложить по своему варианту $NUMBER$ (пока нет)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Отложить: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Не задано"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari не синхронизирует данные расширений между устройствами, поэтому Back at 9 здесь не синхронизируется. Переносите отложенные вкладки с помощью экспорта и импорта."
+	},
+	"settings_sync_on": {
+		"message": "Синхронизировать отложенные вкладки между устройствами"
+	},
+	"settings_sync_on_hint": {
+		"message": "Включите в каждом браузере, где они нужны. Вкладки, отложенные в приватных окнах, и ваша история остаются на своём устройстве."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Используется собственная синхронизация Chrome, как для закладок: войдите в Chrome с включённой синхронизацией и отметьте «Расширения». В Back at 9 ничего не отправляется."
+	},
+	"settings_sync_how_edge": {
+		"message": "Используется собственная синхронизация Edge, как для избранного: войдите в Edge с включённой синхронизацией и отметьте «Расширения». В Back at 9 ничего не отправляется."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Используется собственная синхронизация Firefox, как для закладок: войдите в аккаунт Mozilla и отметьте «Дополнения» в настройках синхронизации Firefox. В Back at 9 ничего не отправляется."
+	},
+	"settings_sync_wake": {
+		"message": "Возвращать вкладки"
+	},
+	"settings_sync_wake_hint": {
+		"message": "На устройстве, которым вы пользуетесь: на том, где вы работали последним. Если вы сейчас ни за одним из них, вкладка дождётся первого, которым вы воспользуетесь. На всех устройствах: каждое её откроет."
+	},
+	"settings_sync_wake_active": {
+		"message": "На текущем устройстве"
+	},
+	"settings_sync_wake_all": {
+		"message": "На всех устройствах"
+	},
+	"settings_device_name": {
+		"message": "Имя этого устройства"
+	},
+	"settings_device_name_hint": {
+		"message": "Другие ваши устройства показывают его рядом с вкладками, отложенными здесь."
+	},
+	"settings_synced": {
+		"message": "Синхронизировано"
+	},
+	"settings_sync_last_today": {
+		"message": "Последняя синхронизация сегодня в $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Последняя синхронизация $DATE$ в $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM"
+	},
+	"settings_sync_syncing": {
+		"message": "Синхронизация…"
+	},
+	"settings_sync_used": {
+		"message": "Занято $USED$ КБ из $TOTAL$ КБ, которые браузер выделяет Back at 9.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_one": {
+		"message": "$COUNT$ отложенная вкладка не помещается и остаётся на этом устройстве. Удалите старые, чтобы освободить место.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_few": {
+		"message": "$COUNT$ отложенные вкладки не помещаются и остаются на этом устройстве. Удалите старые, чтобы освободить место.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_many": {
+		"message": "$COUNT$ отложенных вкладок не помещаются и остаются на этом устройстве. Удалите старые, чтобы освободить место.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ отложенной вкладки не помещаются и остаются на этом устройстве. Удалите старые, чтобы освободить место.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "Последняя попытка не удалась ($ERROR$). Back at 9 повторит её через несколько минут.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Также синхронизируются: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (последний раз: $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "другое устройство"
+	},
+	"settings_sync_alone": {
+		"message": "Другие устройства ещё не синхронизировались. Включите синхронизацию в других браузерах."
+	},
+	"settings_sync_remove": {
+		"message": "Удалить синхронизированные данные"
+	},
+	"settings_sync_remove_hint": {
+		"message": "Отключает синхронизацию здесь и удаляет данные Back at 9 из аккаунта браузера. Отложенные вкладки останутся на этом устройстве. Устройства, где синхронизация включена, вернут туда свои данные."
+	},
+	"settings_sync_remove_button": {
+		"message": "Отключить и удалить"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Отключить синхронизацию и удалить данные Back at 9 из аккаунта браузера?\nОтложенные вкладки останутся на этом устройстве."
+	},
+	"settings_sync_removed": {
+		"message": "Синхронизация отключена, синхронизированные данные удалены."
+	},
+	"settings_history": {
+		"message": "Удалять вкладки из истории"
+	},
+	"settings_history_hint": {
+		"message": "Отсчёт идёт с момента возврата. Это собственная история Back at 9; история браузера не затрагивается."
+	},
+	"settings_history_after": {
+		"message": "Через $PERIOD$",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Никогда"
+	},
+	"settings_hours_one": {
+		"message": "$COUNT$ час",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_few": {
+		"message": "$COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_many": {
+		"message": "$COUNT$ часов",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ часа",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_one": {
+		"message": "$COUNT$ день",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_few": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_many": {
+		"message": "$COUNT$ дней",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ дня",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_one": {
+		"message": "$COUNT$ месяц",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_few": {
+		"message": "$COUNT$ месяца",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_many": {
+		"message": "$COUNT$ месяцев",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ месяца",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_one": {
+		"message": "$COUNT$ год",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_few": {
+		"message": "$COUNT$ года",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_many": {
+		"message": "$COUNT$ лет",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ года",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_one": {
+		"message": "Из истории Back at 9 сейчас будет удалена $COUNT$ вкладка. Всё равно изменить?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_few": {
+		"message": "Из истории Back at 9 сейчас будут удалены $COUNT$ вкладки. Всё равно изменить?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_many": {
+		"message": "Из истории Back at 9 сейчас будет удалено $COUNT$ вкладок. Всё равно изменить?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "Из истории Back at 9 сейчас будет удалено $COUNT$ вкладки. Всё равно изменить?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Ваши отложенные вкладки и настройки"
+	},
+	"settings_manage_hint": {
+		"message": "Экспортируйте файл на память или импортируйте его в другой браузер. Перед изменениями вы увидите, что в файле, а импорт никогда ничего не удаляет. Файл можно и просто перетащить на эту страницу."
+	},
+	"settings_manage_snoozz": {
+		"message": "Переходите со Snoozz? Экспортируйте там вкладки, отключите Snoozz и импортируйте файл здесь. Быстрые клавиши в файл не попадают — задайте их заново в разделе «Быстрые клавиши»."
+	},
+	"settings_import": {
+		"message": "Импорт"
+	},
+	"settings_export": {
+		"message": "Экспорт"
+	},
+	"settings_paste": {
+		"message": "Отложить список ссылок"
+	},
+	"settings_paste_hint": {
+		"message": "Вставьте адреса или страницу со ссылками, например экспорт закладок, и выберите, когда они вернутся."
+	},
+	"settings_paste_button": {
+		"message": "Вставить ссылки"
+	},
+	"settings_backup": {
+		"message": "Автоматические резервные копии"
+	},
+	"settings_backup_hint": {
+		"message": "Сохраняет отложенные вкладки, историю и настройки в $FOLDER$ и хранит 5 последних копий. При включении браузер попросит разрешение на сохранение загрузок.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "Загрузки › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "Ежедневно"
+	},
+	"settings_backup_weekly": {
+		"message": "Еженедельно"
+	},
+	"settings_backup_last": {
+		"message": "Последняя копия: $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY [в] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Создать копию сейчас"
+	},
+	"settings_backup_saved": {
+		"message": "Резервная копия сохранена в «Загрузки › $FOLDER$».",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 не удалось сохранить резервную копию."
+	},
+	"settings_privacy": {
+		"message": "Конфиденциальность"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 не собирает никаких данных. Отложенные вкладки и настройки хранятся в этом браузере, если только вы не включите синхронизацию — тогда они передаются через собственную синхронизацию аккаунта браузера. В Chrome и Edge значки сайтов берутся из самого браузера; в Firefox — из сервиса значков Google, который видит домен каждого отложенного сайта (но не полный адрес)."
+	},
+	"settings_reset": {
+		"message": "Сброс настроек"
+	},
+	"settings_reset_hint": {
+		"message": "Возвращает все настройки к значениям по умолчанию, а варианты откладывания — к исходным десяти. Отложенные вкладки останутся."
+	},
+	"settings_reset_button": {
+		"message": "Сбросить"
+	},
+	"settings_reset_confirm": {
+		"message": "Сбросить все настройки к значениям по умолчанию? Свои варианты откладывания будут удалены. Отложенные вкладки останутся.\nЭто действие нельзя отменить."
+	},
+	"settings_version": {
+		"message": "Back at 9, версия $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Список изменений"
+	},
+	"settings_report_bug": {
+		"message": "Сообщить об ошибке"
+	},
+	"settings_privacy_policy": {
+		"message": "Политика конфиденциальности"
+	},
+	"settings_licence": {
+		"message": "Лицензия"
+	},
+	"settings_based_on": {
+		"message": "Основано на $LINK$ от Rohan Bhansali.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Скопировано в буфер обмена"
+	},
+	"settings_import_fail": {
+		"message": "Не удалось импортировать этот файл. Выберите файл экспорта Back at 9."
+	},
+	"settings_drop": {
+		"message": "Отпустите файл, чтобы импортировать его"
+	},
+	"settings_export_choose": {
+		"message": "Выберите, что включить в файл."
+	},
+	"settings_history_tabs": {
+		"message": "История"
+	},
+	"settings_file_type": {
+		"message": "Тип файла"
+	},
+	"settings_backup_file": {
+		"message": "Резервная копия"
+	},
+	"settings_readable_list": {
+		"message": "Список для чтения"
+	},
+	"settings_export_list_hint": {
+		"message": "Страница со ссылками, которая откроется в любом браузере и которую можно снова импортировать как список ссылок. Настройки не включаются."
+	},
+	"settings_export_file_hint": {
+		"message": "Файл .json, который можно снова импортировать — здесь или в другом браузере."
+	},
+	"settings_cancel": {
+		"message": "Отмена"
+	},
+	"settings_list_title": {
+		"message": "Вкладки Back at 9, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "dddd, D MMMM YYYY [в] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Экспортировано $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Отложенные"
+	},
+	"settings_list_none": {
+		"message": "Вкладок нет."
+	},
+	"settings_list_came_back": {
+		"message": "вернулась $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "вернётся при запуске $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "вернётся при запуске $BROWSER$, с повтором",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "вернётся $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "вернётся $WHEN$, с повтором",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "вернётся $WHEN$ (на паузе)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "вернётся $WHEN$, с повтором (на паузе)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "Импорт $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Экспортировано $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Если этот файл из Snoozz, отключите Snoozz перед импортом, иначе вкладки будут возвращать оба расширения. Быстрых клавиш в файле нет: задайте их потом заново в разделе «Быстрые клавиши»."
+	},
+	"settings_overdue_hour": {
+		"message": "Вернуть их через час"
+	},
+	"settings_overdue_spread": {
+		"message": "Возвращать по одной каждые 10 минут"
+	},
+	"settings_overdue_now": {
+		"message": "Открыть их сейчас"
+	},
+	"settings_import_settings": {
+		"message": "Заменить мои настройки настройками из файла"
+	},
+	"settings_import_overdue_one": {
+		"message": "$COUNT$ отложенная вкладка уже должна была вернуться.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_few": {
+		"message": "$COUNT$ отложенные вкладки уже должны были вернуться.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_many": {
+		"message": "$COUNT$ отложенных вкладок уже должны были вернуться.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ отложенной вкладки уже должны были вернуться.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_one": {
+		"message": "$COUNT$ отложенная вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_few": {
+		"message": "$COUNT$ отложенные вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_many": {
+		"message": "$COUNT$ отложенных вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ отложенной вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_one": {
+		"message": "$COUNT$ вкладка для истории",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_few": {
+		"message": "$COUNT$ вкладки для истории",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_many": {
+		"message": "$COUNT$ вкладок для истории",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ вкладки для истории",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "Будет добавлено: $TABS$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "Будет добавлено: $SNOOZED$ и $HISTORY$",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_one": {
+		"message": "Будет обновлена $COUNT$ вкладка, которая новее здешней копии",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_few": {
+		"message": "Будут обновлены $COUNT$ вкладки, которые новее здешних копий",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_many": {
+		"message": "Будет обновлено $COUNT$ вкладок, которые новее здешних копий",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "Будет обновлено $COUNT$ вкладки, которые новее здешних копий",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_one": {
+		"message": "$COUNT$ вкладка уже есть",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_few": {
+		"message": "$COUNT$ вкладки уже есть",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_many": {
+		"message": "$COUNT$ вкладок уже есть",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ вкладки уже есть",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_one": {
+		"message": "$COUNT$ вкладка из истории старше, чем $PERIOD$ — ваша настройка истории удалила бы её, поэтому она не будет добавлена",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_few": {
+		"message": "$COUNT$ вкладки из истории старше, чем $PERIOD$ — ваша настройка истории удалила бы их, поэтому они не будут добавлены",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_many": {
+		"message": "$COUNT$ вкладок из истории старше, чем $PERIOD$ — ваша настройка истории удалила бы их, поэтому они не будут добавлены",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ вкладки из истории старше, чем $PERIOD$ — ваша настройка истории удалила бы их, поэтому они не будут добавлены",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_one": {
+		"message": "$COUNT$ запись нельзя использовать в этом браузере — она будет пропущена",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_few": {
+		"message": "$COUNT$ записи нельзя использовать в этом браузере — они будут пропущены",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_many": {
+		"message": "$COUNT$ записей нельзя использовать в этом браузере — они будут пропущены",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ записи нельзя использовать в этом браузере — они будут пропущены",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "Вкладок нет"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 не удалось прочитать $FILE$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: это не файл экспорта Back at 9.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: файл создан в более новой версии Back at 9. Обновите Back at 9 и попробуйте снова.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: файл пуст.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "В $FILE$ нет ни отложенных вкладок, ни веб-адресов.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "При импорте $FILE$ что-то пошло не так. Возможно, ничего не импортировано.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_one": {
+		"message": "добавлена $COUNT$ вкладка",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_few": {
+		"message": "добавлены $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_many": {
+		"message": "добавлено $COUNT$ вкладок",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "добавлено $COUNT$ вкладки",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "обновлено: $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "настройки заменены"
+	},
+	"settings_import_nothing_new": {
+		"message": "ничего нового для импорта"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ и $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$ и $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Если вы пользовались быстрыми клавишами в Snoozz, задайте их заново в разделе «Быстрые клавиши».",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Вставьте адреса, по одному в строке, или страницу со ссылками, например экспорт закладок."
+	},
+	"settings_addresses": {
+		"message": "Адреса"
+	},
+	"settings_addresses_when": {
+		"message": "Вернуть"
+	},
+	"settings_addresses_together": {
+		"message": "Держать вместе и вернуть одним окном"
+	},
+	"settings_snooze": {
+		"message": "Отложить"
+	},
+	"settings_addresses_none": {
+		"message": "Веб-адресов пока нет."
+	},
+	"settings_addresses_choose": {
+		"message": "Выберите, когда они вернутся."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd, D MMMM [в] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_one": {
+		"message": "$COUNT$ адрес, вернётся $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_few": {
+		"message": "$COUNT$ адреса, вернутся $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_many": {
+		"message": "$COUNT$ адресов, вернутся $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ адреса, вернутся $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_one": {
+		"message": "$COUNT$ адрес, вернётся при следующем запуске $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_few": {
+		"message": "$COUNT$ адреса, вернутся при следующем запуске $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_many": {
+		"message": "$COUNT$ адресов, вернутся при следующем запуске $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ адреса, вернутся при следующем запуске $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_one": {
+		"message": "Отложен $COUNT$ адрес.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_few": {
+		"message": "Отложено $COUNT$ адреса.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_many": {
+		"message": "Отложено $COUNT$ адресов.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "Отложено $COUNT$ адреса.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_one": {
+		"message": "Отложен $COUNT$ адрес одним окном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_few": {
+		"message": "Отложено $COUNT$ адреса одним окном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_many": {
+		"message": "Отложено $COUNT$ адресов одним окном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "Отложено $COUNT$ адреса одним окном.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

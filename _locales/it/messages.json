@@ -1,0 +1,4876 @@
+{
+	"extName": {
+		"message": "Back at 9 - Posticipa schede e finestre a più tardi"
+	},
+	"extShortName": {
+		"message": "Back at 9"
+	},
+	"extDescription": {
+		"message": "Fai ordine nel browser: posticipa schede e finestre a quando ti servono. Un semplice gestore di schede per chi ne ha troppe."
+	},
+	"command_execute_action": {
+		"message": "Apri il popup di Back at 9"
+	},
+	"command_nap_room": {
+		"message": "Apri Schede posticipate"
+	},
+	"command_startup": {
+		"message": "Posticipa al prossimo avvio"
+	},
+	"command_in_an_hour": {
+		"message": "Posticipa di un’ora"
+	},
+	"command_today_morning": {
+		"message": "Posticipa a stamattina"
+	},
+	"command_today_evening": {
+		"message": "Posticipa a stasera"
+	},
+	"command_tom_morning": {
+		"message": "Posticipa a domani mattina"
+	},
+	"command_tom_evening": {
+		"message": "Posticipa a domani sera"
+	},
+	"command_weekend": {
+		"message": "Posticipa a sabato"
+	},
+	"command_monday": {
+		"message": "Posticipa a lunedì prossimo"
+	},
+	"command_week": {
+		"message": "Posticipa alla settimana prossima"
+	},
+	"command_month": {
+		"message": "Posticipa al mese prossimo"
+	},
+	"command_custom_1": {
+		"message": "Posticipa con l’opzione personalizzata 1"
+	},
+	"command_custom_2": {
+		"message": "Posticipa con l’opzione personalizzata 2"
+	},
+	"command_custom_3": {
+		"message": "Posticipa con l’opzione personalizzata 3"
+	},
+	"command_custom_4": {
+		"message": "Posticipa con l’opzione personalizzata 4"
+	},
+	"command_custom_5": {
+		"message": "Posticipa con l’opzione personalizzata 5"
+	},
+	"ordinal": {
+		"message": "$N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "1"
+			}
+		}
+	},
+	"core_language": {
+		"message": "it"
+	},
+	"core_fmt_clock_12": {
+		"message": "h:mm a"
+	},
+	"core_fmt_clock_24": {
+		"message": "HH:mm"
+	},
+	"core_fmt_hour_minute_12": {
+		"message": "h:mm A"
+	},
+	"core_fmt_hour_12": {
+		"message": "h A"
+	},
+	"core_fmt_day_date": {
+		"message": "ddd D MMM"
+	},
+	"core_fmt_day_date_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"core_fmt_day_month": {
+		"message": "ddd D MMM"
+	},
+	"core_day_today": {
+		"message": "oggi"
+	},
+	"core_day_yesterday": {
+		"message": "ieri"
+	},
+	"core_day_tomorrow": {
+		"message": "domani"
+	},
+	"core_today": {
+		"message": "Oggi"
+	},
+	"core_tomorrow": {
+		"message": "Domani"
+	},
+	"core_when": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"core_tab_count_one": {
+		"message": "$COUNT$ scheda",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_many": {
+		"message": "$COUNT$ schede",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_tab_count_other": {
+		"message": "$COUNT$ schede",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_one": {
+		"message": "$COUNT$ scheda selezionata",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_many": {
+		"message": "$COUNT$ schede selezionate",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_selected_tab_count_other": {
+		"message": "$COUNT$ schede selezionate",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"core_site_count_one": {
+		"message": "$COUNT$ sito",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_many": {
+		"message": "$COUNT$ siti diversi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_site_count_other": {
+		"message": "$COUNT$ siti diversi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_window_title": {
+		"message": "$TABS$ da $SITES$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 different websites"
+			}
+		}
+	},
+	"core_group_renamed": {
+		"message": "$TABS$ · $NAME$",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 tabs"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Lisbon trip"
+			}
+		}
+	},
+	"core_notify_back": {
+		"message": "Di ritorno: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"core_notify_window_back": {
+		"message": "Finestra di ritorno: $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"core_notify_snoozed": {
+		"message": "Posticipata $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"core_notify_snoozed_on": {
+		"message": "Posticipata $WHEN$ su $SITE$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			},
+			"site": {
+				"content": "$2",
+				"example": "github.com"
+			}
+		}
+	},
+	"core_choice_startup": {
+		"message": "Al prossimo avvio"
+	},
+	"core_choice_in_an_hour": {
+		"message": "Tra un’ora"
+	},
+	"core_choice_this_morning": {
+		"message": "Stamattina"
+	},
+	"core_choice_this_afternoon": {
+		"message": "Oggi pomeriggio"
+	},
+	"core_choice_this_evening": {
+		"message": "Stasera"
+	},
+	"core_choice_tonight": {
+		"message": "Stasera"
+	},
+	"core_choice_tomorrow_morning": {
+		"message": "Domani mattina"
+	},
+	"core_choice_tomorrow_afternoon": {
+		"message": "Domani pomeriggio"
+	},
+	"core_choice_tomorrow_evening": {
+		"message": "Domani sera"
+	},
+	"core_choice_tomorrow_night": {
+		"message": "Domani sera"
+	},
+	"core_choice_saturday": {
+		"message": "Sabato"
+	},
+	"core_choice_next_monday": {
+		"message": "Lunedì prossimo"
+	},
+	"core_choice_next_week": {
+		"message": "Settimana prossima"
+	},
+	"core_choice_next_month": {
+		"message": "Mese prossimo"
+	},
+	"core_repeat_startup": {
+		"message": "A ogni avvio del browser"
+	},
+	"core_repeat_hourly": {
+		"message": "Ogni ora"
+	},
+	"core_repeat_daily": {
+		"message": "Ogni giorno, a quest’ora"
+	},
+	"core_repeat_every_morning": {
+		"message": "Ogni mattina"
+	},
+	"core_repeat_every_afternoon": {
+		"message": "Ogni pomeriggio"
+	},
+	"core_repeat_every_evening": {
+		"message": "Ogni sera"
+	},
+	"core_repeat_every_night": {
+		"message": "Ogni sera"
+	},
+	"core_repeat_monthly": {
+		"message": "Ogni mese"
+	},
+	"core_repeat_custom": {
+		"message": "Ogni $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"core_repeat_day_of_month": {
+		"message": "Il $DAY$ del mese",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "16th"
+			}
+		}
+	},
+	"core_every_sunday": {
+		"message": "Ogni domenica"
+	},
+	"core_sundays_at": {
+		"message": "La domenica alle"
+	},
+	"core_every_monday": {
+		"message": "Ogni lunedì"
+	},
+	"core_mondays_at": {
+		"message": "Il lunedì alle"
+	},
+	"core_every_tuesday": {
+		"message": "Ogni martedì"
+	},
+	"core_tuesdays_at": {
+		"message": "Il martedì alle"
+	},
+	"core_every_wednesday": {
+		"message": "Ogni mercoledì"
+	},
+	"core_wednesdays_at": {
+		"message": "Il mercoledì alle"
+	},
+	"core_every_thursday": {
+		"message": "Ogni giovedì"
+	},
+	"core_thursdays_at": {
+		"message": "Il giovedì alle"
+	},
+	"core_every_friday": {
+		"message": "Ogni venerdì"
+	},
+	"core_fridays_at": {
+		"message": "Il venerdì alle"
+	},
+	"core_every_saturday": {
+		"message": "Ogni sabato"
+	},
+	"core_saturdays_at": {
+		"message": "Il sabato alle"
+	},
+	"core_starts_at": {
+		"message": "Inizia alle"
+	},
+	"core_starts_today_at": {
+		"message": "Inizia oggi alle"
+	},
+	"core_starts_tomorrow_at": {
+		"message": "Inizia domani alle"
+	},
+	"core_delay_minutes_one": {
+		"message": "$COUNT$ minuto",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_many": {
+		"message": "$COUNT$ minuti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_minutes_other": {
+		"message": "$COUNT$ minuti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_one": {
+		"message": "Tra $COUNT$ minuto",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_many": {
+		"message": "Tra $COUNT$ minuti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_minutes_other": {
+		"message": "Tra $COUNT$ minuti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_one": {
+		"message": "$COUNT$ ora",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_many": {
+		"message": "$COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_hours_other": {
+		"message": "$COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_one": {
+		"message": "Tra $COUNT$ ora",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_many": {
+		"message": "Tra $COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_hours_other": {
+		"message": "Tra $COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_one": {
+		"message": "$COUNT$ giorno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_many": {
+		"message": "$COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_days_other": {
+		"message": "$COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_one": {
+		"message": "Tra $COUNT$ giorno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_many": {
+		"message": "Tra $COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_days_other": {
+		"message": "Tra $COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_one": {
+		"message": "$COUNT$ settimana",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_many": {
+		"message": "$COUNT$ settimane",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_weeks_other": {
+		"message": "$COUNT$ settimane",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_one": {
+		"message": "Tra $COUNT$ settimana",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_many": {
+		"message": "Tra $COUNT$ settimane",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_weeks_other": {
+		"message": "Tra $COUNT$ settimane",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_one": {
+		"message": "$COUNT$ mese",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_many": {
+		"message": "$COUNT$ mesi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_delay_months_other": {
+		"message": "$COUNT$ mesi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_one": {
+		"message": "Tra $COUNT$ mese",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_many": {
+		"message": "Tra $COUNT$ mesi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_in_months_other": {
+		"message": "Tra $COUNT$ mesi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"core_custom_day_morning": {
+		"message": "$DAY$ mattina",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_afternoon": {
+		"message": "$DAY$ pomeriggio",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_evening": {
+		"message": "$DAY$ sera",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_custom_day_night": {
+		"message": "$DAY$ sera",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"core_search_snoozed": {
+		"message": "posticipate, posticipata, posticipato, rimandate, in attesa"
+	},
+	"core_search_due": {
+		"message": "in ritardo, scadute, scaduto"
+	},
+	"core_search_recurring": {
+		"message": "ricorrenti, ricorrente, ripeti, ripetizione, ogni"
+	},
+	"core_search_paused": {
+		"message": "in pausa, sospese"
+	},
+	"core_search_startup": {
+		"message": "avvio, apertura, lancio"
+	},
+	"core_search_history": {
+		"message": "cronologia, tornate, tornata, riaperte"
+	},
+	"core_search_removed": {
+		"message": "rimosse, rimosso, eliminate, eliminato"
+	},
+	"core_search_early": {
+		"message": "in anticipo, manualmente"
+	},
+	"core_search_on_time": {
+		"message": "puntuale, in orario"
+	},
+	"core_search_window": {
+		"message": "finestra, finestre"
+	},
+	"core_search_selection": {
+		"message": "selezione"
+	},
+	"core_search_last_week": {
+		"message": "settimana scorsa"
+	},
+	"core_search_yesterday": {
+		"message": "ieri"
+	},
+	"core_search_today": {
+		"message": "oggi"
+	},
+	"core_search_tomorrow": {
+		"message": "domani"
+	},
+	"core_search_this_week": {
+		"message": "questa settimana"
+	},
+	"core_search_next_week": {
+		"message": "settimana prossima"
+	},
+	"core_search_later": {
+		"message": "più avanti, più tardi"
+	},
+	"bg_menu_snooze": {
+		"message": "Posticipa"
+	},
+	"bg_menu_snooze_choice": {
+		"message": "Posticipa: $OPTION$",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "tomorrow morning"
+			}
+		}
+	},
+	"bg_no_custom_option": {
+		"message": "Non c’è un’opzione personalizzata $NUMBER$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"bg_no_custom_option_help": {
+		"message": "Aggiungine una nelle impostazioni di Back at 9, in Opzioni di posticipo."
+	},
+	"bg_cant_snooze_link": {
+		"message": "Questo link non si può posticipare"
+	},
+	"bg_cant_snooze_link_help": {
+		"message": "Si possono posticipare solo indirizzi web. Prova con un link a un normale sito web."
+	},
+	"bg_cant_snooze_page": {
+		"message": "Questa pagina non si può posticipare"
+	},
+	"bg_cant_snooze_page_help": {
+		"message": "Le pagine del browser, come le Impostazioni, restano aperte. Prova con un normale sito web."
+	},
+	"bg_time_passed": {
+		"message": "Quell’ora è già passata"
+	},
+	"bg_time_passed_choice": {
+		"message": "$OPTION$: per oggi quell’ora è già passata. Scegli un’ora più avanti.",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "This morning"
+			}
+		}
+	},
+	"bg_time_passed_help": {
+		"message": "Scegli un’ora più avanti."
+	},
+	"bg_snoozed_until": {
+		"message": "Posticipata a $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_snoozed_until_startup": {
+		"message": "Posticipata al prossimo avvio di $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_updated": {
+		"message": "Back at 9 è stato aggiornato"
+	},
+	"bg_updated_help": {
+		"message": "Scopri le novità."
+	},
+	"bg_omni_search": {
+		"message": "Cerca $QUERY$ nelle schede posticipate",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_search_quoted": {
+		"message": "Cerca “$QUERY$” nelle schede posticipate",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "github"
+			}
+		}
+	},
+	"bg_omni_came_back": {
+		"message": "tornata $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"bg_omni_paused": {
+		"message": "in pausa"
+	},
+	"bg_omni_back_at_startup": {
+		"message": "torna all’avvio di $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"bg_omni_back": {
+		"message": "torna $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Fri @ 9:00 am"
+			}
+		}
+	},
+	"bg_omni_in_window": {
+		"message": "$STATUS$, in $WINDOW$",
+		"placeholders": {
+			"status": {
+				"content": "$1",
+				"example": "back Fri @ 9:00 am"
+			},
+			"window": {
+				"content": "$2",
+				"example": "5 tabs from 3 different websites"
+			}
+		}
+	},
+	"sync_device_name": {
+		"message": "$BROWSER$ su $OS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"os": {
+				"content": "$2",
+				"example": "Windows"
+			}
+		}
+	},
+	"rise_page_title": {
+		"message": "di ritorno puntuale | back at 9"
+	},
+	"rise_open_snoozed_tabs": {
+		"message": "Apri Schede posticipate"
+	},
+	"rise_back_on_time": {
+		"message": "Di ritorno, puntuale."
+	},
+	"rise_back_early": {
+		"message": "Di ritorno in anticipo."
+	},
+	"rise_back_late": {
+		"message": "Di ritorno."
+	},
+	"rise_when": {
+		"message": "Posticipata $SNOOZED$, di ritorno $BACK$, $DURATION$ dopo.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			}
+		}
+	},
+	"rise_when_late": {
+		"message": "Posticipata $SNOOZED$, di ritorno $BACK$, $DURATION$ dopo. Doveva tornare $DUE$, mentre $BROWSER$ era chiuso o in sospensione.",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "Fri 11 Dec @ 9:00 am"
+			},
+			"back": {
+				"content": "$2",
+				"example": "today @ 9:00 am"
+			},
+			"duration": {
+				"content": "$3",
+				"example": "2 days 16 hours"
+			},
+			"due": {
+				"content": "$4",
+				"example": "yesterday @ 6:00 pm"
+			},
+			"browser": {
+				"content": "$5",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_back_at_startup": {
+		"message": "all’avvio di $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"rise_from_day": {
+		"message": "Posticipata $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			}
+		}
+	},
+	"rise_to_day": {
+		"message": "Di ritorno $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "today"
+			}
+		}
+	},
+	"rise_days_one": {
+		"message": "$COUNT$ giorno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_many": {
+		"message": "$COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_other": {
+		"message": "$COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_one": {
+		"message": "$COUNT$ ora",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_many": {
+		"message": "$COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_other": {
+		"message": "$COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_one": {
+		"message": "$COUNT$ minuto",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_many": {
+		"message": "$COUNT$ minuti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_other": {
+		"message": "$COUNT$ minuti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_days_short_one": {
+		"message": "$COUNT$ g",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_many": {
+		"message": "$COUNT$ g",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_days_short_other": {
+		"message": "$COUNT$ g",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"rise_hours_short_one": {
+		"message": "$COUNT$ h",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_many": {
+		"message": "$COUNT$ h",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_hours_short_other": {
+		"message": "$COUNT$ h",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "16"
+			}
+		}
+	},
+	"rise_minutes_short_one": {
+		"message": "$COUNT$ min",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_many": {
+		"message": "$COUNT$ min",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_minutes_short_other": {
+		"message": "$COUNT$ min",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "45"
+			}
+		}
+	},
+	"rise_duration_two_units": {
+		"message": "$LARGER$ $SMALLER$",
+		"placeholders": {
+			"larger": {
+				"content": "$1",
+				"example": "2 days"
+			},
+			"smaller": {
+				"content": "$2",
+				"example": "16 hours"
+			}
+		}
+	},
+	"rise_under_a_minute": {
+		"message": "meno di un minuto"
+	},
+	"rise_under_a_minute_short": {
+		"message": "meno di 1 min"
+	},
+	"rise_tabs_back_one": {
+		"message": "$COUNT$ scheda è tornata",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_many": {
+		"message": "$COUNT$ schede sono tornate",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_tabs_back_other": {
+		"message": "$COUNT$ schede sono tornate",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rise_go_to": {
+		"message": "Vai a $TITLE$",
+		"placeholders": {
+			"title": {
+				"content": "$1",
+				"example": "Quarterly report"
+			}
+		}
+	},
+	"rise_close_page": {
+		"message": "Chiudi questa pagina"
+	},
+	"rise_click_a_tab": {
+		"message": "Fai clic su una scheda per aprirla; poi questa pagina si chiude da sola."
+	},
+	"popup_what": {
+		"message": "Cosa posticipare?"
+	},
+	"popup_what_label": {
+		"message": "Cosa posticipare"
+	},
+	"popup_target_tab": {
+		"message": "Questa scheda"
+	},
+	"popup_target_window": {
+		"message": "Finestra"
+	},
+	"popup_target_selection": {
+		"message": "Selezione"
+	},
+	"popup_target_group": {
+		"message": "Gruppo"
+	},
+	"popup_when": {
+		"message": "Quando?"
+	},
+	"popup_custom_title": {
+		"message": "Scegli data e ora"
+	},
+	"popup_custom_title_repeat": {
+		"message": "Ripeti quando vuoi tu"
+	},
+	"popup_close": {
+		"message": "Chiudi"
+	},
+	"popup_weekly": {
+		"message": "Settimanale"
+	},
+	"popup_monthly": {
+		"message": "Mensile"
+	},
+	"popup_morning": {
+		"message": "Mattina"
+	},
+	"popup_evening": {
+		"message": "Sera"
+	},
+	"popup_now": {
+		"message": "Adesso"
+	},
+	"popup_current_time": {
+		"message": "Ora attuale"
+	},
+	"popup_time_of_day": {
+		"message": "Momento della giornata"
+	},
+	"popup_reset": {
+		"message": "Azzera"
+	},
+	"popup_reset_now": {
+		"message": "Torna ad adesso"
+	},
+	"popup_first_back": {
+		"message": "Primo ritorno"
+	},
+	"popup_add_5_min": {
+		"message": "+5 min"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 h"
+	},
+	"popup_add_1_day": {
+		"message": "+1 g"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 min"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 h"
+	},
+	"popup_sub_1_day": {
+		"message": "−1 g"
+	},
+	"popup_repeat": {
+		"message": "Ripeti"
+	},
+	"popup_repeat_title": {
+		"message": "Ripeti (R)"
+	},
+	"popup_snoozed_tabs": {
+		"message": "Schede posticipate"
+	},
+	"popup_shortcuts": {
+		"message": "Scorciatoie da tastiera"
+	},
+	"popup_settings": {
+		"message": "Impostazioni"
+	},
+	"popup_key_pick": {
+		"message": "Scegli un’opzione"
+	},
+	"popup_key_snooze": {
+		"message": "Posticipa con questa"
+	},
+	"popup_key_time_of_day": {
+		"message": "Mattina, sera o ora attuale"
+	},
+	"popup_key_custom": {
+		"message": "Scegli data e ora"
+	},
+	"popup_key_repeat": {
+		"message": "Ripeti"
+	},
+	"popup_key_targets": {
+		"message": "Questa scheda, finestra, selezione"
+	},
+	"popup_done_snoozed": {
+		"message": "Posticipata"
+	},
+	"popup_done_copied": {
+		"message": "Copiata"
+	},
+	"popup_done_moved": {
+		"message": "Spostata"
+	},
+	"popup_done_back": {
+		"message": "Di ritorno"
+	},
+	"popup_closing_tab": {
+		"message": "Chiusura della scheda"
+	},
+	"popup_closing_window": {
+		"message": "Chiusura della finestra"
+	},
+	"popup_closing_tabs_one": {
+		"message": "Chiusura di $COUNT$ scheda",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_many": {
+		"message": "Chiusura di $COUNT$ schede",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_closing_tabs_other": {
+		"message": "Chiusura di $COUNT$ schede",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_to_list": {
+		"message": "Ritorno alle schede posticipate"
+	},
+	"popup_done_startup": {
+		"message": "Al prossimo avvio di $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_done_repeat_first": {
+		"message": "$REPEAT$, la prima volta $DAY$",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every Monday"
+			},
+			"day": {
+				"content": "$2",
+				"example": "Mon 15 Dec"
+			}
+		}
+	},
+	"popup_done_repeat_today": {
+		"message": "$REPEAT$, la prima volta oggi",
+		"placeholders": {
+			"repeat": {
+				"content": "$1",
+				"example": "Every day"
+			}
+		}
+	},
+	"popup_back_today_one": {
+		"message": "$COUNT$ torna oggi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_many": {
+		"message": "$COUNT$ tornano oggi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_back_today_other": {
+		"message": "$COUNT$ tornano oggi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_edit_copy": {
+		"message": "Posticipa una copia"
+	},
+	"popup_edit_move": {
+		"message": "Cambia quando torna"
+	},
+	"popup_today": {
+		"message": "Oggi"
+	},
+	"popup_tomorrow": {
+		"message": "Domani"
+	},
+	"popup_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"popup_fmt_day_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"popup_fmt_day_long": {
+		"message": "dddd D MMM"
+	},
+	"popup_fmt_day_long_year": {
+		"message": "dddd D MMM YYYY"
+	},
+	"popup_fmt_date": {
+		"message": "D MMM"
+	},
+	"popup_fmt_time": {
+		"message": "h:mm a"
+	},
+	"popup_at_time": {
+		"message": "@ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_day_at_time": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_at": {
+		"message": "Primo ritorno $DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday 12 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_today": {
+		"message": "Primo ritorno oggi @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_first_back_tomorrow": {
+		"message": "Primo ritorno domani @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_next_startup": {
+		"message": "Prossimo avvio"
+	},
+	"popup_every_startup": {
+		"message": "A ogni avvio"
+	},
+	"popup_cant_repeat": {
+		"message": "Non ripetibile"
+	},
+	"popup_already_at_time_one": {
+		"message": "$COUNT$ torna già a quest’ora",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_many": {
+		"message": "$COUNT$ tornano già a quest’ora",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_already_at_time_other": {
+		"message": "$COUNT$ tornano già a quest’ora",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"popup_passed": {
+		"message": "passato"
+	},
+	"popup_note_startup": {
+		"message": "Si apre al prossimo avvio di $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"popup_note_startup_with": {
+		"message": "Si apre al prossimo avvio di $BROWSER$, con $OTHERS$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			},
+			"others": {
+				"content": "$2",
+				"example": "3 others"
+			}
+		}
+	},
+	"popup_others_one": {
+		"message": "un’altra",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_many": {
+		"message": "altre $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_others_other": {
+		"message": "altre $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_note_lands_with": {
+		"message": "Torna con $OTHERS$ @ $TIME$",
+		"placeholders": {
+			"others": {
+				"content": "$1",
+				"example": "3 others"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_that_day_one": {
+		"message": "$COUNT$ quel giorno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_many": {
+		"message": "$COUNT$ quel giorno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_that_day_other": {
+		"message": "$COUNT$ quel giorno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"popup_note_others_that_day_one": {
+		"message": "Un’altra torna quel giorno, nessuna @ $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_many": {
+		"message": "Altre $COUNT$ tornano quel giorno, nessuna @ $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_note_others_that_day_other": {
+		"message": "Altre $COUNT$ tornano quel giorno, nessuna @ $TIME$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"popup_this_page": {
+		"message": "Questa pagina"
+	},
+	"popup_unsnoozable": {
+		"message": "Questa pagina non si può posticipare. Le pagine del browser, come le Impostazioni, restano aperte; prova con un normale sito web."
+	},
+	"popup_cant_snooze": {
+		"message": "Questa pagina non si può posticipare"
+	},
+	"popup_choose_time": {
+		"message": "Scegli un’ora"
+	},
+	"popup_choose_schedule": {
+		"message": "Scegli una programmazione"
+	},
+	"popup_snooze": {
+		"message": "Posticipa"
+	},
+	"popup_pick_days": {
+		"message": "Scegli i giorni"
+	},
+	"popup_pick_dates": {
+		"message": "Scegli le date"
+	},
+	"popup_days_every_week": {
+		"message": "$DAYS$ ogni settimana",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mon, Thu"
+			}
+		}
+	},
+	"popup_n_days_every_week_one": {
+		"message": "$COUNT$ giorno a settimana",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_many": {
+		"message": "$COUNT$ giorni a settimana",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_week_other": {
+		"message": "$COUNT$ giorni a settimana",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_date_every_month": {
+		"message": "Il $DATE$ di ogni mese",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "15th"
+			}
+		}
+	},
+	"popup_n_days_every_month_one": {
+		"message": "$COUNT$ giorno al mese",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_many": {
+		"message": "$COUNT$ giorni al mese",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_n_days_every_month_other": {
+		"message": "$COUNT$ giorni al mese",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"popup_picker_scroll": {
+		"message": "Scorri per cambiare"
+	},
+	"popup_picker_toggle": {
+		"message": "Fai clic per cambiare"
+	},
+	"popup_picker_year": {
+		"message": "Anno"
+	},
+	"popup_picker_month": {
+		"message": "Mese"
+	},
+	"popup_picker_hour": {
+		"message": "Ora"
+	},
+	"popup_picker_minute": {
+		"message": "Minuto"
+	},
+	"nap_page_title": {
+		"message": "schede posticipate | back at 9"
+	},
+	"nap_search": {
+		"message": "Cerca nelle schede posticipate"
+	},
+	"nap_nav_label": {
+		"message": "Pagine"
+	},
+	"nap_nav_snoozed": {
+		"message": "Schede posticipate"
+	},
+	"nap_nav_settings": {
+		"message": "Impostazioni"
+	},
+	"nap_updated": {
+		"message": "Back at 9 è stato aggiornato."
+	},
+	"nap_updated_to": {
+		"message": "Back at 9 è stato aggiornato alla versione $VERSION$.",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.1.0"
+			}
+		}
+	},
+	"nap_updated_more": {
+		"message": "$UPDATED$ Leggi il $CHANGELOG$ per scoprire le novità.",
+		"placeholders": {
+			"updated": {
+				"content": "$1",
+				"example": "Back at 9 has been updated to version 3.1.0."
+			},
+			"changelog": {
+				"content": "$2",
+				"example": "changelog"
+			}
+		}
+	},
+	"nap_updated_changelog": {
+		"message": "registro delle modifiche"
+	},
+	"nap_close": {
+		"message": "Chiudi"
+	},
+	"nap_summary_label": {
+		"message": "Riepilogo"
+	},
+	"nap_next_back": {
+		"message": "Prossimo ritorno"
+	},
+	"nap_next_tomorrow": {
+		"message": "domani"
+	},
+	"nap_next_startup_title": {
+		"message": "Al prossimo avvio di $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"nap_next_startup_text": {
+		"message": "In attesa solo schede per il prossimo avvio"
+	},
+	"nap_next_none": {
+		"message": "Nessuna scheda posticipata al momento"
+	},
+	"nap_next_none_text": {
+		"message": "Le schede che posticipi si mettono in fila qui, nell’ordine in cui tornano"
+	},
+	"nap_stat_due_one": {
+		"message": "in ritardo"
+	},
+	"nap_stat_due_many": {
+		"message": "in ritardo"
+	},
+	"nap_stat_due_other": {
+		"message": "in ritardo"
+	},
+	"nap_stat_snoozed_one": {
+		"message": "posticipata"
+	},
+	"nap_stat_snoozed_many": {
+		"message": "posticipate"
+	},
+	"nap_stat_snoozed_other": {
+		"message": "posticipate"
+	},
+	"nap_stat_back_today_one": {
+		"message": "torna oggi"
+	},
+	"nap_stat_back_today_many": {
+		"message": "tornano oggi"
+	},
+	"nap_stat_back_today_other": {
+		"message": "tornano oggi"
+	},
+	"nap_stat_history_one": {
+		"message": "in cronologia"
+	},
+	"nap_stat_history_many": {
+		"message": "in cronologia"
+	},
+	"nap_stat_history_other": {
+		"message": "in cronologia"
+	},
+	"nap_overview_label": {
+		"message": "Panoramica di quando tornano le tue schede"
+	},
+	"nap_filters_label": {
+		"message": "Filtri"
+	},
+	"nap_filter_sleeping": {
+		"message": "Posticipate"
+	},
+	"nap_filter_repeating": {
+		"message": "Ricorrenti"
+	},
+	"nap_filter_windows": {
+		"message": "Finestre"
+	},
+	"nap_filter_history": {
+		"message": "Cronologia"
+	},
+	"nap_site_filter_clear": {
+		"message": "Mostra di nuovo tutto"
+	},
+	"nap_site_filter_label": {
+		"message": "Mostra solo $SITE$. Mostra di nuovo tutto",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_site_hint": {
+		"message": "Fai clic sull’icona di un sito per vedere solo quel sito"
+	},
+	"nap_site_only": {
+		"message": "Mostra tutto da $SITE$",
+		"placeholders": {
+			"site": {
+				"content": "$1",
+				"example": "github.com"
+			}
+		}
+	},
+	"nap_showing": {
+		"message": "$SHOWN$ di $ALL$",
+		"placeholders": {
+			"shown": {
+				"content": "$1",
+				"example": "3"
+			},
+			"all": {
+				"content": "$2",
+				"example": "24"
+			}
+		}
+	},
+	"nap_density_label": {
+		"message": "Dimensione righe"
+	},
+	"nap_density_comfortable": {
+		"message": "Comoda"
+	},
+	"nap_density_compact": {
+		"message": "Compatta"
+	},
+	"nap_aside_label": {
+		"message": "Ricorrenti e cronologia"
+	},
+	"nap_empty_title": {
+		"message": "Niente di posticipato"
+	},
+	"nap_empty_text": {
+		"message": "Posticipa una scheda e si mette in fila qui, nell’ordine in cui torna."
+	},
+	"nap_empty_flag": {
+		"message": "La tua prossima scheda"
+	},
+	"nap_step_pin": {
+		"message": "Fissa Back at 9"
+	},
+	"nap_step_pin_text": {
+		"message": "Fai clic sul pezzo di puzzle nella barra degli strumenti, poi sulla puntina accanto a Back at 9."
+	},
+	"nap_step_find": {
+		"message": "Trova Back at 9"
+	},
+	"nap_step_find_text": {
+		"message": "Se non vedi la sua icona, apri il menu Estensioni (il pezzo di puzzle) nella barra degli strumenti."
+	},
+	"nap_step_snooze": {
+		"message": "Posticipa una scheda"
+	},
+	"nap_step_snooze_text": {
+		"message": "Fai clic sull’icona di Back at 9 e scegli un’ora."
+	},
+	"nap_step_menu": {
+		"message": "Oppure clic destro"
+	},
+	"nap_step_menu_text": {
+		"message": "Fai clic destro su una pagina o un link e scegli Posticipa."
+	},
+	"nap_api_message": {
+		"message": "Le schede tornano all’ora stabilita, o appena il browser è di nuovo aperto."
+	},
+	"nap_history_days_one": {
+		"message": "La cronologia viene conservata per $N$ giorno.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_many": {
+		"message": "La cronologia viene conservata per $N$ giorni.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_days_other": {
+		"message": "La cronologia viene conservata per $N$ giorni.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_history_forever": {
+		"message": "La cronologia viene conservata finché non la rimuovi."
+	},
+	"nap_history_change": {
+		"message": "Cambia"
+	},
+	"nap_keys": {
+		"message": "$SLASH$ cerca $DOWN$ $UP$ sposta $ESC$ cancella",
+		"placeholders": {
+			"slash": {
+				"content": "$1",
+				"example": "/"
+			},
+			"down": {
+				"content": "$2",
+				"example": "↓"
+			},
+			"up": {
+				"content": "$3",
+				"example": "↑"
+			},
+			"esc": {
+				"content": "$4",
+				"example": "Esc"
+			}
+		}
+	},
+	"nap_more_actions": {
+		"message": "Altre azioni"
+	},
+	"nap_change_time": {
+		"message": "Cambia l’ora"
+	},
+	"nap_group_due": {
+		"message": "In ritardo"
+	},
+	"nap_group_next_startup": {
+		"message": "Prossimo avvio"
+	},
+	"nap_group_today": {
+		"message": "Oggi"
+	},
+	"nap_group_tomorrow": {
+		"message": "Domani"
+	},
+	"nap_group_this_week": {
+		"message": "Questa settimana"
+	},
+	"nap_group_next_week": {
+		"message": "Settimana prossima"
+	},
+	"nap_group_later": {
+		"message": "Più avanti"
+	},
+	"nap_group_recurring": {
+		"message": "Ricorrenti"
+	},
+	"nap_group_history": {
+		"message": "Cronologia"
+	},
+	"nap_group_show": {
+		"message": "Mostra questo gruppo"
+	},
+	"nap_group_hide": {
+		"message": "Nascondi questo gruppo"
+	},
+	"nap_due_note": {
+		"message": "perse mentre il browser era chiuso"
+	},
+	"nap_open_it_now": {
+		"message": "Aprila ora"
+	},
+	"nap_open_all_one": {
+		"message": "Apri tutte ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_many": {
+		"message": "Apri tutte ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_open_all_other": {
+		"message": "Apri tutte ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_clear_history": {
+		"message": "Cancella cronologia"
+	},
+	"nap_day_today": {
+		"message": "Oggi"
+	},
+	"nap_day_yesterday": {
+		"message": "Ieri"
+	},
+	"nap_pages_one": {
+		"message": "$N$ pagina",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_many": {
+		"message": "$N$ pagine",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_pages_other": {
+		"message": "$N$ pagine",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_back_already": {
+		"message": "Già tornate"
+	},
+	"nap_see_all_one": {
+		"message": "Vedi tutte ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_many": {
+		"message": "Vedi tutte ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_all_other": {
+		"message": "Vedi tutte ($N$)",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "12"
+			}
+		}
+	},
+	"nap_see_history": {
+		"message": "Vedi la cronologia"
+	},
+	"nap_no_match": {
+		"message": "Nessuna scheda posticipata corrisponde a “$QUERY$”.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "recipes"
+			}
+		}
+	},
+	"nap_clear_search": {
+		"message": "Cancella la ricerca"
+	},
+	"nap_no_filter_match": {
+		"message": "Niente corrisponde a questi filtri."
+	},
+	"nap_show_everything": {
+		"message": "Mostra tutto"
+	},
+	"nap_kind_window": {
+		"message": "Finestra"
+	},
+	"nap_kind_selection": {
+		"message": "Selezione"
+	},
+	"nap_tabs_from_sites_one": {
+		"message": "$N$ scheda da $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_many": {
+		"message": "$N$ schede da $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_tabs_from_sites_other": {
+		"message": "$N$ schede da $SITES$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			},
+			"sites": {
+				"content": "$2",
+				"example": "3 sites"
+			}
+		}
+	},
+	"nap_sites_one": {
+		"message": "$N$ sito",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_many": {
+		"message": "$N$ siti",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_sites_other": {
+		"message": "$N$ siti",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_meta_snoozed": {
+		"message": "posticipata $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_meta_edited": {
+		"message": "modificata $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_not_synced": {
+		"message": "non sincronizzata"
+	},
+	"nap_from_device": {
+		"message": "da $DEVICE$",
+		"placeholders": {
+			"device": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			}
+		}
+	},
+	"nap_when_today": {
+		"message": "oggi @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:52 am"
+			}
+		}
+	},
+	"nap_when_yesterday": {
+		"message": "ieri @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:10 pm"
+			}
+		}
+	},
+	"nap_when_day": {
+		"message": "$DAY$ @ $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Fri 11 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "4:12 pm"
+			}
+		}
+	},
+	"nap_rel_now": {
+		"message": "adesso"
+	},
+	"nap_rel_in": {
+		"message": "tra $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "1 h 10 min"
+			}
+		}
+	},
+	"nap_rel_due_ago": {
+		"message": "in ritardo di $DURATION$",
+		"placeholders": {
+			"duration": {
+				"content": "$1",
+				"example": "2 h"
+			}
+		}
+	},
+	"nap_dur_min_one": {
+		"message": "$N$ min",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_many": {
+		"message": "$N$ min",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_min_other": {
+		"message": "$N$ min",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_h_one": {
+		"message": "$N$ h",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_many": {
+		"message": "$N$ h",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_other": {
+		"message": "$N$ h",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "21"
+			}
+		}
+	},
+	"nap_dur_h_min": {
+		"message": "$H$ h $M$ min",
+		"placeholders": {
+			"h": {
+				"content": "$1",
+				"example": "1"
+			},
+			"m": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"nap_dur_days_one": {
+		"message": "$N$ giorno",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_many": {
+		"message": "$N$ giorni",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_dur_days_other": {
+		"message": "$N$ giorni",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_fmt_time": {
+		"message": "h:mm a"
+	},
+	"nap_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"nap_fmt_day_short": {
+		"message": "ddd D"
+	},
+	"nap_fmt_day_year": {
+		"message": "ddd D MMM YYYY"
+	},
+	"nap_fmt_date": {
+		"message": "D MMM"
+	},
+	"nap_fmt_date_year": {
+		"message": "D MMM YYYY"
+	},
+	"nap_fmt_month_year": {
+		"message": "MMMM YYYY"
+	},
+	"nap_days_sun": {
+		"message": "La domenica"
+	},
+	"nap_days_mon": {
+		"message": "Il lunedì"
+	},
+	"nap_days_tue": {
+		"message": "Il martedì"
+	},
+	"nap_days_wed": {
+		"message": "Il mercoledì"
+	},
+	"nap_days_thu": {
+		"message": "Il giovedì"
+	},
+	"nap_days_fri": {
+		"message": "Il venerdì"
+	},
+	"nap_days_sat": {
+		"message": "Il sabato"
+	},
+	"nap_repeat_launch": {
+		"message": "A ogni avvio"
+	},
+	"nap_repeat_hourly": {
+		"message": "Ogni ora @ :$MINUTE$",
+		"placeholders": {
+			"minute": {
+				"content": "$1",
+				"example": "30"
+			}
+		}
+	},
+	"nap_repeat_daily": {
+		"message": "Ogni giorno @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_morning": {
+		"message": "Ogni mattina @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_evening": {
+		"message": "Ogni sera @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_repeat_weekdays": {
+		"message": "Giorni feriali @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_weekends": {
+		"message": "Weekend @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "10:00 am"
+			}
+		}
+	},
+	"nap_repeat_days": {
+		"message": "$DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "Mondays, Wednesdays"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_monthly": {
+		"message": "Ogni mese il $DAYS$ @ $TIME$",
+		"placeholders": {
+			"days": {
+				"content": "$1",
+				"example": "1st, 15th"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_repeat_other": {
+		"message": "Ricorrente @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:00 am"
+			}
+		}
+	},
+	"nap_paused": {
+		"message": "in pausa"
+	},
+	"nap_next_startup": {
+		"message": "prossimo avvio"
+	},
+	"nap_next_at": {
+		"message": "prossima @ $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_next_day": {
+		"message": "prossima $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16"
+			}
+		}
+	},
+	"nap_next_today": {
+		"message": "prossima oggi"
+	},
+	"nap_every_launch": {
+		"message": "a ogni avvio"
+	},
+	"nap_next_launch": {
+		"message": "prossimo avvio"
+	},
+	"nap_untitled": {
+		"message": "Senza titolo"
+	},
+	"nap_title_and_more_one": {
+		"message": "$TITLE$ e un’altra",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_many": {
+		"message": "$TITLE$ e altre $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_title_and_more_other": {
+		"message": "$TITLE$ e altre $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			},
+			"title": {
+				"content": "$2",
+				"example": "Inbox"
+			}
+		}
+	},
+	"nap_show_tabs": {
+		"message": "Mostra schede"
+	},
+	"nap_hide_tabs": {
+		"message": "Nascondi schede"
+	},
+	"nap_show_its_tabs_one": {
+		"message": "Mostra la sua scheda",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_many": {
+		"message": "Mostra le sue $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_its_tabs_other": {
+		"message": "Mostra le sue $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_one": {
+		"message": "Nascondi la sua scheda",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_many": {
+		"message": "Nascondi le sue $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_hide_its_tabs_other": {
+		"message": "Nascondi le sue $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_opens_without": {
+		"message": "Si apre senza farla tornare"
+	},
+	"nap_other_tabs_one": {
+		"message": "$N$ altra scheda",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_many": {
+		"message": "Altre $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_other_tabs_other": {
+		"message": "Altre $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_hist_back": {
+		"message": "tornata"
+	},
+	"nap_hist_early": {
+		"message": "aperta in anticipo"
+	},
+	"nap_hist_removed": {
+		"message": "rimossa"
+	},
+	"nap_hist_times_one": {
+		"message": "tornata $N$ volta, l’ultima @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_many": {
+		"message": "tornata $N$ volte, l’ultima @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_hist_times_other": {
+		"message": "tornata $N$ volte, l’ultima @ $TIME$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"time": {
+				"content": "$2",
+				"example": "6:00 pm"
+			}
+		}
+	},
+	"nap_mini_back": {
+		"message": "Tornata $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_early": {
+		"message": "Aperta in anticipo $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_mini_removed": {
+		"message": "Rimossa $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "today @ 8:52 am"
+			}
+		}
+	},
+	"nap_act_again": {
+		"message": "Posticipa di nuovo"
+	},
+	"nap_act_erase": {
+		"message": "Rimuovi dalla cronologia"
+	},
+	"nap_act_erase_these_one": {
+		"message": "Rimuovi questa voce dalla cronologia",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_many": {
+		"message": "Rimuovi queste $N$ voci dalla cronologia",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_erase_these_other": {
+		"message": "Rimuovi queste $N$ voci dalla cronologia",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"nap_act_open": {
+		"message": "Apri ora"
+	},
+	"nap_act_open_repeating": {
+		"message": "Apri ora (resta ricorrente)"
+	},
+	"nap_act_remove": {
+		"message": "Rimuovi (va in cronologia)"
+	},
+	"nap_menu_edit": {
+		"message": "Cambia l’ora"
+	},
+	"nap_menu_duplicate": {
+		"message": "Duplica con un’altra ora"
+	},
+	"nap_menu_pause": {
+		"message": "Metti in pausa la ripetizione"
+	},
+	"nap_menu_resume": {
+		"message": "Riprendi la ripetizione"
+	},
+	"nap_n_tabs_one": {
+		"message": "$N$ scheda",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_many": {
+		"message": "$N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_n_tabs_other": {
+		"message": "$N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_show_more_one": {
+		"message": "Mostrane un’altra",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_many": {
+		"message": "Mostrane altre $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_show_more_other": {
+		"message": "Mostrane altre $N$",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "4"
+			}
+		}
+	},
+	"nap_tail_summary": {
+		"message": "$COUNT$ dal $FROM$ al $TO$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "12 tabs"
+			},
+			"from": {
+				"content": "$2",
+				"example": "Mon 4 Jan"
+			},
+			"to": {
+				"content": "$3",
+				"example": "Fri 26 Mar"
+			}
+		}
+	},
+	"nap_tail_show_all": {
+		"message": "Mostra tutto"
+	},
+	"nap_tail_collapse": {
+		"message": "Comprimi"
+	},
+	"nap_week_of": {
+		"message": "Settimana del $DAY$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_one": {
+		"message": "$NAME$: $N$ scheda",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_many": {
+		"message": "$NAME$: $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_cal_title_other": {
+		"message": "$NAME$: $N$ schede",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "3"
+			},
+			"name": {
+				"content": "$2",
+				"example": "Week of Mon 4 Jan"
+			}
+		}
+	},
+	"nap_confirm_erase_one": {
+		"message": "Rimuovere $N$ scheda dalla cronologia?\nNon si può annullare.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_many": {
+		"message": "Rimuovere $N$ schede dalla cronologia?\nNon si può annullare.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"nap_confirm_erase_other": {
+		"message": "Rimuovere $N$ schede dalla cronologia?\nNon si può annullare.",
+		"placeholders": {
+			"n": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"rail_today": {
+		"message": "Oggi"
+	},
+	"rail_tomorrow": {
+		"message": "Domani"
+	},
+	"rail_this_week": {
+		"message": "Questa settimana"
+	},
+	"rail_this_week_short": {
+		"message": "Sett."
+	},
+	"rail_next_week": {
+		"message": "Sett. prossima"
+	},
+	"rail_next_week_short": {
+		"message": "Sett. +1"
+	},
+	"rail_later": {
+		"message": "Più avanti"
+	},
+	"rail_now": {
+		"message": "Adesso"
+	},
+	"rail_on_startup": {
+		"message": "all’avvio"
+	},
+	"rail_chip_when": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Wed 16 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:00 AM"
+			}
+		}
+	},
+	"rail_fmt_day": {
+		"message": "ddd D MMM"
+	},
+	"settings_page_title": {
+		"message": "impostazioni | back at 9"
+	},
+	"settings_search": {
+		"message": "Cerca nelle impostazioni"
+	},
+	"settings_nav_pages": {
+		"message": "Pagine"
+	},
+	"settings_snoozed_tabs": {
+		"message": "Schede posticipate"
+	},
+	"settings_settings": {
+		"message": "Impostazioni"
+	},
+	"settings_sections": {
+		"message": "Sezioni delle impostazioni"
+	},
+	"settings_sec_day": {
+		"message": "La tua giornata"
+	},
+	"settings_sec_appearance": {
+		"message": "Aspetto"
+	},
+	"settings_sec_coming_back": {
+		"message": "Ritorno delle schede"
+	},
+	"settings_sec_popup": {
+		"message": "Il popup"
+	},
+	"settings_sec_options": {
+		"message": "Opzioni di posticipo"
+	},
+	"settings_sec_menu": {
+		"message": "Menu contestuale"
+	},
+	"settings_sec_shortcuts": {
+		"message": "Scorciatoie da tastiera"
+	},
+	"settings_sec_sync": {
+		"message": "Sincronizzazione"
+	},
+	"settings_sec_data": {
+		"message": "Cronologia e dati"
+	},
+	"settings_sec_about": {
+		"message": "Informazioni"
+	},
+	"settings_kw_day": {
+		"message": "ora orari ore sveglia mattina sera time hours"
+	},
+	"settings_kw_theme": {
+		"message": "modalità scura chiara colore tema dark light"
+	},
+	"settings_kw_hour_format": {
+		"message": "orologio am pm 24h 12h formato ora"
+	},
+	"settings_kw_notifications": {
+		"message": "notifiche suono avviso segnale acustico"
+	},
+	"settings_kw_badge": {
+		"message": "badge numero contatore"
+	},
+	"settings_kw_menu": {
+		"message": "menu contestuale tasto destro clic destro"
+	},
+	"settings_kw_shortcuts": {
+		"message": "scorciatoie tasti rapidi tastiera hotkeys"
+	},
+	"settings_kw_sync": {
+		"message": "dispositivi account cloud sincronizza"
+	},
+	"settings_kw_history": {
+		"message": "elimina cancella dimentica"
+	},
+	"settings_kw_backup": {
+		"message": "scarica salva backup"
+	},
+	"settings_kw_reset": {
+		"message": "predefinite ripristina azzera"
+	},
+	"settings_search_none": {
+		"message": "Nessuna impostazione corrisponde a “$QUERY$”.",
+		"placeholders": {
+			"query": {
+				"content": "$1",
+				"example": "wallpaper"
+			}
+		}
+	},
+	"settings_day_intro": {
+		"message": "“Mattina” e “sera”, in ogni opzione di posticipo, indicano questi due orari. Trascinali lungo la giornata o sceglili qui sotto."
+	},
+	"settings_morning": {
+		"message": "Mattina"
+	},
+	"settings_evening": {
+		"message": "Sera"
+	},
+	"settings_morning_hint": {
+		"message": "Usato da Stamattina, Domani mattina e Ogni mattina."
+	},
+	"settings_evening_hint": {
+		"message": "Alle $TIME$ il popup la chiama “$LABEL$”. Prima delle $AFTERNOON$ dice “pomeriggio”; dalle $NIGHT$ in poi resta “sera”.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "6:00 pm"
+			},
+			"label": {
+				"content": "$2",
+				"example": "This evening"
+			},
+			"afternoon": {
+				"content": "$3",
+				"example": "5:00 pm"
+			},
+			"night": {
+				"content": "$4",
+				"example": "8:00 pm"
+			}
+		}
+	},
+	"settings_morning_time": {
+		"message": "Orario della mattina"
+	},
+	"settings_morning_hour": {
+		"message": "Ora della mattina"
+	},
+	"settings_morning_minutes": {
+		"message": "Minuti della mattina"
+	},
+	"settings_evening_time": {
+		"message": "Orario della sera"
+	},
+	"settings_evening_hour": {
+		"message": "Ora della sera"
+	},
+	"settings_evening_minutes": {
+		"message": "Minuti della sera"
+	},
+	"settings_fmt_clock": {
+		"message": "h:mm a"
+	},
+	"settings_fmt_ruler_hour": {
+		"message": "ha"
+	},
+	"settings_theme": {
+		"message": "Tema"
+	},
+	"settings_theme_hint": {
+		"message": "Sistema segue la modalità scura del computer all’apertura di una pagina."
+	},
+	"settings_theme_light": {
+		"message": "Chiaro"
+	},
+	"settings_theme_dark": {
+		"message": "Scuro"
+	},
+	"settings_theme_system": {
+		"message": "Sistema"
+	},
+	"settings_time_format": {
+		"message": "Formato dell’ora"
+	},
+	"settings_12_hour": {
+		"message": "12 ore"
+	},
+	"settings_24_hour": {
+		"message": "24 ore"
+	},
+	"settings_week_start": {
+		"message": "La settimana inizia di"
+	},
+	"settings_week_start_hint": {
+		"message": "Dove iniziano “Questa settimana” e “Settimana prossima”. “Sabato” e “Lunedì prossimo” indicano sempre il primo in arrivo."
+	},
+	"settings_come_back": {
+		"message": "Dove tornano le schede"
+	},
+	"settings_come_back_hint": {
+		"message": "Quando tornano da sole. Se la finestra da cui provengono è stata chiusa, o il browser è stato riavviato, si aprono nella finestra che stai usando."
+	},
+	"settings_come_back_same": {
+		"message": "Da dove provengono"
+	},
+	"settings_come_back_current": {
+		"message": "La finestra che stai usando"
+	},
+	"settings_come_back_new": {
+		"message": "Una nuova finestra"
+	},
+	"settings_notifications": {
+		"message": "Quando una scheda torna"
+	},
+	"settings_notifications_hint": {
+		"message": "Una notifica indica la scheda e quando l’hai posticipata."
+	},
+	"settings_play_chime": {
+		"message": "Ascolta il suono"
+	},
+	"settings_notify_sound": {
+		"message": "Con suono"
+	},
+	"settings_notify_silent": {
+		"message": "Silenziosa"
+	},
+	"settings_off": {
+		"message": "Disattivato"
+	},
+	"settings_on": {
+		"message": "Attivato"
+	},
+	"settings_badge": {
+		"message": "Numero sull’icona nella barra degli strumenti"
+	},
+	"settings_badge_none": {
+		"message": "Nessuno"
+	},
+	"settings_badge_today": {
+		"message": "Di ritorno oggi"
+	},
+	"settings_badge_all": {
+		"message": "Tutte le posticipate"
+	},
+	"settings_close_delay": {
+		"message": "Chiudi il popup dopo aver posticipato"
+	},
+	"settings_close_delay_hint": {
+		"message": "Puoi chiuderlo tu in qualsiasi momento; il posticipo è già salvato."
+	},
+	"settings_close_now": {
+		"message": "Subito"
+	},
+	"settings_close_1s": {
+		"message": "Dopo 1 s"
+	},
+	"settings_close_2s": {
+		"message": "Dopo 2 s"
+	},
+	"settings_options_intro": {
+		"message": "Scegli quali opzioni mostra il popup e in che ordine, e aggiungi le tue. Le prime dieci mostrate ricevono i tasti numerici da 0 a 9."
+	},
+	"settings_options_reset": {
+		"message": "Ripristina le dieci originali"
+	},
+	"settings_options_reset_confirm": {
+		"message": "Mostrare le dieci opzioni originali nel loro ordine originale?"
+	},
+	"settings_options_reset_custom_one": {
+		"message": "La tua opzione personalizzata verrà eliminata.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_many": {
+		"message": "Le tue $COUNT$ opzioni personalizzate verranno eliminate.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_options_reset_custom_other": {
+		"message": "Le tue $COUNT$ opzioni personalizzate verranno eliminate.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_option_built_in": {
+		"message": "Predefinita"
+	},
+	"settings_option_custom": {
+		"message": "Personalizzata"
+	},
+	"settings_option_hidden": {
+		"message": "Nascosta nel popup"
+	},
+	"settings_option_day_morning": {
+		"message": "$DAY$, all’orario della mattina",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_evening": {
+		"message": "$DAY$, all’orario della sera",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			}
+		}
+	},
+	"settings_option_day_time": {
+		"message": "$DAY$, $TIME$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "2:00 pm"
+			}
+		}
+	},
+	"settings_option_up": {
+		"message": "Sposta su $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_down": {
+		"message": "Sposta giù $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_option_show": {
+		"message": "Mostra"
+	},
+	"settings_option_hide": {
+		"message": "Nascondi"
+	},
+	"settings_option_show_named": {
+		"message": "Mostra $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_hide_named": {
+		"message": "Nascondi $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Next Month"
+			}
+		}
+	},
+	"settings_option_edit": {
+		"message": "Modifica"
+	},
+	"settings_option_edit_named": {
+		"message": "Modifica $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete": {
+		"message": "Elimina"
+	},
+	"settings_option_delete_named": {
+		"message": "Elimina $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_delete_confirm": {
+		"message": "Eliminare l’opzione “$NAME$”?",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_option_full": {
+		"message": "Il popup ha spazio per dieci opzioni. Prima nascondine una."
+	},
+	"settings_option_no_key": {
+		"message": "Nessun tasto numerico"
+	},
+	"settings_option_key": {
+		"message": "Tasto numerico $KEY$",
+		"placeholders": {
+			"key": {
+				"content": "$1",
+				"example": "3"
+			}
+		}
+	},
+	"settings_option_count": {
+		"message": "$USED$ tasti numerici usati su $MAX$.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "9"
+			},
+			"max": {
+				"content": "$2",
+				"example": "10"
+			}
+		}
+	},
+	"settings_form_add_title": {
+		"message": "Aggiungi un’opzione"
+	},
+	"settings_form_edit_title": {
+		"message": "Modifica opzione"
+	},
+	"settings_form_kind": {
+		"message": "Tipo di opzione"
+	},
+	"settings_form_delay": {
+		"message": "Intervallo"
+	},
+	"settings_form_day": {
+		"message": "Giorno e ora"
+	},
+	"settings_form_in": {
+		"message": "tra $AMOUNT$ $UNIT$",
+		"placeholders": {
+			"amount": {
+				"content": "$1",
+				"example": "3"
+			},
+			"unit": {
+				"content": "$2",
+				"example": "hours"
+			}
+		}
+	},
+	"settings_form_amount": {
+		"message": "Quanti"
+	},
+	"settings_form_unit": {
+		"message": "Unità"
+	},
+	"settings_unit_minutes": {
+		"message": "minuti"
+	},
+	"settings_unit_hours": {
+		"message": "ore"
+	},
+	"settings_unit_days": {
+		"message": "giorni"
+	},
+	"settings_unit_weeks": {
+		"message": "settimane"
+	},
+	"settings_unit_months": {
+		"message": "mesi"
+	},
+	"settings_form_at": {
+		"message": "$DAY$ alle $TIME$ $CLOCK$",
+		"placeholders": {
+			"day": {
+				"content": "$1",
+				"example": "Friday"
+			},
+			"time": {
+				"content": "$2",
+				"example": "the morning time"
+			},
+			"clock": {
+				"content": "$3",
+				"example": "14:00"
+			}
+		}
+	},
+	"settings_form_weekday": {
+		"message": "Giorno"
+	},
+	"settings_form_time": {
+		"message": "Ora"
+	},
+	"settings_form_morning": {
+		"message": "orario della mattina"
+	},
+	"settings_form_evening": {
+		"message": "orario della sera"
+	},
+	"settings_form_set": {
+		"message": "un’ora precisa"
+	},
+	"settings_form_clock": {
+		"message": "Ora precisa"
+	},
+	"settings_form_label": {
+		"message": "Nome $BOX$",
+		"placeholders": {
+			"box": {
+				"content": "$1",
+				"example": "Friday afternoon"
+			}
+		}
+	},
+	"settings_form_add": {
+		"message": "Aggiungi"
+	},
+	"settings_form_save": {
+		"message": "Salva modifiche"
+	},
+	"settings_form_bad_amount": {
+		"message": "Inserisci un numero intero da 1 a 999."
+	},
+	"settings_form_no_time": {
+		"message": "Inserisci un’ora."
+	},
+	"settings_form_full": {
+		"message": "Il popup ha spazio per dieci opzioni. Nascondine una, poi aggiungi questa."
+	},
+	"settings_menu_intro": {
+		"message": "Scegli quali orari compaiono quando fai clic destro su un link o in qualsiasi altro punto di una pagina."
+	},
+	"settings_menu_intro_firefox": {
+		"message": "Scegli quali orari compaiono quando fai clic destro su un link, in qualsiasi altro punto di una pagina o su una scheda."
+	},
+	"settings_menu_time_of_day": {
+		"message": "$OPTION$, momento della giornata",
+		"placeholders": {
+			"option": {
+				"content": "$1",
+				"example": "Saturday"
+			}
+		}
+	},
+	"settings_current_time": {
+		"message": "Ora attuale"
+	},
+	"settings_ff_intro": {
+		"message": "Firefox imposta le scorciatoie delle estensioni in una sua pagina:"
+	},
+	"settings_ff_step_open": {
+		"message": "Apri $ADDRESS$ in una nuova scheda (fai clic per copiarlo).",
+		"placeholders": {
+			"address": {
+				"content": "$1",
+				"example": "about:addons"
+			}
+		}
+	},
+	"settings_copy": {
+		"message": "Copia"
+	},
+	"settings_ff_step_menu": {
+		"message": "Fai clic sull’icona dell’ingranaggio in alto a destra e scegli $MENU$.",
+		"placeholders": {
+			"menu": {
+				"content": "$1",
+				"example": "Manage Extension Shortcuts"
+			}
+		}
+	},
+	"settings_ff_manage": {
+		"message": "Gestisci scorciatoie estensioni"
+	},
+	"settings_ff_step_keys": {
+		"message": "Imposta i tasti che preferisci."
+	},
+	"settings_chrome_shortcuts": {
+		"message": "Impostale in $PAGE$. Nessuna è impostata finché non ne scegli una.",
+		"placeholders": {
+			"page": {
+				"content": "$1",
+				"example": "chrome://extensions/shortcuts"
+			}
+		}
+	},
+	"settings_safari_shortcuts": {
+		"message": "Safari non consente scorciatoie da tastiera alle estensioni."
+	},
+	"settings_key_popup": {
+		"message": "Apri il popup"
+	},
+	"settings_key_snoozed": {
+		"message": "Apri Schede posticipate"
+	},
+	"settings_key_custom": {
+		"message": "Posticipa con l’opzione personalizzata $NUMBER$: $NAME$",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "1"
+			},
+			"name": {
+				"content": "$2",
+				"example": "In 3 hours"
+			}
+		}
+	},
+	"settings_key_custom_none": {
+		"message": "Posticipa con l’opzione personalizzata $NUMBER$ (non ancora creata)",
+		"placeholders": {
+			"number": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_key_snooze": {
+		"message": "Posticipa: $NAME$",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Tomorrow Morning"
+			}
+		}
+	},
+	"settings_key_not_set": {
+		"message": "Non impostata"
+	},
+	"settings_sync_unavailable": {
+		"message": "Safari non sincronizza i dati delle estensioni tra dispositivi, quindi qui Back at 9 non può sincronizzarsi. Usa l’esportazione e l’importazione per spostare le schede posticipate."
+	},
+	"settings_sync_on": {
+		"message": "Sincronizza le schede posticipate tra dispositivi"
+	},
+	"settings_sync_on_hint": {
+		"message": "Attivala in ogni browser che deve condividerle. I posticipi dalle finestre anonime e la cronologia restano su ciascun dispositivo."
+	},
+	"settings_sync_how_chrome": {
+		"message": "Usa la sincronizzazione di Chrome, come i tuoi preferiti: accedi a Chrome con la sincronizzazione attiva e Estensioni selezionato. Nulla viene inviato a Back at 9."
+	},
+	"settings_sync_how_edge": {
+		"message": "Usa la sincronizzazione di Edge, come i tuoi preferiti: accedi a Edge con la sincronizzazione attiva e Estensioni selezionato. Nulla viene inviato a Back at 9."
+	},
+	"settings_sync_how_firefox": {
+		"message": "Usa la sincronizzazione di Firefox, come i tuoi segnalibri: accedi al tuo account Mozilla, con Componenti aggiuntivi selezionato nelle impostazioni di sincronizzazione di Firefox. Nulla viene inviato a Back at 9."
+	},
+	"settings_sync_wake": {
+		"message": "Fai tornare le schede su"
+	},
+	"settings_sync_wake_hint": {
+		"message": "Il dispositivo che stai usando: quello usato più di recente. Se non ne stai usando nessuno, la scheda aspetta il primo che usi. Tutti i tuoi dispositivi: ognuno la apre."
+	},
+	"settings_sync_wake_active": {
+		"message": "Il dispositivo che sto usando"
+	},
+	"settings_sync_wake_all": {
+		"message": "Tutti i miei dispositivi"
+	},
+	"settings_device_name": {
+		"message": "Nome di questo dispositivo"
+	},
+	"settings_device_name_hint": {
+		"message": "Gli altri dispositivi lo mostrano accanto ai posticipi fatti qui."
+	},
+	"settings_synced": {
+		"message": "Sincronizzato"
+	},
+	"settings_sync_last_today": {
+		"message": "Ultima sincronizzazione oggi @ $TIME$.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_sync_last": {
+		"message": "Ultima sincronizzazione $DATE$ @ $TIME$.",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 Dec"
+			},
+			"time": {
+				"content": "$2",
+				"example": "9:41 am"
+			}
+		}
+	},
+	"settings_fmt_short_date": {
+		"message": "D MMM"
+	},
+	"settings_sync_syncing": {
+		"message": "Sincronizzazione…"
+	},
+	"settings_sync_used": {
+		"message": "$USED$ KB dei $TOTAL$ KB che il browser concede a Back at 9.",
+		"placeholders": {
+			"used": {
+				"content": "$1",
+				"example": "12.5"
+			},
+			"total": {
+				"content": "$2",
+				"example": "100"
+			}
+		}
+	},
+	"settings_sync_unsynced_one": {
+		"message": "$COUNT$ posticipo non ci sta e resta su questo dispositivo. Rimuovere i posticipi vecchi libera spazio.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_many": {
+		"message": "$COUNT$ posticipi non ci stanno e restano su questo dispositivo. Rimuovere i posticipi vecchi libera spazio.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_unsynced_other": {
+		"message": "$COUNT$ posticipi non ci stanno e restano su questo dispositivo. Rimuovere i posticipi vecchi libera spazio.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_sync_error": {
+		"message": "L’ultimo tentativo non è riuscito ($ERROR$). Back at 9 riproverà tra qualche minuto.",
+		"placeholders": {
+			"error": {
+				"content": "$1",
+				"example": "QUOTA_BYTES quota exceeded"
+			}
+		}
+	},
+	"settings_sync_also": {
+		"message": "Sincronizzati anche: $DEVICES$.",
+		"placeholders": {
+			"devices": {
+				"content": "$1",
+				"example": "Firefox on Mac (last used today)"
+			}
+		}
+	},
+	"settings_sync_device": {
+		"message": "$NAME$ (ultimo uso $WHEN$)",
+		"placeholders": {
+			"name": {
+				"content": "$1",
+				"example": "Firefox on Mac"
+			},
+			"when": {
+				"content": "$2",
+				"example": "today"
+			}
+		}
+	},
+	"settings_sync_another_device": {
+		"message": "un altro dispositivo"
+	},
+	"settings_sync_alone": {
+		"message": "Nessun altro dispositivo si è ancora sincronizzato. Attiva la sincronizzazione negli altri browser."
+	},
+	"settings_sync_remove": {
+		"message": "Rimuovi i dati sincronizzati"
+	},
+	"settings_sync_remove_hint": {
+		"message": "Disattiva qui la sincronizzazione e rimuove i dati di Back at 9 dall’account del browser. Le schede posticipate restano su questo dispositivo. I dispositivi con la sincronizzazione ancora attiva rimettono i loro."
+	},
+	"settings_sync_remove_button": {
+		"message": "Disattiva e rimuovi"
+	},
+	"settings_sync_remove_confirm": {
+		"message": "Disattivare la sincronizzazione e rimuovere i dati di Back at 9 dall’account del browser?\nLe schede posticipate restano su questo dispositivo."
+	},
+	"settings_sync_removed": {
+		"message": "La sincronizzazione è disattivata e i dati sincronizzati sono stati rimossi."
+	},
+	"settings_history": {
+		"message": "Rimuovi le schede dalla cronologia"
+	},
+	"settings_history_hint": {
+		"message": "Contando da quando tornano. È la cronologia di Back at 9; la cronologia del browser non viene toccata."
+	},
+	"settings_history_after": {
+		"message": "Dopo $PERIOD$",
+		"placeholders": {
+			"period": {
+				"content": "$1",
+				"example": "24 hours"
+			}
+		}
+	},
+	"settings_history_never": {
+		"message": "Mai"
+	},
+	"settings_hours_one": {
+		"message": "$COUNT$ ora",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_many": {
+		"message": "$COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_hours_other": {
+		"message": "$COUNT$ ore",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_one": {
+		"message": "$COUNT$ giorno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_many": {
+		"message": "$COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_days_other": {
+		"message": "$COUNT$ giorni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_one": {
+		"message": "$COUNT$ mese",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_many": {
+		"message": "$COUNT$ mesi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_months_other": {
+		"message": "$COUNT$ mesi",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_one": {
+		"message": "$COUNT$ anno",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_many": {
+		"message": "$COUNT$ anni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_years_other": {
+		"message": "$COUNT$ anni",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_one": {
+		"message": "In questo modo $COUNT$ scheda viene rimossa subito dalla cronologia di Back at 9. Cambiare comunque?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_many": {
+		"message": "In questo modo $COUNT$ schede vengono rimosse subito dalla cronologia di Back at 9. Cambiare comunque?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_history_confirm_other": {
+		"message": "In questo modo $COUNT$ schede vengono rimosse subito dalla cronologia di Back at 9. Cambiare comunque?",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_manage": {
+		"message": "Le tue schede posticipate e impostazioni"
+	},
+	"settings_manage_hint": {
+		"message": "Esporta un file da conservare, o importane uno in un altro browser. Vedrai cosa contiene un file prima che cambi qualcosa, e l’importazione non elimina mai nulla. Puoi anche trascinare un file in qualsiasi punto di questa pagina."
+	},
+	"settings_manage_snoozz": {
+		"message": "Arrivi da Snoozz? Esporta lì le tue schede, disattiva Snoozz, poi importa qui il file. Le scorciatoie da tastiera non sono nel file: reimpostale in Scorciatoie da tastiera."
+	},
+	"settings_import": {
+		"message": "Importa"
+	},
+	"settings_export": {
+		"message": "Esporta"
+	},
+	"settings_paste": {
+		"message": "Posticipa un elenco di link"
+	},
+	"settings_paste_hint": {
+		"message": "Incolla indirizzi, o una pagina di link come un’esportazione dei preferiti, e scegli quando tornano."
+	},
+	"settings_paste_button": {
+		"message": "Incolla link"
+	},
+	"settings_backup": {
+		"message": "Backup automatici"
+	},
+	"settings_backup_hint": {
+		"message": "Salva schede posticipate, cronologia e impostazioni in $FOLDER$ e tiene i 5 più recenti. Attivandolo, il browser ti chiede il permesso di salvare download.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Downloads › Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_where": {
+		"message": "Download › Back at 9 backups"
+	},
+	"settings_backup_daily": {
+		"message": "Ogni giorno"
+	},
+	"settings_backup_weekly": {
+		"message": "Ogni settimana"
+	},
+	"settings_backup_last": {
+		"message": "Ultimo backup: $WHEN$.",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_fmt_date_when": {
+		"message": "D MMMM YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_backup_now": {
+		"message": "Esegui backup ora"
+	},
+	"settings_backup_saved": {
+		"message": "Backup salvato in Download › $FOLDER$.",
+		"placeholders": {
+			"folder": {
+				"content": "$1",
+				"example": "Back at 9 backups"
+			}
+		}
+	},
+	"settings_backup_failed": {
+		"message": "Back at 9 non è riuscito a salvare un backup."
+	},
+	"settings_privacy": {
+		"message": "Privacy"
+	},
+	"settings_privacy_hint": {
+		"message": "Back at 9 non raccoglie alcun dato. Le schede posticipate e le impostazioni restano in questo browser, a meno che tu non attivi la sincronizzazione, che le condivide tramite la sincronizzazione dell’account del browser. In Chrome ed Edge le icone dei siti vengono dal browser stesso; in Firefox vengono dal servizio favicon di Google, che vede il dominio di ogni sito posticipato (non l’indirizzo completo)."
+	},
+	"settings_reset": {
+		"message": "Ripristina impostazioni"
+	},
+	"settings_reset_hint": {
+		"message": "Riporta ogni impostazione al valore predefinito e le opzioni di posticipo alle dieci originali. Le schede posticipate restano."
+	},
+	"settings_reset_button": {
+		"message": "Ripristina"
+	},
+	"settings_reset_confirm": {
+		"message": "Riportare ogni impostazione al valore predefinito? Le opzioni personalizzate vengono eliminate. Le schede posticipate restano.\nNon si può annullare."
+	},
+	"settings_version": {
+		"message": "Back at 9, versione $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_changelog": {
+		"message": "Registro delle modifiche"
+	},
+	"settings_report_bug": {
+		"message": "Segnala un bug"
+	},
+	"settings_privacy_policy": {
+		"message": "Informativa sulla privacy"
+	},
+	"settings_licence": {
+		"message": "Licenza"
+	},
+	"settings_based_on": {
+		"message": "Basato su $LINK$ di Rohan Bhansali.",
+		"placeholders": {
+			"link": {
+				"content": "$1",
+				"example": "Snoozz"
+			}
+		}
+	},
+	"settings_copied": {
+		"message": "Copiato negli appunti"
+	},
+	"settings_import_fail": {
+		"message": "Impossibile importare il file. Scegli un file di esportazione di Back at 9."
+	},
+	"settings_drop": {
+		"message": "Rilascia il file per importarlo"
+	},
+	"settings_export_choose": {
+		"message": "Scegli cosa mettere nel file."
+	},
+	"settings_history_tabs": {
+		"message": "Cronologia"
+	},
+	"settings_file_type": {
+		"message": "Tipo di file"
+	},
+	"settings_backup_file": {
+		"message": "File di backup"
+	},
+	"settings_readable_list": {
+		"message": "Elenco leggibile"
+	},
+	"settings_export_list_hint": {
+		"message": "Una pagina di link che si apre in qualsiasi browser e si può reimportare come elenco di link. Le impostazioni non sono incluse."
+	},
+	"settings_export_file_hint": {
+		"message": "Un file .json che puoi reimportare, qui o in un altro browser."
+	},
+	"settings_cancel": {
+		"message": "Annulla"
+	},
+	"settings_list_title": {
+		"message": "Schede di Back at 9, $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_fmt_date": {
+		"message": "D MMMM YYYY"
+	},
+	"settings_fmt_full": {
+		"message": "dddd D MMMM YYYY [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_list_exported": {
+		"message": "Esportato $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_snoozed": {
+		"message": "Posticipate"
+	},
+	"settings_list_none": {
+		"message": "Nessuna scheda."
+	},
+	"settings_list_came_back": {
+		"message": "tornata $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_startup": {
+		"message": "torna all’avvio di $BROWSER$",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_startup_repeats": {
+		"message": "torna all’avvio di $BROWSER$, ricorrente",
+		"placeholders": {
+			"browser": {
+				"content": "$1",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_list_back": {
+		"message": "torna $WHEN$",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats": {
+		"message": "torna $WHEN$, ricorrente",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_paused": {
+		"message": "torna $WHEN$ (in pausa)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_list_back_repeats_paused": {
+		"message": "torna $WHEN$, ricorrente (in pausa)",
+		"placeholders": {
+			"when": {
+				"content": "$1",
+				"example": "Monday, 14 December 2026 @ 9:00 AM"
+			}
+		}
+	},
+	"settings_import_title": {
+		"message": "Importa $FILE$",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "BackAt9_export_2026_12_14.json"
+			}
+		}
+	},
+	"settings_import_exported": {
+		"message": "Esportato il $DATE$",
+		"placeholders": {
+			"date": {
+				"content": "$1",
+				"example": "14 December 2026"
+			}
+		}
+	},
+	"settings_import_app": {
+		"message": "Back at 9 $VERSION$",
+		"placeholders": {
+			"version": {
+				"content": "$1",
+				"example": "3.0.0"
+			}
+		}
+	},
+	"settings_import_from_snoozz": {
+		"message": "Se questo file viene da Snoozz, disattiva Snoozz prima di importare, altrimenti entrambi faranno tornare queste schede. Le scorciatoie da tastiera non sono nel file: reimpostale poi in Scorciatoie da tastiera."
+	},
+	"settings_overdue_hour": {
+		"message": "Falle tornare tra un’ora"
+	},
+	"settings_overdue_spread": {
+		"message": "Falle tornare una alla volta, ogni 10 minuti"
+	},
+	"settings_overdue_now": {
+		"message": "Aprile ora"
+	},
+	"settings_import_settings": {
+		"message": "Sostituisci le mie impostazioni con quelle del file"
+	},
+	"settings_import_overdue_one": {
+		"message": "$COUNT$ scheda posticipata doveva già tornare.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_many": {
+		"message": "$COUNT$ schede posticipate dovevano già tornare.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_overdue_other": {
+		"message": "$COUNT$ schede posticipate dovevano già tornare.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_one": {
+		"message": "$COUNT$ scheda posticipata",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_many": {
+		"message": "$COUNT$ schede posticipate",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_snoozed_other": {
+		"message": "$COUNT$ schede posticipate",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_one": {
+		"message": "$COUNT$ scheda per la cronologia",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_many": {
+		"message": "$COUNT$ schede per la cronologia",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_for_history_other": {
+		"message": "$COUNT$ schede per la cronologia",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_add": {
+		"message": "$TABS$ da aggiungere",
+		"placeholders": {
+			"tabs": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			}
+		}
+	},
+	"settings_import_add_both": {
+		"message": "$SNOOZED$ e $HISTORY$ da aggiungere",
+		"placeholders": {
+			"snoozed": {
+				"content": "$1",
+				"example": "5 snoozed tabs"
+			},
+			"history": {
+				"content": "$2",
+				"example": "3 tabs for history"
+			}
+		}
+	},
+	"settings_import_update_one": {
+		"message": "$COUNT$ scheda più recente della copia presente, da aggiornare",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_many": {
+		"message": "$COUNT$ schede più recenti della copia presente, da aggiornare",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_update_other": {
+		"message": "$COUNT$ schede più recenti della copia presente, da aggiornare",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_one": {
+		"message": "$COUNT$ scheda già presente",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_many": {
+		"message": "$COUNT$ schede già presenti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_same_other": {
+		"message": "$COUNT$ schede già presenti",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_expired_one": {
+		"message": "$COUNT$ scheda della cronologia più vecchia di $PERIOD$, che la tua impostazione della cronologia rimuoverebbe: non verrà aggiunta",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_many": {
+		"message": "$COUNT$ schede della cronologia più vecchie di $PERIOD$, che la tua impostazione della cronologia rimuoverebbe: non verranno aggiunte",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_expired_other": {
+		"message": "$COUNT$ schede della cronologia più vecchie di $PERIOD$, che la tua impostazione della cronologia rimuoverebbe: non verranno aggiunte",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"period": {
+				"content": "$2",
+				"example": "1 month"
+			}
+		}
+	},
+	"settings_import_invalid_one": {
+		"message": "$COUNT$ voce non utilizzabile in questo browser, da saltare",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_many": {
+		"message": "$COUNT$ voci non utilizzabili in questo browser, da saltare",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_invalid_other": {
+		"message": "$COUNT$ voci non utilizzabili in questo browser, da saltare",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_no_tabs": {
+		"message": "Nessuna scheda"
+	},
+	"settings_import_unreadable": {
+		"message": "Back at 9 non è riuscito a leggere $FILE$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_not_export": {
+		"message": "$FILE$: non è un’esportazione di Back at 9.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_newer": {
+		"message": "$FILE$: questo file viene da una versione più recente di Back at 9. Aggiorna Back at 9 e riprova.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_empty": {
+		"message": "$FILE$: il file è vuoto.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_nothing": {
+		"message": "$FILE$ non contiene schede posticipate né indirizzi web.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "notes.txt"
+			}
+		}
+	},
+	"settings_import_failed": {
+		"message": "Qualcosa è andato storto durante l’importazione di $FILE$. Potrebbe non essere stato importato nulla.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			}
+		}
+	},
+	"settings_import_added_one": {
+		"message": "aggiunta $COUNT$ scheda",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_many": {
+		"message": "aggiunte $COUNT$ schede",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_added_other": {
+		"message": "aggiunte $COUNT$ schede",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_import_updated": {
+		"message": "aggiornate $COUNT$",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "2"
+			}
+		}
+	},
+	"settings_import_replaced": {
+		"message": "impostazioni sostituite"
+	},
+	"settings_import_nothing_new": {
+		"message": "niente di nuovo da importare"
+	},
+	"settings_list_two": {
+		"message": "$FIRST$ e $SECOND$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			}
+		}
+	},
+	"settings_list_three": {
+		"message": "$FIRST$, $SECOND$ e $THIRD$",
+		"placeholders": {
+			"first": {
+				"content": "$1",
+				"example": "added 5 tabs"
+			},
+			"second": {
+				"content": "$2",
+				"example": "updated 2"
+			},
+			"third": {
+				"content": "$3",
+				"example": "replaced your settings"
+			}
+		}
+	},
+	"settings_import_done": {
+		"message": "$FILE$: $RESULT$.",
+		"placeholders": {
+			"file": {
+				"content": "$1",
+				"example": "tabs.json"
+			},
+			"result": {
+				"content": "$2",
+				"example": "Added 5 tabs and updated 2"
+			}
+		}
+	},
+	"settings_import_done_snoozz": {
+		"message": "$DONE$ Se usavi scorciatoie da tastiera in Snoozz, reimpostale in Scorciatoie da tastiera.",
+		"placeholders": {
+			"done": {
+				"content": "$1",
+				"example": "tabs.json: Added 5 tabs."
+			}
+		}
+	},
+	"settings_addresses_intro": {
+		"message": "Incolla indirizzi, uno per riga, o una pagina di link come un’esportazione dei preferiti."
+	},
+	"settings_addresses": {
+		"message": "Indirizzi"
+	},
+	"settings_addresses_when": {
+		"message": "Ritorno"
+	},
+	"settings_addresses_together": {
+		"message": "Tienili insieme e falli tornare in un’unica finestra"
+	},
+	"settings_snooze": {
+		"message": "Posticipa"
+	},
+	"settings_addresses_none": {
+		"message": "Ancora nessun indirizzo web."
+	},
+	"settings_addresses_choose": {
+		"message": "Scegli quando tornano."
+	},
+	"settings_fmt_day_when": {
+		"message": "dddd D MMMM [@] $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "h:mm A"
+			}
+		}
+	},
+	"settings_addresses_back_one": {
+		"message": "$COUNT$ indirizzo, torna $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_many": {
+		"message": "$COUNT$ indirizzi, tornano $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_back_other": {
+		"message": "$COUNT$ indirizzi, tornano $WHEN$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"when": {
+				"content": "$2",
+				"example": "Tuesday, 15 December @ 9:00 AM"
+			}
+		}
+	},
+	"settings_addresses_startup_one": {
+		"message": "$COUNT$ indirizzo, torna al prossimo avvio di $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_many": {
+		"message": "$COUNT$ indirizzi, tornano al prossimo avvio di $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_startup_other": {
+		"message": "$COUNT$ indirizzi, tornano al prossimo avvio di $BROWSER$.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			},
+			"browser": {
+				"content": "$2",
+				"example": "Chrome"
+			}
+		}
+	},
+	"settings_addresses_snoozed_one": {
+		"message": "$COUNT$ indirizzo posticipato.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_many": {
+		"message": "$COUNT$ indirizzi posticipati.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_other": {
+		"message": "$COUNT$ indirizzi posticipati.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_one": {
+		"message": "$COUNT$ indirizzo posticipato in un’unica finestra.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_many": {
+		"message": "$COUNT$ indirizzi posticipati in un’unica finestra.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_addresses_snoozed_window_other": {
+		"message": "$COUNT$ indirizzi posticipati in un’unica finestra.",
+		"placeholders": {
+			"count": {
+				"content": "$1",
+				"example": "5"
+			}
+		}
+	},
+	"settings_fmt_menu_day": {
+		"message": "ddd"
+	}
+}

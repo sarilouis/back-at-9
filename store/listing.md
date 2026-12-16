@@ -55,7 +55,7 @@ AMO has its own summary field, limited to 250 characters (this is 249):
 **Homepage:** https://github.com/sarilouis/back-at-9
 **Support:** https://github.com/sarilouis/back-at-9/issues
 **Privacy policy:** https://github.com/sarilouis/back-at-9/blob/main/docs/PRIVACY.md
-**Language:** English
+**Language:** English. The listing in other languages is in [listings/](listings/), one file per language, to add in each store's localized listing fields.
 
 **Images** (in this folder):
 
