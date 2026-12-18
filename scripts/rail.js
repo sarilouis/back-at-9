@@ -54,8 +54,9 @@ function railCluster(items, width) {
 //   label:  text for the target marker (e.g. "Tue @ 9:00 am")
 //   width:  px; defaults to the container's width when rendered with renderRail
 //   icon:   favicon url for the target marker
+//   counts: show how many entries a stack holds; without it a stack shows its first icon, drawn as a pile
 //   onChipClick(items): called when a chip or stack is clicked
-function buildRail({tabs = [], target = null, label = '', icon = '', width = 360, now = dayjs(), compact = false, onChipClick} = {}) {
+function buildRail({tabs = [], target = null, label = '', icon = '', width = 360, now = dayjs(), compact = false, counts = true, onChipClick} = {}) {
 	var sleepingTabs = tabs.filter(t => !t.opened);
 	var last = Math.max(0, ...sleepingTabs.filter(t => !t.startUp).map(t => t.wakeUpTime || 0), typeof target === 'number' ? target : 0);
 	var segs = railSegments(now, last);
@@ -81,7 +82,7 @@ function buildRail({tabs = [], target = null, label = '', icon = '', width = 360
 		var chip = Object.assign(document.createElement('button'), {className: 'rail-chip' + (c.items.length > 1 ? ' stack' : '')});
 		chip.style.left = Math.min(Math.max(c.px, RAIL_CHIP / 2), width - RAIL_CHIP / 2) + 'px';
 		var first = c.items[0].t;
-		if (c.items.length > 1) {
+		if (c.items.length > 1 && counts) {
 			chip.textContent = c.items.length;
 		} else {
 			var img = Object.assign(document.createElement('img'), {src: first.tabs ? '../icons/choices/window.svg' : getFaviconUrl(first.url), alt: ''});

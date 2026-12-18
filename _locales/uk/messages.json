@@ -1413,6 +1413,10 @@
 	"popup_target_selection": {
 		"message": "Вибрані"
 	},
+	"popup_selection_hint": {
+		"message": "Спершу виділіть дві або більше вкладок",
+		"description": "Toolbar popup: tooltip on the Selected button when it can't be used: the user must first select (highlight) two or more tabs in the tab strip."
+	},
 	"popup_target_group": {
 		"message": "Групу"
 	},
@@ -1440,8 +1444,13 @@
 	"popup_evening": {
 		"message": "Вечір"
 	},
-	"popup_now": {
-		"message": "Зараз"
+	"popup_afternoon": {
+		"message": "Пообіддя",
+		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock to 2 pm. Keep short."
+	},
+	"popup_same_time": {
+		"message": "Та сама година, що й зараз",
+		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock back to the time of day it is now (the panel opens on this time tomorrow). Keep short."
 	},
 	"popup_current_time": {
 		"message": "Поточний час"
@@ -1449,32 +1458,8 @@
 	"popup_time_of_day": {
 		"message": "Час доби"
 	},
-	"popup_reset": {
-		"message": "Скинути"
-	},
-	"popup_reset_now": {
-		"message": "Скинути на зараз"
-	},
 	"popup_first_back": {
 		"message": "Перше повернення"
-	},
-	"popup_add_5_min": {
-		"message": "+5 хв"
-	},
-	"popup_add_1_hr": {
-		"message": "+1 год"
-	},
-	"popup_add_1_day": {
-		"message": "+1 день"
-	},
-	"popup_sub_5_min": {
-		"message": "−5 хв"
-	},
-	"popup_sub_1_hr": {
-		"message": "−1 год"
-	},
-	"popup_sub_1_day": {
-		"message": "−1 день"
 	},
 	"popup_repeat": {
 		"message": "Повтор"
@@ -1490,6 +1475,10 @@
 	},
 	"popup_settings": {
 		"message": "Налаштування"
+	},
+	"popup_key_move": {
+		"message": "Переходити між варіантами",
+		"description": "Toolbar popup: keyboard shortcuts list: what the arrow keys do (move the highlight between the options, Choose a time and Repeat)."
 	},
 	"popup_key_pick": {
 		"message": "Вибрати варіант"
@@ -1597,42 +1586,6 @@
 			}
 		}
 	},
-	"popup_back_today_one": {
-		"message": "$COUNT$ повернеться сьогодні",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_back_today_few": {
-		"message": "$COUNT$ повернуться сьогодні",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_back_today_many": {
-		"message": "$COUNT$ повернуться сьогодні",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_back_today_other": {
-		"message": "$COUNT$ повернуться сьогодні",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
 	"popup_edit_copy": {
 		"message": "Відкласти копію"
 	},
@@ -1725,203 +1678,8 @@
 	"popup_cant_repeat": {
 		"message": "Без повтору"
 	},
-	"popup_already_at_time_one": {
-		"message": "Уже $COUNT$ повертається в цей час",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
-	"popup_already_at_time_few": {
-		"message": "Уже $COUNT$ повертаються в цей час",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
-	"popup_already_at_time_many": {
-		"message": "Уже $COUNT$ повертаються в цей час",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
-	"popup_already_at_time_other": {
-		"message": "Уже $COUNT$ повертаються в цей час",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
 	"popup_passed": {
 		"message": "минуло"
-	},
-	"popup_note_startup": {
-		"message": "Відкриється під час наступного запуску $BROWSER$",
-		"placeholders": {
-			"browser": {
-				"content": "$1",
-				"example": "Chrome"
-			}
-		}
-	},
-	"popup_note_startup_with": {
-		"message": "Відкриється під час наступного запуску $BROWSER$ разом із $OTHERS$",
-		"placeholders": {
-			"browser": {
-				"content": "$1",
-				"example": "Chrome"
-			},
-			"others": {
-				"content": "$2",
-				"example": "3 others"
-			}
-		}
-	},
-	"popup_others_one": {
-		"message": "ще $COUNT$ вкладкою",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_others_few": {
-		"message": "ще $COUNT$ вкладками",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_others_many": {
-		"message": "ще $COUNT$ вкладками",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_others_other": {
-		"message": "ще $COUNT$ вкладками",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_note_lands_with": {
-		"message": "Повернеться разом із $OTHERS$ о $TIME$",
-		"placeholders": {
-			"others": {
-				"content": "$1",
-				"example": "3 others"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_that_day_one": {
-		"message": "$COUNT$ за цей день",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_that_day_few": {
-		"message": "$COUNT$ за цей день",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_that_day_many": {
-		"message": "$COUNT$ за цей день",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_that_day_other": {
-		"message": "$COUNT$ за цей день",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_others_that_day_one": {
-		"message": "Цього дня повернеться ще $COUNT$, але не о $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_others_that_day_few": {
-		"message": "Цього дня повернуться ще $COUNT$, але не о $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_others_that_day_many": {
-		"message": "Цього дня повернуться ще $COUNT$, але не о $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_others_that_day_other": {
-		"message": "Цього дня повернуться ще $COUNT$, але не о $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
 	},
 	"popup_this_page": {
 		"message": "Ця сторінка"
