@@ -873,6 +873,10 @@
 	"popup_target_selection": {
 		"message": "所选"
 	},
+	"popup_selection_hint": {
+		"message": "请先选择两个或更多标签页",
+		"description": "Toolbar popup: tooltip on the Selected button when it can't be used: the user must first select (highlight) two or more tabs in the tab strip."
+	},
 	"popup_target_group": {
 		"message": "分组"
 	},
@@ -900,8 +904,13 @@
 	"popup_evening": {
 		"message": "晚上"
 	},
-	"popup_now": {
-		"message": "现在"
+	"popup_afternoon": {
+		"message": "下午",
+		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock to 2 pm. Keep short."
+	},
+	"popup_same_time": {
+		"message": "与现在相同的时间",
+		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock back to the time of day it is now (the panel opens on this time tomorrow). Keep short."
 	},
 	"popup_current_time": {
 		"message": "当前时间"
@@ -909,32 +918,8 @@
 	"popup_time_of_day": {
 		"message": "时段"
 	},
-	"popup_reset": {
-		"message": "重置"
-	},
-	"popup_reset_now": {
-		"message": "重置为现在"
-	},
 	"popup_first_back": {
 		"message": "首次回来"
-	},
-	"popup_add_5_min": {
-		"message": "+5 分"
-	},
-	"popup_add_1_hr": {
-		"message": "+1 时"
-	},
-	"popup_add_1_day": {
-		"message": "+1 天"
-	},
-	"popup_sub_5_min": {
-		"message": "−5 分"
-	},
-	"popup_sub_1_hr": {
-		"message": "−1 时"
-	},
-	"popup_sub_1_day": {
-		"message": "−1 天"
 	},
 	"popup_repeat": {
 		"message": "重复"
@@ -950,6 +935,10 @@
 	},
 	"popup_settings": {
 		"message": "设置"
+	},
+	"popup_key_move": {
+		"message": "在选项之间移动",
+		"description": "Toolbar popup: keyboard shortcuts list: what the arrow keys do (move the highlight between the options, Choose a time and Repeat)."
 	},
 	"popup_key_pick": {
 		"message": "选择选项"
@@ -1027,15 +1016,6 @@
 			"repeat": {
 				"content": "$1",
 				"example": "Every day"
-			}
-		}
-	},
-	"popup_back_today_other": {
-		"message": "今天回来 $COUNT$ 个",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
 			}
 		}
 	},
@@ -1131,83 +1111,8 @@
 	"popup_cant_repeat": {
 		"message": "不能重复"
 	},
-	"popup_already_at_time_other": {
-		"message": "已有 $COUNT$ 个在此时回来",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
 	"popup_passed": {
 		"message": "已过"
-	},
-	"popup_note_startup": {
-		"message": "下次启动 $BROWSER$ 时打开",
-		"placeholders": {
-			"browser": {
-				"content": "$1",
-				"example": "Chrome"
-			}
-		}
-	},
-	"popup_note_startup_with": {
-		"message": "下次启动 $BROWSER$ 时打开，同时还有$OTHERS$",
-		"placeholders": {
-			"browser": {
-				"content": "$1",
-				"example": "Chrome"
-			},
-			"others": {
-				"content": "$2",
-				"example": "3 others"
-			}
-		}
-	},
-	"popup_others_other": {
-		"message": "另外 $COUNT$ 个",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_note_lands_with": {
-		"message": "与$OTHERS$一起在 $TIME$ 回来",
-		"placeholders": {
-			"others": {
-				"content": "$1",
-				"example": "3 others"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_that_day_other": {
-		"message": "当天共 $COUNT$ 个",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_others_that_day_other": {
-		"message": "当天还有 $COUNT$ 个回来，但不在 $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
 	},
 	"popup_this_page": {
 		"message": "此页面"

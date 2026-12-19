@@ -263,6 +263,10 @@
 	color: var(--on-rail);
 	border-radius: 7px 7px 0 0;
 }
+/* a ring in the same blue would not show on a picked day */
+.f-day.selected:focus-visible {
+	box-shadow: inset 0 0 0 2px var(--rail), inset 0 0 0 3.5px var(--on-rail);
+}
 .f-day.selected.today::after {
 	background: var(--on-rail);
 }

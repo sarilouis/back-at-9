@@ -28,7 +28,7 @@
 		</div>
 
 		<div class="pop-rail" id="pop-rail" aria-hidden="true"></div>
-		<div class="pop-q2"><h2 id="when-title" data-i18n="popup_when">When?</h2><p class="pop-note" id="pop-note" aria-live="polite"></p></div>
+		<div class="pop-q2"><h2 id="when-title" data-i18n="popup_when">When?</h2><p class="pop-note" id="pop-note"></p></div>
 
 		<div class="section choices">
 			<div class="form-overlay" role="dialog" aria-labelledby="overlay-title">
@@ -47,14 +47,12 @@
 					</div>
 					<div class="repeat-time-wrapper">
 						<div id="repeat-time"></div>
-						<div class="quick-actions">
-							<div class="actions three">
-								<button type="button" class="action" data-value="morning" data-i18n="popup_morning">Morning</button>
-								<button type="button" class="action" data-value="now" data-i18n="popup_now">Now</button>
-								<button type="button" class="action" data-value="evening" data-i18n="popup_evening">Evening</button>
-							</div>
+						<div class="time-choices" role="group" aria-label="Time" data-i18n-aria-label="popup_time_of_day">
+							<button type="button" class="time-choice" data-value="same"><span data-i18n="popup_same_time">Same time as now</span><span class="tm"></span></button>
+							<button type="button" class="time-choice" data-value="morning"><span data-i18n="popup_morning">Morning</span><span class="tm"></span></button>
+							<button type="button" class="time-choice" data-value="afternoon"><span data-i18n="popup_afternoon">Afternoon</span><span class="tm"></span></button>
+							<button type="button" class="time-choice" data-value="evening"><span data-i18n="popup_evening">Evening</span><span class="tm"></span></button>
 						</div>
-						<div class="reset-container"><button type="button" class="reset-action" data-i18n="popup_reset">Reset</button></div>
 						<div class="next">
 							<h4 data-i18n="popup_first_back">First back</h4>
 							<div id="next-wakeup">–</div>
@@ -64,17 +62,12 @@
 				<div class="date-wrapper"><div id="date"></div></div>
 				<div class="time-wrapper">
 					<div id="time"></div>
-					<div class="quick-actions">
-						<div class="actions">
-							<button type="button" class="action" data-value="5" data-i18n="popup_add_5_min">+5 min</button>
-							<button type="button" class="action" data-value="60" data-i18n="popup_add_1_hr">+1 hr</button>
-							<button type="button" class="action" data-value="1440" data-i18n="popup_add_1_day">+1 day</button>
-							<button type="button" class="action" data-value="-5" data-i18n="popup_sub_5_min">−5 min</button>
-							<button type="button" class="action" data-value="-60" data-i18n="popup_sub_1_hr">−1 hr</button>
-							<button type="button" class="action" data-value="-1440" data-i18n="popup_sub_1_day">−1 day</button>
-						</div>
+					<div class="time-choices" role="group" aria-label="Time" data-i18n-aria-label="popup_time_of_day">
+						<button type="button" class="time-choice" data-value="same"><span data-i18n="popup_same_time">Same time as now</span><span class="tm"></span></button>
+						<button type="button" class="time-choice" data-value="morning"><span data-i18n="popup_morning">Morning</span><span class="tm"></span></button>
+						<button type="button" class="time-choice" data-value="afternoon"><span data-i18n="popup_afternoon">Afternoon</span><span class="tm"></span></button>
+						<button type="button" class="time-choice" data-value="evening"><span data-i18n="popup_evening">Evening</span><span class="tm"></span></button>
 					</div>
-					<div class="reset-container"><button type="button" class="reset-action" data-i18n="popup_reset_now">Reset to now</button></div>
 				</div>
 			</div>
 		</div>
@@ -89,17 +82,17 @@
 		</div>
 
 		<footer class="footer">
-			<span class="glyph" aria-hidden="true"></span>
-			<button type="button" class="nap-room-btn" data-href="/html/nap-room.html" data-i18n="popup_snoozed_tabs">Snoozed tabs</button>
-			<span class="upcoming" data-today=""></span>
-			<span class="sp"></span>
+			<button type="button" class="nap-room-btn" data-href="/html/nap-room.html"><span class="glyph" aria-hidden="true"></span><span data-i18n="popup_snoozed_tabs">Snoozed tabs</span></button>
+			<span class="end">
 			<button type="button" class="keyboard show ibtn" aria-label="Keyboard shortcuts" data-i18n-aria-label="popup_shortcuts" aria-describedby="shortcuts"><i class="ic" style="--i:url(../icons/keyboard.svg)"></i></button>
 			<button type="button" class="settings ibtn" data-href="/html/settings.html" aria-label="Settings" title="Settings" data-i18n-aria-label="popup_settings" data-i18n-title="popup_settings"><i class="ic" style="--i:url(../icons/settings.svg)"></i></button>
+			</span>
 			<div class="shortcut-overlay" id="shortcuts" role="tooltip">
 				<div class="shortcuts">
 					<span><span class="kbd">0</span>–<span class="kbd">9</span></span><span data-i18n="popup_key_pick">Pick an option</span>
 					<span><span class="kbd">Enter</span> <span class="kbd">Space</span></span><span data-i18n="popup_key_snooze">Snooze with it</span>
-					<span><span class="kbd">↑</span> <span class="kbd">↓</span></span><span data-i18n="popup_key_time_of_day">Morning, evening or current time</span>
+					<span><span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">←</span> <span class="kbd">→</span></span><span data-i18n="popup_key_move">Move between options</span>
+					<span><span class="kbd">Shift</span> + <span class="kbd">↑</span> <span class="kbd">↓</span></span><span data-i18n="popup_key_time_of_day">Morning, evening or current time</span>
 					<span><span class="kbd">C</span></span><span data-i18n="popup_key_custom">Choose your own time</span>
 					<span><span class="kbd">R</span></span><span data-i18n="popup_key_repeat">Repeat</span>
 					<span><span class="kbd">T</span> <span class="kbd">W</span> <span class="kbd">S</span></span><span data-i18n="popup_key_targets">This tab, window, selected</span>

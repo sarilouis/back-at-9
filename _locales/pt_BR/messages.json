@@ -1233,6 +1233,10 @@
 	"popup_target_selection": {
 		"message": "Seleção"
 	},
+	"popup_selection_hint": {
+		"message": "Selecione duas ou mais abas primeiro",
+		"description": "Toolbar popup: tooltip on the Selected button when it can't be used: the user must first select (highlight) two or more tabs in the tab strip."
+	},
 	"popup_target_group": {
 		"message": "Grupo"
 	},
@@ -1260,8 +1264,13 @@
 	"popup_evening": {
 		"message": "Noite"
 	},
-	"popup_now": {
-		"message": "Agora"
+	"popup_afternoon": {
+		"message": "Tarde",
+		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock to 2 pm. Keep short."
+	},
+	"popup_same_time": {
+		"message": "Mesmo horário de agora",
+		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock back to the time of day it is now (the panel opens on this time tomorrow). Keep short."
 	},
 	"popup_current_time": {
 		"message": "Horário atual"
@@ -1269,32 +1278,8 @@
 	"popup_time_of_day": {
 		"message": "Período do dia"
 	},
-	"popup_reset": {
-		"message": "Limpar"
-	},
-	"popup_reset_now": {
-		"message": "Voltar para agora"
-	},
 	"popup_first_back": {
 		"message": "Primeira volta"
-	},
-	"popup_add_5_min": {
-		"message": "+5 min"
-	},
-	"popup_add_1_hr": {
-		"message": "+1 h"
-	},
-	"popup_add_1_day": {
-		"message": "+1 dia"
-	},
-	"popup_sub_5_min": {
-		"message": "−5 min"
-	},
-	"popup_sub_1_hr": {
-		"message": "−1 h"
-	},
-	"popup_sub_1_day": {
-		"message": "−1 dia"
 	},
 	"popup_repeat": {
 		"message": "Repetir"
@@ -1310,6 +1295,10 @@
 	},
 	"popup_settings": {
 		"message": "Configurações"
+	},
+	"popup_key_move": {
+		"message": "Mover entre as opções",
+		"description": "Toolbar popup: keyboard shortcuts list: what the arrow keys do (move the highlight between the options, Choose a time and Repeat)."
 	},
 	"popup_key_pick": {
 		"message": "Escolher uma opção"
@@ -1408,33 +1397,6 @@
 			}
 		}
 	},
-	"popup_back_today_one": {
-		"message": "$COUNT$ volta hoje",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_back_today_many": {
-		"message": "$COUNT$ voltam hoje",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_back_today_other": {
-		"message": "$COUNT$ voltam hoje",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
 	"popup_edit_copy": {
 		"message": "Adiar uma cópia"
 	},
@@ -1527,163 +1489,8 @@
 	"popup_cant_repeat": {
 		"message": "Não repete"
 	},
-	"popup_already_at_time_one": {
-		"message": "$COUNT$ já volta neste horário",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
-	"popup_already_at_time_many": {
-		"message": "$COUNT$ já voltam neste horário",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
-	"popup_already_at_time_other": {
-		"message": "$COUNT$ já voltam neste horário",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "2"
-			}
-		}
-	},
 	"popup_passed": {
 		"message": "passou"
-	},
-	"popup_note_startup": {
-		"message": "Abre na próxima vez que o $BROWSER$ iniciar",
-		"placeholders": {
-			"browser": {
-				"content": "$1",
-				"example": "Chrome"
-			}
-		}
-	},
-	"popup_note_startup_with": {
-		"message": "Abre na próxima vez que o $BROWSER$ iniciar, com $OTHERS$",
-		"placeholders": {
-			"browser": {
-				"content": "$1",
-				"example": "Chrome"
-			},
-			"others": {
-				"content": "$2",
-				"example": "3 others"
-			}
-		}
-	},
-	"popup_others_one": {
-		"message": "$COUNT$ outra",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_others_many": {
-		"message": "$COUNT$ outras",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_others_other": {
-		"message": "$COUNT$ outras",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			}
-		}
-	},
-	"popup_note_lands_with": {
-		"message": "Volta com $OTHERS$ @ $TIME$",
-		"placeholders": {
-			"others": {
-				"content": "$1",
-				"example": "3 others"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_that_day_one": {
-		"message": "$COUNT$ nesse dia",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_that_day_many": {
-		"message": "$COUNT$ nesse dia",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_that_day_other": {
-		"message": "$COUNT$ nesse dia",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "5"
-			}
-		}
-	},
-	"popup_note_others_that_day_one": {
-		"message": "$COUNT$ outra volta nesse dia, nenhuma @ $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_others_that_day_many": {
-		"message": "$COUNT$ outras voltam nesse dia, nenhuma @ $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
-	},
-	"popup_note_others_that_day_other": {
-		"message": "$COUNT$ outras voltam nesse dia, nenhuma @ $TIME$",
-		"placeholders": {
-			"count": {
-				"content": "$1",
-				"example": "3"
-			},
-			"time": {
-				"content": "$2",
-				"example": "9:00 am"
-			}
-		}
 	},
 	"popup_this_page": {
 		"message": "Esta página"

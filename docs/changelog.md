@@ -10,6 +10,14 @@
 - New installs start with the clock (12 or 24 hours) and the first day of the week of your browser's language. Existing settings don't change, and both are in Settings › Appearance
 - The store listings are translated too ([translating](translating.md) explains how to correct or add a language)
 
+**Popup**
+- The options are bigger tiles in two columns, numbered down each column so they still read in time order, without icons. The popup is wider and less crowded
+- The arrow keys move between the options, Choose a time and Repeat. Shift with the up and down arrows now changes Morning / Evening / Current time
+- In Choose a time, the Snooze button is bigger and sits under the clock, with the chosen day and time above it. The picker opens on exactly 24 hours from now, so Snooze works straight away, and Enter snoozes from anywhere in it. The +/− 5 min, 1 hr and 1 day buttons are replaced by Same time as now, Morning, Afternoon and Evening (in Repeat on your own schedule too, instead of Morning, Now, Evening and Reset), and the arrow keys move between calendar days, in Monthly repeats too
+- No more counts in the popup: the small numbers by the options and on the rail's stacks, the note about other tabs coming back at the same time, and "N back today" are gone
+- Snoozed tabs is a button in the middle of the footer
+- Selected, when it can't be used, is faded instead of struck through, and says why when you hover it
+
 ### 3.0.0
 
 **The redesign**

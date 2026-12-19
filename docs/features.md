@@ -42,14 +42,14 @@ Contents:
 The rail (`scripts/rail.js`) is a horizontal line from now into the future, used in the popup and on the Snoozed tabs page. It's split into five equal-width segments: **Today**, **Tomorrow**, **This week**, **Next week** and **Later**. Inside each segment time runs evenly, so an hour today and a day next month are both readable. A segment with no time left in it (This week on the last day of the week) is left out. Later always covers at least 30 days, and stretches to fit the furthest entry. Weeks start on the "Week starts on" day (by default the first day of the week in the browser's language), as in the Snoozed tabs groups. On a narrow rail the segment names shorten (the weekday for Tomorrow, "Week", "Next wk").
 
 - An orange mark is **now**, at the left end.
-- Each snoozed entry is a small chip with the site's icon (a window icon for windows and selections). Chips that would touch merge into a stack showing how many entries it holds. Entries set for the next startup sit at the start of the rail. Hover a chip to see its titles and times.
+- Each snoozed entry is a small chip with the site's icon (a window icon for windows and selections). Chips that would touch merge into a stack: on the Snoozed tabs page it shows how many entries it holds; in the popup it shows the first one's icon, drawn as a pile. Entries set for the next startup sit at the start of the rail. Hover a chip to see its titles and times.
 - A blue flag shows where the tab being snoozed will land, with its time ("@ 9:00 am" today, "Tue @ 9:00 am" within a week, "12 Jan @ 9:00 am" further out, or "Next startup").
 
 ## The popup
 
 Clicking the toolbar icon opens the popup (`html/popup.html`). From top to bottom:
 
-**Snooze what?** Three targets in a segmented control: **This tab**, **Window** and **Selected** (keys T, W and S). A fourth target, "Group", exists in the HTML but is always hidden. Each target is enabled only when it makes sense (see [This tab, window and selected tabs](#this-tab-window-and-selected-tabs)). The default target is:
+**Snooze what?** Three targets in a segmented control: **This tab**, **Window** and **Selected** (keys T, W and S). A fourth target, "Group", exists in the HTML but is always hidden. Each target is enabled only when it makes sense (see [This tab, window and selected tabs](#this-tab-window-and-selected-tabs)); one that can't be used is faded, and Selected says why when you hover it: "Select two or more tabs first". The default target is:
 
 1. **Selected**, if more than one snoozable tab is selected (highlighted) and the active tab is one of them;
 2. otherwise **This tab**, if the active tab can be snoozed;
@@ -57,15 +57,11 @@ Clicking the toolbar icon opens the popup (`html/popup.html`). From top to botto
 
 **The tab strip** shows what will be snoozed: a tab-shaped chip with the tab's title and icon, or "N tabs from M different websites" (or "N selected tabs from …") with a window or selection icon. If nothing can be snoozed, the chip shows the current page, every option is greyed out, and a note says "This page can't be snoozed. Browser pages like Settings stay open; try a normal website."
 
-**The rail** shows your snoozed entries (see [The time rail](#the-time-rail)). Hovering or focusing an option moves the blue flag to where that option lands. A note under the rail says what's already there:
+**The rail** shows your snoozed entries (see [The time rail](#the-time-rail)). Hovering or focusing an option moves the blue flag to where that option lands.
 
-- "Lands with **2 others** @ 9:00 am · 5 that day" when entries already come back in that minute;
-- "3 others back that day, none @ 9:00 am" when only the day is shared;
-- "Opens the next time Chrome starts, with **N others**" for On next startup.
+**When?** Up to ten options numbered 0 to 9 (the ten built-in ones below unless you've changed them in [Settings › Snooze options](#your-own-snooze-options)), then **Choose a time** (key C) and the **Repeat** switch (key R). The options are tiles in two columns, numbered down the left column and then down the right (0 to 4, then 5 to 9), so they read in time order. Each tile shows its number and label on the left, and on the right the day ("Today", "Tue 15 Dec", with the year when it's six months or more away) with the time under it in mono figures. Options whose time has already passed today (This morning after the morning time, This evening after the evening time) are faded and struck through, with no number key. Saturday, Next Monday, Next week and Next month each have a small Morning / Evening / Current time drop-down under their label; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
 
-**When?** Up to ten options numbered 0 to 9 (the ten built-in ones below unless you've changed them in [Settings › Snooze options](#your-own-snooze-options)), then **Choose a time** (key C) and the **Repeat** switch (key R). Each option shows its number, icon and label, then the day ("Today", "Tue 15 Dec", with the year when it's six months or more away) and the time in mono figures. A small count before the day says how many snoozed entries already come back in that same minute. Options whose time has already passed today (This morning after the morning time, This evening after the evening time) are faded and struck through, with no number key. Saturday, Next Monday, Next week and Next month each have a small Morning / Evening / Current time drop-down; changing it updates the time shown and is saved immediately, and the same choice is used by the right-click menu and keyboard shortcuts.
-
-**Footer.** The Back at 9 mark, a **Snoozed tabs** button that opens the [Snoozed tabs](#snoozed-tabs) page, "N back today" beside it (only when N > 0; startup entries aren't counted), a keyboard icon (hover or focus it to show the popup's keys) and a settings icon.
+**Footer.** A **Snoozed tabs** button in the middle, with the Back at 9 mark, opens the [Snoozed tabs](#snoozed-tabs) page. At the end, a keyboard icon (hover or focus it to show the popup's keys) and a settings icon.
 
 **After choosing a time**, the entry is saved, and a confirmation replaces the options: "Snoozed", the tab chip, **Back** with the day ("Today", "Tomorrow", "Tuesday 15 Dec", or "Next time Chrome starts") and the time in large figures, and a rail on which the tab's icon lifts off, travels along the line and lands at its time. A bar fills while it waits, labelled "Closing this tab", "Closing this window" or "Closing N tabs". The snoozed tab, tabs or window then close after the **Close the popup after snoozing** delay (1 second by default). The travelling animation is skipped when the delay is under 0.4 seconds or the system asks for reduced motion. For a repeating snooze the day line names the schedule and its first time ("Every morning, first Tue 15 Dec", or "first today").
 
@@ -75,7 +71,8 @@ Clicking the toolbar icon opens the popup (`html/popup.html`). From top to botto
 |---|---|
 | 0 to 9 | Focus the option with that number (0 is the top one) |
 | Enter or Space | Snooze with the focused option, or with the option under the mouse pointer |
-| Up / Down | On Saturday, Next Monday, Next week or Next month: change Morning / Evening / Current time |
+| Arrow keys | Move between the options, down a column or across to the other one; Choose a time and Repeat sit under the columns. Options that can't be picked are skipped |
+| Shift + Up / Down | On Saturday, Next Monday, Next week or Next month: change Morning / Evening / Current time |
 | C | Open "Choose your own time"; press again to close it |
 | Escape | Close "Choose your own time" |
 | T / W / S | Switch to This tab / Window / Selected |
@@ -122,18 +119,20 @@ A custom option is one of two kinds:
 | **Delay** | 1 to 999 minutes, hours, days, weeks or months | That long after the moment you choose it. Months are calendar months (31 January + 1 month = 28 or 29 February). | "In 3 hours" | Greyed out ("Can't repeat"): a delay can't repeat |
 | **Day and time** | A weekday, and the morning time, the evening time or a set time | The next time that weekday and time come round: today if it's that day and the time is still ahead, otherwise up to a week away | "Friday afternoon" (morning before 12, afternoon before 5 pm, evening before 9 pm, then night) | "Every Friday afternoon": a weekly repeat on that day at that time |
 
-The label box can be left empty to use the automatic label, or filled in (up to 40 characters) to call it anything, for example "Payday". A custom option uses the "In one hour" icon (delay) or the "Saturday" icon (day and time) in the popup, and has no Morning / Evening drop-down. Morning and evening times are read when the option is chosen, as for the built-in ones.
+The label box can be left empty to use the automatic label, or filled in (up to 40 characters) to call it anything, for example "Payday". A custom option has no Morning / Evening drop-down. Morning and evening times are read when the option is chosen, as for the built-in ones.
 
 Options are stored as `snoozeOptions` in the settings: `{id}` or `{id, hidden: true}` for built-in options, and `{id: "custom-…", label, hidden, custom: {kind: "delay", amount, unit} | {kind: "day", weekday: 0–6, time: "morning" | "evening" | [hour, minute]}}` for custom ones. A built-in option missing from the list is added at the end; entries that don't make sense are ignored. Export and import carry them with the other settings.
 
 ## Choose your own time
 
-**Choose a time** (key C) opens a date and time picker over the options, titled "Choose your own time". While it's open, the rail's flag follows the chosen time.
+**Choose a time** (key C) opens a date and time picker over the options, titled "Choose your own time". It opens on exactly 24 hours from now, so Snooze works straight away; picking another day keeps that time. While it's open, the rail's flag follows the chosen time.
 
 - **Date**: a calendar starting today; past days can't be picked. Its first day of the week follows the "Week starts on" setting.
 - **Time**: hours and minutes (1-minute steps), 12- or 24-hour depending on the Time format setting.
-- **Quick actions**: +5 min, +1 hr, +1 day, −5 min, −1 hr, −1 day (minute steps roll the date over at midnight; an action is disabled if it would land in the past), and **Reset to now**.
-- If the chosen date and time fall in the past, the picker resets to now. The **Snooze** button is enabled only when the time is in the future.
+- **Time choices** under the clock, each with its time: **Same time as now**, **Morning** and **Evening** (your times from Settings), and **Afternoon** (2:00 pm). The one matching the clock is marked; one already past on the chosen day can't be picked. You can also type a time in the clock.
+- If the chosen date and time fall in the past, the picker resets to now. The chosen day and time, and the **Snooze** button, sit under the clock. The button is enabled only when the time is in the future.
+- In the calendar, the arrow keys pick the day before or after, or the same day a week away (the time stays). The picker opens with the chosen day focused.
+- **Enter** snoozes from anywhere in the picker; in the clock it takes the typed time first. The picker's own buttons (×, the time choices, Weekly and Monthly) keep Enter for themselves, and Space ticks days.
 - Close the picker with ×, the C key or Escape.
 
 ## Repeating snoozes
@@ -160,8 +159,8 @@ Unlike one-off snoozes, **Every morning** and **Every evening** read the morning
 
 - **Weekly** or **Monthly**, in a segmented control.
 - **Weekly**: pick one or more weekdays (listed from the "Week starts on" day).
-- **Monthly**: pick one or more dates from 1 to 31 on a calendar (click, or drag across dates to select several).
-- **Time** with quick actions **Morning**, **Now**, **Evening** and **Reset**.
+- **Monthly**: pick one or more dates from 1 to 31 on a calendar (click, or drag across dates to select several). From the keyboard, the arrow keys move between dates, Space ticks or unticks one, and Enter snoozes with the ticked dates, or with the date you're on if none is ticked.
+- **Time**: the clock (starting at the time now) and the same time choices as a one-off time: **Same time as now**, **Morning**, **Afternoon** and **Evening**. None are greyed out, since the time repeats.
 - A **First back** preview; the Snooze button is enabled once at least one day or date is chosen. The choice reads "Mon, Wed every week", "3 days every week", "15th of every month" or "2 days every month".
 
 A monthly date the month doesn't have (the 29th to 31st) means that month's last day. So "the 31st" comes back on 30 April and 28 February, and "the 15th and the 31st" comes back on 15 and 30 April.
