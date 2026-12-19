@@ -2,7 +2,7 @@
 
 ## Back at 9
 
-### 3.1.0 (unreleased)
+### 3.1.0
 
 **Languages**
 - Back at 9 follows your browser's language: Arabic, Chinese (Simplified and Traditional), Dutch, French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Vietnamese, as well as English. Anything else is shown in English. Dates, times and plurals follow the language too

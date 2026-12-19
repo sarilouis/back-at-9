@@ -25,9 +25,9 @@
 		tab('Tax season checklist - IRS', 'https://www.irs.gov/', at(38, 9)),
 		tab('Renew passport - travel.state.gov', 'https://travel.state.gov/', at(61, 9)),
 		tab('Hacker News: Who is hiring?', 'https://news.ycombinator.com/', N + 20 * 365 * D, {startUp: true}),
-		Object.assign(tab('Team dashboard - Notion', 'https://www.notion.so/', at(1, 9)), {repeat: {type: 'weekly', time: [9, 0], weekly: [1, 2, 3, 4, 5]}, paused: false}),
+		Object.assign(tab('Team dashboard - Notion', 'https://www.notion.so/', next([1, 2, 3, 4, 5], 9)), {repeat: {type: 'weekly', time: [9, 0], weekly: [1, 2, 3, 4, 5]}, paused: false}),
 		Object.assign(tab('Daily journal - Day One', 'https://dayoneapp.com/', at(0, 21)), {repeat: {type: 'daily', time: [21, 0]}, paused: false}),
-		Object.assign(tab('Timesheet - Harvest', 'https://www.getharvest.com/', at(5, 17)), {repeat: {type: 'weekly', time: [17, 0], weekly: [5]}, paused: false}),
+		Object.assign(tab('Timesheet - Harvest', 'https://www.getharvest.com/', next([5], 17)), {repeat: {type: 'weekly', time: [17, 0], weekly: [5]}, paused: false}),
 	];
 	var hist = [
 		Object.assign(tab('Weekly reading list - Pocket', 'https://getpocket.com/', at(0, 9)), {opened: at(0, 9)}),
