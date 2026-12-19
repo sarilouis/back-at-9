@@ -2,6 +2,8 @@
 
 **Name:** Back at 9 - Tabbladen en vensters uitstellen tot later
 
+**Name (Firefox Add-ons, at most 50 characters):** Back at 9 - Tabbladen en vensters uitstellen
+
 **Summary (Edge Add-ons, at most 132 characters):** Ruim je browser op: stel tabbladen en vensters uit tot je ze nodig hebt. Een eenvoudige tabbladbeheerder voor te veel tabbladen.
 
 **Summary (Firefox Add-ons, at most 250 characters):** Ruim je browser op: stel tabbladen en vensters uit tot je ze nodig hebt. Kies een tijdstip (vanavond, morgenochtend, volgende week, je eigen datum) of een herhaling, en Back at 9 opent ze vanzelf weer. Geen account, geen tracking.

@@ -2,6 +2,8 @@
 
 **Name:** Back at 9 - Posticipa schede e finestre a più tardi
 
+**Name (Firefox Add-ons, at most 50 characters):** Back at 9 - Posticipa schede e finestre
+
 **Summary (Edge Add-ons, at most 132 characters):** Fai ordine nel browser: posticipa schede e finestre a quando ti servono. Un semplice gestore di schede per chi ne ha troppe.
 
 **Summary (Firefox Add-ons, at most 250 characters):** Fai ordine nel browser: posticipa schede e finestre a quando ti servono. Scegli un momento (stasera, domani mattina, la settimana prossima, una data tua) o una ripetizione, e Back at 9 le riapre da solo. Niente account, niente tracciamento.

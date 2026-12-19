@@ -2,6 +2,8 @@
 
 **Name:** Back at 9 - Pospón pestañas y ventanas para más tarde
 
+**Name (Firefox Add-ons, at most 50 characters):** Back at 9 - Pospón pestañas y ventanas
+
 **Summary (Edge Add-ons, at most 132 characters):** Ordena tu navegador: pospón pestañas y ventanas hasta que las necesites. Un gestor de pestañas sencillo para quien tiene demasiadas.
 
 **Summary (Firefox Add-ons, at most 250 characters):** Ordena tu navegador: pospón pestañas y ventanas hasta que las necesites. Elige un momento (esta noche, mañana por la mañana, la próxima semana, tu propia fecha) o una repetición, y Back at 9 las vuelve a abrir solo. Sin cuentas, sin rastreo.
