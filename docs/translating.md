@@ -24,7 +24,7 @@ A new install also takes its clock (12 or 24 hours) and the first day of the wee
 - **Back at 9** is the name. Keep it as it is.
 - A literal dollar sign is written `$$`.
 - Right-to-left languages (Arabic, Hebrew, Persian, Urdu) get `dir="rtl"` on every page, and the pages mirror. Time axes (the rail, the day ruler in Settings, the Back on time timeline) stay left to right.
-- The store listing goes in `store/listings/<code>.md` (see an existing one). Its name and Edge summary are the same as `extName` and `extDescription`, which the browsers show on their extensions pages.
+- The store listing goes in `store/listings/<code>.md` (see an existing one). Its name and Edge summary are the same as `extName` and `extDescription`, which the browsers show on their extensions pages. Firefox Add-ons allows 50 characters for the name, so a listing with a longer one also has a shorter name for Firefox. Firefox Add-ons has no Arabic or Indonesian listings, and lists Spanish separately for Spain, Mexico, Argentina and Chile: use the same text for all four.
 
 ## Checks
 

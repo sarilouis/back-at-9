@@ -2,6 +2,8 @@
 
 **Name:** Back at 9 - Mettez vos onglets et fenêtres en attente
 
+**Name (Firefox Add-ons, at most 50 characters):** Back at 9 - Mettez onglets et fenêtres en attente
+
 **Summary (Edge Add-ons, at most 132 characters):** Désencombrez votre navigateur : mettez onglets et fenêtres en attente jusqu’au bon moment. Un gestionnaire d’onglets simple.
 
 **Summary (Firefox Add-ons, at most 250 characters):** Désencombrez votre navigateur : mettez onglets et fenêtres en attente. Choisissez un moment (ce soir, demain matin, la semaine prochaine, votre propre date) ou un rythme récurrent : Back at 9 les rouvre tout seul. Sans compte, sans pistage.

@@ -2,6 +2,8 @@
 
 **Name:** Back at 9 - Sekmeleri ve pencereleri sonraya ertele
 
+**Name (Firefox Add-ons, at most 50 characters):** Back at 9 - Sekmeleri ve pencereleri ertele
+
 **Summary (Edge Add-ons, at most 132 characters):** Tarayıcınızı toparlayın: sekmeleri ve pencereleri ihtiyacınız olana dek erteleyin. Çok sekmesi olanlara basit bir sekme yöneticisi.
 
 **Summary (Firefox Add-ons, at most 250 characters):** Tarayıcınızı toparlayın: sekmeleri ve pencereleri ihtiyacınız olana dek erteleyin. Bir zaman (bu gece, yarın sabah, gelecek hafta, kendi tarihiniz) ya da tekrar seçin, Back at 9 onları kendiliğinden açsın. Hesap yok, izleme yok.

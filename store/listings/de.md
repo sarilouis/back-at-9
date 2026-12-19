@@ -2,6 +2,8 @@
 
 **Name:** Back at 9 - Tabs & Fenster für später zurückstellen
 
+**Name (Firefox Add-ons, at most 50 characters):** Back at 9 - Tabs & Fenster zurückstellen
+
 **Summary (Edge Add-ons, at most 132 characters):** Räum deinen Browser auf: Stell Tabs und Fenster zurück, bis du sie brauchst. Ein einfacher Tab-Manager für zu viele Tabs.
 
 **Summary (Firefox Add-ons, at most 250 characters):** Räum deinen Browser auf: Stell Tabs und Fenster zurück, bis du sie brauchst – bis heute Abend, morgen früh, nächste Woche, zu deiner eigenen Zeit oder wiederkehrend. Back at 9 öffnet sie automatisch wieder. Ohne Konto, ohne Tracking.
