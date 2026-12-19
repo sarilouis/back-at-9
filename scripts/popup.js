@@ -446,6 +446,12 @@ function onTimeChoice(wrap, times, time, validate) {
 	}));
 }
 
+// how many days an arrow key moves in a calendar; nothing for any other key
+function dayStep(e) {
+	var rtl = getComputedStyle(e.target).direction === 'rtl';
+	return {37: rtl ? 1 : -1, 39: rtl ? -1 : 1, 38: -7, 40: 7}[e.which];
+}
+
 async function buildRepeatCustomChoice() {
 	var date = flatpickr('#monthly', {
 		inline: true,
@@ -485,8 +491,39 @@ async function buildRepeatCustomChoice() {
 		document.querySelector('.repeat-week-wrapper div').append(wrapInDiv({className: 'day-choice'}, span));
 	});
 
+	// The month's days have no keys of their own. Tab reaches one day, the arrows move from it, Space ticks it, and Enter
+	// snoozes (the panel's own handler), ticking the day first if none is.
+	var monthWrap = document.querySelector('.repeat-month-wrapper'), focusDay = dayjs().date();
+	var monthDays = _ => Array.from(monthWrap.querySelectorAll('.f-day:not(.f-disabled)'));
+	// the calendar redraws its days on each pick, so this runs again after every one
+	var markFocusDay = _ => monthDays().forEach(d => {d.tabIndex = d.dateObj.getDate() === focusDay ? 0 : -1});
+	var goToDay = n => {
+		focusDay = n;
+		markFocusDay();
+		var day = monthDays().find(d => d.dateObj.getDate() === n);
+		if (day) day.focus();
+	}
+	monthWrap.addEventListener('keydown', e => {
+		if (!e.target.classList.contains('f-day')) return;
+		var n = e.target.dateObj.getDate(), step = dayStep(e);
+		if (step) {
+			e.preventDefault();
+			if (n + step >= 1 && n + step <= 31) goToDay(n + step);
+			return;
+		}
+		var isSpace = e.which === 32;
+		if (isSpace) e.preventDefault();
+		if (e.repeat || !isSpace && (e.key !== 'Enter' || date.selectedDates.length)) return;
+		var ticked = date.selectedDates.map(d => dayjs(d).date());
+		ticked = ticked.includes(n) ? ticked.filter(d => d !== n) : ticked.concat(n);
+		date.setDate(ticked.map(d => `2020-03-${String(d).padStart(2, '0')}`));
+		goToDay(n);
+		validate();
+	});
+
 	var validate = async _ => {
 		await new Promise(r => setTimeout(r, 50));
+		markFocusDay();
 		var isValid = false, isWeekly = document.querySelector('.repeat-interval.active').getAttribute('data-type') === 'weekly';
 		document.querySelector('.date-display').innerText = isWeekly ? t('popup_pick_days') : t('popup_pick_dates');
 		fillTime(document.querySelector('.time-display'), dayjs(time.selectedDates));
@@ -695,10 +732,9 @@ async function buildCustomChoice() {
 	document.querySelector('.form-overlay').addEventListener('keydown', e => {
 		var el = e.target;
 		// the calendar has no keys of its own: the arrows pick the day before or after, or a week away
-		if ([37, 38, 39, 40].includes(e.which) && el.classList && el.classList.contains('f-day') && el.closest('.date-wrapper')) {
+		var step = dayStep(e);
+		if (step && el.classList && el.classList.contains('f-day') && el.closest('.date-wrapper')) {
 			e.preventDefault();
-			var rtl = getComputedStyle(el).direction === 'rtl';
-			var step = {37: rtl ? 1 : -1, 39: rtl ? -1 : 1, 38: -7, 40: 7}[e.which];
 			var next = dayjs(date.selectedDates[0] || el.dateObj).add(step, 'd');
 			if (next.isBefore(dayjs(), 'd')) return;
 			date.setDate(next.toDate());

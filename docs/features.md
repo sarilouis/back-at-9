@@ -159,7 +159,7 @@ Unlike one-off snoozes, **Every morning** and **Every evening** read the morning
 
 - **Weekly** or **Monthly**, in a segmented control.
 - **Weekly**: pick one or more weekdays (listed from the "Week starts on" day).
-- **Monthly**: pick one or more dates from 1 to 31 on a calendar (click, or drag across dates to select several).
+- **Monthly**: pick one or more dates from 1 to 31 on a calendar (click, or drag across dates to select several). From the keyboard, the arrow keys move between dates, Space ticks or unticks one, and Enter snoozes with the ticked dates, or with the date you're on if none is ticked.
 - **Time**: the clock (starting at the time now) and the same time choices as a one-off time: **Same time as now**, **Morning**, **Afternoon** and **Evening**. None are greyed out, since the time repeats.
 - A **First back** preview; the Snooze button is enabled once at least one day or date is chosen. The choice reads "Mon, Wed every week", "3 days every week", "15th of every month" or "2 days every month".
 
