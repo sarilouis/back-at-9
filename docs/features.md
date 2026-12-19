@@ -1,6 +1,6 @@
 # Back at 9 feature inventory
 
-This is a precise description of what Back at 9 3.0.0 does, written from the code. It's the baseline for deciding what to build or improve next. Where the code's behaviour is surprising or looks like a bug, that's called out in place and collected again under [Gaps and ideas](#gaps-and-ideas).
+This is a precise description of what Back at 9 3.1.0 does, written from the code. It's the baseline for deciding what to build or improve next. Where the code's behaviour is surprising or looks like a bug, that's called out in place and collected again under [Gaps and ideas](#gaps-and-ideas).
 
 Main files: `scripts/common.js` (storage, snooze choices and times, bringing tabs back, helpers), `scripts/background.js` (alarms, right-click menu, keyboard commands, notifications), `scripts/rail.js` (the time rail), `scripts/popup.js`, `scripts/nap_room.js` (the Snoozed tabs page), `scripts/settings.js`, `scripts/rise.js` (the Back on time page). Some file names still use the old page names: `html/nap-room.html` is Snoozed tabs and `html/rise-and-shine.html` is Back on time.
 

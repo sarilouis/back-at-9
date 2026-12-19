@@ -20,6 +20,9 @@ const WORK = fs.mkdtempSync(path.join(os.tmpdir(), 'back-at-9-store-'));
 const RAW = path.join(WORK, 'raw'); fs.mkdirSync(RAW, {recursive: true});
 const OUT = path.join(REPO, 'store');
 const PORT = 9341;
+// the pages run in a time zone where it's mid-afternoon, so the images look the same whatever time this is run
+const offset = ((15 - new Date().getUTCHours() + 36) % 24) - 12;
+const ZONE = `Etc/GMT${offset > 0 ? '-' : '+'}${Math.abs(offset)}`;	// these names have the sign reversed
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const prof = path.join(WORK, 'profile');
@@ -57,6 +60,7 @@ async function open(url, {w = 1280, h = 800, dpr = 1, background = false, wait =
 	if (ext) await send('Runtime.enable', {}, sessionId);
 	await send('Page.enable', {}, sessionId);
 	await send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: dpr, mobile: false}, sessionId);
+	await send('Emulation.setTimezoneOverride', {timezoneId: ZONE}, sessionId);
 	await send('Page.navigate', {url}, sessionId);
 	await sleep(wait);
 	return {targetId, sessionId};
@@ -90,6 +94,8 @@ const base = `chrome-extension://${extId}/html/`;
 const seed = `(async () => { var N = Date.now(), H = 3600e3, D = 24 * H, M = 60e3;
 	var sod = (o = 0) => { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() + o * D; };
 	var at = (day, h, m = 0) => sod(day) + h * H + m * M;
+	// the next of these weekdays (Sunday is 0) at this hour
+	var next = (days, h) => { var d = 0; while (at(d, h) <= N || !days.includes(new Date(sod(d)).getDay())) d++; return at(d, h); };
 	var id = (() => { var i = 0; return () => 'e' + (++i); })();
 	var tab = (title, url, w, extra = {}) => Object.assign({id: id(), title, url, wakeUpTime: w, timeCreated: N - (2 + (title.length % 50)) * H}, extra);
 	${data}
@@ -111,7 +117,7 @@ for (const theme of ['light', 'dark']) {
 	const others = [];
 	for (const u of ['https://github.com/pulls', 'https://news.ycombinator.com/', 'https://www.theguardian.com/news/series/the-long-read']) others.push(await open(u, {wait: 5000, ext: false}));
 	const page = await open(FRONT, {wait: 3000, ext: false});
-	const pop = await open(base + 'popup.html', {w: 400, h: 600, dpr: 2, background: true, wait: 2500}); await shot(pop, path.join(RAW, 'popup' + t + '.png'), true);
+	const pop = await open(base + 'popup.html', {w: 580, h: 400, dpr: 2, background: true, wait: 2500}); await shot(pop, path.join(RAW, 'popup' + t + '.png'), true);
 	for (const s of [page, pop, ...others]) await close(s);
 	setup = await open(base + 'settings.html');
 }
