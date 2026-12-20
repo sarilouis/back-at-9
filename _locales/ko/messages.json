@@ -918,6 +918,24 @@
 	"popup_time_of_day": {
 		"message": "시간대"
 	},
+	"popup_sub_1_day": {
+		"message": "−1일"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1시간"
+	},
+	"popup_sub_5_min": {
+		"message": "−5분"
+	},
+	"popup_add_5_min": {
+		"message": "+5분"
+	},
+	"popup_add_1_hr": {
+		"message": "+1시간"
+	},
+	"popup_add_1_day": {
+		"message": "+1일"
+	},
 	"popup_first_back": {
 		"message": "처음 돌아옴"
 	},

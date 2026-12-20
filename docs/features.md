@@ -128,11 +128,12 @@ Options are stored as `snoozeOptions` in the settings: `{id}` or `{id, hidden: t
 **Choose a time** (key C) opens a date and time picker over the options, titled "Choose your own time". It opens on exactly 24 hours from now, so Snooze works straight away; picking another day keeps that time. While it's open, the rail's flag follows the chosen time.
 
 - **Date**: a calendar starting today; past days can't be picked. Its first day of the week follows the "Week starts on" setting.
-- **Time**: hours and minutes (1-minute steps), 12- or 24-hour depending on the Time format setting.
+- **Time**: hours and minutes (1-minute steps), 12- or 24-hour depending on the Time format setting. The picker opens with the hour selected, ready to type over; Tab moves on to the minutes and then am/pm, which Space, the up and down arrows, or A and P change.
+- **−1 day, −1 hr, −5 min, +5 min, +1 hr, +1 day** under the calendar move the chosen time, and the day with it when it crosses midnight. One that would land in the past can't be pressed.
 - **Time choices** under the clock, each with its time: **Same time as now**, **Morning** and **Evening** (your times from Settings), and **Afternoon** (2:00 pm). The one matching the clock is marked; one already past on the chosen day can't be picked. You can also type a time in the clock.
 - If the chosen date and time fall in the past, the picker resets to now. The chosen day and time, and the **Snooze** button, sit under the clock. The button is enabled only when the time is in the future.
-- In the calendar, the arrow keys pick the day before or after, or the same day a week away (the time stays). The picker opens with the chosen day focused.
-- **Enter** snoozes from anywhere in the picker; in the clock it takes the typed time first. The picker's own buttons (×, the time choices, Weekly and Monthly) keep Enter for themselves, and Space ticks days.
+- In the calendar, the arrow keys pick the day before or after, or the same day a week away (the time stays). The chosen day is the calendar's stop in the Tab order (Shift+Tab from the hour).
+- **Enter** snoozes from anywhere in the picker; in the clock it takes the typed time first. The picker's own buttons (×, the time choices, the nudges, Weekly and Monthly) keep Enter for themselves, and Space ticks days.
 - Close the picker with ×, the C key or Escape.
 
 ## Repeating snoozes
@@ -385,8 +386,8 @@ When a **window** comes back (automatically or with "Open now"), its first tab i
 - a headline: **Back on time.**, **Back early.** (opened by hand more than a minute before its time) or **Back.** (a one-off window that opened more than 10 minutes late);
 - "Snoozed **today @ 9:00 am**, back **Fri 11 Dec @ 9:00 am**, 2 days 16 hours later." (or "back **when Chrome started**"). A late window adds "It was due … while Chrome was closed or asleep.";
 - a short timeline from the moment it was snoozed to the moment it came back, with the time in between;
-- "N tabs are back", and the window's tabs with their icons, titles and sites. Clicking one switches to that tab and closes the Back on time page; a tab that's no longer open is marked as gone;
-- **Open Snoozed tabs** and **Close this page** buttons.
+- **Open Snoozed tabs** and **Close this page** buttons, at the top;
+- "N tabs are back", and the window's tabs in two columns of one-line rows (one column on a narrow window), each with its icon, title and site. A long title is cut off to fit, and shown in full when you hover it. Clicking one switches to that tab and closes the Back on time page; a tab that's no longer open is marked as gone.
 
 If the page is opened for an entry that no longer exists, or without one, it closes itself after a second. Selections and single tabs don't get this page.
 

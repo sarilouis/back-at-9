@@ -81,6 +81,7 @@ function populate(found) {
 		var tab = Object.assign(document.createElement('button'), {type: 'button', className: 'tab tab-shape'});
 		tab.setAttribute('role', 'listitem');
 		tab.setAttribute('data-url', lt.url);
+		tab.title = lt.title || lt.url;	// long titles are cut off
 		tab.setAttribute('aria-label', t('rise_go_to', lt.title || lt.url));
 		var icon = Object.assign(document.createElement('img'), {className: 'fav', src: getFaviconUrl(lt.url), alt: ''});
 		var text = wrapInDiv('txt',

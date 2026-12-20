@@ -1458,6 +1458,24 @@
 	"popup_time_of_day": {
 		"message": "Час доби"
 	},
+	"popup_sub_1_day": {
+		"message": "−1 день"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 год"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 хв"
+	},
+	"popup_add_5_min": {
+		"message": "+5 хв"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 год"
+	},
+	"popup_add_1_day": {
+		"message": "+1 день"
+	},
 	"popup_first_back": {
 		"message": "Перше повернення"
 	},

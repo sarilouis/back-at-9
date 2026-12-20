@@ -362,6 +362,23 @@ try {
 		const {result: {sessionId}} = await send('Target.attachToTarget', {targetId, flatten: true});
 		await send('Runtime.enable', {}, sessionId);
 		await sleep(2000);
+		if (page === 'popup.html') {
+			const picker = await evalIn(sessionId, `
+				document.querySelector('.custom-choice').click();
+				await new Promise(r => setTimeout(r, 300));
+				var wrap = document.querySelector('.time-wrapper'), at = () => document.querySelector('.time-display').innerText;
+				var focused = document.activeElement.classList.contains('f-hour');
+				var tabbable = [...wrap.querySelectorAll('.f-hour, .f-minute, .f-am-pm')].every(e => e.tabIndex === 0);
+				var shown = document.querySelector('.date-display').innerText + ' ' + at();
+				document.querySelector('.nudge[data-value="1440"]').click();
+				await new Promise(r => setTimeout(r, 300));
+				var dayLater = document.querySelector('.date-display').innerText;
+				document.querySelector('.nudge[data-value="-1440"]').click();
+				document.querySelector('.overlay-close-btn').click();
+				return {focused, tabbable, shown, dayLater, expect: dayText(dayjs().add(2, 'd'))};`);
+			check('Choose a time opens on the hour, with hour, minute and am/pm in the Tab order', picker.focused && picker.tabbable, picker);
+			check('Choose a time: +1 day moves the chosen day', picker.dayLater === picker.expect, picker);
+		}
 		if (page === 'nap-room.html') {
 			const rail = await evalIn(sessionId, `
 				var at = start => { applyWeekStart(start); return railSegments(dayjs('2026-12-16T10:00')).find(s => s.key === 'next_week') };
@@ -386,6 +403,25 @@ try {
 			const label = await evalIn(sessionId, `return [...document.querySelectorAll('.card .meta')].map(m => m.innerText).filter(t => t.includes('from Firefox on Mac')).length`);
 			check('Snoozed tabs says which device a snooze came from', label > 0, label);
 		}
+	}
+
+	/* ---------- Back on time, with tabs whose titles are far too long ---------- */
+	{
+		await bg(`var now = Date.now(), title = 'A page title that goes on for much longer than any tab has room for '.repeat(4);
+			await saveTab({id: 'longTitles', title: '30 tabs', wakeUpTime: now, opened: now, timeCreated: now - 864e5,
+				tabs: Array.from({length: 30}, (_, i) => ({title: i + ' ' + title, url: 'https://example.com/' + i}))});
+			return true`);
+		const {result: {targetId}} = await send('Target.createTarget', {url: `chrome-extension://${extId}/html/rise-and-shine.html#longTitles`});
+		const {result: {sessionId}} = await send('Target.attachToTarget', {targetId, flatten: true});
+		await send('Runtime.enable', {}, sessionId);
+		await sleep(2000);
+		for (const width of [1280, 500]) {
+			await send('Emulation.setDeviceMetricsOverride', {width, height: 800, deviceScaleFactor: 1, mobile: false}, sessionId);
+			const page = await evalIn(sessionId, `var d = document.documentElement; return {tabs: document.querySelectorAll('.tab').length, content: d.scrollWidth, room: d.clientWidth}`);
+			check(`Back on time doesn't scroll sideways when titles are long (${width}px)`, page.tabs === 30 && page.content <= page.room, page);
+		}
+		await send('Target.closeTarget', {targetId});
+		await bg(`await saveTabs((await getSnoozedTabs()).filter(t => t.id !== 'longTitles')); return true`);
 	}
 
 	const off = await bg(`
