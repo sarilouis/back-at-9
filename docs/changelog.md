@@ -2,7 +2,7 @@
 
 ## Back at 9
 
-### 3.1.1 (unreleased)
+### 3.1.1
 
 **Back on time**
 - No more sideways scrolling when a tab has a long title. The title is cut off to fit, and shown in full when you hover it
