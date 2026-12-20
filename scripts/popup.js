@@ -558,6 +558,7 @@ async function buildRepeatCustomChoice() {
 	}
 
 	if (document.querySelector('.repeat-time-wrapper .f-am-pm')) document.querySelector('.repeat-time-wrapper .f-am-pm').addEventListener('click', validate);
+	clockInTabOrder(timeWrap);
 
 	document.querySelector('.repeat-month-wrapper .f-days').addEventListener('click', validate);
 	document.querySelectorAll('.repeat-time-wrapper input').forEach(i => {
@@ -639,6 +640,9 @@ async function buildCustomChoice() {
 		var now = dayjs();
 		if (getDateTime() < now) toNow()
 		markTimeChoices(timeWrap, choiceTimes, dayjs(time.selectedDates), dayjs(date.selectedDates));
+		document.querySelectorAll('.nudge').forEach(n => n.disabled = getDateTime().add(+n.dataset.value, 'm') <= now);
+		// the chosen day is the calendar's one stop in the Tab order; the arrow keys move from it
+		document.querySelectorAll('.date-wrapper .f-day').forEach(d => d.tabIndex = d.classList.contains('selected') ? 0 : -1);
 		time.set('minTime', getDateTime().isSame(now, 'd') ? now.format('HH:mm') : null);
 		if (document.getElementById('repeat').checked) return getDateTime() > now;
 		document.querySelector('.date-display').innerText = dayText(dayjs(date.selectedDates));
@@ -668,8 +672,10 @@ async function buildCustomChoice() {
 		document.querySelector('.form-overlay').classList.add('show');
 		document.querySelector('.keyboard').classList.remove('show');
 		validate();
-		var day = document.querySelector('.date-wrapper .f-day.selected') || document.querySelector('.date-wrapper .f-day.today');
-		document.getElementById('repeat').checked ? document.querySelector('.repeat-interval.active').focus() : day && day.focus();
+		// the hour, ready to type over; Tab goes on to the minutes and am/pm
+		var hour = document.querySelector('.time-wrapper .f-hour');
+		if (document.getElementById('repeat').checked) document.querySelector('.repeat-interval.active').focus();
+		else if (hour) { hour.focus(); hour.select(); }
 	}
 	var icon = Object.assign(document.createElement('i'), {className: 'ic'});
 	icon.style.setProperty('--i', 'url(../icons/choices/custom.svg)');
@@ -713,6 +719,15 @@ async function buildCustomChoice() {
 	})
 	onTimeChoice(timeWrap, choiceTimes, time, validate);
 	if (document.querySelector('.time-wrapper .f-am-pm')) document.querySelector('.time-wrapper .f-am-pm').addEventListener('click', validate);
+	clockInTabOrder(timeWrap);
+	// +5 min, −1 hr, +1 day: move the chosen date and time together, so an hour past midnight is the next day
+	document.querySelectorAll('.nudge').forEach(n => n.addEventListener('click', _ => {
+		if (n.disabled) return;
+		var next = getDateTime().add(+n.dataset.value, 'm');
+		date.setDate(next.format('YYYY-MM-DD'));
+		time.setDate(next.format('HH:mm'));
+		validate();
+	}));
 
 
 	document.querySelector('.date-wrapper .f-days').addEventListener('click', e => {if (e.target.classList.contains('f-day')) validate()});
@@ -726,7 +741,7 @@ async function buildCustomChoice() {
 	document.getElementById('repeat').addEventListener('change', e => {if (!e.target.checked) validate()});
 	validate();
 
-	// Enter snoozes from anywhere in the panel. The panel's own buttons (close, Reset, the quick actions, Weekly and
+	// Enter snoozes from anywhere in the panel. The panel's own buttons (close, the time choices, the nudges, Weekly and
 	// Monthly) keep Enter for themselves. In the clock, Enter takes the typed time first. Space still ticks days and
 	// presses buttons.
 	document.querySelector('.form-overlay').addEventListener('keydown', e => {
@@ -750,6 +765,26 @@ async function buildCustomChoice() {
 			el.blur();
 		}
 		setTimeout(_ => submitButton.click(), 150);
+	});
+}
+
+// The picker leaves its hour, minute and am/pm out of the Tab order. Put them back, and let am/pm be changed
+// from the keyboard: Space, the up and down arrows, or a or p. (Clicking am/pm is what changes it, and checks the time.)
+function clockInTabOrder(wrap) {
+	if (!wrap) return;
+	wrap.querySelectorAll('.f-hour, .f-minute').forEach(i => {
+		i.tabIndex = 0;
+		i.addEventListener('focus', _ => i.select());
+	});
+	var amPM = wrap.querySelector('.f-am-pm');
+	if (!amPM) return;
+	amPM.tabIndex = 0;
+	amPM.setAttribute('role', 'button');
+	amPM.addEventListener('keydown', e => {
+		var arrow = e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowDown';
+		var letter = (e.key || '').toLowerCase(), shown = amPM.textContent.trim().toLowerCase();
+		if (arrow) e.preventDefault();
+		if (arrow || ((letter === 'a' || letter === 'p') && shown[0] !== letter)) amPM.click();
 	});
 }
 

@@ -2,6 +2,16 @@
 
 ## Back at 9
 
+### 3.1.1 (unreleased)
+
+**Back on time**
+- No more sideways scrolling when a tab has a long title. The title is cut off to fit, and shown in full when you hover it
+- Each tab is one line, so a big window fits on far less of the page, and Close this page is at the top beside Open Snoozed tabs
+
+**Choose a time**
+- −1 day, −1 hr, −5 min, +5 min, +1 hr and +1 day are back, under the calendar
+- It opens with the hour selected, ready to type, and Tab goes from the hour to the minutes to am/pm (Space, the arrows, or A and P change it). The clock was left out of the Tab order before
+
 ### 3.1.0
 
 **Languages**

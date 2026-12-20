@@ -59,7 +59,17 @@
 						</div>
 					</div>
 				</div>
-				<div class="date-wrapper"><div id="date"></div></div>
+				<div class="date-wrapper">
+					<div id="date"></div>
+					<div class="nudges">
+						<button type="button" class="nudge" data-value="-1440" data-i18n="popup_sub_1_day">−1 day</button>
+						<button type="button" class="nudge" data-value="-60" data-i18n="popup_sub_1_hr">−1 hr</button>
+						<button type="button" class="nudge" data-value="-5" data-i18n="popup_sub_5_min">−5 min</button>
+						<button type="button" class="nudge" data-value="5" data-i18n="popup_add_5_min">+5 min</button>
+						<button type="button" class="nudge" data-value="60" data-i18n="popup_add_1_hr">+1 hr</button>
+						<button type="button" class="nudge" data-value="1440" data-i18n="popup_add_1_day">+1 day</button>
+					</div>
+				</div>
 				<div class="time-wrapper">
 					<div id="time"></div>
 					<div class="time-choices" role="group" aria-label="Time" data-i18n-aria-label="popup_time_of_day">

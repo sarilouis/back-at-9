@@ -676,6 +676,51 @@ body.dark .repeat-interval-picker > button.active {
 .repeat-container .f-day.f-disabled.nextMonthDay, .repeat-container .f-day.f-disabled.nextMonthDay:hover {
 	display: none;
 }
+/* under the calendar: move the chosen time by 5 minutes, an hour or a day */
+.date-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.nudges {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) 2px repeat(3, minmax(0, 1fr));	/* the pluses a little apart from the minuses */
+	gap: 4px;
+	padding-inline: 4px;
+}
+.nudge {
+	height: 26px;
+	padding: 0 2px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--paper);
+	box-shadow: inset 0 0 0 1px var(--rule);
+	color: var(--ink);
+	font: 500 12px var(--sans);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+.nudge:nth-child(4) {
+	grid-column: 5;
+}
+.nudge:not(:disabled):hover {
+	box-shadow: inset 0 0 0 1px var(--rail-soft);
+	color: var(--rail);
+}
+body.dark .nudge:not(:disabled):hover {
+	color: var(--ink);
+}
+.nudge:disabled {
+	opacity: .4;
+	cursor: default;
+}
+/* the clock's hour, minute and am/pm are in the Tab order; am/pm shows its focus like the inputs */
+:is(.time-wrapper, .repeat-time-wrapper) .f-am-pm:focus-visible {
+	outline: 2px solid var(--rail);
+	outline-offset: -2px;
+}
 /* under the clock: same time as now, morning, afternoon, evening, each with its time */
 .time-choices {
 	display: flex;

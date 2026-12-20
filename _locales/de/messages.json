@@ -1098,6 +1098,24 @@
 	"popup_time_of_day": {
 		"message": "Tageszeit"
 	},
+	"popup_sub_1_day": {
+		"message": "−1 Tag"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 Std."
+	},
+	"popup_sub_5_min": {
+		"message": "−5 Min."
+	},
+	"popup_add_5_min": {
+		"message": "+5 Min."
+	},
+	"popup_add_1_hr": {
+		"message": "+1 Std."
+	},
+	"popup_add_1_day": {
+		"message": "+1 Tag"
+	},
 	"popup_first_back": {
 		"message": "Erstmals zurück"
 	},

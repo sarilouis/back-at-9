@@ -8,7 +8,8 @@
 	<link rel="stylesheet" href="../styles/common.css" />
 	<style type="text/css">
 		.rise {max-width: 1000px; margin: 0 auto; padding: 48px 56px 64px}
-		.rise .top {display: flex; justify-content: space-between; align-items: center; gap: 16px}
+		.rise .top {display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap}
+		.rise .acts {display: flex; gap: 10px; flex-wrap: wrap}
 		.brand {font-stretch: 90%}
 		.btn.ghost {background: none; color: var(--rail); border-color: var(--rail-soft)}
 		.btn.ghost:hover {background: var(--wash); border-color: var(--rail)}
@@ -31,28 +32,28 @@
 		.span .pt.b .k {background: var(--now); box-shadow: 0 0 0 4px color-mix(in srgb, var(--now) 25%, transparent)}
 		.span .mid {position: absolute; top: 88px; left: 50%; transform: translateX(-50%); font: 400 12.5px var(--mono); font-stretch: 87.5%; color: var(--rail); background: var(--paper); padding: 0 8px; white-space: nowrap}
 
-		.rise h2 {font-size: 17px; font-weight: 600; margin: 40px 0 18px}
-		.tab-list {display: grid; grid-template-columns: 1fr 1fr; gap: 18px 34px; padding: 0 10px}
-		.tab {--tab: var(--chip); --foot: 10px; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border: 0; width: 100%; text-align: start; cursor: pointer; color: var(--ink)}
+		.rise .list-head {display: flex; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; margin: 40px 0 16px}
+		.rise h2 {font-size: 17px; font-weight: 600}
+		.rise .hint {font-size: 14px; color: var(--ink2)}
+		.tab-list {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 30px; padding: 0 8px}	/* minmax: a plain 1fr grows to fit a long title */
+		.tab {--tab: var(--chip); --foot: 8px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border: 0; width: 100%; text-align: start; cursor: pointer; color: var(--ink)}
 		.tab:hover, .tab:focus-visible {--tab: var(--chip-hi)}
 		.tab:focus-visible {outline-offset: 3px}
-		.tab .fav {width: 18px; height: 18px; flex: none; border-radius: 3px}
-		.tab .txt {min-width: 0; flex: 1}
-		.tab .tab-title {display: block; font-weight: 500; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+		.tab .fav {width: 16px; height: 16px; flex: none; border-radius: 3px}
+		.tab .txt {min-width: 0; flex: 1; display: flex; align-items: baseline; gap: 10px}
+		.tab .tab-title {min-width: 0; flex: 0 1 auto; font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
 		[dir="rtl"] .tab .tab-title {unicode-bidi: plaintext; text-align: right}	/* a page's title reads in its own direction */
-		.tab .site {display: block; font-size: 13.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+		.tab .site {min-width: 0; flex: 0 10 auto; max-width: 45%; margin-inline-start: auto; font-size: 13px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
 		.tab .go {width: 16px; height: 16px; color: var(--rail)}
 		[dir="rtl"] .tab .go {transform: scaleX(-1)}
 		.tab.gone {opacity: .55}
 
-		.foot {display: flex; gap: 12px; margin-top: 40px; align-items: center; flex-wrap: wrap}
-		.foot > span {font-size: 14px; color: var(--ink2); margin-inline-start: 8px}
 
 		@media (max-width: 720px) {
 			.rise {padding: 28px 20px 40px}
 			.rise h1 {font-size: 44px; margin-top: 36px}
 			.rise .lede {font-size: 17px}
-			.tab-list {grid-template-columns: 1fr}
+			.tab-list {grid-template-columns: minmax(0, 1fr)}
 			.span .pt.a {left: 14%}
 			.span .pt.b {left: 86%}
 			.span .run {left: 14%; right: 14%}
@@ -63,7 +64,10 @@
 	<main class="rise">
 		<div class="top">
 			<div class="brand"><span class="glyph" aria-hidden="true"></span>Back at 9</div>
-			<button type="button" class="btn ghost nap-room"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span data-i18n="rise_open_snoozed_tabs">Open Snoozed tabs</span></button>
+			<div class="acts">
+				<button type="button" class="btn ghost nap-room"><i class="ic" style="--i:url(../icons/choices/nap-room.svg)" aria-hidden="true"></i><span data-i18n="rise_open_snoozed_tabs">Open Snoozed tabs</span></button>
+				<button type="button" class="btn" id="close-page"><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i><span data-i18n="rise_close_page">Close this page</span></button>
+			</div>
 		</div>
 		<h1 id="headline" data-i18n="rise_back_on_time">Back on time.</h1>
 		<p class="lede" id="when"></p>
@@ -73,12 +77,11 @@
 			<div class="pt b"><span class="lab" id="to-day"></span><span class="tm" id="to-time"></span><div class="k"></div></div>
 			<span class="mid" id="took"></span>
 		</div>
-		<h2 id="count"></h2>
-		<div class="tab-list" role="list"></div>
-		<div class="foot">
-			<button type="button" class="btn" id="close-page"><i class="ic" style="--i:url(../icons/close.svg)" aria-hidden="true"></i><span data-i18n="rise_close_page">Close this page</span></button>
-			<span data-i18n="rise_click_a_tab">Click a tab to go to it; this page then closes on its own.</span>
+		<div class="list-head">
+			<h2 id="count"></h2>
+			<span class="hint" data-i18n="rise_click_a_tab">Click a tab to go to it; this page then closes on its own.</span>
 		</div>
+		<div class="tab-list" role="list"></div>
 	</main>
 
 	<script type="text/javascript" src="../scripts/dayjs.min.js"></script>

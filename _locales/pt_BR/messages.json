@@ -1278,6 +1278,24 @@
 	"popup_time_of_day": {
 		"message": "Período do dia"
 	},
+	"popup_sub_1_day": {
+		"message": "−1 dia"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 h"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 min"
+	},
+	"popup_add_5_min": {
+		"message": "+5 min"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 h"
+	},
+	"popup_add_1_day": {
+		"message": "+1 dia"
+	},
 	"popup_first_back": {
 		"message": "Primeira volta"
 	},

@@ -1098,6 +1098,24 @@
 	"popup_time_of_day": {
 		"message": "Günün saati"
 	},
+	"popup_sub_1_day": {
+		"message": "−1 gün"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 sa"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 dk"
+	},
+	"popup_add_5_min": {
+		"message": "+5 dk"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 sa"
+	},
+	"popup_add_1_day": {
+		"message": "+1 gün"
+	},
 	"popup_first_back": {
 		"message": "İlk dönüş"
 	},

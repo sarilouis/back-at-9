@@ -918,6 +918,24 @@
 	"popup_time_of_day": {
 		"message": "Thời điểm trong ngày"
 	},
+	"popup_sub_1_day": {
+		"message": "−1 ngày"
+	},
+	"popup_sub_1_hr": {
+		"message": "−1 giờ"
+	},
+	"popup_sub_5_min": {
+		"message": "−5 phút"
+	},
+	"popup_add_5_min": {
+		"message": "+5 phút"
+	},
+	"popup_add_1_hr": {
+		"message": "+1 giờ"
+	},
+	"popup_add_1_day": {
+		"message": "+1 ngày"
+	},
 	"popup_first_back": {
 		"message": "Quay lại lần đầu"
 	},
