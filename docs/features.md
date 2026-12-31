@@ -368,11 +368,13 @@ A startup snooze is stored with a time 20 years ahead and a startup flag (repeat
 
 The **Where tabs come back** setting (Settings › Coming back) decides where a tab or a selection opens when it comes back by itself:
 
-- **Where they came from** (default): the window it was snoozed from, if that window is still open. Otherwise the window you're using (the focused one, or the last one).
-- **The window you're using**: the focused window, or the last one.
+- **Where they came from** (default): the window it was snoozed from, if that window is still open. Otherwise the window you're using.
+- **The window you're using**: the focused window or, while you're in another app, the one you used last. A tab from a private window goes by the private windows, anything else by the normal ones.
 - **A new window**: a new window. Everything that comes back at the same moment shares one new window (one for private tabs, one for the rest).
 
 A snooze records its window's id and a random id for the browser session (kept in `storage.session`, which the browser clears when it closes). Window ids are reused after a restart, so a window only counts while the session is the same: after the browser restarts, and for startup snoozes, "Where they came from" acts like "The window you're using". Snoozing from the popup, the right-click menu or a shortcut records the window; entries snoozed before 3.0.0, imported entries and links pasted in Settings have no window. A private entry only goes to a private window.
+
+The last window used is the one the browser reports (`windows.getLastFocused`). When that's a popup, or a window of the other kind (private or not), it's the last suitable one that's still open among those the background noted as the focus moved (their ids, in `storage.session`). The newest window is used only when neither knows.
 
 Opening an entry from Snoozed tabs ("Open now", "Open all") always opens it in the window you're using, whatever the setting. Whole windows aren't affected: they come back as a window, as described above.
 
