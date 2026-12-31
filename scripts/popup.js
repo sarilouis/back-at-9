@@ -818,7 +818,8 @@ async function buildCustomChoice() {
 	// +5 min, −1 hr, +1 day: move the chosen date and time together, so an hour past midnight is the next day
 	document.querySelectorAll('.nudge').forEach(n => n.addEventListener('click', _ => choose(moved(+n.dataset.value))));
 
-	dateWrap.querySelector('.f-innerContainer').addEventListener('click', e => {if (e.target.classList.contains('f-day')) read()});
+	// a day clicked. The picker stops the click from going any further, so listening for it on the calendar doesn't work
+	date.config.onChange.push(read);
 	// another month draws new days
 	['onMonthChange', 'onYearChange'].forEach(hook => date.config[hook].push(_ => setTimeout(render, 0)));
 	if (amPM) amPM.addEventListener('click', read);

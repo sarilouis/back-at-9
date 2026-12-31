@@ -2,6 +2,11 @@
 
 ## Back at 9
 
+### Unreleased
+
+**Choose a time**
+- Clicking a day in the calendar works again. The day was marked, but the time to come back stayed the same: Snooze stayed off, or used the day chosen before
+
 ### 3.2.0
 
 **Choose a time**
