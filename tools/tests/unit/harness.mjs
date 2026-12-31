@@ -10,6 +10,7 @@
 //   local:    what chrome.storage.local starts with
 //   sync:     a SyncArea to share with other sandboxes (two "devices" on one account); a fresh one by default
 //   browser:  'chrome' (default) or 'firefox', for navigator.userAgent
+//   answers:  what other chrome.* calls answer, e.g. {'windows.getAll': [...]}; an Error makes the call fail
 //
 // Every chrome.* call the fake doesn't implement resolves to undefined and is recorded in ext.calls, e.g.
 // ext.calls.filter(c => c.api === 'tabs.create').
@@ -87,7 +88,7 @@ export class SyncArea extends Area {
 	}
 }
 
-export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync.js', 'rail.js'], local = {}, sync = new SyncArea(), browser = 'chrome', locale = 'en'} = {}) {
+export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync.js', 'rail.js'], local = {}, sync = new SyncArea(), browser = 'chrome', locale = 'en', answers = {}} = {}) {
 	const calls = [];
 	const clock = {t: new Date(now).getTime()};
 	const localArea = new Area('local', local), sessionArea = new Area('session');
@@ -96,7 +97,7 @@ export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync
 
 	const event = api => ({addListener: l => calls.push({api: api + '.addListener', args: [l]}), removeListener() {}, hasListener: () => false});
 	// what the APIs the fake doesn't have answer: one focused window with no tabs; everything else is undefined
-	const ANSWERS = {'windows.getAll': [{id: 1, type: 'normal', focused: true, incognito: false}], 'windows.create': {id: 2, tabs: [{id: 20}]}, 'tabs.query': [], 'commands.getAll': []};
+	const ANSWERS = {'windows.getAll': [{id: 1, type: 'normal', focused: true, incognito: false}], 'windows.create': {id: 2, tabs: [{id: 20}]}, 'tabs.query': [], 'commands.getAll': [], ...answers};
 	// any API the fake doesn't have: records the call and answers, by callback or promise; its events accept listeners
 	const stub = (api) => new Proxy(function () {}, {
 		get: (_, prop) => {
@@ -106,6 +107,7 @@ export function load({now = '2026-12-16T10:00:00', scripts = ['common.js', 'sync
 		},
 		apply: (_, __, args) => {
 			calls.push({api, args});
+			if (ANSWERS[api] instanceof Error) return Promise.reject(ANSWERS[api]);
 			const answer = clone(ANSWERS[api]);
 			if (typeof args.at(-1) === 'function') { const cb = args.at(-1); queueMicrotask(() => cb(answer)); return undefined }
 			return Promise.resolve(answer);

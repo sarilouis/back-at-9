@@ -339,6 +339,8 @@ chrome.runtime.onInstalled.addListener(async details => {
 chrome.runtime.onStartup.addListener(_ => { checkToolbarTheme(); init(true) });
 // name this browser session early, before a popup can, so every snooze in it records the same one
 getBrowserSession();
+// "the window you're using", for when a tab comes back while you're in another app (getTargetWindow)
+if (chrome.windows && chrome.windows.onFocusChanged) chrome.windows.onFocusChanged.addListener(rememberUsedWindow);
 chrome.alarms.onAlarm.addListener(async a => {
 	if (a.name === 'wakeUpTabs') await wakeUpTask();
 	if (a.name === 'wakeUpWhenOnline') await wakeUpWhenOnline();

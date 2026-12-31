@@ -216,11 +216,37 @@ async function createWindow(tabId) {
 	return new Promise(r => chrome.windows.create({url: `/html/rise-and-shine.html#${tabId}`}, r));
 }
 var isIncognitoAllowed = _ => new Promise(r => chrome.extension.isAllowedIncognitoAccess(r));
-// The window to open tabs in: the focused one of the right kind (private or not), otherwise the last one.
+// The windows you've used, last used first, noted by the background as the focus moves. Ids only, in memory: they
+// mean nothing once the browser closes. Changes run one at a time, so quick switches don't overwrite each other.
+var usedWindowsQueue = Promise.resolve();
+function rememberUsedWindow(id) {
+	if (!chrome.storage.session || !(id >= 0)) return usedWindowsQueue;	// -1: the focus left the browser
+	return usedWindowsQueue = usedWindowsQueue.then(async _ => {
+		await chrome.storage.session.set({usedWindows: [id, ...(await getUsedWindows()).filter(w => w !== id)].slice(0, 50)});
+	}).catch(_ => {});
+}
+async function getUsedWindows() {
+	try { return (await chrome.storage.session.get('usedWindows')).usedWindows || [] } catch (e) { return [] }
+}
+// The window to open tabs in, of the right kind (private or not): the focused one, otherwise the one used last.
+// No window is focused while you're in another app, and getAll() lists windows in the order they were opened, so its
+// last one can be a window you haven't touched in days: it's only used when nothing else is known.
 // From the background, the "current window" can be a private window, so this is picked explicitly.
 async function getTargetWindow(incognito = false) {
 	var windows = (await getAllWindows()).filter(w => !!w.incognito === !!incognito);
-	return windows.find(w => w.focused) || windows[windows.length - 1];
+	var focused = windows.find(w => w.focused);
+	if (focused || windows.length < 2) return focused || windows[0];
+	// the browser's own answer can be a popup or a window of the other kind: then go by the ones noted
+	var last = await getLastFocusedWindow();
+	for (var id of [last && last.id, ...await getUsedWindows()]) {
+		var used = windows.find(w => w.id === id);
+		if (used) return used;
+	}
+	return windows[windows.length - 1];
+}
+async function getLastFocusedWindow() {
+	// fails when that's a private window Back at 9 isn't allowed in
+	try { return await chrome.windows.getLastFocused({windowTypes: ['normal']}) } catch (e) { return undefined }
 }
 // Firefox reader view pages are saved as about:reader; open the original page instead
 var getOpenableUrl = url => url.startsWith('about:reader') ? decodeURIComponent(url.substr(url.lastIndexOf('url=') + 4)) : url;

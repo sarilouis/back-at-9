@@ -185,6 +185,26 @@ try {
 	const closed = await comeBack('same', `var C = await chrome.windows.create({url: 'about:blank'}); entry.windowId = C.id; await saveTab(entry); await chrome.windows.remove(C.id); await chrome.windows.update(${setup.B}, {focused: true});`);
 	check('"Where they came from" with that window closed: the window you\'re using', closed.openedIn && closed.openedIn !== setup.A && !closed.newWindows.length, closed);
 
+	// You're in another app: no window is focused. Headless Chrome always has one, so getAll's answer is changed here.
+	const away = await bg(`
+		var getAll = chrome.windows.getAll, getLastFocused = chrome.windows.getLastFocused;
+		// opened without the focus, so the window used last is another one
+		var newest = await chrome.windows.create({url: 'about:blank', focused: false});
+		await new Promise(r => setTimeout(r, 500));
+		var res = {newest: newest.id, lastFocused: (await getLastFocused.call(chrome.windows)).id, open: (await chrome.windows.getAll()).map(w => w.id), noted: await getUsedWindows()};
+		chrome.windows.getAll = (o, cb) => getAll.call(chrome.windows, o, ws => cb(ws.map(w => ({...w, focused: false}))));
+		try {
+			res.asked = (await getTargetWindow()).id;
+			chrome.windows.getLastFocused = async _ => { throw new Error('none') };
+			await rememberUsedWindow(newest.id); await rememberUsedWindow(${setup.A}); await rememberUsedWindow(-1);
+			res.fromNoted = (await getTargetWindow()).id;
+		} finally { chrome.windows.getAll = getAll; chrome.windows.getLastFocused = getLastFocused }
+		await chrome.windows.remove(newest.id);
+		return res;`);
+	check('in another app: the window the browser says was used last, not the newest', away.lastFocused !== away.newest && away.asked === away.lastFocused, {away, setup});
+	check('the background notes the windows you use', away.noted.find(id => away.open.includes(id)) === away.lastFocused, away);
+	check('in another app: otherwise the last one the background noted', away.fromNoted === setup.A, {away, setup});
+
 	const together = await bg(`
 		var o = await getOptions(); o.comeBack = 'new'; await saveOptions(o);
 		var before = (await chrome.windows.getAll()).map(w => w.id);

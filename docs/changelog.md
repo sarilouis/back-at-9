@@ -2,6 +2,11 @@
 
 ## Back at 9
 
+### Unreleased
+
+**Coming back**
+- When a tab can't go back to the window it came from, or you chose The window you're using, it opens in the window you used last, even while you're in another app. It could open in the most recently opened window instead. Whole windows and Back at 9's own pages follow the same rule
+
 ### 3.2.0
 
 **Choose a time**
