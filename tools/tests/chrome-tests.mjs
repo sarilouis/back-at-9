@@ -403,6 +403,13 @@ try {
 				q('.nudge[data-value="-1440"]').focus(); q('.nudge[data-value="-1440"]').click();
 				await wait(100);
 				r.backToNow = submit.disabled && document.activeElement === q('.nudge[data-value="1440"]');
+				const days = () => [...document.querySelectorAll('.date-wrapper .f-day:not(.f-disabled)')];
+				days()[2].click();	// today is the first that can be picked
+				await wait(100);
+				r.picksDay = day() !== t('popup_right_now') && !submit.disabled && days()[2].classList.contains('selected');
+				days()[0].click();
+				await wait(100);
+				r.picksToday = day() === t('popup_right_now') && submit.disabled;
 				q('.nudge[data-value="5"]').focus(); key(document.activeElement, 'ArrowRight', 39);
 				r.arrows = document.activeElement === q('.nudge[data-value="60"]') && document.activeElement.tabIndex === 0;
 				// half past midnight today has passed (unless it's before then), and Enter moves it to tomorrow
@@ -428,7 +435,8 @@ try {
 				r.closed = !!q('.special-choices .repeat-choice') && document.activeElement.id === 'custom';
 				return r;`);
 			for (const [k, name] of Object.entries({opens: 'opens on the time now, on the hour, with Snooze off', tabbable: 'has hour, minute and am/pm in the Tab order', groups: 'has one Tab stop in each set of buttons',
-				dayLater: '+1 day turns Snooze on', backToNow: '-1 day goes back to now, and focus moves to a button that works', arrows: 'the arrows move inside a set of buttons',
+				dayLater: '+1 day turns Snooze on', backToNow: '-1 day goes back to now, and focus moves to a button that works', picksDay: 'clicking a day in the calendar picks it and turns Snooze on', picksToday: 'clicking today goes back to now',
+				arrows: 'the arrows move inside a set of buttons',
 				passed: 'keeps a typed time that has passed', tomorrow: 'Enter moves a passed time to tomorrow', morning: 'Morning can always be picked',
 				repeat: 'R goes to the schedule, with nothing picked', schedule: 'a weekday turns Snooze on and says when it\'s first back', closed: 'closing puts Repeat back'}))
 				if (k in picker || !['passed', 'tomorrow'].includes(k)) check(`Choose a time: ${name}`, picker[k], picker);
