@@ -1268,10 +1268,6 @@
 		"message": "Tarde",
 		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock to 2 pm. Keep short."
 	},
-	"popup_same_time": {
-		"message": "A la misma hora que ahora",
-		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock back to the time of day it is now (the panel opens on this time tomorrow). Keep short."
-	},
 	"popup_current_time": {
 		"message": "Hora actual"
 	},
@@ -1295,9 +1291,6 @@
 	},
 	"popup_add_1_day": {
 		"message": "+1 día"
-	},
-	"popup_first_back": {
-		"message": "Primer regreso"
 	},
 	"popup_repeat": {
 		"message": "Repetir"
@@ -1527,6 +1520,26 @@
 	},
 	"popup_snooze": {
 		"message": "Posponer"
+	},
+	"popup_right_now": {
+		"message": "Eso es ahora mismo"
+	},
+	"popup_pick_later": {
+		"message": "Elige una hora más tarde u otro día"
+	},
+	"popup_time_passed": {
+		"message": "Hoy ya pasaron las $TIME$",
+		"placeholders": {
+			"time": {
+				"content": "$1"
+			}
+		}
+	},
+	"popup_make_tomorrow": {
+		"message": "Cambiar a mañana"
+	},
+	"popup_nudges": {
+		"message": "Adelantar o retrasar"
 	},
 	"popup_pick_days": {
 		"message": "Elige los días"

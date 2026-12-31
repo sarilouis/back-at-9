@@ -121,13 +121,6 @@ function whenText(ms) {
 	if (now.diff(d, 'd') < 7) return t('nap_when_day', d.format(t('nap_fmt_day')), timeText(ms));
 	return d.format(d.year() === now.year() ? t('nap_fmt_day') : t('nap_fmt_date_year'));
 }
-// "in 1 h 10 min", "in 21 h", "in 5 days", "due 2 h ago"
-function relText(ms) {
-	var diff = ms - Date.now(), m = Math.round(Math.abs(diff) / 60000);
-	if (m < 1) return t('nap_rel_now');
-	var s = m < 60 ? tn('nap_dur_min', m) : m < 600 ? (m % 60 ? t('nap_dur_h_min', Math.floor(m / 60), m % 60) : tn('nap_dur_h', Math.floor(m / 60))) : m < 2880 ? tn('nap_dur_h', Math.round(m / 60)) : tn('nap_dur_days', Math.round(m / 1440));
-	return diff < 0 ? t('nap_rel_due_ago', s) : t('nap_rel_in', s);
-}
 var DAY_PLURAL = [_ => t('nap_days_sun'), _ => t('nap_days_mon'), _ => t('nap_days_tue'), _ => t('nap_days_wed'), _ => t('nap_days_thu'), _ => t('nap_days_fri'), _ => t('nap_days_sat')];
 // how a repeating entry repeats: "Weekdays @ 9:00 am", "Every evening @ 6:00 pm", "Monthly on the 1st @ 9:00 am"
 function repeatLabel(tab) {
@@ -936,7 +929,7 @@ function resizePopupIframe() {
 		var doc = frame.contentWindow.document;
 		var width = Math.max(doc.body.scrollWidth, doc.body.offsetWidth);
 		if (width) frame.style.width = Math.min(width, window.innerWidth - 32) + 'px';
-		frame.style.height = Math.min(doc.documentElement.scrollHeight, window.innerHeight - 32) + 'px';
+		frame.style.height = Math.min(doc.body.offsetHeight, window.innerHeight - 32) + 'px';
 	} catch (e) {}
 }
 function closePopupModal() {

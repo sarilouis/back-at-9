@@ -168,7 +168,8 @@ body.unsnoozable .pop-note {
 	padding: 2px 18px 0;
 }
 body.custom-open .section.choices {
-	min-height: 296px;
+	display: block;
+	padding-bottom: 8px;
 }
 /* an option: its key and label, the time of day under the label; the day, and the time under it, on the right */
 .choice {
@@ -301,7 +302,7 @@ body.dark .choice.focused .label, body.dark .choice:focus-visible .label {
 	content: ' · ' attr(data-passed);
 }
 body.custom-open .choice {
-	visibility: hidden;
+	display: none;
 }
 
 /* Morning / Evening / Current time */
@@ -398,13 +399,6 @@ body.dark .custom-choice:hover, body.dark .custom-choice.really-focused, body.da
 .custom-choice .label {
 	white-space: nowrap;
 }
-.custom-info {
-	display: none;
-	align-items: center;
-	gap: 10px;
-	flex: 1;
-	min-width: 0;
-}
 .custom-choice.focused {
 	cursor: default;
 	background: var(--chip-hi);
@@ -414,43 +408,64 @@ body.dark .custom-choice:hover, body.dark .custom-choice.really-focused, body.da
 body.dark .custom-choice.focused {
 	color: var(--ink);
 }
-/* in the panel, under the clock: when the tab comes back, and the Snooze button */
+/* the panel's bottom line: when the tab comes back, or why it can't yet, and the Snooze button under the clock's column */
 .overlay-foot {
-	grid-column: 2;
-	align-self: end;
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: subgrid;
+	align-items: center;
+	min-height: 60px;
+	margin: 0 -10px;
+	padding: 8px 10px;
+	border-top: 1px solid var(--rule);
 }
-/* with Repeat on, the schedule's columns fill the panel; the button sits at the foot of the right one */
-.repeat-container:not(.hidden) {
-	grid-row: 2 / 4;
+.result {
+	min-width: 0;
+	padding-inline-start: 4px;
+	line-height: 1.3;
 }
-.repeat-container:not(.hidden) ~ .overlay-foot {
-	grid-row: 2 / 4;
-	position: relative;
-	z-index: 1;
-}
-.overlay-foot .custom-info {
-	display: flex;
-	flex-direction: column;
-	align-items: stretch;
-	gap: 6px;
-}
-.custom-info .display {
+.result .display {
 	display: flex;
 	align-items: baseline;
-	justify-content: center;
-	gap: 8px;
-	min-width: 0;
-	white-space: nowrap;
+	gap: 7px;
 	overflow: hidden;
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
 }
 .date-display {
-	color: var(--ink2);
-	font-size: 13.5px;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 .time-display {
-	font-size: 15px;
+	font-weight: 500;
+}
+.overlay-foot.idle .display {
+	font-weight: 500;
+	color: var(--ink2);
+}
+.foot-sub, .make-tomorrow {
+	font-size: 12.5px;
+	color: var(--ink2);
+}
+.foot-sub {
+	display: block;
+}
+.foot-sub:empty {
+	display: none;
+}
+.make-tomorrow {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--rail);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: .18em;
+	cursor: pointer;
+}
+.make-tomorrow[hidden] {
+	display: none;
 }
 .submit-btn.btn {
 	justify-content: center;
@@ -461,9 +476,12 @@ body.dark .custom-choice.focused {
 	font-size: 15px;
 	font-weight: 600;
 }
-.submit-btn.disabled {
-	opacity: .4;
-	pointer-events: none;
+.submit-btn.btn:disabled {
+	background: var(--chip-hi);
+	border-color: transparent;
+	color: var(--ink2);
+	opacity: .7;
+	filter: none;
 }
 .custom-choice.disabled, .repeat-choice.disabled {
 	pointer-events: none;
@@ -537,40 +555,59 @@ body.show-shortcuts .repeat-choice::after {
 }
 
 /* ---------------------------------------------------------------- the form over the options */
+/* The day on the left, the time on the right, each with the buttons that change it; the result and Snooze along the bottom. */
 .form-overlay {
 	display: none;
-	position: absolute;
-	inset: 0 18px;
-	z-index: 2;
-	padding: 4px 8px 8px;
+	overflow: hidden;
+	padding: 8px 10px 0;
 	border-radius: 12px;
 	background: var(--wash);
-	grid-template-columns: minmax(0, 1fr) 206px;
-	grid-template-rows: auto auto 1fr;
-	gap: 6px 14px;
-	align-items: start;
+	grid-template-columns: minmax(0, 1fr) 222px;
+	gap: 10px 16px;
 }
 .form-overlay.show {
 	display: grid;
 }
-.overlay-head {
-	grid-column: 1 / -1;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+/* beside When?: Repeat (moved up here while the panel is open) and × */
+.overlay-close-btn {
+	display: none;
 }
-.overlay-head h3 {
-	font-size: 13px;
-	font-weight: 600;
-	color: var(--ink2);
-}
-.overlay-close-btn.ibtn {
+body.custom-open .overlay-close-btn {
+	display: inline-flex;
 	width: 28px;
 	height: 28px;
+	margin-inline-end: -6px;
 }
 .overlay-close-btn .ic {
 	width: 16px;
 	height: 16px;
+}
+body.custom-open .pop-q2 {
+	align-items: center;
+	gap: 8px;
+	padding: 5px 18px 1px;
+}
+body.custom-open .pop-q2 h2 {
+	margin-inline-end: auto;
+}
+body.custom-open .section.special-choices {
+	display: none;
+}
+.pop-q2 .repeat-choice {
+	gap: 7px;
+	height: 28px;
+	padding: 0 6px;
+	border-radius: 8px;
+	background: none;
+	box-shadow: none;
+	font-size: 13.5px;
+}
+.pop-q2 .repeat-choice .ic {
+	width: 16px;
+	height: 16px;
+}
+.pop-q2 .sw-t {
+	margin: 0;
 }
 .hidden, .repeat-container:not(.hidden) ~ .date-wrapper, .repeat-container:not(.hidden) ~ .time-wrapper {
 	display: none !important;
@@ -578,26 +615,16 @@ body.show-shortcuts .repeat-choice::after {
 .date-wrapper, .time-wrapper, .repeat-section, .repeat-time-wrapper {
 	min-width: 0;
 }
-.date-wrapper {
-	grid-row: 2 / 4;
-}
-.time-wrapper {
-	grid-column: 2;
-	grid-row: 2;
-}
-.time-wrapper, .repeat-time-wrapper {
+.date-wrapper, .time-wrapper, .repeat-time-wrapper {
 	display: flex;
 	flex-direction: column;
-	align-items: stretch;
 	gap: 8px;
-	padding-top: 4px;
 }
 .repeat-container {
 	grid-column: 1 / -1;
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 206px;
-	gap: 14px;
-	align-items: start;
+	grid-template-columns: subgrid;
+	min-height: 268px;
 }
 .repeat-section {
 	display: flex;
@@ -676,20 +703,18 @@ body.dark .repeat-interval-picker > button.active {
 .repeat-container .f-day.f-disabled.nextMonthDay, .repeat-container .f-day.f-disabled.nextMonthDay:hover {
 	display: none;
 }
-/* under the calendar: move the chosen time by 5 minutes, an hour or a day */
-.date-wrapper {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-}
+/* under the calendar and under the clock: a day, an hour or 5 minutes earlier or later */
 .nudges {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr)) 2px repeat(3, minmax(0, 1fr));	/* the pluses a little apart from the minuses */
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
 	gap: 4px;
-	padding-inline: 4px;
+}
+.date-wrapper .nudges {
+	margin-top: auto;
 }
 .nudge {
-	height: 26px;
+	height: 28px;
 	padding: 0 2px;
 	border: 0;
 	border-radius: 8px;
@@ -701,9 +726,6 @@ body.dark .repeat-interval-picker > button.active {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	cursor: pointer;
-}
-.nudge:nth-child(4) {
-	grid-column: 5;
 }
 .nudge:not(:disabled):hover {
 	box-shadow: inset 0 0 0 1px var(--rail-soft);
@@ -721,19 +743,20 @@ body.dark .nudge:not(:disabled):hover {
 	outline: 2px solid var(--rail);
 	outline-offset: -2px;
 }
-/* under the clock: same time as now, morning, afternoon, evening, each with its time */
+/* morning, afternoon, evening, each with its time */
 .time-choices {
 	display: flex;
 	flex-direction: column;
-	gap: 3px;
+	gap: 4px;
+	margin-top: auto;
 }
 .time-choice {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 8px;
-	height: 26px;
-	padding: 0 9px;
+	gap: 6px;
+	height: 32px;
+	padding: 0 10px;
 	border: 0;
 	border-radius: 8px;
 	background: var(--paper);
@@ -745,6 +768,13 @@ body.dark .nudge:not(:disabled):hover {
 .time-choice > span:first-child {
 	overflow: hidden;
 	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.time-choice .next-day {
+	margin-inline-end: auto;
+	font-size: 11.5px;
+	font-weight: 400;
+	color: var(--ink2);
 	white-space: nowrap;
 }
 .time-choice .tm {
@@ -775,18 +805,24 @@ body.dark .time-choice.active, body.dark .time-choice.active .tm, body.dark .tim
 	opacity: .4;
 	cursor: default;
 }
-.next {
-	text-align: center;
+/* the one-off panel's clock is its main control */
+.time-wrapper .f-time, .repeat-time-wrapper .f-time {
+	height: 54px;
+	font-size: 26px;
 }
-.next h4 {
-	font-size: 11.5px;
-	font-weight: 500;
+:is(.time-wrapper, .repeat-time-wrapper) .f-am-pm {
+	margin-inline-end: 6px;
+	padding: 6px 8px;
+	background: var(--chip);
+	font-size: 13px;
+	color: var(--ink);
+}
+/* the next month's first days can be picked, so they don't look like the days that have passed */
+.date-wrapper .f-day.nextMonthDay:not(.selected):not(.f-disabled) {
 	color: var(--ink2);
 }
-#next-wakeup {
-	font: 500 11.5px/1.4 var(--mono);
-	font-stretch: 87.5%;
-	color: var(--ink);
+.date-wrapper .f-day {
+	height: 30px;
 }
 
 /* ---------------------------------------------------------------- footer */
@@ -1005,9 +1041,6 @@ body.show-shortcuts .shortcut-overlay {
 body.embedded .pop-h {
 	padding-top: 14px;
 }
-body.repeating .custom-info .time-display {
-	display: none;
-}
 body.unsnoozable .pop-q2 h2 {
 	display: none;
 }
@@ -1016,9 +1049,4 @@ body.unsnoozable .pop-q2 h2 {
 }
 .repeat-choice.disabled .sw-t {
 	opacity: .5;
-}
-
-/* with Repeat on, First back says when (the schedule is in the ticks); without it, the day and time do */
-body.repeating .overlay-foot .display, body:not(.repeating) .overlay-foot .next {
-	display: none;
 }

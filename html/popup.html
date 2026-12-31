@@ -28,14 +28,12 @@
 		</div>
 
 		<div class="pop-rail" id="pop-rail" aria-hidden="true"></div>
-		<div class="pop-q2"><h2 id="when-title" data-i18n="popup_when">When?</h2><p class="pop-note" id="pop-note"></p></div>
+		<div class="pop-q2"><h2 id="when-title" data-i18n="popup_when">When?</h2><p class="pop-note" id="pop-note"></p>
+			<button type="button" class="overlay-close-btn ibtn" aria-label="Close" data-i18n-aria-label="popup_close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
+		</div>
 
 		<div class="section choices">
-			<div class="form-overlay" role="dialog" aria-labelledby="overlay-title">
-				<div class="overlay-head">
-					<h3 id="overlay-title" data-i18n="popup_custom_title">Choose your own time</h3>
-					<button type="button" class="overlay-close-btn ibtn" aria-label="Close" data-i18n-aria-label="popup_close"><i class="ic" style="--i:url(../icons/close.svg)"></i></button>
-				</div>
+			<div class="form-overlay" role="group" aria-label="Choose your own time">
 				<div class="repeat-container hidden">
 					<div class="repeat-section">
 						<div class="repeat-interval-picker seg">
@@ -47,33 +45,29 @@
 					</div>
 					<div class="repeat-time-wrapper">
 						<div id="repeat-time"></div>
-						<div class="time-choices" role="group" aria-label="Time" data-i18n-aria-label="popup_time_of_day">
-							<button type="button" class="time-choice" data-value="same"><span data-i18n="popup_same_time">Same time as now</span><span class="tm"></span></button>
+						<div class="time-choices" role="toolbar" aria-label="Time of day" data-i18n-aria-label="popup_time_of_day">
 							<button type="button" class="time-choice" data-value="morning"><span data-i18n="popup_morning">Morning</span><span class="tm"></span></button>
 							<button type="button" class="time-choice" data-value="afternoon"><span data-i18n="popup_afternoon">Afternoon</span><span class="tm"></span></button>
 							<button type="button" class="time-choice" data-value="evening"><span data-i18n="popup_evening">Evening</span><span class="tm"></span></button>
-						</div>
-						<div class="next">
-							<h4 data-i18n="popup_first_back">First back</h4>
-							<div id="next-wakeup">–</div>
 						</div>
 					</div>
 				</div>
 				<div class="date-wrapper">
 					<div id="date"></div>
-					<div class="nudges">
+					<div class="nudges" role="toolbar" aria-label="Move earlier or later" data-i18n-aria-label="popup_nudges">
 						<button type="button" class="nudge" data-value="-1440" data-i18n="popup_sub_1_day">−1 day</button>
-						<button type="button" class="nudge" data-value="-60" data-i18n="popup_sub_1_hr">−1 hr</button>
-						<button type="button" class="nudge" data-value="-5" data-i18n="popup_sub_5_min">−5 min</button>
-						<button type="button" class="nudge" data-value="5" data-i18n="popup_add_5_min">+5 min</button>
-						<button type="button" class="nudge" data-value="60" data-i18n="popup_add_1_hr">+1 hr</button>
 						<button type="button" class="nudge" data-value="1440" data-i18n="popup_add_1_day">+1 day</button>
 					</div>
 				</div>
 				<div class="time-wrapper">
 					<div id="time"></div>
-					<div class="time-choices" role="group" aria-label="Time" data-i18n-aria-label="popup_time_of_day">
-						<button type="button" class="time-choice" data-value="same"><span data-i18n="popup_same_time">Same time as now</span><span class="tm"></span></button>
+					<div class="nudges" role="toolbar" aria-label="Move earlier or later" data-i18n-aria-label="popup_nudges">
+						<button type="button" class="nudge" data-value="-60" data-i18n="popup_sub_1_hr">−1 hr</button>
+						<button type="button" class="nudge" data-value="-5" data-i18n="popup_sub_5_min">−5 min</button>
+						<button type="button" class="nudge" data-value="5" data-i18n="popup_add_5_min">+5 min</button>
+						<button type="button" class="nudge" data-value="60" data-i18n="popup_add_1_hr">+1 hr</button>
+					</div>
+					<div class="time-choices" role="toolbar" aria-label="Time of day" data-i18n-aria-label="popup_time_of_day">
 						<button type="button" class="time-choice" data-value="morning"><span data-i18n="popup_morning">Morning</span><span class="tm"></span></button>
 						<button type="button" class="time-choice" data-value="afternoon"><span data-i18n="popup_afternoon">Afternoon</span><span class="tm"></span></button>
 						<button type="button" class="time-choice" data-value="evening"><span data-i18n="popup_evening">Evening</span><span class="tm"></span></button>

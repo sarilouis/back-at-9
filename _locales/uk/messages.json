@@ -1448,10 +1448,6 @@
 		"message": "Пообіддя",
 		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock to 2 pm. Keep short."
 	},
-	"popup_same_time": {
-		"message": "Та сама година, що й зараз",
-		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock back to the time of day it is now (the panel opens on this time tomorrow). Keep short."
-	},
 	"popup_current_time": {
 		"message": "Поточний час"
 	},
@@ -1475,9 +1471,6 @@
 	},
 	"popup_add_1_day": {
 		"message": "+1 день"
-	},
-	"popup_first_back": {
-		"message": "Перше повернення"
 	},
 	"popup_repeat": {
 		"message": "Повтор"
@@ -1716,6 +1709,26 @@
 	},
 	"popup_snooze": {
 		"message": "Відкласти"
+	},
+	"popup_right_now": {
+		"message": "Це просто зараз"
+	},
+	"popup_pick_later": {
+		"message": "Виберіть пізніший час або інший день"
+	},
+	"popup_time_passed": {
+		"message": "$TIME$ сьогодні вже минуло",
+		"placeholders": {
+			"time": {
+				"content": "$1"
+			}
+		}
+	},
+	"popup_make_tomorrow": {
+		"message": "Перенести на завтра"
+	},
+	"popup_nudges": {
+		"message": "Раніше або пізніше"
 	},
 	"popup_pick_days": {
 		"message": "Виберіть дні"

@@ -364,20 +364,54 @@ try {
 		await sleep(2000);
 		if (page === 'popup.html') {
 			const picker = await evalIn(sessionId, `
-				document.querySelector('.custom-choice').click();
-				await new Promise(r => setTimeout(r, 300));
-				var wrap = document.querySelector('.time-wrapper'), at = () => document.querySelector('.time-display').innerText;
-				var focused = document.activeElement.classList.contains('f-hour');
-				var tabbable = [...wrap.querySelectorAll('.f-hour, .f-minute, .f-am-pm')].every(e => e.tabIndex === 0);
-				var shown = document.querySelector('.date-display').innerText + ' ' + at();
-				document.querySelector('.nudge[data-value="1440"]').click();
-				await new Promise(r => setTimeout(r, 300));
-				var dayLater = document.querySelector('.date-display').innerText;
-				document.querySelector('.nudge[data-value="-1440"]').click();
-				document.querySelector('.overlay-close-btn').click();
-				return {focused, tabbable, shown, dayLater, expect: dayText(dayjs().add(2, 'd'))};`);
-			check('Choose a time opens on the hour, with hour, minute and am/pm in the Tab order', picker.focused && picker.tabbable, picker);
-			check('Choose a time: +1 day moves the chosen day', picker.dayLater === picker.expect, picker);
+				const q = s => document.querySelector(s), wait = ms => new Promise(r => setTimeout(r, ms));
+				const wrap = q('.time-wrapper'), hour = q('.time-wrapper .f-hour'), minute = q('.time-wrapper .f-minute'), submit = q('.submit-btn');
+				const day = () => q('.date-display').innerText, at = () => q('.time-display').innerText;
+				const type = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})) };
+				const key = (el, key, which) => { const e = new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}); Object.defineProperty(e, 'which', {value: which}); el.dispatchEvent(e) };
+				const stops = s => [...document.querySelectorAll(s + ' button')].filter(b => b.tabIndex === 0 && !b.disabled).length;
+				if (new Date().getSeconds() > 50) await wait(11000);	// not across a minute
+				q('.custom-choice').click();
+				await wait(200);
+				const r = {};
+				r.opens = document.activeElement === hour && submit.disabled && +hour.value === dayjs().hour() % 12 + (dayjs().hour() % 12 ? 0 : 12) && +minute.value === dayjs().minute();
+				r.tabbable = [...wrap.querySelectorAll('.f-hour, .f-minute, .f-am-pm')].every(e => e.tabIndex === 0);
+				r.groups = [stops('.date-wrapper .nudges'), stops('.time-wrapper .nudges'), stops('.time-wrapper .time-choices')].join() === '1,1,1';
+				q('.nudge[data-value="1440"]').focus(); q('.nudge[data-value="1440"]').click();
+				await wait(100);
+				r.dayLater = day() === t('popup_tomorrow') && !submit.disabled;
+				q('.nudge[data-value="-1440"]').focus(); q('.nudge[data-value="-1440"]').click();
+				await wait(100);
+				r.backToNow = submit.disabled && document.activeElement === q('.nudge[data-value="1440"]');
+				q('.nudge[data-value="5"]').focus(); key(document.activeElement, 'ArrowRight', 39);
+				r.arrows = document.activeElement === q('.nudge[data-value="60"]') && document.activeElement.tabIndex === 0;
+				// half past midnight today has passed (unless it's before then), and Enter moves it to tomorrow
+				if (dayjs().hour() > 0) {
+					type(hour, '12'); type(minute, '30'); key(minute, 'a', 65);
+					await wait(100);
+					r.passed = submit.disabled && !q('.make-tomorrow').hidden && minute.value === '30';
+					key(minute, 'Enter', 13);
+					await wait(100);
+					r.tomorrow = day() === t('popup_tomorrow') && at() === '12:30am' && !submit.disabled;
+				}
+				q('.time-wrapper .time-choice[data-value=morning]').click();
+				await wait(100);
+				r.morning = !submit.disabled && q('.time-wrapper .time-choice[data-value=morning]').getAttribute('aria-pressed') === 'true';
+				document.getElementById('repeat').click();
+				await wait(300);
+				r.repeat = submit.disabled && document.activeElement.classList.contains('repeat-interval') && day() === t('popup_pick_days');
+				q('.day-choice span').click();
+				await wait(200);
+				r.schedule = !submit.disabled && q('.foot-sub').innerText.startsWith('First back');
+				document.getElementById('repeat').click();
+				q('.overlay-close-btn').click();
+				r.closed = !!q('.special-choices .repeat-choice') && document.activeElement.id === 'custom';
+				return r;`);
+			for (const [k, name] of Object.entries({opens: 'opens on the time now, on the hour, with Snooze off', tabbable: 'has hour, minute and am/pm in the Tab order', groups: 'has one Tab stop in each set of buttons',
+				dayLater: '+1 day turns Snooze on', backToNow: '-1 day goes back to now, and focus moves to a button that works', arrows: 'the arrows move inside a set of buttons',
+				passed: 'keeps a typed time that has passed', tomorrow: 'Enter moves a passed time to tomorrow', morning: 'Morning can always be picked',
+				repeat: 'R goes to the schedule, with nothing picked', schedule: 'a weekday turns Snooze on and says when it\'s first back', closed: 'closing puts Repeat back'}))
+				if (k in picker || !['passed', 'tomorrow'].includes(k)) check(`Choose a time: ${name}`, picker[k], picker);
 		}
 		if (page === 'nap-room.html') {
 			const rail = await evalIn(sessionId, `

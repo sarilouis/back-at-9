@@ -125,16 +125,17 @@ Options are stored as `snoozeOptions` in the settings: `{id}` or `{id, hidden: t
 
 ## Choose your own time
 
-**Choose a time** (key C) opens a date and time picker over the options, titled "Choose your own time". It opens on exactly 24 hours from now, so Snooze works straight away; picking another day keeps that time. While it's open, the rail's flag follows the chosen time.
+**Choose a time** (key C) opens a panel in place of the options: the day on the left, the time on the right, and the result with the **Snooze** button along the bottom. While it's open, **Repeat** sits beside "When?" with a ×, and the rail's flag follows the chosen time.
 
-- **Date**: a calendar starting today; past days can't be picked. Its first day of the week follows the "Week starts on" setting.
-- **Time**: hours and minutes (1-minute steps), 12- or 24-hour depending on the Time format setting. The picker opens with the hour selected, ready to type over; Tab moves on to the minutes and then am/pm, which Space, the up and down arrows, or A and P change.
-- **−1 day, −1 hr, −5 min, +5 min, +1 hr, +1 day** under the calendar move the chosen time, and the day with it when it crosses midnight. One that would land in the past can't be pressed.
-- **Time choices** under the clock, each with its time: **Same time as now**, **Morning** and **Evening** (your times from Settings), and **Afternoon** (2:00 pm). The one matching the clock is marked; one already past on the chosen day can't be picked. You can also type a time in the clock.
-- If the chosen date and time fall in the past, the picker resets to now. The chosen day and time, and the **Snooze** button, sit under the clock. The button is enabled only when the time is in the future.
-- In the calendar, the arrow keys pick the day before or after, or the same day a week away (the time stays). The chosen day is the calendar's stop in the Tab order (Shift+Tab from the hour).
-- **Enter** snoozes from anywhere in the picker; in the clock it takes the typed time first. The picker's own buttons (×, the time choices, the nudges, Weekly and Monthly) keep Enter for themselves, and Space ticks days.
-- Close the picker with ×, the C key or Escape.
+It opens on the current day and time, with the hour selected, ready to type over. You can't snooze to now, so **Snooze** is off until you change the day or the time; until then the panel follows the clock.
+
+- **Day**: a calendar starting today; past days can't be picked. Its first day of the week follows the "Week starts on" setting. Picking a day keeps the time. **−1 day** and **+1 day** are under it.
+- **Time**: hours and minutes, 12- or 24-hour depending on the Time format setting. A complete hour moves on to the minutes, and A or P sets am or pm from any of the boxes, so `9` `30` `A` is 9:30 am. **−1 hr, −5 min, +5 min, +1 hr** are under the clock, and move the day too when they cross midnight. One that would land in the past can't be pressed.
+- **Morning**, **Afternoon** and **Evening**, each with its time: your morning and evening from Settings, and 2:00 pm. One that has already passed today says "tomorrow", and picks tomorrow.
+- **The result**: the day and time, and how long from now ("in 1 h 31 min"). A typed time that has passed today is kept, with a **Make it tomorrow** link.
+- **Enter** snoozes from the clock and the calendar. If the time has passed, it first moves it to tomorrow, and Enter again snoozes. The buttons keep Enter for themselves.
+- **Tab** goes from the hour to the minutes, am/pm, the ± buttons, Morning / Afternoon / Evening, then Snooze. Each set of buttons is one stop, and the arrow keys move inside it. Shift+Tab from the hour goes to the ± day buttons, then the calendar's chosen day, where the arrow keys pick the day before or after, or a week away.
+- Close the panel with ×, the C key or Escape. It opens on the current time again next time.
 
 ## Repeating snoozes
 
@@ -161,8 +162,8 @@ Unlike one-off snoozes, **Every morning** and **Every evening** read the morning
 - **Weekly** or **Monthly**, in a segmented control.
 - **Weekly**: pick one or more weekdays (listed from the "Week starts on" day).
 - **Monthly**: pick one or more dates from 1 to 31 on a calendar (click, or drag across dates to select several). From the keyboard, the arrow keys move between dates, Space ticks or unticks one, and Enter snoozes with the ticked dates, or with the date you're on if none is ticked.
-- **Time**: the clock (starting at the time now) and the same time choices as a one-off time: **Same time as now**, **Morning**, **Afternoon** and **Evening**. None are greyed out, since the time repeats.
-- A **First back** preview; the Snooze button is enabled once at least one day or date is chosen. The choice reads "Mon, Wed every week", "3 days every week", "15th of every month" or "2 days every month".
+- **Time**: the clock (starting at the time now), and **Morning**, **Afternoon** and **Evening**.
+- Along the bottom, the schedule ("Mon, Wed every week", "3 days every week", "15th of every month" or "2 days every month") with the day and time it's first back. The Snooze button is enabled once at least one day or date is chosen.
 
 A monthly date the month doesn't have (the 29th to 31st) means that month's last day. So "the 31st" comes back on 30 April and 28 February, and "the 15th and the 31st" comes back on 15 and 30 April.
 
