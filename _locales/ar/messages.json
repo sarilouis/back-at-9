@@ -1808,10 +1808,6 @@
 		"message": "بعد الظهر",
 		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock to 2 pm. Keep short."
 	},
-	"popup_same_time": {
-		"message": "نفس الوقت الحالي",
-		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock back to the time of day it is now (the panel opens on this time tomorrow). Keep short."
-	},
 	"popup_current_time": {
 		"message": "الوقت الحالي"
 	},
@@ -1835,9 +1831,6 @@
 	},
 	"popup_add_1_day": {
 		"message": "+1 يوم"
-	},
-	"popup_first_back": {
-		"message": "أول عودة"
 	},
 	"popup_repeat": {
 		"message": "تكرار"
@@ -2094,6 +2087,26 @@
 	},
 	"popup_snooze": {
 		"message": "تأجيل"
+	},
+	"popup_right_now": {
+		"message": "هذا هو الوقت الحالي"
+	},
+	"popup_pick_later": {
+		"message": "اختر وقتًا لاحقًا أو يومًا آخر"
+	},
+	"popup_time_passed": {
+		"message": "مضى وقت $TIME$ اليوم",
+		"placeholders": {
+			"time": {
+				"content": "$1"
+			}
+		}
+	},
+	"popup_make_tomorrow": {
+		"message": "اجعله غدًا"
+	},
+	"popup_nudges": {
+		"message": "تقديم أو تأخير"
 	},
 	"popup_pick_days": {
 		"message": "اختر الأيام"

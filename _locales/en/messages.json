@@ -153,10 +153,6 @@
 		"message": "Afternoon",
 		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock to 2 pm. Keep short."
 	},
-	"popup_same_time": {
-		"message": "Same time as now",
-		"description": "Toolbar popup: in \"Choose your own time\", a button that sets the clock back to the time of day it is now (the panel opens on this time tomorrow). Keep short."
-	},
 	"popup_current_time": {
 		"message": "Current time",
 		"description": "Toolbar popup: drop-down option next to options like \"This weekend\": come back at the time it is now."
@@ -188,10 +184,6 @@
 	"popup_add_1_day": {
 		"message": "+1 day",
 		"description": "Toolbar popup: quick button: add 1 day to the chosen date. Keep very short."
-	},
-	"popup_first_back": {
-		"message": "First back",
-		"description": "Toolbar popup: small heading in the repeat panel above the first date and time the tabs come back."
 	},
 	"popup_repeat": {
 		"message": "Repeat",
@@ -460,6 +452,32 @@
 	"popup_snooze": {
 		"message": "Snooze",
 		"description": "Toolbar popup: button that snoozes with the chosen date and time."
+	},
+	"popup_right_now": {
+		"message": "That’s right now",
+		"description": "Toolbar popup: bottom of \"Choose your own time\", when the chosen day and time are the current ones, so Snooze can't be pressed yet."
+	},
+	"popup_pick_later": {
+		"message": "Pick a later time or another day",
+		"description": "Toolbar popup: under \"That’s right now\": what to do next. One short line."
+	},
+	"popup_time_passed": {
+		"message": "$TIME$ today has passed",
+		"description": "Toolbar popup: bottom of \"Choose your own time\", when the time typed is earlier than now. Keep short.",
+		"placeholders": {
+			"time": {
+				"content": "$1",
+				"example": "8:15 am"
+			}
+		}
+	},
+	"popup_make_tomorrow": {
+		"message": "Make it tomorrow",
+		"description": "Toolbar popup: link under \"8:15 am today has passed\": keeps the time and changes the day to tomorrow. Keep short."
+	},
+	"popup_nudges": {
+		"message": "Move earlier or later",
+		"description": "Toolbar popup: accessible label of the −1 day / +1 day buttons, and of the −1 hr, −5 min, +5 min, +1 hr buttons."
 	},
 	"popup_pick_days": {
 		"message": "Pick days",

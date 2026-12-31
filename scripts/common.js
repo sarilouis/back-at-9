@@ -1176,3 +1176,11 @@ function sayLabel(label, custom) {
 	var s = label.toLowerCase().replace(/^everyday\b/, 'every day').replace(WEEKDAYS, d => d.charAt(0).toUpperCase() + d.slice(1));
 	return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+// "in 1 h 10 min", "in 21 h", "in 5 days", "due 2 h ago"
+function relText(ms) {
+	var diff = ms - Date.now(), m = Math.round(Math.abs(diff) / 60000);
+	if (m < 1) return t('nap_rel_now');
+	var s = m < 60 ? tn('nap_dur_min', m) : m < 600 ? (m % 60 ? t('nap_dur_h_min', Math.floor(m / 60), m % 60) : tn('nap_dur_h', Math.floor(m / 60))) : m < 2880 ? tn('nap_dur_h', Math.round(m / 60)) : tn('nap_dur_days', Math.round(m / 1440));
+	return diff < 0 ? t('nap_rel_due_ago', s) : t('nap_rel_in', s);
+}

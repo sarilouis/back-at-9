@@ -2,6 +2,15 @@
 
 ## Back at 9
 
+### Unreleased
+
+**Choose a time**
+- New layout: the day on the left, the time on the right, each with its own + and − buttons, and the result (with how long from now) and Snooze along the bottom. Repeat on your own schedule has the same layout
+- It opens on the current time, and Snooze turns on once you change the day or the time. Same time as now is gone, since that's where it starts
+- A typed time that has already passed is kept, with a link to make it tomorrow, instead of going back to now
+- Morning, Afternoon and Evening pick tomorrow once they've passed today
+- Keyboard: a complete hour moves on to the minutes, A and P work from the hour and minutes, and each set of buttons is one Tab stop with the arrow keys inside
+
 ### 3.1.1
 
 **Back on time**
