@@ -2,7 +2,7 @@
 
 ## Back at 9
 
-### Unreleased
+### 3.2.0
 
 **Choose a time**
 - New layout: the day on the left, the time on the right, each with its own + and − buttons, and the result (with how long from now) and Snooze along the bottom. Repeat on your own schedule has the same layout
